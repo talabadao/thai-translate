@@ -1,0 +1,27 @@
+name: เจอสำนวนแปลก / ภาษาแปล
+description: ส่งตัวอย่างข้อความที่ AI เขียนแล้วไม่เป็นธรรมชาติ เพื่อเพิ่มกฎหรือตัวอย่าง
+title: "[pattern] "
+labels: ["lint-rule"]
+body:
+  - type: textarea
+    id: bad
+    attributes:
+      label: ข้อความที่ AI เขียน
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: ถ้าคนไทยเขียนเอง จะเขียนว่า
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: บริบท
+      options: [Jira, Slide, Code review, Slack/LINE, Email, Document, แปลจากอังกฤษ, อื่นๆ]
+  - type: dropdown
+    id: register
+    attributes:
+      label: ระดับภาษาที่ตั้งใจ
+      options: [formal, business, team, casual, social]

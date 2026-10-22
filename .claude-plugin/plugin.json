@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "thai-native",
+  "displayName": "Thai Native",
+  "version": "0.1.0",
+  "description": "Natural Thai for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs and EN→TH translation — with selectable register, per-term vocabulary policy and a Thai lint.",
+  "author": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
+  "homepage": "https://github.com/YOUR_GITHUB_USER/thai-native",
+  "repository": "https://github.com/YOUR_GITHUB_USER/thai-native",
+  "license": "MIT",
+  "keywords": ["thai", "thai-language", "writing", "localization", "agent-skills", "jira", "code-review", "translation"],
+  "userConfig": {
+    "register": {
+      "type": "string",
+      "title": "ระดับภาษาเริ่มต้น (Default register)",
+      "description": "auto = เลือกตามประเภทงาน · formal ทางการ · business กึ่งทางการ · team ภาษาทีม · casual กันเอง · social เสียงแบรนด์",
+      "options": ["auto", "formal", "business", "team", "casual", "social"],
+      "default": "auto"
+    },
+    "particle": {
+      "type": "string",
+      "title": "คำลงท้ายของคุณ (Your particle)",
+      "description": "krap = ครับ · ka = ค่ะ/คะ · none = ไม่ใช้คำลงท้าย · auto = ดูจากข้อความของคุณเอง ถ้าไม่ชัดจะเลี่ยงคำลงท้ายที่ระบุเพศ",
+      "options": ["auto", "krap", "ka", "none"],
+      "default": "auto"
+    },
+    "term_policy": {
+      "type": "string",
+      "title": "นโยบายศัพท์เทคนิค (Tech-term policy)",
+      "description": "auto = ตามคลังคำรายคำ · keep_en = คงอังกฤษ · translit = ทับศัพท์ · th_en = ไทย (อังกฤษ) · translate = แปลไทย",
+      "options": ["auto", "keep_en", "translit", "th_en", "translate"],
+      "default": "auto"
+    },
+    "file_hook": {
+      "type": "string",
+      "title": "ตรวจภาษาไทยหลังเขียนไฟล์ .md (Lint after writing files)",
+      "description": "warn = แจ้ง Claude เมื่อเจอภาษาแปลในไฟล์ที่เพิ่งเขียน · off = ปิด",
+      "options": ["warn", "off"],
+      "default": "warn"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+name: เสนอคำศัพท์ / แก้นโยบายศัพท์
+description: เพิ่มคำใหม่เข้าคลังคำ หรือเสนอให้เปลี่ยนวิธีเขียนคำที่มีอยู่
+title: "[term] "
+labels: ["glossary", "good first issue"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: คำภาษาอังกฤษ
+      placeholder: เช่น rollback
+    validations:
+      required: true
+  - type: dropdown
+    id: policy
+    attributes:
+      label: ทีม dev ไทยเขียนคำนี้แบบไหน (ในแชตหรือ Jira)
+      options:
+        - keep_en — คงภาษาอังกฤษ (rollback)
+        - translit — ทับศัพท์ (โรลแบ็ก)
+        - th_en — ไทยตามด้วยวงเล็บอังกฤษ (ย้อนกลับเวอร์ชัน (rollback))
+        - translate — ใช้คำไทย (ย้อนกลับ)
+    validations:
+      required: true
+  - type: input
+    id: thai
+    attributes:
+      label: คำไทยหรือคำทับศัพท์ที่ถูกต้อง
+  - type: input
+    id: usage
+    attributes:
+      label: ประโยคตัวอย่างที่คนไทยใช้จริง
+      placeholder: เช่น ถ้า deploy แล้วพัง rollback ไปเวอร์ชันก่อนได้เลย
+    validations:
+      required: true
+  - type: input
+    id: avoid
+    attributes:
+      label: คำที่ AI ชอบใช้แต่ฟังแปลก (ถ้ามี)
+  - type: textarea
+    id: evidence
+    attributes:
+      label: หลักฐานว่าใช้กันจริง
+      description: ลิงก์บทความ, ประกาศรับสมัครงาน, ภาพแชต (ปิดข้อมูลส่วนตัว)

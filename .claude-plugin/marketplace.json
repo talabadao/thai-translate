@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "thai-native",
+  "description": "Natural Thai writing for Thai tech workplaces",
+  "owner": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
+  "plugins": [
+    {
+      "name": "thai-native",
+      "source": "./",
+      "description": "Make Claude write natural Thai for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs, EN→TH translation",
+      "category": "writing",
+      "tags": ["thai", "writing", "localization", "translation"]
+    }
+  ]
+}

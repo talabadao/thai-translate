@@ -1,0 +1,1083 @@
+#!/usr/bin/env python3
+"""thai-native CLI — helpers for writing natural Thai with AI agents.
+
+Standard library only (Python 3.8+). Subcommands:
+
+  context   Print active config + register preset + core term policies (compact,
+            meant to be injected into the model's context).
+  terms     Look up term policies for the English/Thai terms found in a text.
+  lint      Check Thai text for translationese, AI-isms, register and mechanics issues.
+  config    Show or change user/project preferences.
+  hook      Entry point for Claude Code hooks (reads hook JSON on stdin).
+  check-data  Validate data files (used by CI).
+
+Text input: pass text as arguments, `--file PATH`, or pipe via stdin.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+VERSION = "0.1.0"
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_DIR = SCRIPT_DIR.parent
+DATA_DIR = Path(os.environ.get("THAI_NATIVE_DATA_DIR", str(SKILL_DIR / "assets")))
+
+GLOSSARY_FILE = DATA_DIR / "glossary.csv"
+SLANG_FILE = DATA_DIR / "slang.csv"
+PATTERNS_FILE = DATA_DIR / "patterns.json"
+PRESETS_FILE = DATA_DIR / "presets.json"
+
+PROJECT_DIR_NAME = ".thai-native"          # per-repo team settings: config.json + glossary.csv
+PROJECT_CONFIG_NAME = "config.json"
+USER_GLOSSARY_NAME = "glossary.csv"
+
+_QUIET = False             # set for `context` (skill injection must never write stderr)
+_PROJECT_START = None     # --project-dir
+
+THAI_RE = re.compile(r"[฀-๿]")
+THAI_CHAR_CLASS = "฀-๿"
+
+REGISTERS = ["formal", "business", "team", "casual", "social"]
+POLICIES = ["keep_en", "translit", "th_en", "translate"]
+
+CONFIG_SCHEMA = {
+    "register": ["auto"] + REGISTERS,
+    "particle": ["auto", "krap", "ka", "none"],
+    "term_policy": ["auto"] + POLICIES,
+    "numerals": ["arabic", "thai"],
+    "year": ["auto", "be", "ce"],
+    "slang": ["off", "light", "on"],
+    "emoji": ["auto", "off", "on"],
+    "self_check": ["auto", "lint", "checklist"],
+    "file_hook": ["warn", "off"],
+    "post_hook": ["off", "warn", "block-once"],
+}
+
+DEFAULTS = {
+    "register": "auto",
+    "particle": "auto",
+    "term_policy": "auto",
+    "numerals": "arabic",
+    "year": "auto",
+    "slang": "off",
+    "emoji": "auto",
+    "self_check": "auto",
+    "file_hook": "warn",
+    "post_hook": "off",
+    "term_overrides": {},
+}
+
+PARTICLE_TEXT = {"krap": "ครับ", "ka": "ค่ะ/คะ", "none": "ไม่ใช้คำลงท้าย", "auto": "ตามผู้ใช้"}
+
+GLOSSARY_FIELDS = [
+    "term", "aliases", "domain", "tier", "policy", "th", "translit", "th_official",
+    "formal_policy", "casual_policy", "usage_th", "avoid", "status", "evidence",
+]
+GLOSSARY_REQUIRED = ["term", "domain", "policy"]
+DOMAINS = ["code", "git", "devops", "qa", "mobile", "agile", "product", "ux", "data", "ai",
+           "business", "general"]
+STATUSES = ["stable", "trending", "dated"]
+TIERS = ["core", "ext"]
+
+SLANG_FIELDS = ["term", "meaning_th", "kind", "register", "status", "year", "origin",
+                "usage_th", "risk", "evidence"]
+
+TEXT_EXTENSIONS = {".md", ".mdx", ".markdown", ".txt", ".rst", ".html", ".htm", ".adoc",
+                   ".org", ".tex"}
+
+
+# --------------------------------------------------------------------------- io helpers
+
+def _setup_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+        except Exception:
+            pass
+
+
+def _read_text_input(args) -> str:
+    if getattr(args, "file", None):
+        return Path(args.file).read_text(encoding="utf-8")
+    if getattr(args, "text", None):
+        return " ".join(args.text)
+    if not sys.stdin.isatty():
+        return sys.stdin.read()
+    return ""
+
+
+def thai_chars(text: str) -> int:
+    return len(THAI_RE.findall(text))
+
+
+# --------------------------------------------------------------------------- config
+
+def user_config_dir() -> Path:
+    env = os.environ.get("THAI_NATIVE_HOME")
+    if env:
+        return Path(env).expanduser()
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    base = Path(xdg).expanduser() if xdg else Path.home() / ".config"
+    return base / "thai-native"
+
+
+def user_config_path() -> Path:
+    return user_config_dir() / "config.json"
+
+
+def _clean_path_arg(value):
+    """Ignore unresolved placeholders like ${CLAUDE_PROJECT_DIR} (outside Claude Code)."""
+    if not value or "${" in value:
+        return None
+    return value
+
+
+def find_project_dir(start: Path | None = None) -> Path | None:
+    """Nearest folder containing .thai-native/ (stops at repo root or home)."""
+    begin = start or (_PROJECT_START and Path(_PROJECT_START)) or Path.cwd()
+    try:
+        cur = Path(begin).resolve()
+    except Exception:
+        return None
+    home = Path.home().resolve()
+    for d in [cur] + list(cur.parents):
+        if (d / PROJECT_DIR_NAME).is_dir():
+            return d / PROJECT_DIR_NAME
+        if d == home or (d / ".git").exists():
+            break
+    return None
+
+
+def find_project_config(start: Path | None = None) -> Path | None:
+    pdir = find_project_dir(start)
+    if pdir and (pdir / PROJECT_CONFIG_NAME).is_file():
+        return pdir / PROJECT_CONFIG_NAME
+    return None
+
+
+def _load_json(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except FileNotFoundError:
+        return {}
+    except Exception as exc:  # malformed config should never crash the agent
+        if not _QUIET:
+            print("[thai-native] warning: cannot read %s: %s" % (path, exc), file=sys.stderr)
+        return {}
+
+
+def _validated(layer: dict, source: str, warnings: list) -> dict:
+    out = {}
+    for key, value in layer.items():
+        if key == "term_overrides":
+            if isinstance(value, dict):
+                out[key] = value
+            continue
+        allowed = CONFIG_SCHEMA.get(key)
+        if allowed is None:
+            continue
+        if isinstance(value, str) and value.strip().lower() in allowed:
+            out[key] = value.strip().lower()
+        elif value not in (None, ""):
+            warnings.append("%s: invalid %s=%r (allowed: %s)" % (source, key, value, "|".join(allowed)))
+    return out
+
+
+def load_config(cli_overrides: dict | None = None) -> tuple[dict, dict, list]:
+    """Return (config, sources, warnings). Precedence (low→high):
+    defaults < plugin userConfig env < user file < project file < CLI flags."""
+    warnings: list = []
+    cfg = json.loads(json.dumps(DEFAULTS))
+    sources = {k: "default" for k in DEFAULTS}
+
+    env_layer = {}
+    for key in CONFIG_SCHEMA:
+        for name in ("THAI_NATIVE_" + key.upper(), "CLAUDE_PLUGIN_OPTION_" + key.upper(),
+                     "CLAUDE_PLUGIN_OPTION_" + key):
+            val = os.environ.get(name)
+            if val:
+                env_layer[key] = val
+                break
+    layers = [("env", env_layer), ("user", _load_json(user_config_path()))]
+    proj = find_project_config()
+    if proj:
+        layers.append(("project", _load_json(proj)))
+    if cli_overrides:
+        layers.append(("cli", {k: v for k, v in cli_overrides.items() if v}))
+
+    for name, layer in layers:
+        valid = _validated(layer, name, warnings)
+        for key, value in valid.items():
+            if key == "term_overrides":
+                merged = dict(cfg.get("term_overrides") or {})
+                merged.update({str(k).lower(): v for k, v in value.items()})
+                cfg[key] = merged
+            else:
+                cfg[key] = value
+            sources[key] = name
+    return cfg, sources, warnings
+
+
+# --------------------------------------------------------------------------- data
+
+def load_presets() -> dict:
+    return _load_json(PRESETS_FILE)
+
+
+def _read_csv_rows(path: Path) -> list:
+    if not path.is_file():
+        return []
+    try:
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = []
+            for row in csv.DictReader(fh):
+                row = {k: (v or "").strip() for k, v in row.items() if k}
+                if row.get("term"):
+                    rows.append(row)
+            return rows
+    except Exception:
+        return []
+
+
+def load_glossary(path: Path = GLOSSARY_FILE, merge_overlays: bool = True) -> list:
+    """Base glossary + user overlay (~/.config/thai-native/glossary.csv)
+    + project/team overlay (.thai-native/glossary.csv). Later rows replace earlier ones
+    with the same term; overlay rows may leave fields blank to inherit them."""
+    rows = _read_csv_rows(path)
+    if not merge_overlays:
+        return rows
+    overlays = [user_config_dir() / USER_GLOSSARY_NAME]
+    pdir = find_project_dir()
+    if pdir:
+        overlays.append(pdir / USER_GLOSSARY_NAME)
+    index = {r["term"].lower(): i for i, r in enumerate(rows)}
+    for overlay in overlays:
+        for row in _read_csv_rows(overlay):
+            key = row["term"].lower()
+            row.setdefault("tier", "core")
+            if key in index:
+                merged = dict(rows[index[key]])
+                merged.update({k: v for k, v in row.items() if v})
+                merged["source"] = str(overlay)
+                rows[index[key]] = merged
+            else:
+                row["source"] = str(overlay)
+                index[key] = len(rows)
+                rows.append(row)
+    return rows
+
+
+def load_slang(path: Path = SLANG_FILE) -> list:
+    return _read_csv_rows(path)
+
+
+def load_patterns() -> list:
+    data = _load_json(PATTERNS_FILE)
+    return data.get("rules", []) if isinstance(data, dict) else []
+
+
+def _split_multi(value: str) -> list:
+    return [v.strip() for v in (value or "").split("|") if v.strip()]
+
+
+# --------------------------------------------------------------------------- term policy
+
+def register_bucket(register: str) -> str:
+    if register in ("formal", "business"):
+        return "formal"
+    if register in ("casual", "social"):
+        return "casual"
+    return "team"
+
+
+def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
+    """Return (policy, rendering) for a glossary row under the active register/config."""
+    term = row["term"]
+    override = (cfg.get("term_overrides") or {}).get(term.lower())
+    th = row.get("th", "")
+    translit = row.get("translit", "")
+
+    policy = row.get("policy") or "keep_en"
+    bucket = register_bucket(register)
+    if bucket == "formal" and row.get("formal_policy"):
+        policy = row["formal_policy"]
+    elif bucket == "casual" and row.get("casual_policy"):
+        policy = row["casual_policy"]
+
+    if cfg.get("term_policy", "auto") != "auto":
+        policy = cfg["term_policy"]
+
+    if isinstance(override, str) and override in POLICIES:
+        policy = override
+    elif isinstance(override, dict):
+        policy = override.get("policy", policy)
+        th = override.get("th", th)
+        translit = override.get("translit", translit)
+
+    # graceful fallbacks when a rendering is missing
+    if policy in ("translate", "th_en") and not th:
+        policy = "translit" if translit else "keep_en"
+    if policy == "translit" and not translit:
+        policy = "keep_en"
+
+    if policy == "translate":
+        rendering = th
+    elif policy == "th_en":
+        rendering = "%s (%s)" % (th, term)
+    elif policy == "translit":
+        rendering = translit
+    else:
+        rendering = term
+    return policy, rendering
+
+
+def _term_regex(rows: list):
+    names = {}
+    for row in rows:
+        for name in [row["term"]] + _split_multi(row.get("aliases", "")):
+            names.setdefault(name.lower(), row)
+    if not names:
+        return None, {}
+    alts = sorted(names, key=len, reverse=True)
+    pattern = r"(?<![A-Za-z0-9_\-])(" + "|".join(re.escape(a) for a in alts) + r")(?![A-Za-z0-9_])"
+    return re.compile(pattern, re.IGNORECASE), names
+
+
+def find_terms(text: str, rows: list) -> list:
+    """Terms whose English form, alias, or Thai rendering appears in text (ordered, unique)."""
+    found = []
+    seen = set()
+    rx, names = _term_regex(rows)
+    if rx:
+        for m in rx.finditer(text):
+            row = names[m.group(1).lower()]
+            if row["term"] not in seen:
+                seen.add(row["term"])
+                found.append(row)
+    for row in rows:
+        if row["term"] in seen:
+            continue
+        for thai in [row.get("th", ""), row.get("translit", "")] + _split_multi(row.get("avoid", "")):
+            if thai and len(thai) >= 3 and THAI_RE.search(thai) and thai in text:
+                seen.add(row["term"])
+                found.append(row)
+                break
+    return found
+
+
+def format_term_line(row: dict, register: str, cfg: dict, with_avoid: bool = True) -> str:
+    policy, rendering = resolve_term(row, register, cfg)
+    line = "%s→%s" % (row["term"], rendering)
+    avoid = _split_multi(row.get("avoid", ""))
+    if with_avoid and avoid:
+        line += " (ไม่ใช่: %s)" % ", ".join(avoid[:2])
+    return line
+
+
+# --------------------------------------------------------------------------- context
+
+def cmd_context(args) -> int:
+    cfg, sources, warnings = load_config(_cli_cfg(args))
+    presets = load_presets()
+    register = cfg["register"]
+    genre = args.genre
+    genre_info = (presets.get("genres") or {}).get(genre or "", {})
+    if register == "auto" and genre_info.get("register"):
+        register = genre_info["register"]
+
+    parts = ["register=%s" % register, "particle=%s" % cfg["particle"],
+             "term_policy=%s" % cfg["term_policy"], "numerals=%s" % cfg["numerals"],
+             "year=%s" % cfg["year"], "slang=%s" % cfg["slang"], "emoji=%s" % cfg["emoji"],
+             "self_check=%s" % cfg["self_check"]]
+    if genre:
+        parts.insert(0, "genre=%s" % genre)
+    custom = [k for k, v in sources.items() if v != "default"]
+    lines = ["[thai-native %s] %s" % (VERSION, " ".join(parts))]
+    if custom:
+        lines.append("set by user: " + ", ".join("%s(%s)" % (k, sources[k]) for k in custom))
+    for w in warnings:
+        lines.append("config warning: " + w)
+
+    reg_info = (presets.get("registers") or {}).get(register)
+    if reg_info and reg_info.get("brief"):
+        lines.append("register %s: %s" % (register, reg_info["brief"]))
+    if genre_info.get("brief"):
+        lines.append("genre %s: %s" % (genre, genre_info["brief"]))
+
+    rows = load_glossary()
+    text = _read_text_input(args) if (args.text or args.file) else ""
+    eff_register = register if register in REGISTERS else "team"
+    if text:
+        chosen = find_terms(text, rows)
+        label = "terms in text"
+    else:
+        chosen = [r for r in rows if r.get("tier") == "core" and r.get("status") != "dated"]
+        label = "core terms"
+    overrides = cfg.get("term_overrides") or {}
+    if overrides:
+        extra = [r for r in rows if r["term"].lower() in overrides and r not in chosen]
+        chosen = chosen + extra
+    if chosen:
+        rendered = [format_term_line(r, eff_register, cfg, with_avoid=False) for r in chosen[: args.limit]]
+        lines.append("%s (%s): %s" % (label, eff_register, " | ".join(rendered)))
+    if rows:
+        lines.append("glossary: %d terms — lookup others: thai_native.py terms \"<text>\"" % len(rows))
+    print("\n".join(lines))
+    return 0
+
+
+def cmd_terms(args) -> int:
+    cfg, _, _ = load_config(_cli_cfg(args))
+    register = cfg["register"] if cfg["register"] in REGISTERS else "team"
+    rows = load_glossary()
+    text = _read_text_input(args)
+    if not text:
+        print("usage: thai_native.py terms \"text containing terms\"", file=sys.stderr)
+        return 2
+    found = find_terms(text, rows)
+    if args.json:
+        out = []
+        for r in found:
+            policy, rendering = resolve_term(r, register, cfg)
+            out.append({"term": r["term"], "policy": policy, "use": rendering,
+                        "avoid": _split_multi(r.get("avoid", "")), "usage": r.get("usage_th", ""),
+                        "official": r.get("th_official", "")})
+        print(json.dumps({"register": register, "terms": out}, ensure_ascii=False, indent=1))
+        return 0
+    if not found:
+        print("(no glossary terms found — use general rule: keep jargon Thai devs say in English, "
+              "translate words with an everyday Thai equivalent)")
+        return 0
+    print("register=%s" % register)
+    for r in found:
+        policy, rendering = resolve_term(r, register, cfg)
+        extra = []
+        if r.get("usage_th"):
+            extra.append("e.g. " + r["usage_th"])
+        if r.get("th_official") and policy != "translate":
+            extra.append("official: " + r["th_official"])
+        print("- %s [%s] → %s%s%s" % (
+            r["term"], policy, rendering,
+            ("  ✗ " + ", ".join(_split_multi(r.get("avoid", "")))) if r.get("avoid") else "",
+            ("  · " + " · ".join(extra)) if extra else ""))
+    return 0
+
+
+# --------------------------------------------------------------------------- lint
+
+class Finding(object):
+    __slots__ = ("rule", "severity", "category", "line", "excerpt", "message", "fix", "count")
+
+    def __init__(self, rule, severity, category, line, excerpt, message, fix="", count=1):
+        self.rule, self.severity, self.category = rule, severity, category
+        self.line, self.excerpt, self.message, self.fix, self.count = line, excerpt, message, fix, count
+
+    def as_dict(self):
+        return {k: getattr(self, k) for k in self.__slots__}
+
+
+SEVERITY_WEIGHT = {"error": 3, "warn": 2, "info": 1}
+SEVERITY_ORDER = {"error": 0, "warn": 1, "info": 2}
+
+
+def mask_non_prose(text: str) -> str:
+    """Blank out code blocks, inline code, URLs, HTML tags, front matter — keep offsets."""
+    def blank(m):
+        return re.sub(r"[^\n]", " ", m.group(0))
+    text = re.sub(r"\A---\n.*?\n---\n", blank, text, flags=re.S)
+    text = re.sub(r"```.*?(```|\Z)", blank, text, flags=re.S)
+    text = re.sub(r"~~~.*?(~~~|\Z)", blank, text, flags=re.S)
+    text = re.sub(r"`[^`\n]*`", blank, text)
+    text = re.sub(r"https?://\S+", blank, text)
+    text = re.sub(r"<[^>\n]{1,200}>", blank, text)
+    text = re.sub(r"(?<=\])\([^)\n]*\)", blank, text)  # markdown link targets
+    # deliberate bad examples in docs/skills: "❌ ..." up to end of line, and <bad>…</bad>
+    text = re.sub(r"❌[^\n]*", blank, text)
+    text = re.sub(r"<bad>.*?</bad>", blank, text, flags=re.S)
+    return text
+
+
+def _line_of(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def _excerpt(text: str, start: int, end: int, width: int = 18) -> str:
+    a = max(0, start - width)
+    b = min(len(text), end + width)
+    s = text[a:b].replace("\n", " ⏎ ").strip()
+    return ("…" if a > 0 else "") + s + ("…" if b < len(text) else "")
+
+
+def _rule_applies(rule: dict, register: str, genre: str) -> bool:
+    regs = rule.get("registers", "*")
+    if regs != "*" and register not in regs:
+        return False
+    skip = rule.get("skip_registers") or []
+    if register in skip:
+        return False
+    genres = rule.get("genres", "*")
+    if genres != "*" and genre not in genres:
+        return False
+    if genre and genre in (rule.get("skip_genres") or []):
+        return False
+    return True
+
+
+def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) -> list:
+    """Checks that need config/glossary knowledge. Return list of (start, end, message)."""
+    hits = []
+    cfg = ctx["cfg"]
+    if name == "particle_gender":
+        particle = cfg.get("particle", "auto")
+        not_thai_after = "(?![" + THAI_CHAR_CLASS + "])"
+        if particle == "krap":
+            rx = re.compile(r"(ค่ะ|คะ)" + not_thai_after)
+            wrong = "ค่ะ/คะ"
+        elif particle == "ka":
+            rx = re.compile(r"(ครับ|คร้าบ)" + not_thai_after)
+            wrong = "ครับ"
+        else:
+            return hits
+        for m in rx.finditer(masked):
+            hits.append((m.start(), m.end(), "ผู้ใช้ตั้ง particle=%s แต่พบ %s" % (particle, wrong)))
+    elif name == "particle_present":
+        for m in re.finditer(r"(ครับ|ค่ะ|คะ|จ้า|จ้ะ)(?![" + THAI_CHAR_CLASS + "])", masked):
+            hits.append((m.start(), m.end(), rule.get("message", "")))
+    elif name == "thai_numerals":
+        if cfg.get("numerals", "arabic") == "arabic":
+            for m in re.finditer(r"[๐-๙]+", masked):
+                hits.append((m.start(), m.end(), "ใช้เลขอารบิก (numerals=arabic)"))
+    elif name == "glossary_avoid":
+        register = ctx["register"]
+        for row in ctx["glossary"]:
+            policy, rendering = resolve_term(row, register, cfg)
+            for bad in _split_multi(row.get("avoid", "")):
+                if len(bad) < 3:
+                    continue
+                if bad == rendering or (rendering and bad in rendering):
+                    continue
+                start = masked.find(bad)
+                while start != -1:
+                    hits.append((start, start + len(bad),
+                                 "%s: ใช้ \"%s\" แทน \"%s\"" % (row["term"], rendering, bad)))
+                    start = masked.find(bad, start + len(bad))
+    elif name == "thai_en_spacing":
+        rx = re.compile(r"([" + THAI_CHAR_CLASS + r"])([A-Za-z][A-Za-z0-9]*)|([A-Za-z0-9]*[A-Za-z])([" + THAI_CHAR_CLASS + r"])")
+        for m in rx.finditer(masked):
+            seg = m.group(0)
+            if "ๆ" in seg:
+                continue
+            hits.append((m.start(), m.end(), rule.get("message", "")))
+    return hits
+
+
+def lint_text(text: str, cfg: dict, register: str, genre: str = "", rules=None, glossary=None) -> tuple:
+    rules = load_patterns() if rules is None else rules
+    glossary = load_glossary() if glossary is None else glossary
+    masked = mask_non_prose(text)
+    n_thai = thai_chars(masked)
+    ctx = {"cfg": cfg, "register": register, "genre": genre, "glossary": glossary}
+    findings = []
+    for rule in rules:
+        if rule.get("disabled"):
+            continue
+        if not _rule_applies(rule, register, genre):
+            continue
+        rid = rule.get("id", "?")
+        sev = rule.get("severity", "warn")
+        cat = rule.get("category", "style")
+        hits = []
+        rtype = rule.get("type", "regex")
+        if rtype == "regex":
+            flags = re.M
+            if "i" in rule.get("flags", ""):
+                flags |= re.I
+            try:
+                rx = re.compile(rule["pattern"], flags)
+            except (re.error, KeyError):
+                continue
+            for m in rx.finditer(masked):
+                if m.end() > m.start():
+                    hits.append((m.start(), m.end(), ""))
+        elif rtype.startswith("builtin:"):
+            hits = _builtin_checks(rtype.split(":", 1)[1], rule, text, masked, ctx)
+        if not hits:
+            continue
+
+        density = rule.get("max_per_1k")
+        min_count = rule.get("min_count", 1)
+        if density is not None or min_count > 1:
+            per_1k = (len(hits) * 1000.0 / n_thai) if n_thai else float(len(hits))
+            if len(hits) < min_count:
+                continue
+            if density is not None and per_1k <= density:
+                continue
+            first = hits[0]
+            msg = "%s — พบ %d ครั้ง (%.1f ต่อ 1,000 ตัวอักษรไทย; เกณฑ์ %s)" % (
+                rule.get("message", rid), len(hits), per_1k, density)
+            findings.append(Finding(rid, sev, cat, _line_of(text, first[0]),
+                                    _excerpt(text, first[0], first[1]), msg, rule.get("fix", ""),
+                                    count=len(hits)))
+            continue
+        for start, end, custom in hits[: rule.get("max_reports", 5)]:
+            findings.append(Finding(rid, sev, cat, _line_of(text, start), _excerpt(text, start, end),
+                                    custom or rule.get("message", rid), rule.get("fix", "")))
+    findings.sort(key=lambda f: (f.line, SEVERITY_ORDER.get(f.severity, 3)))
+    weighted = sum(SEVERITY_WEIGHT.get(f.severity, 1) * f.count for f in findings)
+    stats = {
+        "thai_chars": n_thai,
+        "issues": len(findings),
+        "by_severity": {s: sum(1 for f in findings if f.severity == s) for s in SEVERITY_WEIGHT},
+        "by_category": {},
+        "weighted_per_1k": round(weighted * 1000.0 / n_thai, 2) if n_thai else 0.0,
+    }
+    for f in findings:
+        stats["by_category"][f.category] = stats["by_category"].get(f.category, 0) + f.count
+    return findings, stats
+
+
+def apply_autofix(text: str, rules: list) -> tuple:
+    changed = 0
+    for rule in rules:
+        if not rule.get("autofix") or rule.get("type", "regex") != "regex" or "replace" not in rule:
+            continue
+        try:
+            rx = re.compile(rule["pattern"], re.M)
+        except re.error:
+            continue
+        text, n = rx.subn(rule["replace"], text)
+        changed += n
+    return text, changed
+
+
+def format_findings(findings: list, stats: dict, limit: int = 40) -> str:
+    if not findings:
+        return "thai-native lint: ไม่พบปัญหา (Thai chars %d)" % stats["thai_chars"]
+    head = "thai-native lint: %d จุด (error %d, warn %d, info %d) · Thai chars %d · score %.1f/1k" % (
+        stats["issues"], stats["by_severity"]["error"], stats["by_severity"]["warn"],
+        stats["by_severity"]["info"], stats["thai_chars"], stats["weighted_per_1k"])
+    out = [head]
+    for f in findings[:limit]:
+        line = "L%-4d %-5s %s %s  «%s»" % (f.line, f.severity, f.rule, f.message, f.excerpt)
+        if f.fix:
+            line += "  → " + f.fix
+        out.append(line)
+    if len(findings) > limit:
+        out.append("… อีก %d จุด" % (len(findings) - limit))
+    return "\n".join(out)
+
+
+def _effective_register(cfg: dict, genre: str) -> str:
+    reg = cfg.get("register", "auto")
+    if reg in REGISTERS:
+        return reg
+    presets = load_presets()
+    g = (presets.get("genres") or {}).get(genre or "", {})
+    return g.get("register", "team")
+
+
+def cmd_lint(args) -> int:
+    cfg, _, _ = load_config(_cli_cfg(args))
+    text = _read_text_input(args)
+    if not text.strip():
+        print("usage: thai_native.py lint [--register R] [--genre G] (--file F | text | stdin)", file=sys.stderr)
+        return 2
+    register = _effective_register(cfg, args.genre)
+    rules = load_patterns()
+    if args.fix:
+        fixed, n = apply_autofix(text, rules)
+        if args.file and args.write:
+            Path(args.file).write_text(fixed, encoding="utf-8")
+            print("autofix: %d replacements written to %s" % (n, args.file))
+        else:
+            sys.stdout.write(fixed)
+        return 0
+    findings, stats = lint_text(text, cfg, register, args.genre or "", rules=rules)
+    if args.json:
+        print(json.dumps({"register": register, "genre": args.genre or "", "stats": stats,
+                          "findings": [f.as_dict() for f in findings]}, ensure_ascii=False, indent=1))
+    else:
+        print(format_findings(findings, stats, limit=args.limit))
+    if args.strict and any(f.severity in ("error", "warn") for f in findings):
+        return 1
+    return 0
+
+
+# --------------------------------------------------------------------------- config cmd
+
+def cmd_config(args) -> int:
+    target = find_project_config() if args.project else user_config_path()
+    if args.project and target is None:
+        base = Path(_PROJECT_START) if _PROJECT_START else Path.cwd()
+        target = base / PROJECT_DIR_NAME / PROJECT_CONFIG_NAME
+    if args.action in (None, "show"):
+        cfg, sources, warnings = load_config()
+        print("user config:    %s%s" % (user_config_path(), "" if user_config_path().is_file() else " (not created)"))
+        proj = find_project_config()
+        print("project config: %s" % (proj or "(none — create with: config set KEY VALUE --project)"))
+        for key in DEFAULTS:
+            val = cfg[key]
+            if key == "term_overrides":
+                val = json.dumps(val, ensure_ascii=False) if val else "{}"
+            allowed = CONFIG_SCHEMA.get(key)
+            print("  %-13s = %-12s [%s]%s" % (key, val, sources[key],
+                                              ("  options: " + "|".join(allowed)) if allowed else ""))
+        for w in warnings:
+            print("warning: " + w)
+        return 0
+    data = _load_json(target) if target.is_file() else {}
+    if args.action == "set":
+        if not args.key or args.value is None:
+            print("usage: config set KEY VALUE [--project]", file=sys.stderr)
+            return 2
+        key = args.key
+        if key == "term":  # config set term deploy th_en
+            parts = args.value.split()
+            if len(parts) < 2 or parts[1] not in POLICIES:
+                print("usage: config set term \"<term> <%s> [thai rendering]\"" % "|".join(POLICIES), file=sys.stderr)
+                return 2
+            overrides = data.get("term_overrides") or {}
+            entry = {"policy": parts[1]}
+            if len(parts) > 2:
+                if parts[1] == "translit":
+                    entry["translit"] = " ".join(parts[2:])
+                else:
+                    entry["th"] = " ".join(parts[2:])
+            overrides[parts[0].lower()] = entry if len(entry) > 1 else parts[1]
+            data["term_overrides"] = overrides
+        else:
+            allowed = CONFIG_SCHEMA.get(key)
+            if not allowed:
+                print("unknown key %r. keys: %s, term" % (key, ", ".join(CONFIG_SCHEMA)), file=sys.stderr)
+                return 2
+            if args.value not in allowed:
+                print("invalid value %r for %s (options: %s)" % (args.value, key, "|".join(allowed)), file=sys.stderr)
+                return 2
+            data[key] = args.value
+    elif args.action == "unset":
+        if args.key == "term" and args.value:
+            (data.get("term_overrides") or {}).pop(args.value.lower(), None)
+        elif args.key:
+            data.pop(args.key, None)
+    elif args.action == "reset":
+        data = {}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("saved %s" % target)
+    print(json.dumps(data, ensure_ascii=False))
+    return 0
+
+
+# --------------------------------------------------------------------------- hooks
+
+def _hook_texts(payload: dict) -> list:
+    tool_input = payload.get("tool_input") or {}
+    texts = []
+    for key in ("content", "new_string", "new_str", "text", "body", "comment", "message",
+                "description", "markdown", "summary"):
+        val = tool_input.get(key)
+        if isinstance(val, str):
+            texts.append(val)
+    for edit in tool_input.get("edits") or []:
+        if isinstance(edit, dict) and isinstance(edit.get("new_string"), str):
+            texts.append(edit["new_string"])
+    if not texts:
+        def walk(obj):
+            if isinstance(obj, str):
+                texts.append(obj)
+            elif isinstance(obj, dict):
+                for v in obj.values():
+                    walk(v)
+            elif isinstance(obj, list):
+                for v in obj:
+                    walk(v)
+        walk(tool_input)
+    return [t for t in texts if thai_chars(t) >= 40]
+
+
+def _seen_before(digest: str) -> bool:
+    state = Path(tempfile.gettempdir()) / "thai-native-hook-seen.txt"
+    try:
+        seen = set(state.read_text(encoding="utf-8").split()) if state.is_file() else set()
+    except Exception:
+        seen = set()
+    if digest in seen:
+        return True
+    try:
+        with state.open("a", encoding="utf-8") as fh:
+            fh.write(digest + "\n")
+    except Exception:
+        pass
+    return False
+
+
+def cmd_hook(args) -> int:
+    try:
+        payload = json.loads(sys.stdin.read() or "{}")
+    except Exception:
+        return 0
+    cfg, _, _ = load_config()
+    event = args.event
+    mode = cfg.get("file_hook") if event == "post" else cfg.get("post_hook")
+    if mode == "off":
+        return 0
+    tool_input = payload.get("tool_input") or {}
+    if event == "post":
+        path = tool_input.get("file_path") or tool_input.get("path") or ""
+        if Path(path).suffix.lower() not in TEXT_EXTENSIONS:
+            return 0
+    texts = _hook_texts(payload)
+    if not texts:
+        return 0
+    genre = "slides" if re.search(r"slide|deck|สไลด์", json.dumps(tool_input, ensure_ascii=False), re.I) else ""
+    register = _effective_register(cfg, genre)
+    findings, stats = [], None
+    for t in texts:
+        f, s = lint_text(t, cfg, register, genre)
+        findings.extend(f)
+        stats = s if stats is None else stats
+    serious = [f for f in findings if f.severity in ("error", "warn")]
+    if not serious:
+        return 0
+    report = "\n".join("- %s %s «%s»%s" % (f.rule, f.message, f.excerpt, (" → " + f.fix) if f.fix else "")
+                       for f in serious[:12])
+    note = ("thai-native lint พบ %d จุดในข้อความภาษาไทย (register=%s). แก้ถ้าเห็นด้วย "
+            "ถ้าเป็นข้อยกเว้นที่ตั้งใจ (เช่น quote ต้นฉบับ) ข้ามได้:\n%s") % (len(serious), register, report)
+    if event == "post":
+        out = {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    # pre: text is about to be posted somewhere (Jira/Slack/…)
+    if mode == "block-once":
+        digest = hashlib.sha1("\n".join(texts).encode("utf-8")).hexdigest()
+        worth_blocking = any(f.severity == "error" for f in serious) or len(serious) >= 3
+        if worth_blocking and not _seen_before(digest):
+            out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                          "permissionDecisionReason": note +
+                                          "\n(แก้แล้วเรียก tool ใหม่ได้เลย ถ้าส่งข้อความเดิมซ้ำ hook จะปล่อยผ่าน)"}}
+            print(json.dumps(out, ensure_ascii=False))
+            return 0
+    out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": note}}
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
+# --------------------------------------------------------------------------- data validation
+
+def cmd_check_data(args) -> int:
+    errors = []
+    # glossary
+    if GLOSSARY_FILE.is_file():
+        with GLOSSARY_FILE.open(encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh)
+            header = reader.fieldnames or []
+            if header != GLOSSARY_FIELDS:
+                errors.append("glossary.csv header mismatch: %s" % header)
+            seen = {}
+            for i, row in enumerate(reader, start=2):
+                row = {k: (v or "").strip() for k, v in row.items() if k}
+                for f in GLOSSARY_REQUIRED:
+                    if not row.get(f):
+                        errors.append("glossary.csv:%d missing %s" % (i, f))
+                for f in ("policy", "formal_policy", "casual_policy"):
+                    if row.get(f) and row[f] not in POLICIES:
+                        errors.append("glossary.csv:%d bad %s=%r" % (i, f, row[f]))
+                if row.get("domain") and row["domain"] not in DOMAINS:
+                    errors.append("glossary.csv:%d bad domain=%r" % (i, row["domain"]))
+                if row.get("status") and row["status"] not in STATUSES:
+                    errors.append("glossary.csv:%d bad status=%r" % (i, row["status"]))
+                if row.get("tier") and row["tier"] not in TIERS:
+                    errors.append("glossary.csv:%d bad tier=%r" % (i, row["tier"]))
+                pol = [row.get("policy"), row.get("formal_policy"), row.get("casual_policy")]
+                if ("translate" in pol or "th_en" in pol) and not row.get("th"):
+                    errors.append("glossary.csv:%d %s uses translate/th_en but th is empty" % (i, row.get("term")))
+                if "translit" in pol and not row.get("translit"):
+                    errors.append("glossary.csv:%d %s uses translit but translit is empty" % (i, row.get("term")))
+                for name in [row.get("term", "")] + _split_multi(row.get("aliases", "")):
+                    key = name.lower()
+                    if key in seen:
+                        errors.append("glossary.csv:%d duplicate term/alias %r (also line %d)" % (i, name, seen[key]))
+                    seen[key] = i
+    else:
+        errors.append("missing %s" % GLOSSARY_FILE)
+    # slang
+    if SLANG_FILE.is_file():
+        with SLANG_FILE.open(encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if (reader.fieldnames or []) != SLANG_FIELDS:
+                errors.append("slang.csv header mismatch: %s" % reader.fieldnames)
+            seen = set()
+            for i, row in enumerate(reader, start=2):
+                row = {k: (v or "").strip() for k, v in row.items() if k}
+                if row.get("term") in seen:
+                    errors.append("slang.csv:%d duplicate %r" % (i, row.get("term")))
+                seen.add(row.get("term"))
+                if row.get("status") not in STATUSES:
+                    errors.append("slang.csv:%d bad status %r" % (i, row.get("status")))
+                if row.get("risk") not in ("none", "caution", "blocked"):
+                    errors.append("slang.csv:%d bad risk %r" % (i, row.get("risk")))
+    # patterns
+    rules = load_patterns()
+    ids = set()
+    for rule in rules:
+        rid = rule.get("id")
+        if not rid or rid in ids:
+            errors.append("patterns.json duplicate/missing id %r" % rid)
+        ids.add(rid)
+        for f in ("severity", "category", "message"):
+            if not rule.get(f):
+                errors.append("patterns.json %s missing %s" % (rid, f))
+        if rule.get("severity") not in SEVERITY_WEIGHT:
+            errors.append("patterns.json %s bad severity" % rid)
+        if rule.get("type", "regex") == "regex":
+            try:
+                rx = re.compile(rule.get("pattern", ""), re.M)
+            except re.error as exc:
+                errors.append("patterns.json %s bad regex: %s" % (rid, exc))
+                continue
+            ex = rule.get("examples") or {}
+            for bad in ex.get("bad", []):
+                if not rx.search(mask_non_prose(bad)):
+                    errors.append("patterns.json %s: bad example not matched: %s" % (rid, bad))
+            for good in ex.get("good", []):
+                if rx.search(mask_non_prose(good)):
+                    errors.append("patterns.json %s: good example matched (false positive): %s" % (rid, good))
+    # presets
+    presets = load_presets()
+    for name in REGISTERS:
+        if name not in (presets.get("registers") or {}):
+            errors.append("presets.json missing register %s" % name)
+    for gname, g in (presets.get("genres") or {}).items():
+        if g.get("register") not in REGISTERS:
+            errors.append("presets.json genre %s has bad register" % gname)
+    if errors:
+        print("\n".join(errors))
+        print("check-data: %d problem(s)" % len(errors))
+        return 1
+    print("check-data: OK (%d glossary terms, %d slang, %d rules)" % (
+        len(load_glossary()), len(load_slang()), len(rules)))
+    return 0
+
+
+# --------------------------------------------------------------------------- cli
+
+def _cli_cfg(args) -> dict:
+    out = {}
+    for key in ("register", "particle", "term_policy", "numerals"):
+        val = getattr(args, key, None)
+        if val:
+            out[key] = val
+    return out
+
+
+def _add_common(p, text=True):
+    p.add_argument("--register", choices=["auto"] + REGISTERS)
+    p.add_argument("--particle", choices=CONFIG_SCHEMA["particle"])
+    p.add_argument("--term-policy", dest="term_policy", choices=CONFIG_SCHEMA["term_policy"])
+    p.add_argument("--numerals", choices=CONFIG_SCHEMA["numerals"])
+    if text:
+        p.add_argument("--file", "-f")
+        p.add_argument("text", nargs="*")
+
+
+def build_parser():
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--project-dir", dest="project_dir", default=argparse.SUPPRESS,
+                        help="where to look for .thai-native/ (default: cwd)")
+    p = argparse.ArgumentParser(prog="thai_native.py", description="thai-native helper CLI",
+                                parents=[shared])
+    p.add_argument("--version", action="version", version=VERSION)
+    sub = p.add_subparsers(dest="cmd")
+
+    def add(name, **kw):
+        return sub.add_parser(name, parents=[shared], **kw)
+
+    c = add("context", help="compact context for the model")
+    _add_common(c)
+    c.add_argument("--genre", default="")
+    c.add_argument("--limit", type=int, default=60)
+    c.set_defaults(func=cmd_context)
+
+    t = add("terms", help="term policies for terms found in text")
+    _add_common(t)
+    t.add_argument("--json", action="store_true")
+    t.set_defaults(func=cmd_terms)
+
+    l = add("lint", help="check Thai text")
+    _add_common(l)
+    l.add_argument("--genre", default="")
+    l.add_argument("--json", action="store_true")
+    l.add_argument("--strict", action="store_true", help="exit 1 if error/warn found")
+    l.add_argument("--fix", action="store_true", help="apply safe autofixes (spelling) and print text")
+    l.add_argument("--write", action="store_true", help="with --fix --file: write in place")
+    l.add_argument("--limit", type=int, default=40)
+    l.set_defaults(func=cmd_lint)
+
+    g = add("config", help="show/set preferences")
+    g.add_argument("action", nargs="?", choices=["show", "set", "unset", "reset"])
+    g.add_argument("key", nargs="?")
+    g.add_argument("value", nargs="?")
+    g.add_argument("--project", action="store_true", help="write .thai-native/config.json in the project instead of user config")
+    g.set_defaults(func=cmd_config)
+
+    h = add("hook", help="Claude Code hook entry (stdin JSON)")
+    h.add_argument("event", choices=["post", "pre", "post-tool-use", "pre-tool-use"])
+    h.set_defaults(func=cmd_hook)
+
+    d = add("check-data", help="validate data files")
+    d.set_defaults(func=cmd_check_data)
+    return p
+
+
+def main(argv=None) -> int:
+    _setup_stdio()
+    parser = build_parser()
+    global _QUIET, _PROJECT_START
+    argv = list(sys.argv[1:] if argv is None else argv)
+    is_context = "context" in argv
+    real_stderr = sys.stderr
+    if is_context:
+        _QUIET = True  # injected into SKILL.md: never fail, never write stderr
+        sys.stderr = io.StringIO()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit:
+        if is_context:
+            print("[thai-native] context unavailable (bad arguments) — using SKILL.md defaults")
+            return 0
+        raise
+    finally:
+        if not is_context:
+            sys.stderr = real_stderr
+    _PROJECT_START = _clean_path_arg(getattr(args, "project_dir", None))
+    if getattr(args, "event", "").endswith("-tool-use"):
+        args.event = args.event.split("-")[0]
+    if not getattr(args, "func", None):
+        parser.print_help()
+        return 0
+    try:
+        return args.func(args)
+    except BrokenPipeError:
+        return 0
+    except Exception as exc:
+        if is_context or args.cmd == "hook":
+            if is_context:
+                print("[thai-native] context unavailable (%s) — using SKILL.md defaults" % type(exc).__name__)
+            return 0
+        raise
+
+
+if __name__ == "__main__":
+    sys.exit(main())

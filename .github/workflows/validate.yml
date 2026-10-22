@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate data (glossary, slang, lint rules, presets)
+        run: python skills/thai-writing/scripts/thai_native.py check-data
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Skill structure (frontmatter, size budget)
+        run: python tools/check_skills.py
+      - name: Exports are up to date
+        run: |
+          python tools/build_exports.py
+          git diff --exit-code exports/ || (echo "::error::exports/ is stale — run python tools/build_exports.py and commit" && exit 1)

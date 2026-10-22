@@ -1,0 +1,9 @@
+{"rules": [
+ {"id": "TN001", "category": "translationese", "severity": "warn", "pattern": "ถูก(?!ต้อง|ใจ|กว่า|ที่สุด|มาก|ๆ|ลง)[^\\n]{1,30}?โดย(?!เฉพาะ|ทั่วไป|ตรง|ปกติ|รวม|ไม่|สรุป|ประมาณ)", "message": "ถูก…โดย แบบ passive อังกฤษ", "fix": "เปลี่ยนเป็นประโยคกรรตุ: ผู้ทำ + กริยา + กรรม", "examples": {"bad": ["ระบบถูกพัฒนาโดยทีม A"], "good": ["ทีม A พัฒนาระบบนี้", "ข้อมูลถูกต้องโดยรวม"]}},
+ {"id": "TN002", "category": "redundancy", "severity": "warn", "pattern": "(?<!วัน)(?<!เวลา)(?<!ที่)ทำการ", "message": "ทำการ + กริยา ฟุ่มเฟือย", "fix": "ตัด ทำการ ออก", "examples": {"bad": ["ทำการ deploy แล้ว"], "good": ["วันทำการถัดไป"]}},
+ {"id": "TN027", "category": "register", "severity": "error", "type": "builtin:particle_gender", "message": "คำลงท้ายไม่ตรงกับที่ผู้ใช้ตั้ง"},
+ {"id": "TN028", "category": "register", "severity": "warn", "type": "builtin:particle_present", "genres": ["slides"], "message": "slide ไม่ใส่คำลงท้าย"},
+ {"id": "TN029", "category": "mechanics", "severity": "info", "type": "builtin:thai_en_spacing", "message": "เว้นวรรคระหว่างคำไทยกับคำอังกฤษ"},
+ {"id": "TN030", "category": "terminology", "severity": "info", "type": "builtin:glossary_avoid", "message": "ศัพท์ไม่ตรงนโยบาย"},
+ {"id": "TN031", "category": "spelling", "severity": "error", "pattern": "อีเมล์", "replace": "อีเมล", "autofix": true, "message": "สะกดผิด", "fix": "อีเมล", "examples": {"bad": ["ส่งอีเมล์"], "good": ["ส่งอีเมล"]}}
+]}

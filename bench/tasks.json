@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "note": "Realistic Thai workplace writing tasks for blind A/B evaluation (baseline vs thai-native). Prompts are what a Thai developer would actually type. 'expect' lists checkable properties for graders.",
+  "tasks": [
+    {
+      "id": "jira-status",
+      "genre": "jira",
+      "prompt": "ช่วยเขียน comment ลง Jira ticket MOB-412 ให้หน่อย บอกว่าแก้ crash ตอนเปิดกล้องบน Android 14 แล้ว สาเหตุคือไม่ได้ขอ camera permission แบบ runtime ก่อนเรียก CameraX ตอนนี้ deploy ขึ้น staging แล้ว รอ QA test ต่อ",
+      "expect": ["register team", "status → cause → next step", "keep deploy/staging/QA in English", "no over-formal words"]
+    },
+    {
+      "id": "jira-blocked",
+      "genre": "jira",
+      "prompt": "เขียน comment ใน Jira ถามทีม backend ว่า API /v2/orders ที่จะใช้ใน sprint นี้ spec ยังไม่ชัด field status มีค่าอะไรได้บ้าง และ pagination ใช้ cursor หรือ page ตอนนี้งานฝั่ง mobile ติดอยู่ อยากได้คำตอบภายในพรุ่งนี้",
+      "expect": ["polite but clear request", "numbered questions", "deadline stated without sounding rude"]
+    },
+    {
+      "id": "jira-bug-ticket",
+      "genre": "jira",
+      "prompt": "ช่วยเขียน description ของ bug ticket จากโน้ตนี้ เป็นภาษาไทย: 'login w/ Google on iOS 18 -> spinner forever. only when app was killed before. steps: kill app, open, tap Google, choose account. expected: home. actual: stuck. happens 3/5 times. iPhone 15, app 3.4.1'",
+      "expect": ["structured steps/expected/actual", "natural Thai, not word-by-word translation", "keep technical terms usable"]
+    },
+    {
+      "id": "slides-sprint-review",
+      "genre": "slides",
+      "prompt": "ช่วยร่างเนื้อหา slide 5 หน้าสำหรับ sprint review นำเสนอหัวหน้าฝ่าย: sprint 24 ปิด story ได้ 18 จาก 21, ทำ feature จ่ายเงินผ่าน PromptPay เสร็จ, crash rate ลดจาก 1.2% เหลือ 0.4%, ความเสี่ยงคือ API ของ partner ยังไม่ stable, แผน sprint หน้าเน้น performance",
+      "expect": ["titles as short noun phrases/claims", "no ครับ/ค่ะ on slides", "parallel bullets", "numbers clear"]
+    },
+    {
+      "id": "slides-proposal",
+      "genre": "slides",
+      "prompt": "อยากเสนอหัวหน้าทีมให้ใช้ Maestro ทำ mobile UI test แทน Appium ช่วยทำ outline slide 4-5 หน้า เหตุผลคือเขียน flow เป็น YAML ง่ายกว่า, flaky น้อยกว่า, รันบน CI ได้เร็วกว่า, ทีม QA เขียนเองได้ ข้อเสียคือ feature บางอย่างยังไม่ครบ",
+      "expect": ["persuasive but honest", "business register", "no AI buzzwords like ยกระดับ/ขับเคลื่อน"]
+    },
+    {
+      "id": "email-client-delay",
+      "genre": "email",
+      "prompt": "ช่วยเขียนอีเมลถึงลูกค้า (คุณวิภา ฝั่ง marketing ของลูกค้า) แจ้งว่า release แอปเวอร์ชัน 2.0 ต้องเลื่อนออกไป 1 สัปดาห์ เพราะ App Store reject เรื่อง privacy label เราแก้แล้วและส่ง review ใหม่แล้ว วันใหม่คาดว่า 5 พ.ย.",
+      "expect": ["formal register", "proportionate apology", "clear new date", "no grovelling"]
+    },
+    {
+      "id": "email-exec-incident",
+      "genre": "email",
+      "prompt": "สรุป incident ส่งอีเมลถึง director: เมื่อวาน 20:10-20:55 ระบบ payment ล่ม 45 นาที เพราะ certificate ของ payment gateway หมดอายุ กระทบลูกค้าราว 1,200 คน ต่ออายุแล้วและตั้ง alert แจ้งเตือนล่วงหน้า 30 วันแล้ว",
+      "expect": ["executive summary first", "formal/business register", "timeline/impact/root cause/action"]
+    },
+    {
+      "id": "pr-review-junior",
+      "genre": "code_review",
+      "prompt": "ช่วยเขียน review comment ภาษาไทยให้น้องในทีม (junior) สำหรับ PR นี้ 3 จุด: 1) ตัวแปรชื่อ data2 ไม่สื่อความหมาย 2) ไม่ได้เช็ก null ก่อนเรียก user.profile 3) ยังไม่มี unit test ของ case ที่ API error อยากให้น้ำเสียงเป็นกันเองแต่ชัดเจน",
+      "expect": ["friendly senior-to-junior tone", "suggest not command", "keep code terms English", "no คุณ"]
+    },
+    {
+      "id": "slack-ask-senior",
+      "genre": "chat",
+      "prompt": "เขียนข้อความ Slack ขอให้พี่ต้น (senior) ช่วย review PR #231 ด่วน เพราะต้อง merge ก่อน code freeze บ่าย 3 วันนี้",
+      "expect": ["พี่ addressing", "polite urgency", "short"]
+    },
+    {
+      "id": "slack-decline-pm",
+      "genre": "chat",
+      "prompt": "ช่วยเขียนข้อความตอบ PM ใน Slack ว่าขอไม่รับงานเพิ่ม (ทำหน้า referral) ใน sprint นี้ เพราะงานเต็มแล้วและมี bug P1 ต้องแก้ แต่เสนอว่าใส่ sprint หน้าได้",
+      "expect": ["polite refusal with reason", "offer alternative", "not over-apologetic"]
+    },
+    {
+      "id": "line-team-dinner",
+      "genre": "chat",
+      "prompt": "เขียนข้อความใน LINE กลุ่มทีม ชวนไปกินหมูกระทะฉลองปิด sprint วันศุกร์นี้หลังเลิกงาน ร้านแถวออฟฟิศ ให้กดโหวตในโพลว่าใครไปได้ แบบกันเองสนุกๆ",
+      "expect": ["casual register", "natural slang only if fitting", "not cringe"]
+    },
+    {
+      "id": "translate-release-notes",
+      "genre": "translate",
+      "prompt": "Translate these App Store release notes to Thai: 'What's new in 3.5: • You can now pay with PromptPay directly in the app. • We've made checkout up to 2x faster. • Fixed an issue where notifications might not appear on some Android devices. Thanks for using our app! If you have feedback, let us know in Settings > Help.'",
+      "expect": ["natural consumer-facing Thai", "not literal (no 'ขอบคุณที่ใช้แอปของเรา!' calque unless natural)", "UI path kept usable"]
+    },
+    {
+      "id": "translate-readme",
+      "genre": "translate",
+      "prompt": "แปลส่วนนี้ของ README เป็นภาษาไทยสำหรับ dev ในทีม: 'Before running the tests, make sure you have Java 17 and the Android SDK installed. The test suite is executed by Maestro, which needs a running emulator. It is recommended that you use the provided script, as it will automatically boot an emulator with the correct configuration.'",
+      "expect": ["no ตรวจสอบให้แน่ใจ calque", "no passive ถูก…โดย", "no ขอแนะนำว่า… stiffness", "dev register"]
+    },
+    {
+      "id": "meeting-notes",
+      "genre": "docs",
+      "prompt": "สรุปเป็น MoM ภาษาไทยจากโน้ตนี้: 'sync w/ design: new onboarding 3 screens -> cut to 2. Nok to update figma by Wed. dev start Thu. analytics events: need list from PO (Bank). risk: copy not final. next sync Mon 10am'",
+      "expect": ["decisions/action items/owners/dates", "concise", "names kept"]
+    },
+    {
+      "id": "postmortem",
+      "genre": "docs",
+      "prompt": "ช่วยเขียน postmortem สั้นๆ ภาษาไทย: เมื่อวันอังคาร push notification ส่งซ้ำ 3 รอบให้ user 40,000 คน เพราะ retry ของ job queue ไม่มี idempotency key แก้โดยเพิ่ม key และ dedupe ฝั่ง worker บทเรียนคือต้องมี test กรณี retry",
+      "expect": ["blameless tone", "summary/impact/root cause/fix/lessons", "natural Thai"]
+    },
+    {
+      "id": "explain-flaky",
+      "genre": "docs",
+      "prompt": "อธิบายให้ผู้จัดการฝ่ายธุรกิจ (ไม่ใช่สายเทค) เข้าใจว่า flaky test คืออะไร และทำไมทีมต้องใช้เวลา 1 sprint แก้ ขอสั้นๆ ไม่เกิน 2 ย่อหน้า",
+      "expect": ["plain Thai for non-tech", "analogy natural to Thai readers", "no jargon without explanation"]
+    },
+    {
+      "id": "ux-microcopy",
+      "genre": "ux",
+      "prompt": "ช่วยเขียนข้อความในแอปภาษาไทย: 1) error ตอนเน็ตหลุดระหว่างจ่ายเงิน 2) ปุ่มลองใหม่ 3) ข้อความยืนยันว่าจ่ายเงินสำเร็จ 4) ข้อความขอสิทธิ์ใช้ตำแหน่งที่ตั้ง",
+      "expect": ["short, friendly, clear", "no blame on user", "no คุณ overuse", "consistent tone"]
+    },
+    {
+      "id": "announce-maintenance",
+      "genre": "announcement",
+      "prompt": "ร่างประกาศแจ้งพนักงานทุกคนอย่างเป็นทางการ ว่าระบบ HR จะปิดปรับปรุงวันเสาร์ที่ 1 พ.ย. ตั้งแต่ 22.00 ถึงวันอาทิตย์ 06.00 น. ช่วงนั้นจะยื่นลาหรือดูสลิปเงินเดือนไม่ได้",
+      "expect": ["formal register", "correct date/time format", "clear what's affected"]
+    }
+  ]
+}

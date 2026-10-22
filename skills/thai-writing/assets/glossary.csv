@@ -1,0 +1,4 @@
+term,aliases,domain,tier,policy,th,translit,th_official,formal_policy,casual_policy,usage_th,avoid,status,evidence
+deploy,deployment,devops,core,keep_en,นำขึ้นระบบ,ดีพลอย,,th_en,,deploy ขึ้น staging แล้วครับ,การปรับใช้|ทำการ deploy,stable,test
+bug,bugs,code,core,translit,ข้อบกพร่อง,บั๊ก,จุดบกพร่อง,,,เจอบั๊กตอน login,แมลง,stable,test
+comment,comments,agile,core,keep_en,ความคิดเห็น,คอมเมนต์,หมายเหตุ,th_en,,เดี๋ยวตอบ comment ใน Jira นะครับ,หมายเหตุ,stable,test

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+.thai-native.json
+evals/runs/*/raw/
+dist/
