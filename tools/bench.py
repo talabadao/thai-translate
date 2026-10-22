@@ -292,6 +292,32 @@ def cmd_report(args):
     return 0
 
 
+def cmd_sheet(args):
+    """Blind sheet for human raters: answers shuffled per task; key saved separately."""
+    out = Path(args.out)
+    outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
+    rnd = random.Random(args.seed)
+    key, lines = {}, ["# ให้คะแนนแบบ blind", "",
+                      "อ่านคำขอ แล้วเลือกคำตอบที่ **คนไทยในทีมเทคจะเขียนเองมากกว่า** (ไม่ต้องสนใจความยาวหรือ format)",
+                      "ใส่ 1, 2 หรือ = (พอ ๆ กัน) ในช่อง \"เลือก\" แล้วส่งไฟล์กลับ", ""]
+    for t in load_tasks():
+        o = outputs.get(t["id"])
+        if not o or not all(o.get(a, {}).get("text") for a in ARMS):
+            continue
+        order = list(ARMS)
+        rnd.shuffle(order)
+        key[t["id"]] = order
+        lines += ["---", "", "## %s" % t["id"], "", "**คำขอ:** " + t["prompt"], ""]
+        for i, arm in enumerate(order, 1):
+            body = "\n".join("> " + ln if ln.strip() else ">" for ln in o[arm]["text"].splitlines())
+            lines += ["**คำตอบ %d**" % i, "", body, ""]
+        lines += ["เลือก: ____  ·  เหตุผลสั้น ๆ: ____", ""]
+    (out / "blind-sheet.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "blind-key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
+    print("wrote", out / "blind-sheet.md", "and blind-key.json (keep the key away from raters)")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -311,6 +337,10 @@ def main():
     rp = sub.add_parser("report")
     rp.add_argument("--out", required=True)
     rp.set_defaults(func=cmd_report)
+    sh = sub.add_parser("sheet")
+    sh.add_argument("--out", required=True)
+    sh.add_argument("--seed", type=int, default=2569)
+    sh.set_defaults(func=cmd_sheet)
     args = p.parse_args()
     return args.func(args)
 

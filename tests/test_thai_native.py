@@ -107,6 +107,15 @@ class TermPolicyTests(IsolatedConfig):
         found = [r["term"] for r in tn.find_terms("พรุ่งนี้ Deploy แล้วค่อยแก้บั๊ก", rows)]
         self.assertEqual(found, ["deploy", "bug"])
 
+    def test_overlay_row_beats_global_policy(self):
+        cfg, _, _ = tn.load_config({"term_policy": "translate"})
+        row = self.row(policy="keep_en", source="/team/.thai-native/glossary.csv")
+        self.assertEqual(tn.resolve_term(row, "team", cfg), ("keep_en", "deploy"))
+
+    def test_short_thai_substring_not_matched(self):
+        rows = [{"term": "call", "aliases": "", "policy": "translit", "th": "", "translit": "คอล", "avoid": ""}]
+        self.assertEqual(tn.find_terms("เพิ่มคอลัมน์ในตาราง", rows), [])
+
     def test_word_boundary(self):
         rows = [{"term": "PR", "aliases": "", "policy": "keep_en", "th": "", "translit": "", "avoid": ""}]
         self.assertEqual(tn.find_terms("improve the process", rows), [])
@@ -174,17 +183,30 @@ class LintTests(IsolatedConfig):
 
     def test_code_and_urls_ignored(self):
         _, findings, _ = self.lint("```\nทำการ x\n```\nดูที่ `ทำการ` หรือ https://example.com/ทำการ")
-        self.assertFalse([f for f in findings if f.rule == "TN002"])
+        self.assertFalse([f for f in findings if f.rule == "TR04"])
+
+    def test_bad_blocks_skipped(self):
+        # <bad> must be masked before the generic HTML-tag mask blanks its tags
+        text = ("ตัวอย่างที่ไม่ควรเขียน\n<bad>\nเราจะทำการ deploy คืนนี้\nระบบถูกพัฒนาโดยทีม A\n</bad>\n"
+                "❌ ทำการทดสอบแล้ว\nเขียนแบบนี้แทน: คืนนี้ deploy")
+        ids, _, _ = self.lint(text)
+        self.assertFalse(ids & {"TR01", "TR04"}, ids)
+        masked = tn.mask_non_prose(text)
+        self.assertEqual(len(masked), len(text))
+        self.assertNotIn("ทำการ", masked)
+        # a quoted `<bad>` mention must not open a block that swallows the rest of the text
+        ids, _, _ = self.lint("ครอบด้วย `<bad>` แล้วปิดด้วย `</bad>`\nเราจะทำการ deploy คืนนี้")
+        self.assertIn("TR04", ids)
 
     def test_particle_gender(self):
         ids, _, _ = self.lint("เดี๋ยวส่งให้นะคะ", particle="krap")
-        self.assertIn("TN-PARTICLE-GENDER", ids)
+        self.assertIn("RG01", ids)
         ids, _, _ = self.lint("คะแนนรอบนี้ดีขึ้นมาก", particle="krap")
-        self.assertNotIn("TN-PARTICLE-GENDER", ids)
+        self.assertNotIn("RG01", ids)
 
     def test_thai_numerals(self):
         ids, _, _ = self.lint("ประชุมวันที่ ๒๓ ตุลาคม")
-        self.assertIn("TN-THAI-NUMERALS", ids)
+        self.assertIn("MC01", ids)
 
     def test_autofix(self):
         rules = tn.load_patterns()
@@ -192,10 +214,142 @@ class LintTests(IsolatedConfig):
         self.assertEqual(fixed, "ส่งอีเมลและลิงก์ให้แล้ว")
         self.assertEqual(n, 2)
 
+    def test_autofix_spelling_map_respects_skip_and_code(self):
+        rules = tn.load_patterns()
+        text = "ตามกฏบริษัท ปรากฏว่าแก้แล้ว ฝากด้วยนะค่ะ\n```\nlabel = \"อีเมล์\"\n```"
+        fixed, n = tn.apply_autofix(text, rules)
+        self.assertIn("ตามกฎบริษัท", fixed)
+        self.assertIn("ปรากฏว่า", fixed)      # correct word containing a key is untouched
+        self.assertIn("นะคะ", fixed)
+        self.assertIn("\"อีเมล์\"", fixed)     # code is not rewritten by the spelling map
+        self.assertEqual(n, 2)
+
+    def test_question_particle_autofix(self):
+        fixed, _ = tn.apply_autofix("สะดวกไหมค่ะ ขอบคุณคะ เป็นผ้าไหมค่ะ", tn.load_patterns())
+        self.assertEqual(fixed, "สะดวกไหมคะ ขอบคุณค่ะ เป็นผ้าไหมค่ะ")
+
     def test_json_output(self):
         code, out = run_cli(["lint", "--json", "ระบบถูกพัฒนาโดยทีมงานของเรา"])
         data = json.loads(out)
         self.assertIn("stats", data)
+
+    def test_rule_ids_and_categories(self):
+        for rule in tn.load_patterns():
+            self.assertRegex(rule["id"], r"^(TR|AI|CN|RG|TM|MC|SP)\d\d$")
+            self.assertIn(rule["category"], tn.CATEGORIES)
+
+    def test_natural_messages_are_clean(self):
+        for text in (
+            "อัปเดตครับ แก้ API เสร็จแล้ว เหลือฝั่งแอป น่าจะเสร็จพรุ่งนี้บ่ายครับ",
+            "พี่ครับ ศุกร์นี้ไม่ทันครับ API payment ยังไม่มา ถ้าตัด refund ไปรอบหน้า ศุกร์นี้ได้ครับ พี่โอเคไหมครับ",
+            "ตรวจแล้วค่ะ สาเหตุคือ access token หมดอายุก่อนเวลา ผู้ใช้เลยล็อกอินไม่ได้ แก้แล้ว จะ deploy พรุ่งนี้ค่ะ",
+            "ข้อมูลถูกต้องโดยรวม ราคาถูกใช้ได้นาน วันทำการถัดไปจะโอนให้ ปรากฏว่าแก้แล้ว",
+        ):
+            _, findings, _ = self.lint(text)
+            self.assertFalse([f for f in findings if f.severity in ("error", "warn")],
+                             (text, [(f.rule, f.message) for f in findings]))
+
+
+class BuiltinRuleTests(IsolatedConfig):
+    def lint(self, text, register="team", genre="", **cfg_over):
+        cfg, _, _ = tn.load_config(cfg_over)
+        findings, _ = tn.lint_text(text, cfg, register, genre)
+        return {f.rule for f in findings}, findings
+
+    def test_particle_mixed(self):
+        ids, _ = self.lint("รับทราบครับ เดี๋ยวส่งให้นะคะ")
+        self.assertIn("RG02", ids)
+        ids, _ = self.lint("รับทราบครับ เดี๋ยวส่งให้นะคะ", particle="krap")
+        self.assertNotIn("RG02", ids)  # particle set → RG01 handles it
+        ids, _ = self.lint("ใช้ ครับ หรือ ค่ะ ตาม persona แล้วส่งได้เลยครับ")
+        self.assertNotIn("RG02", ids)  # free-standing mentions are not the writer's voice
+
+    def test_particle_density(self):
+        ids, _ = self.lint("อัปเดตครับ แก้ API เสร็จแล้วครับ เหลือฝั่งแอปครับ น่าจะเสร็จพรุ่งนี้ครับ ขอบคุณครับ")
+        self.assertIn("RG12", ids)
+        ids, _ = self.lint("อัปเดตครับ แก้ API เสร็จแล้ว เหลือฝั่งแอป น่าจะเสร็จพรุ่งนี้บ่ายครับ")
+        self.assertNotIn("RG12", ids)
+        ids, _ = self.lint("อัปเดตครับ แก้ API เสร็จแล้วครับ เหลือฝั่งแอปครับ น่าจะเสร็จพรุ่งนี้ครับ ขอบคุณครับ",
+                           register="social")
+        self.assertNotIn("RG12", ids)  # LINE OA convention: a particle in every bubble
+
+    def test_pronoun_gender(self):
+        ids, _ = self.lint("ฉันแก้ให้แล้วครับ", particle="krap")
+        self.assertIn("RG13", ids)
+        ids, _ = self.lint("ผมแก้ให้แล้วค่ะ", particle="ka")
+        self.assertIn("RG13", ids)
+        ids, _ = self.lint("ทรงผมใหม่สวยมากค่ะ", particle="ka")
+        self.assertNotIn("RG13", ids)
+
+    def test_format_heavy(self):
+        ids, _ = self.lint("## ภาพรวม\nแก้ bug หน้า login แล้ว รอ QA ครับ")
+        self.assertIn("AI14", ids)
+        ids, _ = self.lint("แก้ bug หน้า login แล้ว รอ QA ครับ")
+        self.assertNotIn("AI14", ids)
+        ids, _ = self.lint("เย้! ปิด sprint แล้ว! ไปกินหมูกระทะกัน!", register="casual")
+        self.assertNotIn("AI14", ids)
+
+    def test_connector_paragraph(self):
+        ids, _ = self.lint("ใช้ได้แล้ว อย่างไรก็ตาม ยังมีบั๊กบน Android นอกจากนี้ ต้องเพิ่ม test")
+        self.assertIn("CN01", ids)
+        ids, _ = self.lint("ใช้ได้แล้ว แต่ยังมีบั๊กบน Android ต้องเพิ่ม test ด้วย")
+        self.assertNotIn("CN01", ids)
+        ids, _ = self.lint("| However | อย่างไรก็ตาม | แต่ |\n| Moreover | นอกจากนี้ | อีกอย่าง |")
+        self.assertNotIn("CN01", ids)
+        # formal: two different connectors in a paragraph are within budget
+        ids, _ = self.lint("ระบบกลับมาใช้งานได้แล้ว อย่างไรก็ตาม ยังต้องติดตามผล ดังนั้น ทีมจะรายงานอีกครั้ง",
+                           register="formal")
+        self.assertNotIn("CN01", ids)
+
+    def test_year_era(self):
+        ids, _ = self.lint("เริ่ม 1 ต.ค. 2569 จบ 30 พ.ย. 2026")
+        self.assertIn("MC09", ids)
+        ids, _ = self.lint("พ.ศ. 2569 ตรงกับ ค.ศ. 2026")
+        self.assertNotIn("MC09", ids)
+        ids, _ = self.lint("ประชุมวันที่ 23 ต.ค. 2026", year="be")
+        self.assertIn("MC09", ids)
+        ids, _ = self.lint("ประชุมวันที่ 23 ต.ค. 2569", year="be")
+        self.assertNotIn("MC09", ids)
+
+    def test_spelling_map_skip(self):
+        ids, _ = self.lint("ตามกฏบริษัท")
+        self.assertIn("SP01", ids)
+        ids, _ = self.lint("ปรากฏว่าแก้แล้ว สถานการณ์ปกติ ลดลง 30 เปอร์เซ็นต์")
+        self.assertNotIn("SP01", ids)
+
+    def test_glossary_avoid_only_flags_misspelled_transliterations(self):
+        rule = [r for r in tn.load_patterns() if r["id"] == "TM01"]
+        rows = [{"term": "slide", "policy": "translit", "translit": "สไลด์", "th": "", "avoid": "เลื่อน|สไลท์"},
+                {"term": "cloud", "policy": "keep_en", "translit": "คลาวด์", "th": "", "avoid": "คลาว"},
+                {"term": "metric", "policy": "keep_en", "translit": "เมตริก", "th": "ตัวชี้วัด",
+                 "avoid": "ระบบเมตริก|เมตริกซ์"},
+                {"term": "API", "policy": "keep_en", "translit": "เอพีไอ", "th": "",
+                 "avoid": "เอพีไอห์ (ในแชต)|เอพีไอค์ (เมื่อหมายถึงอื่น)"}]
+        cfg, _, _ = tn.load_config()
+
+        def hits(text, register="team"):
+            findings, _ = tn.lint_text(text, cfg, register, "", rules=rule, glossary=rows)
+            return [f.excerpt for f in findings]
+
+        self.assertTrue(hits("แก้สไลท์หน้า 3 แล้ว"))           # misspelled transliteration
+        self.assertFalse(hits("ขอเลื่อนประชุมเป็นพรุ่งนี้"))     # wrong-sense word: not lintable
+        self.assertFalse(hits("ย้ายขึ้นคลาวด์แล้ว"))             # key inside the correct form
+        self.assertFalse(hits("ใช้ระบบเมตริกในรายงาน"))         # compound with another word
+        self.assertTrue(hits("ดู dashboard เมตริกซ์ล่าสุด"))
+        self.assertTrue(hits("เรียกเอพีไอห์ไม่ได้"))             # (ในแชต) applies in team
+        self.assertFalse(hits("เรียกเอพีไอห์ไม่ได้", register="formal"))
+        self.assertFalse(hits("เรียกเอพีไอค์ไม่ได้"))            # other notes cannot be checked
+
+    def test_check_data_validates_builtin_examples(self):
+        bad_rule = {"id": "XX01", "category": "register", "severity": "warn", "type": "builtin:particle_mixed",
+                    "message": "m", "examples": {"bad": ["ได้ครับ"], "good": []}}
+        errors = tn._check_builtin_rule(bad_rule)
+        self.assertTrue(any("bad example not matched" in e for e in errors), errors)
+        overlap = {"id": "XX02", "category": "spelling", "severity": "error", "type": "builtin:spelling_map",
+                   "message": "m", "map": {"กฏ": "กฎ", "ปรากฎ": "ปรากฏ"}}
+        self.assertTrue(tn._check_builtin_rule(overlap))
+        overlap["skip"] = ["ปรากฏ"]
+        self.assertFalse(tn._check_builtin_rule(overlap))
 
 
 class HookTests(IsolatedConfig):
@@ -225,6 +379,26 @@ class HookTests(IsolatedConfig):
     def test_bad_json_is_silent(self):
         code, out = run_cli(["hook", "post"], stdin_text="not json")
         self.assertEqual((code, out.strip()), (0, ""))
+
+    SLIDE_TEXT = ("สรุปผล sprint สำหรับทำ slide ครับ ปิด story ได้ 18 จาก 21 ครับ "
+                  "crash rate ลดลงเหลือ 0.4% ส่วน API ของ partner ยังไม่นิ่งครับ")
+
+    def test_hook_genre_from_path_not_content(self):
+        payload = {"tool_name": "Write", "tool_input": {"file_path": "notes.md", "content": self.SLIDE_TEXT}}
+        code, out = run_cli(["hook", "post"], stdin_text=json.dumps(payload, ensure_ascii=False))
+        self.assertNotIn("RG06", out)  # content mentions "slide" but the file is not a deck
+
+    def test_hook_genre_slides_by_path(self):
+        payload = {"tool_name": "Write",
+                   "tool_input": {"file_path": "deck/sprint-24-slides.md", "content": self.SLIDE_TEXT}}
+        code, out = run_cli(["hook", "post"], stdin_text=json.dumps(payload, ensure_ascii=False))
+        self.assertIn("RG06", json.loads(out)["hookSpecificOutput"]["additionalContext"])
+
+    def test_hook_genre_helper(self):
+        self.assertEqual(tn._hook_genre({"file_path": "docs/สไลด์-q3.md"}), "slides")
+        self.assertEqual(tn._hook_genre({"path": "talks/deck.md"}), "slides")
+        self.assertEqual(tn._hook_genre({"file_path": "README.md", "content": "slide deck สไลด์"}), "")
+        self.assertEqual(tn._hook_genre({}), "")
 
 
 if __name__ == "__main__":

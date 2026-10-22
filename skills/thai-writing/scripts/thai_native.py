@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import hashlib
 import io
 import json
@@ -316,7 +317,8 @@ def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
     elif bucket == "casual" and row.get("casual_policy"):
         policy = row["casual_policy"]
 
-    if cfg.get("term_policy", "auto") != "auto":
+    # global term_policy applies to the shared glossary, not to rows a team/user overlay defined
+    if cfg.get("term_policy", "auto") != "auto" and not row.get("source"):
         policy = cfg["term_policy"]
 
     if isinstance(override, str) and override in POLICIES:
@@ -370,7 +372,7 @@ def find_terms(text: str, rows: list) -> list:
         if row["term"] in seen:
             continue
         for thai in [row.get("th", ""), row.get("translit", "")] + _split_multi(row.get("avoid", "")):
-            if thai and len(thai) >= 3 and THAI_RE.search(thai) and thai in text:
+            if thai and len(thai) >= 4 and THAI_RE.search(thai) and thai in text:
                 seen.add(row["term"])
                 found.append(row)
                 break
@@ -430,10 +432,21 @@ def cmd_context(args) -> int:
         extra = [r for r in rows if r["term"].lower() in overrides and r not in chosen]
         chosen = chosen + extra
     if chosen:
-        rendered = [format_term_line(r, eff_register, cfg, with_avoid=False) for r in chosen[: args.limit]]
-        lines.append("%s (%s): %s" % (label, eff_register, " | ".join(rendered)))
+        keep, other = [], []
+        for r in chosen[: args.limit]:
+            policy, rendering = resolve_term(r, eff_register, cfg)
+            if policy == "keep_en":
+                keep.append(r["term"])
+            else:
+                other.append("%s→%s" % (r["term"], rendering))
+        lines.append("%s (%s):" % (label, eff_register))
+        if keep:
+            lines.append("  keep English: " + ", ".join(keep))
+        if other:
+            lines.append("  write as: " + " · ".join(other))
     if rows:
-        lines.append("glossary: %d terms — lookup others: thai_native.py terms \"<text>\"" % len(rows))
+        lines.append("glossary: %d terms · other terms, or formal/business renderings: "
+                     "thai_native.py terms --register <register> \"<text>\"" % len(rows))
     print("\n".join(lines))
     return 0
 
@@ -499,13 +512,14 @@ def mask_non_prose(text: str) -> str:
     text = re.sub(r"\A---\n.*?\n---\n", blank, text, flags=re.S)
     text = re.sub(r"```.*?(```|\Z)", blank, text, flags=re.S)
     text = re.sub(r"~~~.*?(~~~|\Z)", blank, text, flags=re.S)
-    text = re.sub(r"`[^`\n]*`", blank, text)
+    text = re.sub(r"`[^`\n]*`", blank, text)  # before <bad>: a quoted `<bad>` must not open a block
+    # deliberate bad examples in docs/skills: <bad>…</bad> and "❌ ..." up to end of line.
+    # Must run before the generic HTML-tag mask, which would otherwise blank the <bad> tags.
+    text = re.sub(r"<bad>.*?</bad>", blank, text, flags=re.S)
+    text = re.sub(r"❌[^\n]*", blank, text)
     text = re.sub(r"https?://\S+", blank, text)
     text = re.sub(r"<[^>\n]{1,200}>", blank, text)
     text = re.sub(r"(?<=\])\([^)\n]*\)", blank, text)  # markdown link targets
-    # deliberate bad examples in docs/skills: "❌ ..." up to end of line, and <bad>…</bad>
-    text = re.sub(r"❌[^\n]*", blank, text)
-    text = re.sub(r"<bad>.*?</bad>", blank, text, flags=re.S)
     return text
 
 
@@ -535,6 +549,93 @@ def _rule_applies(rule: dict, register: str, genre: str) -> bool:
     return True
 
 
+_NOT_THAI_AFTER = "(?![" + THAI_CHAR_CLASS + "])"
+_MALE_RX = re.compile(r"(?:ครับ|คร้าบ)" + _NOT_THAI_AFTER)
+_FEMALE_RX = re.compile(r"(?:ค่ะ|คะ)" + _NOT_THAI_AFTER)
+# particles in use are attached to a Thai word (ได้ครับ); a free-standing "ครับ" or "ครับ/ค่ะ"
+# is usually a mention (docs, persona labels), not the writer's own voice
+_MALE_USED_RX = re.compile(r"(?<=[" + THAI_CHAR_CLASS + r"])(?:ครับ|คร้าบ)" + _NOT_THAI_AFTER + r"(?!/)")
+_FEMALE_USED_RX = re.compile(r"(?<=[" + THAI_CHAR_CLASS + r"])(?:ค่ะ|คะ)" + _NOT_THAI_AFTER + r"(?!/)")
+# heavy (written-register) connectors that LLM Thai puts at the start of almost every sentence
+HEAVY_CONNECTORS = ["อย่างไรก็ตาม", "อย่างไรก็ดี", "นอกจากนี้", "นอกจากนั้น", "ยิ่งไปกว่านั้น",
+                    "ดังนั้น", "ด้วยเหตุนี้", "เพราะฉะนั้น", "ทั้งนี้", "ในขณะเดียวกัน", "อีกทั้ง",
+                    "กล่าวคือ", "ในทางกลับกัน", "อนึ่ง", "ท้ายที่สุด", "เป็นผลให้"]
+# a connector in use is followed by content; "อย่างไรก็ตาม / นอกจากนี้" is a list of mentions
+_CONNECTOR_RX = re.compile(r"(?:^|(?<=[\s(]))(" + "|".join(
+    sorted(HEAVY_CONNECTORS, key=len, reverse=True)) + r")(?=[ \t]*[" + THAI_CHAR_CLASS + r"A-Za-z0-9\"“(\[])", re.M)
+_TH_MONTHS = (r"มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|"
+              r"ตุลาคม|พฤศจิกายน|ธันวาคม|"
+              r"(?:ม\.ค|ก\.พ|มี\.ค|เม\.ย|พ\.ค|มิ\.ย|ก\.ค|ส\.ค|ก\.ย|ต\.ค|พ\.ย|ธ\.ค)\.")
+_YEAR_RX = re.compile(r"(?:ปี|พ\.ศ\.|ค\.ศ\.|" + _TH_MONTHS + r")[ \t]?(\d{4})(?!\d)")
+_EMOJI = "[\U0001F300-\U0001FAFF☀-➿⭐⭕]"
+
+
+def _paragraphs(masked: str):
+    """(start, block) for each run of non-blank lines."""
+    for m in re.finditer(r"(?:^[ \t]*\S.*(?:\n|\Z))+", masked, re.M):
+        yield m.start(), m.group(0)
+
+
+def _spelling_hits(rule: dict, masked: str) -> list:
+    """(start, end, wrong, right) for builtin:spelling_map. Keys are literal strings matched
+    longest-first; hits that fall inside a `skip` word (a correct word containing a key, e.g.
+    กฏ inside ปรากฏ) are ignored."""
+    mapping = rule.get("map") or {}
+    if not mapping:
+        return []
+    keys = sorted(mapping, key=len, reverse=True)
+    rx = re.compile("|".join(re.escape(k) for k in keys))
+    protected = []
+    for word in rule.get("skip") or []:
+        start = masked.find(word)
+        while start != -1:
+            protected.append((start, start + len(word)))
+            start = masked.find(word, start + 1)
+    out = []
+    for m in rx.finditer(masked):
+        if any(a <= m.start() and m.end() <= b for a, b in protected):
+            continue
+        out.append((m.start(), m.end(), m.group(0), mapping[m.group(0)]))
+    return out
+
+
+def _avoid_entries(row: dict, register: str):
+    """Usable glossary `avoid` strings for this register. Entries carry optional notes:
+    "X (ในแชต)" = avoid only in chat-like registers, "X (ในเอกสาร)" = only in formal/business;
+    any other note is a context condition a regex cannot check, so the entry is skipped."""
+    for raw in _split_multi(row.get("avoid", "")):
+        m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", raw)
+        if not m:
+            yield raw
+            continue
+        base, note = m.group(1).strip(), m.group(2)
+        if re.search(r"แชต|แชท|chat", note, re.I):
+            if register_bucket(register) != "formal":
+                yield base
+        elif "เอกสาร" in note:
+            if register_bucket(register) == "formal":
+                yield base
+
+
+def _avoid_is_misspelling(bad: str, row: dict) -> bool:
+    """True when a glossary `avoid` entry is a misspelled transliteration of the term
+    (ไลบรารี่ for ไลบรารี, คอนฟิค for คอนฟิก). Other avoid entries are wrong only in one sense
+    (เลื่อน for "slide", นาที for "minutes") and a regex cannot tell the sense, so they are not
+    linted. Entries inside the correct form (คลาว in คลาวด์) or compounds that contain it plus
+    another word (ระบบเมตริก) are skipped too."""
+    translit = row.get("translit", "")
+    if not translit or bad == translit:
+        return False
+    forms = [f for f in (translit, row.get("th", ""), row.get("th_official", "")) if f]
+    if any(bad in f for f in forms):
+        return False
+    if translit in bad:
+        extra = bad.replace(translit, "", 1)
+        if len(re.findall(r"[ก-ฮ]", extra)) >= 2 or re.search(r"[ะ-ฺเ-ไ]", extra):
+            return False
+    return difflib.SequenceMatcher(None, bad, translit).ratio() >= 0.7
+
+
 def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) -> list:
     """Checks that need config/glossary knowledge. Return list of (start, end, message)."""
     hits = []
@@ -561,18 +662,30 @@ def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) ->
                 hits.append((m.start(), m.end(), "ใช้เลขอารบิก (numerals=arabic)"))
     elif name == "glossary_avoid":
         register = ctx["register"]
+        # spans already reported by spelling rules (avoid lists often repeat misspellings)
+        spelled = set()
+        for other in ctx.get("rules") or []:
+            if other.get("type") == "builtin:spelling_map" and _rule_applies(other, register, ctx["genre"]):
+                spelled.update((s, e) for s, e, _, _ in _spelling_hits(other, masked))
+        seen = set()
         for row in ctx["glossary"]:
             policy, rendering = resolve_term(row, register, cfg)
-            for bad in _split_multi(row.get("avoid", "")):
-                if len(bad) < 3:
+            for bad in _avoid_entries(row, register):
+                if len(bad) < 4 or not THAI_RE.search(bad):
                     continue
                 if bad == rendering or (rendering and bad in rendering):
                     continue
+                if not _avoid_is_misspelling(bad, row):
+                    continue
                 start = masked.find(bad)
                 while start != -1:
-                    hits.append((start, start + len(bad),
-                                 "%s: ใช้ \"%s\" แทน \"%s\"" % (row["term"], rendering, bad)))
+                    span = (start, start + len(bad))
+                    if span not in spelled and span not in seen:
+                        seen.add(span)
+                        hits.append((span[0], span[1],
+                                     "%s: ใช้ \"%s\" แทน \"%s\"" % (row["term"], rendering, bad)))
                     start = masked.find(bad, start + len(bad))
+        hits.sort()
     elif name == "thai_en_spacing":
         rx = re.compile(r"([" + THAI_CHAR_CLASS + r"])([A-Za-z][A-Za-z0-9]*)|([A-Za-z0-9]*[A-Za-z])([" + THAI_CHAR_CLASS + r"])")
         for m in rx.finditer(masked):
@@ -580,6 +693,137 @@ def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) ->
             if "ๆ" in seg:
                 continue
             hits.append((m.start(), m.end(), rule.get("message", "")))
+    elif name == "particle_mixed":
+        # particle=auto: one text should not switch between ครับ and ค่ะ/คะ.
+        # Table rows, quotes and ✅ example lines are skipped (they often show both personas).
+        if cfg.get("particle", "auto") != "auto":
+            return hits
+        # one voice per message; long docs (references, guides) show both personas on purpose
+        if thai_chars(masked) > int(rule.get("max_thai_chars", 1500)):
+            return hits
+        male, female = [], []
+        for lm in re.finditer(r"^.*$", masked, re.M):
+            if re.match(r"[ \t]*(?:\||>)", lm.group(0)) or "✅" in lm.group(0):
+                continue
+            male += [(lm.start() + m.start(), lm.start() + m.end()) for m in _MALE_USED_RX.finditer(lm.group(0))]
+            female += [(lm.start() + m.start(), lm.start() + m.end()) for m in _FEMALE_USED_RX.finditer(lm.group(0))]
+        if male and female:
+            minority = female if (len(female), female[0]) < (len(male), male[0]) else male
+            label = "ค่ะ/คะ" if minority is female else "ครับ"
+            for start, end in minority:
+                hits.append((start, end, "ใช้ทั้ง ครับ และ ค่ะ/คะ ในข้อความเดียว (พบ %s %d ครั้ง)"
+                             % (label, len(minority))))
+    elif name == "particle_density":
+        # ครับ/ค่ะ closing almost every sentence ("อัปเดตครับ แก้เสร็จแล้วครับ เหลือแอปครับ …").
+        # A "sentence end" is a whitespace-delimited chunk ending in a Thai letter; vocatives and
+        # greetings (พี่ครับ, สวัสดีครับ) are natural and not counted as particles.
+        ends = particles = 0
+        first = None
+        for lm in re.finditer(r"^.*$", masked, re.M):
+            if re.match(r"[ \t]*(?:\||✅)", lm.group(0)):
+                continue
+            for cm in re.finditer(r"\S+", lm.group(0)):
+                chunk = cm.group(0).rstrip(".,!?)\"”'")
+                if not chunk or not THAI_RE.match(chunk[-1]):
+                    continue
+                ends += 1
+                pm = re.search(r"(?:ครับ(?:ผม)?|ค่ะ|คะ)$", chunk)
+                if not pm or re.match(r"^(?:พี่|น้อง|คุณ)[ก-๙]{0,8}(?:ครับ|ค่ะ|คะ)$|^สวัสดี(?:ครับ|ค่ะ)$", chunk):
+                    continue
+                particles += 1
+                if first is None:
+                    base = lm.start() + cm.start()
+                    first = (base + pm.start(), base + pm.end())
+        min_count = int(rule.get("min_particles", 4))
+        ratio = float(rule.get("min_ratio", 0.75))
+        if particles >= min_count and ends and particles * 1.0 / ends >= ratio:
+            hits.append((first[0], first[1], "ครับ/ค่ะ ปิด %d จาก %d ประโยค" % (particles, ends)))
+    elif name == "pronoun_gender":
+        particle = cfg.get("particle", "auto")
+        if particle == "krap":
+            rx = re.compile(r"ดิฉัน|(?<!ดิ)ฉัน(?!ท)")
+            msg = "ผู้ใช้ตั้ง particle=krap แต่ใช้ ฉัน/ดิฉัน"
+        elif particle == "ka":
+            rx = re.compile(r"(?<!ทรง)(?<!เส้น)(?<!สระ)(?<!ตัด)(?<!หวี)(?<!ย้อม)(?<!ขน)ผม"
+                            r"(?!ร่วง|ยาว|สั้น|หงอก|ขาว|ดำ|เปีย|ม้า|บาง|หยิก|ตรง|เผ้า|แห้ง|มัน)")
+            msg = "ผู้ใช้ตั้ง particle=ka แต่ใช้ ผม"
+        else:
+            return hits
+        for m in rx.finditer(masked):
+            hits.append((m.start(), m.end(), msg))
+    elif name == "format_heavy":
+        # chat-style over-formatting: headers in short answers, bold-label bullets,
+        # bold everywhere, emoji bullets and "!" in work text
+        n = thai_chars(masked)
+        if n and n < 600:
+            m = re.search(r"^[ \t]{0,3}#{1,6}[ \t]+\S.*$", masked, re.M)
+            if m:
+                hits.append((m.start(), m.end(), "ข้อความสั้น (%d ตัวอักษรไทย) ไม่ต้องมี header" % n))
+        if n and n < 1500:  # message-length text; long docs legitimately use bold step labels
+            labels = list(re.finditer(r"^[ \t]*(?:[-*•]|\d+[.)])[ \t]+\*\*[^*\n]{1,40}\*\*", masked, re.M))
+            if len(labels) >= 3:
+                hits.append((labels[0].start(), labels[0].end(),
+                             "bullet นำด้วยป้ายตัวหนา %d ข้อ (inline-header list)" % len(labels)))
+            bolds = list(re.finditer(r"\*\*[^*\n]{1,80}\*\*", masked))
+            if len(bolds) >= 6 and len(bolds) * 1000.0 / n > 8:
+                hits.append((bolds[0].start(), bolds[0].end(), "ตัวหนา %d จุดในข้อความ %d ตัวอักษรไทย"
+                             % (len(bolds), n)))
+        if ctx["register"] not in ("casual", "social"):
+            # ✅ is excluded: docs use "✅ …" lines as the marker for good examples
+            emo = list(re.finditer(r"^[ \t]*(?:[-*•][ \t]*)?(?!✅)" + _EMOJI, masked, re.M))
+            if len(emo) >= 2:
+                hits.append((emo[0].start(), emo[0].end(), "อีโมจินำหน้า bullet/บรรทัด %d จุด" % len(emo)))
+            bang = list(re.finditer(r"(?<=[" + THAI_CHAR_CLASS + r"])[ \t]?!", masked))
+            if len(bang) >= 2:
+                hits.append((bang[0].start(), bang[0].end(), "ใช้ ! %d จุดในงานที่ทำงาน" % len(bang)))
+    elif name == "connector_paragraph":
+        # ≥2 heavy connectors at sentence start in one paragraph (formal/business: ≥3 or the
+        # same one twice), or two paragraphs in a row that both open with one
+        formal = register_bucket(ctx["register"]) == "formal"
+        prev_open = False
+        # table rows are not prose (tables often list connectors side by side)
+        prose = re.sub(r"^[ \t]*\|.*$", lambda m: " " * len(m.group(0)), masked, flags=re.M)
+        for start, block in _paragraphs(prose):
+            found = list(_CONNECTOR_RX.finditer(block))
+            words = [m.group(1) for m in found]
+            limit_hit = (len(found) >= 3 or len(set(words)) < len(words)) if formal else len(found) >= 2
+            if limit_hit:
+                m = found[2] if formal and len(found) >= 3 else found[1]
+                hits.append((start + m.start(1), start + m.end(1),
+                             "คำเชื่อมหนักขึ้นต้นประโยค %d ครั้งในย่อหน้าเดียว (%s)"
+                             % (len(found), ", ".join(dict.fromkeys(words)))))
+            opens = bool(found) and block.lstrip(" \t-*•>").startswith(found[0].group(1))
+            if opens and prev_open and not limit_hit:
+                hits.append((start + found[0].start(1), start + found[0].end(1),
+                             "ขึ้นต้นย่อหน้าติดกันด้วยคำเชื่อม (%s)" % found[0].group(1)))
+            prev_open = opens
+    elif name == "year_era":
+        be, ce = [], []
+        mode = cfg.get("year", "auto")
+        for m in _YEAR_RX.finditer(masked):
+            # in auto mode an explicit era label (พ.ศ. 2569 / ค.ศ. 2026) is unambiguous
+            if mode == "auto" and re.match(r"[พค]\.ศ\.", m.group(0)):
+                continue
+            year = int(m.group(1))
+            if 2400 <= year <= 2699:
+                be.append(m)
+            elif 1900 <= year <= 2199:
+                ce.append(m)
+        if mode == "be":
+            wrong, msg = ce, "ตั้ง year=be แต่พบปี ค.ศ."
+        elif mode == "ce":
+            wrong, msg = be, "ตั้ง year=ce แต่พบปี พ.ศ."
+        elif be and ce:
+            wrong = be if (len(be), be[0].start()) < (len(ce), ce[0].start()) else ce
+            msg = "ใช้ทั้ง พ.ศ. และ ค.ศ. ในข้อความเดียว"
+        else:
+            wrong, msg = [], ""
+        for m in wrong:
+            hits.append((m.start(1), m.end(1), msg))
+    elif name == "spelling_map":
+        prefix = rule.get("message", "สะกดผิด")
+        for start, end, wrong, right in _spelling_hits(rule, masked):
+            hits.append((start, end, "%s: %s → %s" % (prefix, wrong, right)))
     return hits
 
 
@@ -588,7 +832,7 @@ def lint_text(text: str, cfg: dict, register: str, genre: str = "", rules=None, 
     glossary = load_glossary() if glossary is None else glossary
     masked = mask_non_prose(text)
     n_thai = thai_chars(masked)
-    ctx = {"cfg": cfg, "register": register, "genre": genre, "glossary": glossary}
+    ctx = {"cfg": cfg, "register": register, "genre": genre, "glossary": glossary, "rules": rules}
     findings = []
     for rule in rules:
         if rule.get("disabled"):
@@ -625,8 +869,11 @@ def lint_text(text: str, cfg: dict, register: str, genre: str = "", rules=None, 
             if density is not None and per_1k <= density:
                 continue
             first = hits[0]
-            msg = "%s — พบ %d ครั้ง (%.1f ต่อ 1,000 ตัวอักษรไทย; เกณฑ์ %s)" % (
-                rule.get("message", rid), len(hits), per_1k, density)
+            if density is None:
+                msg = "%s — พบ %d ครั้ง (เกณฑ์ %d ครั้งขึ้นไป)" % (rule.get("message", rid), len(hits), min_count)
+            else:
+                msg = "%s — พบ %d ครั้ง (%.1f ต่อ 1,000 ตัวอักษรไทย; เกณฑ์ %s)" % (
+                    rule.get("message", rid), len(hits), per_1k, density)
             findings.append(Finding(rid, sev, cat, _line_of(text, first[0]),
                                     _excerpt(text, first[0], first[1]), msg, rule.get("fix", ""),
                                     count=len(hits)))
@@ -651,6 +898,14 @@ def lint_text(text: str, cfg: dict, register: str, genre: str = "", rules=None, 
 def apply_autofix(text: str, rules: list) -> tuple:
     changed = 0
     for rule in rules:
+        if rule.get("autofix") and rule.get("type") == "builtin:spelling_map" and not rule.get("disabled"):
+            # replace only in prose (code, URLs, ❌ examples stay untouched); offsets are
+            # preserved by mask_non_prose, so spans found in the mask apply to the text
+            hits = _spelling_hits(rule, mask_non_prose(text))
+            for start, end, _, right in reversed(hits):
+                text = text[:start] + right + text[end:]
+            changed += len(hits)
+            continue
         if not rule.get("autofix") or rule.get("type", "regex") != "regex" or "replace" not in rule:
             continue
         try:
@@ -807,6 +1062,17 @@ def _hook_texts(payload: dict) -> list:
     return [t for t in texts if thai_chars(t) >= 40]
 
 
+def _hook_genre(tool_input: dict) -> str:
+    """Genre from the target file path only (never from the content: a doc that merely
+    mentions "slide" must not be linted as slides)."""
+    path = tool_input.get("file_path") or tool_input.get("path") or ""
+    if not isinstance(path, str) or not path:
+        return ""
+    if re.search(r"slide|deck|สไลด์|\.pptx?\b", path, re.I):
+        return "slides"
+    return ""
+
+
 def _seen_before(digest: str) -> bool:
     state = Path(tempfile.gettempdir()) / "thai-native-hook-seen.txt"
     try:
@@ -841,7 +1107,7 @@ def cmd_hook(args) -> int:
     texts = _hook_texts(payload)
     if not texts:
         return 0
-    genre = "slides" if re.search(r"slide|deck|สไลด์", json.dumps(tool_input, ensure_ascii=False), re.I) else ""
+    genre = _hook_genre(tool_input)
     register = _effective_register(cfg, genre)
     findings, stats = [], None
     for t in texts:
@@ -875,6 +1141,46 @@ def cmd_hook(args) -> int:
 
 
 # --------------------------------------------------------------------------- data validation
+
+CATEGORIES = ["translationese", "ai-ism", "connector", "register", "terminology", "mechanics", "spelling"]
+
+
+def _check_builtin_rule(rule: dict) -> list:
+    """Validate a builtin rule: spelling maps must not hit correct words, and optional
+    examples (run with DEFAULTS + `examples_cfg`) must behave like regex examples."""
+    errors = []
+    rid = rule.get("id")
+    name = rule.get("type", "").split(":", 1)[1]
+    if name == "spelling_map":
+        mapping = rule.get("map")
+        if not isinstance(mapping, dict) or not mapping:
+            return ["patterns.json %s: spelling_map needs a non-empty map" % rid]
+        skip = rule.get("skip") or []
+        for wrong, right in mapping.items():
+            if wrong == right:
+                errors.append("patterns.json %s: map %r maps to itself" % (rid, wrong))
+            for correct in mapping.values():
+                if wrong in correct and not any(wrong in s and s in correct for s in skip):
+                    errors.append("patterns.json %s: key %r occurs inside correct form %r (add it to skip)"
+                                  % (rid, wrong, correct))
+    ex = rule.get("examples") or {}
+    if not ex:
+        return errors
+    cfg = dict(DEFAULTS)
+    cfg.update(rule.get("examples_cfg") or {})
+    regs = rule.get("registers", "*")
+    register = rule.get("examples_register") or (regs[0] if isinstance(regs, list) and regs else "team")
+    genres = rule.get("genres", "*")
+    genre = genres[0] if isinstance(genres, list) and genres else ""
+    ctx = {"cfg": cfg, "register": register, "genre": genre, "glossary": [], "rules": []}
+    for bad in ex.get("bad", []):
+        if not _builtin_checks(name, rule, bad, mask_non_prose(bad), ctx):
+            errors.append("patterns.json %s: bad example not matched: %s" % (rid, bad))
+    for good in ex.get("good", []):
+        if _builtin_checks(name, rule, good, mask_non_prose(good), ctx):
+            errors.append("patterns.json %s: good example matched (false positive): %s" % (rid, good))
+    return errors
+
 
 def cmd_check_data(args) -> int:
     errors = []
@@ -941,7 +1247,12 @@ def cmd_check_data(args) -> int:
                 errors.append("patterns.json %s missing %s" % (rid, f))
         if rule.get("severity") not in SEVERITY_WEIGHT:
             errors.append("patterns.json %s bad severity" % rid)
-        if rule.get("type", "regex") == "regex":
+        if rule.get("category") not in CATEGORIES:
+            errors.append("patterns.json %s bad category %r (allowed: %s)" % (rid, rule.get("category"), ", ".join(CATEGORIES)))
+        rtype = rule.get("type", "regex")
+        if rtype.startswith("builtin:"):
+            errors.extend(_check_builtin_rule(rule))
+        if rtype == "regex":
             try:
                 rx = re.compile(rule.get("pattern", ""), re.M)
             except re.error as exc:

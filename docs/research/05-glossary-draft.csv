@@ -1,0 +1,376 @@
+term,aliases,domain,policy,th,translit,th_official,formal_policy,casual_policy,usage_th,avoid,status,evidence
+bug,bugs,code,translit,,บั๊ก,จุดบกพร่อง,,,เจอบั๊กตอนกดปุ่มชำระเงิน ฝากดูหน่อยครับ,แมลง|จุดบกพร่อง (ในแชต)|ข้อบกพร่อง (ในแชต)|บัก,stable,blognone.com ใช้ บั๊ก สม่ำเสมอ; superdevacademy.com; th_official ตามพจนานุกรมศัพท์คอมพิวเตอร์ ราชบัณฑิตฯ (ยังไม่ได้ตรวจกับฐานข้อมูลโดยตรง)
+fix,bugfix|fixed,code,translate,แก้,ฟิกซ์,,,keep_en,แก้บั๊กนี้แล้ว รอ review อยู่,ซ่อมแซม|ตรึง|ทำการแก้ไขปัญหา,stable,blognone ใช้ แก้ไขบั๊ก; ในแชต dev เขียน fix เป็นอังกฤษบ่อย (โดยเฉพาะ commit/PR)
+hotfix,hot fix,code,keep_en,,ฮอตฟิกซ์,,,,ต้องออก hotfix คืนนี้เพราะ payment ใช้ไม่ได้,การแก้ไขด่วนพิเศษ|โปรแกรมแก้ไขด่วน,stable,ศัพท์เฉพาะใน release process ใช้อังกฤษ
+debug,debugging,code,keep_en,,ดีบัก,แก้จุดบกพร่อง,translit,,ลอง debug ดูแล้วค่าเป็น null ตั้งแต่ตอนเรียก API,ขจัดจุดบกพร่อง|ดีบั๊ก|กำจัดแมลง,stable,superdevacademy.com เขียน ดีบัก ในบทความ; แชตทีมเขียน debug
+function,func,code,translit,,ฟังก์ชัน,ฟังก์ชัน,,keep_en,ฟังก์ชันนี้คืนค่าเป็น array,ฟังก์ชั่น|ฟังค์ชั่น|หน้าที่|ฟังชั่น,stable,ORST -tion = ชัน; เมื่อพูดถึงชื่อใน code ใช้ function ได้
+variable,var,code,translate,ตัวแปร,,ตัวแปร,,,ตัวแปรนี้ยังไม่ได้ประกาศ,แวริเอเบิล|ตัวแปรผัน,stable,ศัพท์บัญญัติที่ใช้จริงในตำราและการสอน
+parameter,param|params,code,translit,,พารามิเตอร์,พารามิเตอร์,,keep_en,ส่ง param ไปไม่ครบเลย error,ตัวแปรเสริม|ค่าตัวแปร,stable,ใช้ทั้ง พารามิเตอร์ และ param
+refactor,refactoring,code,keep_en,ปรับโครงสร้างโค้ด,รีแฟกเตอร์,,th_en,,ขอ refactor ส่วนนี้ก่อนค่อยเพิ่ม feature,การปรับปรุงใหม่|ปรับโครงสร้างองค์กร|รีแฟคเตอร์,stable,ศัพท์ dev ใช้อังกฤษ; เอกสารทางการใช้ ปรับโครงสร้างโค้ด (refactor)
+log,logs|logging,code,keep_en,,ล็อก,,translit,,เช็ก log ฝั่ง server ให้หน่อย,ท่อนไม้|บันทึกการทำงาน (ในแชต)|ล็อค,stable,blognone เขียน ระบบเก็บล็อก; แชตทีมเขียน log
+endpoint,end point,code,keep_en,,เอนด์พอยต์,,,,endpoint นี้ต้องแนบ token ด้วย,จุดปลายทาง|จุดสิ้นสุด,stable,ศัพท์ API ใช้อังกฤษ
+API,api|APIs,code,keep_en,,เอพีไอ,,,,ยิง API ไปแล้วได้ 500 กลับมา,ส่วนต่อประสานโปรแกรมประยุกต์ (ในแชต)|เอพีไอ (ในแชต),stable,blognone ใช้ API; คำบัญญัติ (ส่วนต่อประสานโปรแกรมประยุกต์) ยังไม่ได้ยืนยันกับ coined-word.orst.go.th
+request,req|requests,code,keep_en,คำขอ,รีเควสต์,,th_en,,request นี้ timeout ทุกครั้งที่ payload ใหญ่,การร้องขอ|คำร้อง|การร้องเรียน,stable,ศัพท์ HTTP ใช้อังกฤษ
+response,res|responses,code,keep_en,ข้อมูลตอบกลับ,เรสพอนส์,,,,response ที่ได้กลับมาไม่มี field id,การตอบสนอง|ปฏิกิริยา|คำตอบรับ,stable,ศัพท์ HTTP ใช้อังกฤษ
+payload,,code,keep_en,,เพย์โหลด,,,,payload ใหญ่เกิน limit ของ gateway,น้ำหนักบรรทุก|สัมภาระ,stable,ศัพท์ API ใช้อังกฤษ
+cache,caching|cached,code,keep_en,,แคช,แคช,translit,,ลอง clear cache แล้วเปิดใหม่อีกที,ซ่อน|ที่เก็บของลับ|แคชเช่|หน่วยความจำชั่วคราว (ในแชต),stable,ราชบัณฑิตฯ ใช้ แคช (หน่วยความจำแคช); แชตเขียน cache
+query,queries,code,keep_en,,คิวรี,,,,query นี้ช้าเพราะไม่มี index,แบบสอบถาม|การสอบถาม|คำถาม,stable,ศัพท์ database ใช้อังกฤษ
+schema,schemas,code,keep_en,,สคีมา,เค้าร่าง,,,schema ของตาราง order เปลี่ยนแล้วนะ,แผนผัง|โครงร่างความคิด|แผนภาพ,stable,th_official เค้าร่าง จากความจำ ต้องตรวจซ้ำ
+build,builds,code,keep_en,,บิลด์,,,,build บน CI พังตั้งแต่เช้า,การก่อสร้าง|สิ่งปลูกสร้าง|สร้าง (เป็นคำนาม),stable,ศัพท์ CI ใช้อังกฤษ
+compile,compiler|compilation,code,translit,,คอมไพล์,แปลโปรแกรม,,keep_en,compile ไม่ผ่านเพราะ type ไม่ตรง,รวบรวม|เรียบเรียง|แปลโปรแกรม (ในแชต),stable,blognone เขียน คอมไพล์โค้ด
+library,lib|libraries,code,translit,,ไลบรารี,คลังโปรแกรม,,keep_en,เปลี่ยนไปใช้ library ตัวนี้แทนดีกว่า,ห้องสมุด|คลังโปรแกรม (ในแชต)|ไลบรารี่,stable,blognone เขียน ไลบรารี
+framework,frameworks,code,keep_en,,เฟรมเวิร์ก,กรอบงาน,translit,,ทีมเราใช้ framework ตัวไหนอยู่,กรอบงาน|โครงร่าง|เฟรมเวิร์ค,stable,dev เขียนอังกฤษ; ทางการใช้ เฟรมเวิร์ก
+dependency,deps|dependencies,code,keep_en,,ดีเพนเดนซี,,,,อัปเดต dependency ก่อนแล้วค่อย build ใหม่,การพึ่งพา|ความขึ้นต่อกัน|การพึ่งพิง,stable,ศัพท์ package manager ใช้อังกฤษ
+config,configuration|configs,code,keep_en,การตั้งค่า,คอนฟิก,,th_en,,แก้ config ของ staging แล้ว restart ให้ด้วย,การกำหนดรูปแบบ|โครงแบบ|คอนฟิค,stable,blognone เขียน คอนฟิก; dev เขียน config
+token,tokens,code,keep_en,,โทเค็น,,,,token หมดอายุเลย login ใหม่ไม่ได้,เหรียญ|ราชสัญลักษณ์|เครื่องหมาย,stable,ศัพท์ auth ใช้อังกฤษ; ด้าน AI ใช้ token เช่นกัน
+code,,code,translit,,โค้ด,รหัส,,,โค้ดส่วนนี้ใครเขียนไว้,รหัส (เมื่อหมายถึง source code)|โคด|โค๊ด,stable,blognone และ superdevacademy ใช้ โค้ด
+error,errors|err,code,keep_en,ข้อผิดพลาด,เออร์เรอร์,,translate,,ขึ้น error ตอนเปิดหน้า checkout,ความผิด|ความผิดพลาด (ในแชต)|เออเร่อ|เอเร่อ,stable,ในแชตเขียน error; เอกสารทางการใช้ ข้อผิดพลาด
+hardcode,hard-code|hardcoded,code,keep_en,,ฮาร์ดโค้ด,,,,อย่า hardcode URL ไว้ในโค้ด,เขียนโค้ดแข็ง|ฝังรหัสตายตัว,stable,ศัพท์ dev ใช้อังกฤษ
+legacy,legacy code|legacy system,code,keep_en,ระบบเดิม,เลกาซี,,th_en,,ระบบ legacy ตัวนี้ไม่มีใครกล้าแตะ,มรดก|ของตกทอด,stable,ศัพท์ dev ใช้อังกฤษ
+technical debt,tech debt,code,keep_en,หนี้ทางเทคนิค,,,th_en,,ขอเวลาเคลียร์ tech debt สัก 1 sprint,หนี้สินทางเทคโนโลยี|หนี้เทคโนโลยี,stable,ศัพท์ dev ใช้อังกฤษ
+implement,implementation|impl,code,keep_en,พัฒนา,อิมพลีเมนต์,,translate,,implement ส่วน login เสร็จแล้ว เหลือเทส,ดำเนินการ (ใช้พร่ำเพรื่อ)|ปฏิบัติการ|นำไปปฏิบัติ,stable,แชต dev ใช้ implement มาก; ทางการใช้ พัฒนา หรือ ทำ
+module,modules,code,keep_en,,มอดูล,,translit,,แยก module payment ออกมาเป็นอีกตัว,หน่วย|โมดูล (ถ้าจะทับศัพท์),stable,ราชบัณฑิตฯ สะกด มอดูล แต่คนส่วนใหญ่เขียน โมดูล (ต้องตรวจซ้ำ)
+component,components,code,keep_en,,คอมโพเนนต์,,,,ทำ component ปุ่มกลางไว้ใช้ร่วมกัน,ส่วนประกอบ (ในแชต)|องค์ประกอบ|คอมโพเน้นท์,stable,ศัพท์ frontend ใช้อังกฤษ
+interface,interfaces,code,keep_en,,อินเทอร์เฟซ,ส่วนต่อประสาน,,,ตกลง interface ระหว่าง FE กับ BE ก่อน,ส่วนต่อประสาน (ในแชต)|อินเตอร์เฟส,stable,ทับศัพท์ตามหลัก -ce = ซ
+database,DB|db|databases,code,translate,ฐานข้อมูล,ดาตาเบส,ฐานข้อมูล,,keep_en,ฐานข้อมูลฝั่ง production ห้ามแก้ตรงนะ,ดาต้าเบส (ในเอกสาร)|คลังข้อมูล,stable,ฐานข้อมูล เป็นคำที่ใช้จริงทั้งพูดและเขียน; แชตย่อ DB
+column,columns|col,code,translit,,คอลัมน์,สดมภ์,,keep_en,เพิ่มคอลัมน์ created_at ด้วย,สดมภ์|แนวตั้ง|คอลัมภ์,stable,คอลัมน์ เป็นคำทับศัพท์ที่ใช้จนเป็นคำไทย
+field,fields,code,keep_en,,ฟิลด์,เขตข้อมูล,translit,,field email ต้องไม่ว่าง,ทุ่งนา|สนาม|เขตข้อมูล (ในแชต),stable,คำบัญญัติแทบไม่ใช้; ทั่วไปเขียน field หรือ ฟิลด์
+migration,migrations|migrate (db),code,keep_en,,ไมเกรชัน,,,,รัน migration ก่อน deploy นะ,การย้ายถิ่น|การอพยพ|การโยกย้าย,stable,ศัพท์ database ใช้อังกฤษ
+script,scripts,code,translit,,สคริปต์,,,keep_en,เขียนสคริปต์ย้ายข้อมูลไว้ให้แล้ว,บท|บทละคร|สคริป,stable,ใช้ทับศัพท์ทั่วไป
+performance,perf,code,keep_en,ประสิทธิภาพ,เพอร์ฟอร์แมนซ์,,translate,,performance หน้าแรกตกตั้งแต่ release ล่าสุด,การแสดง|ผลการแสดง|สมรรถนะการแสดง,stable,แชตใช้ performance; ทางการใช้ ประสิทธิภาพ
+optimize,optimise|optimization,code,keep_en,ปรับประสิทธิภาพ,ออปติไมซ์,,translate,,ช่วย optimize query นี้หน่อย ช้ามาก,ทำให้ดีที่สุด|ทำให้เหมาะสมที่สุด (ในแชต),stable,แชตใช้อังกฤษ
+deprecated,deprecate|deprecation,code,keep_en,เลิกใช้แล้ว,,,translate,,API v1 deprecated แล้ว ย้ายไป v2 นะ,ล้าสมัย|ไม่เห็นด้วย|ถูกคัดค้าน,stable,ศัพท์ dev ใช้อังกฤษ
+backend,back-end|BE,code,keep_en,,แบ็กเอนด์,,,,ฝั่ง backend ยังไม่ส่ง field นี้มา,ส่วนหลังบ้าน (ในแชต dev)|แบคเอนด์|ปลายด้านหลัง,stable,ใช้ BE หรือ backend; บางทีมพูด หลังบ้าน
+frontend,front-end|FE,code,keep_en,,ฟรอนต์เอนด์,,,,ฝั่ง frontend แก้ validation แล้ว,ส่วนหน้าบ้าน (ในแชต dev)|ปลายด้านหน้า,stable,ใช้ FE หรือ frontend
+service,services|svc,code,keep_en,บริการ,เซอร์วิส,,translate,,service ตัวนี้ไม่ได้ต่อกับ DB ตรง,การบริการ (เมื่อหมายถึง microservice)|เซอร์วิซ,stable,ในบริบท architecture ใช้อังกฤษ; ทางธุรกิจใช้ บริการ
+architecture,arch,code,keep_en,สถาปัตยกรรม,อาร์คิเทกเจอร์,สถาปัตยกรรม,translate,,ขอ review architecture ก่อนเริ่มเขียน,สถาปัตย์|การก่อสร้าง,stable,ทางการใช้ สถาปัตยกรรมระบบ ได้ธรรมชาติ
+integration,integrate|integrations,code,keep_en,เชื่อมต่อ,อินทิเกรชัน,,translate,,ต้อง integrate กับระบบ ERP ของลูกค้าด้วย,การบูรณาการ (ในแชต)|การรวมเข้าด้วยกัน,stable,แชตใช้อังกฤษ; ทางการใช้ เชื่อมต่อระบบ
+authentication,auth|authn,code,keep_en,การยืนยันตัวตน,ออเทนทิเคชัน,,translate,,auth ฝั่ง mobile ยังใช้ token แบบเก่าอยู่,การรับรองความถูกต้อง|การพิสูจน์ตัวจริง,stable,การยืนยันตัวตน ใช้ทั่วไปใน UI และเอกสาร
+password,passwords|pwd,code,translate,รหัสผ่าน,พาสเวิร์ด,รหัสผ่าน,,,รหัสผ่านต้องยาวอย่างน้อย 8 ตัว,พาสเวิร์ด (ในเอกสาร)|คำผ่าน,stable,รหัสผ่าน ใช้ทั่วไปทั้ง UI และพูด
+admin,administrator|admins,code,translit,ผู้ดูแลระบบ,แอดมิน,ผู้ดูแลระบบ,translate,,ขอสิทธิ์แอดมินใน console หน่อย,ผู้บริหาร|ผู้ดูแลระบบ (ในแชต),stable,แอดมิน เป็นคำที่คนไทยใช้ทั่วไป; ทางการใช้ ผู้ดูแลระบบ
+access,,code,keep_en,สิทธิ์เข้าถึง,แอ็กเซส,,translate,,ขอ access repo นี้หน่อยครับ,การเข้าถึง (ในแชต)|ทางเข้า,stable,แชตใช้ ขอ access
+data,,data,translate,ข้อมูล,ดาตา,ข้อมูล,,,ข้อมูลชุดนี้ดึงมาจากระบบไหน,ดาต้า (ในเอกสาร)|ดาตา,stable,ข้อมูล ใช้ทั่วไป; คำอย่าง data team ใช้อังกฤษได้
+backup,back up|backups,devops,translate,สำรองข้อมูล,แบ็กอัป,สำรอง,,translit,สำรองข้อมูลก่อน migrate ทุกครั้งนะ,แบคอัพ|การหนุนหลัง,stable,ทั้ง สำรองข้อมูล และ แบ็กอัป ใช้จริง
+vulnerability,vuln|vulnerabilities,code,translate,ช่องโหว่,,ช่องโหว่,,,สแกนเจอช่องโหว่ระดับ critical 2 ตัว,ความเปราะบาง|จุดอ่อนแอ,stable,blognone ใช้ ช่องโหว่ สม่ำเสมอ
+bot,bots,ai,translit,,บอต,,,keep_en,ตั้งบอตแจ้งเตือนใน LINE group แล้ว,บอท|หุ่นยนต์,stable,ราชบัณฑิตฯ สะกด บอต แต่คนทั่วไปเขียน บอท บ่อย
+timeout,time out|timeouts,code,keep_en,หมดเวลา,ไทม์เอาต์,,,,เรียก API ภายนอกแล้ว timeout บ่อยมาก,เวลานอก|พักการแข่งขัน,stable,ศัพท์ dev ใช้อังกฤษ; UI ใช้ หมดเวลา
+patch,patches,code,translit,,แพตช์,โปรแกรมแก้ไข,,keep_en,ออกแพตช์อุดช่องโหว่แล้ว,ปะ|แผ่นปะ|แพทช์|แพช,stable,blognone ใช้ แพตช์ สม่ำเสมอ
+workaround,work-around,code,keep_en,ทางแก้ชั่วคราว,,,th_en,,ตอนนี้ใช้ workaround ไปก่อน รอ fix จริง,การทำงานรอบๆ|ทางเลี่ยงงาน,stable,ศัพท์ dev ใช้อังกฤษ
+root cause,RCA|root-cause,code,keep_en,สาเหตุที่แท้จริง,,,th_en,,ยังหา root cause ไม่เจอ แต่ rollback แล้ว,รากเหง้า|ต้นเหตุราก,stable,ใช้คู่กับ RCA; ทางการ สาเหตุที่แท้จริง (root cause)
+bottleneck,bottlenecks,code,translate,คอขวด,,,,keep_en,คอขวดอยู่ที่ DB ไม่ใช่ app server,ขวดคอ|จุดตีบตัน,stable,คอขวด เป็นคำไทยที่ใช้จริงทั้งพูดและเขียน
+validate,validation|validator,code,keep_en,ตรวจสอบความถูกต้อง,วาลิเดต,,translate,,validate เบอร์โทรฝั่ง FE ด้วยนะ,ทำให้ถูกกฎหมาย|รับรองผล,stable,แชตใช้อังกฤษ
+default,defaults,code,keep_en,ค่าเริ่มต้น,ดีฟอลต์,ค่าโดยปริยาย,translate,,ค่า default ของ timeout คือ 30 วินาที,ผิดนัดชำระหนี้|ค่าโดยปริยาย (ในแชต),stable,ใช้ ค่า default ในแชต; UI ใช้ ค่าเริ่มต้น
+repository,repo|repos,git,keep_en,,รีโพซิทอรี,,,,สร้าง repo ใหม่ให้ service นี้แล้ว,คลังเก็บ|ที่เก็บข้อมูล|ที่เก็บโค้ด (ในแชต),stable,blognone เขียน repository และ repo เป็นอังกฤษ
+commit,commits,git,keep_en,,คอมมิต,,,,commit ล่าสุดทำให้ test พัง,ผูกมัด|ยืนยันการเปลี่ยนแปลง|ส่งมอบ|คอมมิท,stable,buu course notes: commit ลงไป Main Branch
+branch,branches,git,keep_en,,แบรนช์,,,,แตก branch ใหม่จาก main แล้วค่อยเปิด PR,กิ่งไม้|สาขา|ตัวแตกแขนง,stable,buu course notes: สร้าง Feature Branch ใหม่
+main,master|main branch,git,keep_en,,,,,,ห้าม push ตรงเข้า main,หลัก (เมื่อหมายถึงชื่อ branch)|นาย,stable,ชื่อ branch ใช้อังกฤษเสมอ
+merge,merged|merging,git,keep_en,รวมโค้ด,เมิร์จ,,,,approve แล้ว merge ให้หน่อย,ผสาน|หลอมรวม|รวมกิจการ,stable,buu course notes: Merge เข้า Main ให้เร็ว; blognone ใช้ merge
+rebase,rebasing,git,keep_en,,รีเบส,,,,rebase กับ main ก่อนนะ conflict เยอะ,สร้างฐานใหม่|ฐานใหม่,stable,ศัพท์ git ใช้อังกฤษ
+pull request,PR|PRs|pull-request,git,keep_en,,พูลรีเควสต์,,,,เปิด PR แล้ว ฝาก review หน่อยครับ,คำขอดึง|คำขอดึงข้อมูล|คำร้องขอดึง,stable,buu course notes และ blognone ใช้ pull request/PR
+conflict,conflicts|merge conflict,git,keep_en,,คอนฟลิกต์,,,,แก้ conflict ใน package.json ก่อนนะ,ความขัดแย้ง|ข้อพิพาท|การปะทะ,stable,buu course notes: อาจเกิด Conflict
+push,pushed|pushing,git,keep_en,,พุช,,,,push ขึ้นไปแล้ว ลอง pull ดู,ผลัก|ดัน|ผลักดัน,stable,buu course notes: Push ลง main
+pull,pulled|pulling,git,keep_en,,พูล,,,,pull ล่าสุดจาก main ก่อนเริ่มงาน,ดึง (อย่างเดียว)|ลาก,stable,ศัพท์ git ใช้อังกฤษ
+release,releases|released,git,keep_en,ออกเวอร์ชันใหม่,รีลีส,,translate,,release รอบนี้มี 12 ticket,การปล่อยตัว|การปลดปล่อย,stable,buu course notes ใช้ ปล่อยเวอร์ชันใหม่ ในเนื้อความ; แชตใช้ release
+revert,reverted,git,keep_en,,รีเวิร์ต,,,,revert PR นั้นไปก่อน prod พัง,ย้อนกลับคืน|หวนคืน,stable,ศัพท์ git ใช้อังกฤษ
+review,code review|reviewer|CR,git,keep_en,,รีวิว,,translit,,ฝาก review PR นี้หน่อยครับ,ทบทวน|วิจารณ์|ตรวจทานบทความ,stable,blognone เขียน รีวิว; buu course notes เขียน review
+version,versions|ver,general,translit,,เวอร์ชัน,รุ่น,,,อัปเดตเป็นเวอร์ชันล่าสุดแล้วหาย,เวอร์ชั่น|เวอชั่น|ฉบับ (ในงานซอฟต์แวร์),stable,ORST -sion = ชัน; buu course notes เขียน เวอร์ชันใหม่
+upgrade,upgrades|upgraded,general,translit,,อัปเกรด,,,keep_en,อัปเกรด Node เป็น 22 แล้วนะ,อัพเกรด|ยกระดับ (ในงานซอฟต์แวร์),stable,ORST up = อัป
+deploy,deployment|deployed|deploying,devops,keep_en,นำขึ้นระบบ,ดีพลอย,,th_en,,deploy ขึ้น staging แล้ว ฝาก QA เทสต่อ,การปรับใช้|ปรับใช้|การวางกำลัง|การติดตั้งใช้งาน (ในแชต),stable,buu course notes: Deploy ได้ทันที; blognone เขียน ดีพลอย ในข่าว; การปรับใช้ คือคำแปลที่คนไม่ใช้
+rollback,roll back|rolled back,devops,keep_en,ย้อนกลับเวอร์ชัน,โรลแบ็ก,,th_en,,rollback ไปเวอร์ชันก่อนหน้าแล้ว ระบบกลับมาปกติ,ม้วนกลับ|ถอยหลัง|การย้อนกลับ (ในแชต),stable,buu course notes: ต้อง rollback ด้วยการ redeploy
+pipeline,pipelines,devops,keep_en,,ไปป์ไลน์,,,,pipeline พังตรงขั้น test,ท่อส่ง|ท่อน้ำมัน|ท่อ,stable,blognone เขียน pipelines เป็นอังกฤษ
+CI/CD,CICD|CI|CD,devops,keep_en,,,,,,ตั้ง CI/CD ให้ repo ใหม่ด้วย,การรวมอย่างต่อเนื่อง (ในแชต),stable,blognone: รัน CI/CD เต็มรูปแบบ
+server,servers,devops,translit,,เซิร์ฟเวอร์,เครื่องบริการ,,keep_en,เซิร์ฟเวอร์ตัวนี้ CPU เต็มตั้งแต่เมื่อคืน,เซิฟเวอร์|เซิร์ฟเวอ|เครื่องแม่ข่าย (ในแชต)|พนักงานเสิร์ฟ,stable,blognone เขียน เซิร์ฟเวอร์; buu course notes เขียน Server
+client-side,client (tech)|client app,code,keep_en,ฝั่งผู้ใช้,ไคลเอนต์,เครื่องลูกข่าย,,,ฝั่ง client ยัง cache ค่าเก่าอยู่,ลูกค้า (เมื่อหมายถึง client-side)|เครื่องลูกข่าย (ในแชต),stable,ความหมาย client = ลูกค้า ดูแถว client ใน business
+container,containers,devops,keep_en,,คอนเทนเนอร์,,,,container ตาย แล้ว restart เองวนไป,ภาชนะ|ตู้คอนเทนเนอร์|กล่องบรรจุ,stable,blognone เขียน คอนเทนเนอร์ ในข่าว; dev เขียน container
+cluster,clusters,devops,keep_en,,คลัสเตอร์,,,,cluster prod กับ staging แยกกันนะ,กลุ่มก้อน|กระจุก|พวง,stable,ศัพท์ devops ใช้อังกฤษ
+monitor,monitoring|monitored,devops,keep_en,เฝ้าระวัง,มอนิเตอร์,,translate,,monitor ดู error rate หลัง deploy ด้วยนะ,จอภาพ|ตรวจตรา|ควบคุมดูแล,stable,buu course notes: Monitor อย่างต่อเนื่อง; blognone ใช้ เฝ้า ในข่าว
+alert,alerts|alerting,devops,keep_en,การแจ้งเตือน,อะเลิร์ต,,translate,,alert ดังทั้งคืนเพราะ disk เต็ม,ตื่นตัว|เตรียมพร้อม|สัญญาณภัย,stable,แชตใช้ alert; ทางการใช้ การแจ้งเตือน
+incident,incidents|INC,devops,keep_en,เหตุขัดข้อง,อินซิเดนต์,,th_en,,เปิด incident แล้ว ตอนนี้ payment ใช้ไม่ได้บางส่วน,เหตุการณ์ (เฉยๆ)|อุบัติการณ์|อุบัติเหตุ,stable,ทีม SRE ใช้อังกฤษ; ทางการ เหตุขัดข้อง (incident)
+downtime,down time,devops,keep_en,ช่วงที่ระบบหยุดให้บริการ,ดาวน์ไทม์,,th_en,,ต้องมี downtime ประมาณ 10 นาทีตอนตีสอง,เวลาว่าง|เวลาพัก|เวลาหยุดทำงาน,stable,buu course notes: Scheduled downtime ที่ยอมรับได้
+outage,outages,devops,translate,ระบบล่ม,เอาต์เทจ,,,keep_en,เมื่อคืนระบบล่มไปเกือบชั่วโมง,ไฟดับ|การดับ|การขาดแคลน,stable,ล่ม เป็นคำที่คนไทยใช้จริง (blognone: ล่มไป 3.5 ชั่วโมง)
+down,go down|is down,devops,translate,ล่ม,ดาวน์,,,keep_en,เว็บล่มอีกแล้ว ใครดูได้บ้าง,ลง|ตก|เศร้า,stable,ล่ม ใช้จริงทั้งข่าวและแชต
+latency,,devops,keep_en,ความหน่วง,เลเทนซี,,translate,,latency ของ API ขึ้นไปถึง 2 วินาที,ความแฝง|ความล่าช้าแฝง|เวลาแฝง,stable,แชตใช้อังกฤษ; ทางการใช้ ความหน่วง
+scale,scaling|scale up|scale out,devops,keep_en,ขยายระบบ,สเกล,,translate,,ต้อง scale เพิ่มก่อนแคมเปญ 11.11,ชั่งน้ำหนัก|มาตราส่วน|เกล็ดปลา,stable,ศัพท์ devops ใช้อังกฤษ
+load,loading|workload,devops,translit,,โหลด,,,keep_en,ช่วงเที่ยงโหลดหนักมาก,บรรทุก|ภาระ (ในแชต),stable,โหลด เป็นคำทับศัพท์ที่กลืนเป็นคำไทยแล้ว
+traffic,,devops,keep_en,,ทราฟฟิก,,translit,,traffic เข้ามาเยอะผิดปกติตอนตีสาม,การจราจร|รถติด,stable,buu course notes: split traffic
+SLA,SLO|SLI,devops,keep_en,ข้อตกลงระดับการให้บริการ,,,th_en,,ต้องแก้ภายใน 4 ชั่วโมงตาม SLA,ข้อตกลงระดับบริการ (ในแชต),stable,อักษรย่อใช้อังกฤษ; ทางการขยายครั้งแรก
+on-call,oncall|on call,devops,keep_en,เวรรับเหตุ,ออนคอล,,,,อาทิตย์นี้ใคร on-call,ตามเรียก|พร้อมโทร,stable,ทีม SRE ใช้อังกฤษ; superdevacademy เขียน stand by เป็นอังกฤษ
+postmortem,post-mortem|PIR,devops,keep_en,สรุปบทเรียนหลังเหตุขัดข้อง,,,th_en,,เขียน postmortem ส่งภายในศุกร์นี้,การชันสูตรศพ|หลังความตาย,stable,ศัพท์ SRE ใช้อังกฤษ
+cloud,clouds,devops,translit,,คลาวด์,,,keep_en,ย้ายระบบขึ้นคลาวด์ทั้งหมดแล้ว,เมฆ|ก้อนเมฆ|คลาว,stable,blognone เขียน คลาวด์
+infrastructure,infra,devops,keep_en,โครงสร้างพื้นฐาน,อินฟราสตรักเจอร์,โครงสร้างพื้นฐาน,translate,,ทีม infra กำลังย้าย DB อยู่,สาธารณูปโภค|อินฟาร์,stable,แชตใช้ infra; ทางการใช้ โครงสร้างพื้นฐาน
+staging,stg|staging environment,devops,keep_en,,สเตจจิง,,,,ขึ้น staging แล้วนะ ลองเทสได้เลย,การจัดฉาก|การจัดแสดง|ขั้นตอน,stable,ชื่อ environment ใช้อังกฤษ
+production,prod|prd,devops,keep_en,ระบบจริง,โปรดักชัน,,th_en,,ห้ามแก้ข้อมูลบน prod ตรงๆ,การผลิต|โรงงาน|ผลผลิต,stable,ชื่อ environment ใช้อังกฤษ; ทางการ ระบบจริง (production)
+environment,env|envs,devops,keep_en,สภาพแวดล้อม,เอนไวรอนเมนต์,,,,env ของ UAT ยังไม่ได้ตั้งค่า,สิ่งแวดล้อม|ธรรมชาติ,stable,ศัพท์ devops ใช้อังกฤษ
+feature flag,feature toggle|flag,devops,keep_en,,,,,,ปิด feature flag ไว้ก่อน รอ marketing พร้อม,ธงคุณลักษณะ|ธงฟีเจอร์,stable,buu course notes: ใช้ flags ควบคุม Feature
+rollout,roll out|rolling out,devops,keep_en,ทยอยปล่อย,โรลเอาต์,,translate,,rollout ให้ผู้ใช้ 10% ก่อนแล้วค่อยเพิ่ม,การม้วนออก|การกลิ้ง,stable,ศัพท์ release ใช้อังกฤษ
+restart,restarted,devops,translit,,รีสตาร์ต,,,keep_en,ลองรีสตาร์ต service ดูก่อน,เริ่มต้นใหม่ (ในแชต)|รีสตาร์ท,stable,blognone เขียน รีสตาร์ท (ไม่ตรงหลัก); หลักราชบัณฑิตฯ -t = ต
+certificate,cert|SSL certificate|TLS,devops,keep_en,ใบรับรอง,เซอร์ทิฟิเคต,,translate,,cert หมดอายุพรุ่งนี้ ต้อง renew ด่วน,ประกาศนียบัตร|วุฒิบัตร,stable,blognone ใช้ ใบรับรอง; แชตใช้ cert
+queue,queues,devops,translit,,คิว,,,keep_en,message ค้างในคิวเป็นหมื่น,แถวคอย|คิวว์,stable,คิว เป็นคำทับศัพท์ที่กลืนเป็นคำไทยแล้ว
+maintenance,MA,devops,translate,ปิดปรับปรุงระบบ,เมนเทนแนนซ์,,,keep_en,คืนนี้ปิดปรับปรุงระบบตั้งแต่เที่ยงคืนถึงตีสอง,การบำรุงรักษา (ในประกาศผู้ใช้)|ซ่อมบำรุง,stable,ประกาศผู้ใช้ไทยใช้ ปิดปรับปรุงระบบ; สัญญา IT ใช้ MA
+test,testing|tested|tests,qa,keep_en,ทดสอบ,เทสต์,,translate,,test บน iOS แล้วผ่าน แต่ Android ยังไม่ได้ลอง,ทดลอง|สอบ|ข้อสอบ|เทส (ถ้าจะทับศัพท์ให้ใช้ เทสต์),stable,superdevacademy ใช้ ทดสอบ (Testing); แชตเขียน test หรือ เทส (สะกดตามหลักคือ เทสต์)
+QA,qa|quality assurance,qa,keep_en,,คิวเอ,,,,ส่งให้ QA เทสต่อได้เลย,การประกันคุณภาพ (ในแชต),stable,superdevacademy และ clickup th ใช้ QA เป็นอังกฤษ
+test case,test cases|TC,qa,keep_en,กรณีทดสอบ,เทสต์เคส,,th_en,,เขียน test case เพิ่มสำหรับเคสบัตรหมดอายุ,คดีทดสอบ|กล่องทดสอบ,stable,ศัพท์ QA ใช้อังกฤษ
+regression,regression test|regression testing,qa,keep_en,การทดสอบซ้ำ,รีเกรสชัน,,th_en,,รัน regression ทั้งหมดก่อน release,การถดถอย|การถอยหลัง,stable,ศัพท์ QA ใช้อังกฤษ (ระวังสับสนกับ regression ในสถิติ)
+UAT,uat|user acceptance test,qa,keep_en,การทดสอบเพื่อการยอมรับของผู้ใช้,,,th_en,,ลูกค้าจะเริ่ม UAT วันจันทร์,การทดสอบความพึงพอใจ,stable,ศัพท์ใช้ทั่วไปในงาน IT ไทย; ทางการขยายครั้งแรก
+automate,automation|automated|auto test,qa,keep_en,ทำเป็นอัตโนมัติ,ออโตเมต,,th_en,,automate เคส login ไปแล้ว เหลือ checkout,ทำให้เป็นอัตโนมัติ (ในแชต)|อัตโนมัติการ,stable,แชตใช้ automate; ทางการ การทดสอบอัตโนมัติ (automation test)
+manual test,manual testing,qa,keep_en,ทดสอบด้วยคน,,,th_en,,เคสนี้ยังต้อง manual test อยู่,การทดสอบด้วยมือ|ทดสอบแบบคู่มือ,stable,ศัพท์ QA ใช้อังกฤษ
+flaky,flaky test|flakiness,qa,keep_en,,เฟลกี,,,,test นี้ flaky ผ่านบ้างไม่ผ่านบ้าง,เปราะบาง|เป็นแผ่น|ไม่น่าเชื่อถือ (แปลตรงตัว),stable,ศัพท์ QA ใช้อังกฤษ
+coverage,test coverage|code coverage,qa,keep_en,ความครอบคลุมของการทดสอบ,คัฟเวอเรจ,,th_en,,coverage ตอนนี้ 72% ยังไม่ถึงเป้า,การรายงานข่าว|ความคุ้มครองประกัน,stable,ศัพท์ QA ใช้อังกฤษ
+edge case,edge cases,qa,keep_en,กรณีพิเศษ,,,th_en,,ลองคิด edge case เช่น ตะกร้าว่างด้วย,กรณีขอบ|กรณีขอบเขต|กรณีสุดโต่ง,stable,ศัพท์ dev/QA ใช้อังกฤษ
+happy path,,qa,keep_en,,,,,,เทสแค่ happy path ไม่พอนะ,เส้นทางแห่งความสุข,stable,ศัพท์ dev/QA ใช้อังกฤษ
+smoke test,smoke testing,qa,keep_en,,,,,,หลัง deploy ทำ smoke test ด้วย,การทดสอบควัน,stable,ศัพท์ QA ใช้อังกฤษ
+unit test,unit tests|UT,qa,keep_en,,ยูนิตเทสต์,,,,เพิ่ม unit test ให้ฟังก์ชันคำนวณภาษีด้วย,การทดสอบหน่วย (ในแชต)|การทดสอบหน่วยงาน,stable,ศัพท์ dev ใช้อังกฤษ
+pass,passed,qa,translate,ผ่าน,,,,keep_en,เทสผ่านหมดแล้ว,ผ่านไป|ส่งต่อ,stable,ผ่าน เป็นคำไทยปกติ
+fail,failed|failing,qa,translate,ไม่ผ่าน,เฟล,,,keep_en,test ไม่ผ่าน 3 เคส,ล้มเหลว (ในแชต)|สอบตก,stable,แชตใช้ fail หรือ พัง; ทางการใช้ ไม่ผ่าน
+expected result,expected,qa,keep_en,ผลลัพธ์ที่คาดหวัง,,,translate,,expected result คือแสดงข้อความแจ้งเตือน,ผลที่คาดการณ์,stable,ฟิลด์ใน bug report ใช้อังกฤษ
+steps to reproduce,STR|repro steps,qa,keep_en,ขั้นตอนการทำให้เกิดซ้ำ,,,th_en,,ใส่ steps to reproduce มาด้วยนะ,ขั้นตอนการสืบพันธุ์|ขั้นตอนการผลิตซ้ำ,stable,ฟิลด์ใน bug report ใช้อังกฤษ
+reproduce,repro|reproducible,qa,keep_en,ทำให้เกิดซ้ำ,รีโปรดิวซ์,,translate,,repro ไม่ได้บนเครื่องผม ขอ video หน่อย,สืบพันธุ์|ผลิตซ้ำ|ทำสำเนา,stable,แชต QA ใช้ repro; Claude มักแปลผิดเป็น สืบพันธุ์ หรือ ผลิตซ้ำ
+severity,sev|SEV1,qa,keep_en,ความรุนแรง,,,translate,,บั๊กนี้ severity สูง แต่ priority ต่ำ,ความเข้มงวด|ความเคร่งครัด,stable,clickup th ใช้ ความรุนแรง; ฟิลด์ใน Jira ใช้อังกฤษ
+defect,defects,qa,keep_en,ข้อบกพร่อง,ดีเฟกต์,,translate,,defect จาก UAT เหลือ 5 ตัว,ความพิการ|ตำหนิสินค้า,stable,ทีม QA องค์กรใหญ่ใช้ defect
+verify,verified|verification,qa,translate,ตรวจสอบ,เวอริฟาย,,,keep_en,ตรวจสอบแล้วว่า fix ใช้ได้จริง,พิสูจน์|ยืนยันความจริง,stable,แชต QA ใช้ verify ได้
+mock,mocks|mocking|mock data,qa,keep_en,ข้อมูลจำลอง,ม็อก,,th_en,,mock API ไว้ก่อน รอ BE เสร็จ,ล้อเลียน|เยาะเย้ย,stable,ศัพท์ dev ใช้อังกฤษ
+sign-off,sign off|signoff,qa,keep_en,อนุมัติผล,ไซน์ออฟ,,th_en,,รอลูกค้า sign-off UAT ก่อนขึ้น prod,ออกจากระบบ|ลงชื่อออก,stable,ศัพท์โครงการ IT ใช้อังกฤษ
+known issue,known issues,qa,keep_en,ปัญหาที่ทราบแล้ว,,,th_en,,ใส่เป็น known issue ใน release note ไปก่อน,ประเด็นที่รู้จัก,stable,ศัพท์ release ใช้อังกฤษ
+app,apps,mobile,translit,,แอป,,,,แอปเวอร์ชันใหม่ขึ้น store แล้ว,แอพ|แอ๊พ|แอบ|โปรแกรมประยุกต์ (ในแชต),stable,blognone ใช้ แอป สม่ำเสมอ; trueplook รายการคำทับศัพท์ที่ถูกต้อง
+application,,mobile,translit,,แอปพลิเคชัน,โปรแกรมประยุกต์,,,ดาวน์โหลดแอปพลิเคชันได้ทั้ง iOS และ Android,แอพพลิเคชั่น|แอปพลิเคชั่น|แอพลิเคชั่น,stable,trueplook (ถูก: แอปพลิเคชัน); เอกสารทางการใช้รูปเต็ม ส่วนแชตใช้ แอป
+emulator,emulators|simulator,mobile,keep_en,,อีมูเลเตอร์,,,,บน emulator ไม่เจอ แต่เครื่องจริงเจอ,ตัวเลียนแบบ|เครื่องจำลอง (ในแชต)|อีมูเลเตอร์ (ในแชต),stable,ศัพท์ mobile dev ใช้อังกฤษ
+device,devices,mobile,translate,เครื่อง,ดีไวซ์,อุปกรณ์,,keep_en,เทสบนเครื่องจริงแล้วยังเด้งอยู่,อุปกรณ์ (ในแชต)|เครื่องมือ|กลไก,stable,แชตใช้ เครื่อง หรือ device; เอกสารใช้ อุปกรณ์
+store review,app review|review (store),mobile,keep_en,การตรวจสอบของสโตร์,,,th_en,,ติด store review ของ Apple มา 2 วันแล้ว,การรีวิวร้าน|การตรวจร้านค้า,stable,ศัพท์ mobile release ใช้อังกฤษ
+submit,submission|submitted,mobile,keep_en,ส่ง,ซับมิต,,translate,,submit build ใหม่ไปแล้วเมื่อเช้า,ยอมจำนน|เสนอต่อ,stable,ศัพท์ store release ใช้อังกฤษ
+crash,crashes|crashed,mobile,keep_en,แอปเด้ง,แครช,,th_en,translate,แอปเด้งตอนเปิดกล้องบน Android 14,ชน|การชนกัน|พังทลาย,stable,คนไทยพูด แอปเด้ง; dev ใช้ crash (crash rate); ทางการ แอปหยุดทำงาน (crash)
+permission,permissions,mobile,keep_en,สิทธิ์การเข้าถึง,เพอร์มิชชัน,,translate,,ยังไม่ได้ขอ permission กล้องก่อนเปิด,การอนุญาต (ในแชต dev)|ใบอนุญาต,stable,UI ไทยใช้ อนุญาตให้เข้าถึง
+push notification,push|push noti,mobile,keep_en,การแจ้งเตือน,พุชโนติฟิเคชัน,,translate,,push notification ไม่เด้งบน iOS,การผลักแจ้งเตือน|การแจ้งผลัก,stable,ศัพท์ mobile ใช้อังกฤษ
+notification,notifications|noti,mobile,translate,การแจ้งเตือน,โนติฟิเคชัน,,,keep_en,ปิดการแจ้งเตือนของแอปไว้หรือเปล่า,ประกาศ|หนังสือแจ้งความ,stable,แชตไทยพูด noti หรือ โนติ; UI ใช้ การแจ้งเตือน
+deep link,deeplink|deep links,mobile,keep_en,,ดีปลิงก์,,,,deep link จาก LINE เปิดแอปไม่ได้,ลิงก์ลึก|ลิงก์ชั้นใน,stable,ศัพท์ mobile ใช้อังกฤษ
+page,pages,ux,translate,หน้า,เพจ,,,,เพิ่มหน้าใหม่สำหรับประวัติการสั่งซื้อ,หน้ากระดาษ|เด็กรับใช้,stable,หน้า ใช้ทั่วไป; เพจ ใช้กับ Facebook page
+tap,tapped,ux,translate,แตะ,แท็ป,,,,แตะปุ่มด้านล่างเพื่อดำเนินการต่อ,ก๊อก|ตบเบาๆ,stable,UI ไทยใช้ แตะ; แชตใช้ กด
+click,clicked|clicks,ux,translit,,คลิก,,,,คลิกที่ลิงก์ในอีเมลเพื่อยืนยันตัวตน,คลิ๊ก|คลิ้ก|กดเลือก,stable,trueplook (ถูก: คลิก)
+swipe,swiped,ux,translate,ปัด,สไวป์,,,,ปัดซ้ายเพื่อลบรายการ,รูด (ใน UI)|กวาด,stable,UI ไทยใช้ ปัด
+online,,general,translit,,ออนไลน์,,,,ประชุมออนไลน์ผ่าน Google Meet,ทางสาย|บนสาย,stable,ทับศัพท์ใช้ทั่วไป
+sprint,sprints,agile,keep_en,,สปรินต์,,,,sprint นี้รับงานเกินไปหน่อย,การวิ่งระยะสั้น|ช่วงเร่งงาน|รอบการวิ่ง|สปริ้นท์,stable,ศัพท์ Scrum; Jira UI เป็นอังกฤษ
+backlog,product backlog|sprint backlog,agile,keep_en,,แบ็กล็อก,,,,ย้ายเรื่องนี้ไปไว้ใน backlog ก่อน,งานคั่งค้าง|รายการคงค้าง|งานค้างส่ง,stable,ศัพท์ Scrum; Jira UI เป็นอังกฤษ
+story,user story|stories,agile,keep_en,,สตอรี,,,,แตก story นี้ให้เล็กลงหน่อย,เรื่องราว|นิทาน|เรื่องราวของผู้ใช้,stable,ประเภท issue ใน Jira ใช้อังกฤษ
+epic,epics,agile,keep_en,,เอพิก,,,,story นี้อยู่ใต้ epic ไหน,มหากาพย์|ยิ่งใหญ่อลังการ,stable,ประเภท issue ใน Jira ใช้อังกฤษ
+task,tasks,agile,keep_en,งาน,ทาสก์,,translate,,สร้าง task ใน Jira ให้แล้วนะ,ภารกิจ|หน้าที่การงาน,stable,skooldio เขียน task เป็นอังกฤษ; ความหมายทั่วไปใช้ งาน
+subtask,sub-task|subtasks,agile,keep_en,งานย่อย,,,translate,,แตก subtask ให้ FE กับ BE แยกกัน,งานรอง|ภารกิจย่อย,stable,ประเภท issue ใน Jira ใช้อังกฤษ
+story point,story points|SP|point,agile,keep_en,,สตอรีพอยต์,,,,story นี้ให้ 5 point,คะแนนเรื่องราว|แต้มสตอรี่|จุดเรื่องราว,stable,ศัพท์ Scrum; Jira field เป็นอังกฤษ
+estimate,estimation|estimates,agile,keep_en,ประเมิน,เอสติเมต,,translate,,estimate งานนี้ไว้กี่วัน,ประมาณการทางบัญชี|คาดคะเน,stable,แชตใช้ estimate หรือ ประเมินเวลา
+ticket,tickets,agile,keep_en,,ทิกเก็ต,,,,เปิด ticket ใน Jira ไว้ก่อนนะ,ตั๋ว|บัตรผ่าน|ใบสั่ง,stable,ทีม IT ไทยใช้ ticket เป็นอังกฤษ
+issue,issues,agile,keep_en,ประเด็น,อิสชู,,,,สร้าง issue ไว้ใน Jira แล้ว assign ให้ผม,ปัญหา (เมื่อหมายถึง Jira issue)|ประเด็น (เมื่อหมายถึง ticket)|ฉบับ (นิตยสาร),stable,blognone: Jira คือ issue tracker; ความหมายทั่วไปใช้ ประเด็น หรือ ปัญหา ตามบริบท
+assignee,assigned|assign,agile,keep_en,ผู้รับผิดชอบ,,,translate,,assign ticket นี้ให้น้องใหม่ได้เลย,ผู้ได้รับมอบหมาย (ในแชต)|ผู้รับโอนสิทธิ์,stable,ฟิลด์ใน Jira ใช้อังกฤษ
+reporter,,agile,keep_en,ผู้แจ้ง,,,translate,,reporter ของบั๊กนี้คือทีม CS,ผู้สื่อข่าว|นักข่าว,stable,ฟิลด์ใน Jira ใช้อังกฤษ
+status,statuses,agile,translate,สถานะ,สเตตัส,,,keep_en,อัปเดตสถานะใน Jira ด้วยนะ,สถานภาพ|ฐานะทางสังคม,stable,สถานะ ใช้ทั่วไป; ชื่อสถานะใน Jira ให้คงอังกฤษ
+To Do,todo|TODO,agile,keep_en,,,,,,ยังอยู่ใน To Do ไม่มีใครหยิบ,สิ่งที่ต้องทำ (เมื่ออ้างชื่อคอลัมน์ Jira),stable,ชื่อสถานะใน Jira ต้องคงตามที่แสดงในเครื่องมือ
+In Progress,WIP|in progress,agile,keep_en,,,,,,ย้ายไป In Progress แล้ว กำลังทำอยู่,กำลังดำเนินการ (เมื่ออ้างชื่อสถานะ Jira),stable,ชื่อสถานะใน Jira
+Done,done,agile,keep_en,เสร็จ,,,,,ปิดเป็น Done ได้เลย QA ผ่านแล้ว,เสร็จสิ้นสมบูรณ์ (เมื่ออ้างชื่อสถานะ Jira),stable,ชื่อสถานะใน Jira; ความหมายทั่วไปใช้ เสร็จ
+blocker,blocked|block|blocking,agile,keep_en,,บล็อกเกอร์,,,,ติด blocker เรื่อง API ของ partner ยังไม่พร้อม,ตัวขวาง|สิ่งกีดขวาง|อุปสรรคกั้น,stable,ศัพท์ standup ใช้อังกฤษ; พูดว่า ติด block หรือ โดน block
+grooming,backlog grooming|refinement|backlog refinement,agile,keep_en,,,,,,บ่ายนี้มี refinement ช่วยอ่าน story ล่วงหน้าด้วย,การแต่งตัว|การตกแต่งขน|การขัดเกลา,stable,ศัพท์ Scrum ใช้อังกฤษ
+retrospective,retro|retros,agile,keep_en,,เรโทร,,,,retro รอบนี้ขอคุยเรื่อง release ที่พังด้วย,การมองย้อนหลัง|นิทรรศการย้อนหลัง,stable,ศัพท์ Scrum ใช้อังกฤษ
+standup,daily standup|daily|stand-up|daily scrum,agile,keep_en,,สแตนด์อัป,,,,daily พรุ่งนี้เลื่อนเป็น 10 โมงนะ,การยืนประชุม|ประชุมยืน|ตลกเดี่ยว,stable,ทีมไทยเรียก daily หรือ standup
+demo,demos|sprint demo,agile,translit,,เดโม,,,keep_en,เตรียมเดโมฟีเจอร์ใหม่ให้ลูกค้าวันศุกร์,การสาธิต (ในแชต)|เดโม่,stable,ทับศัพท์ใช้ทั่วไป
+sprint review,,agile,keep_en,,,,,,sprint review วันศุกร์ เชิญ PO ด้วย,การทบทวนการวิ่ง,stable,ศัพท์ Scrum
+sprint planning,planning,agile,keep_en,,,,,,sprint planning ใช้เวลาเกินไปเยอะ,การวางแผนการวิ่ง,stable,ศัพท์ Scrum
+velocity,,agile,keep_en,,เวโลซิตี,,,,velocity ทีมเฉลี่ยอยู่ที่ 30 point,ความเร็ว|ความเร็วเชิงเส้น,stable,ศัพท์ Scrum
+acceptance criteria,AC|ACs,agile,keep_en,เกณฑ์การยอมรับ,,,th_en,,AC ข้อสามยังไม่ชัด ขอ PO ยืนยันอีกที,เกณฑ์การรับรอง|เงื่อนไขการรับเข้า,stable,ศัพท์ Scrum; ทางการ เกณฑ์การยอมรับ (acceptance criteria)
+definition of done,DoD,agile,keep_en,เกณฑ์ว่างานเสร็จ,,,th_en,,ตาม DoD ต้องมี unit test ด้วย,คำนิยามของความเสร็จ|นิยามของการเสร็จสิ้น,stable,ศัพท์ Scrum
+scrum,Scrum,agile,keep_en,,สกรัม,,,,ทีมเราทำ Scrum รอบละ 2 สัปดาห์,การแย่งลูกรักบี้,stable,ศัพท์ agile
+product owner,PO,agile,keep_en,,,,,,รอ PO ตัดสินใจเรื่อง scope ก่อน,เจ้าของผลิตภัณฑ์ (ในแชต),stable,ชื่อตำแหน่ง
+agile,Agile,agile,keep_en,,อไจล์,,,,องค์กรเราเริ่มทำงานแบบ Agile ปีนี้,คล่องแคล่ว|ว่องไว,stable,blognone และ skooldio เขียน Agile เป็นอังกฤษ
+board,boards|Jira board,agile,translit,,บอร์ด,,,keep_en,ย้ายการ์ดในบอร์ดให้ตรงสถานะด้วย,กระดาน|คณะกรรมการ,stable,บอร์ด เป็นคำทับศัพท์ที่ใช้ทั่วไป
+workflow,workflows,agile,keep_en,ขั้นตอนการทำงาน,เวิร์กโฟลว์,,translit,,ปรับ workflow ใน Jira ให้มี In Review,กระแสงาน|การไหลของงาน,stable,blognone เขียน เวิร์กโฟลว์ และ workflow
+priority,priorities|prio,business,keep_en,ลำดับความสำคัญ,ไพรออริตี,,translate,,งานนี้ priority สูงสุดของ sprint,บุริมสิทธิ์|สิทธิพิเศษ|ความสำคัญก่อนหลัง,stable,clickup th ใช้ ลำดับความสำคัญ; แชตใช้ priority
+due date,due,agile,keep_en,กำหนดส่ง,,,translate,,ตั้ง due date เป็นศุกร์นี้นะ,วันครบกำหนดชำระ|วันที่ครบกำหนด,stable,ฟิลด์ใน Jira; ทั่วไปใช้ กำหนดส่ง
+triage,triaged,agile,keep_en,คัดกรอง,ไทรอาจ,,translate,,triage บั๊กใหม่ทุกเช้าวันจันทร์,การคัดแยกผู้ป่วย|การแยกประเภทคนเจ็บ,stable,ศัพท์ support/QA ใช้อังกฤษ
+spike,spikes,agile,keep_en,งานสำรวจทางเทคนิค,สไปก์,,th_en,,ขอทำ spike 2 วันก่อนตัดสินใจเลือก library,ตะปู|การพุ่งสูง|เดือย,stable,ศัพท์ Scrum
+PM,project manager|product manager,agile,keep_en,,,,,,PM ขอ timeline ใหม่ภายในวันนี้,นายกรัฐมนตรี|ช่วงบ่าย,stable,skooldio เขียน Product Manager; ชื่อตำแหน่งใช้อังกฤษ
+developer,dev|devs,agile,keep_en,นักพัฒนา,ดีเวลอปเปอร์,,translate,,dev ฝั่ง mobile มีกี่คน,ผู้พัฒนาที่ดิน|ผู้รับเหมา,stable,แชตใช้ dev; ทางการใช้ นักพัฒนา
+feature,features,product,translit,,ฟีเจอร์,,,keep_en,ฟีเจอร์นี้ขอเลื่อนไป release หน้า,คุณลักษณะ|คุณสมบัติ|ลักษณะเด่น|ฟีเจอร์ส|ฟิเจอร์,stable,blognone ใช้ ฟีเจอร์; skooldio เขียน Feature เป็นอังกฤษ
+requirement,requirements|req|reqs,product,keep_en,ความต้องการ,รีไควร์เมนต์,,th_en,,requirement เปลี่ยนอีกแล้ว ต้อง estimate ใหม่,สิ่งจำเป็น|ข้อบังคับ|ความจำเป็น,stable,job posts และแชต dev ใช้ requirement; superdevacademy ใช้ ความต้องการของลูกค้า
+spec,specs|specification,product,translit,ข้อกำหนด,สเปก,ข้อกำหนด,th_en,keep_en,สเปกหน้านี้ยังไม่ครบ ขาด error state,สเป็ค|สเปค|ข้อกำหนดจำเพาะ (ในแชต),stable,ราชบัณฑิตฯ สะกด สเปก; ทั่วไปเขียน สเปค (ผิดหลัก)
+wireframe,wireframes,ux,keep_en,,ไวร์เฟรม,,,,ขอ wireframe คร่าวๆ ก่อนทำ UI จริง,โครงลวด|กรอบลวด,stable,ศัพท์ UX ใช้อังกฤษ
+mockup,mock-up|mockups,ux,keep_en,,ม็อกอัป,,,,ส่ง mockup ให้ลูกค้าดูแล้ว,หุ่นจำลอง|แบบจำลองขนาดเท่าจริง,stable,ศัพท์ UX ใช้อังกฤษ
+prototype,prototypes|proto,ux,keep_en,ต้นแบบ,โพรโทไทป์,ต้นแบบ,th_en,,ลองกด prototype ใน Figma ดูได้เลย,แบบอย่าง|ตัวอย่างสินค้า,stable,skooldio เขียน Prototype เป็นอังกฤษ
+user flow,flow|flows,ux,keep_en,ลำดับการใช้งาน,โฟลว์,,th_en,,flow สมัครสมาชิกยาวเกินไป,การไหล|กระแสน้ำ|การไหลของผู้ใช้,stable,ศัพท์ UX ใช้อังกฤษ
+user journey,journey|customer journey,ux,keep_en,เส้นทางของผู้ใช้,,,th_en,,ลองไล่ user journey ตั้งแต่เห็นโฆษณาจนจ่ายเงิน,การเดินทางของผู้ใช้|ทริปของผู้ใช้,stable,ศัพท์ UX ใช้อังกฤษ
+persona,personas,ux,keep_en,,เพอร์โซนา,,,,persona หลักคือพนักงานออฟฟิศอายุ 25-35,บุคลิกภาพ|ตัวตน|หน้ากาก,stable,ศัพท์ UX ใช้อังกฤษ
+onboarding,onboarding flow|user onboarding,ux,keep_en,การแนะนำการใช้งานครั้งแรก,ออนบอร์ดดิง,,th_en,,onboarding มี 5 หน้า ผู้ใช้กดข้ามหมด,การขึ้นเรือ|การขึ้นเครื่องบิน|การปฐมนิเทศ,stable,ศัพท์ UX; ความหมายรับพนักงานใหม่ดู onboard ใน business
+UI,ui|user interface,ux,keep_en,ส่วนติดต่อผู้ใช้,ยูไอ,ส่วนต่อประสานกับผู้ใช้,,,UI หน้านี้ยังไม่ตรงกับ design,อินเทอร์เฟซผู้ใช้ (ในแชต),stable,superdevacademy เขียน UX/UI เป็นอังกฤษ
+UX,ux|user experience,ux,keep_en,ประสบการณ์ผู้ใช้,ยูเอกซ์,,th_en,,UX ตรงนี้ยังงงอยู่ ผู้ใช้หาปุ่มไม่เจอ,ประสบการณ์ของผู้ใช้งาน (ในแชต),stable,skooldio และ superdevacademy เขียน UX เป็นอังกฤษ
+usability,usability test|usability testing,ux,keep_en,ความง่ายในการใช้งาน,ยูสเซบิลิตี,,th_en,,ทำ usability test กับผู้ใช้จริง 5 คน,การใช้ประโยชน์ได้|ความสามารถใช้สอย,stable,skooldio: Usability หรือ ความสามารถในการใช้งาน; การทดสอบความง่ายในการใช้งาน (Usability Testing)
+feedback,feedbacks,product,translit,,ฟีดแบ็ก,,,keep_en,ขอบคุณสำหรับฟีดแบ็กนะครับ เดี๋ยวปรับให้,ข้อเสนอแนะ (ในแชตทีม)|ข้อมูลย้อนกลับ|การป้อนกลับ|ฟีดแบค|ฟีดแบ็ค,stable,jobsdb และ thestandard ใช้ ฟีดแบ็ก; skooldio เขียน Feedback; clickup th ใช้ ข้อมูลย้อนกลับ (ไม่เป็นธรรมชาติ)
+design,designs,ux,translit,การออกแบบ,ดีไซน์,การออกแบบ,translate,keep_en,ดีไซน์ใหม่ดูสะอาดขึ้นเยอะ,ดีไซน์ท์|การวางแผน,stable,skooldio ใช้ ดีไซน์; คำกริยาใช้ ออกแบบ
+designer,designers,ux,translit,นักออกแบบ,ดีไซเนอร์,นักออกแบบ,translate,keep_en,รอดีไซเนอร์ส่งไฟล์ Figma,ผู้วางแผน,stable,superdevacademy ใช้ นักออกแบบ UX/UI; แชตใช้ ดีไซเนอร์
+layout,layouts,ux,translit,,เลย์เอาต์,,,keep_en,เลย์เอาต์บนแท็บเล็ตเพี้ยน,ผังพื้น|เลเอาท์,stable,ทับศัพท์ตามหลัก -t = ต
+pain point,pain points,product,keep_en,,,,,,pain point หลักคือจ่ายเงินยุ่งยาก,จุดเจ็บปวด|จุดที่ปวด,stable,skooldio เขียน Pain Point เป็นอังกฤษ
+use case,use cases,product,keep_en,กรณีการใช้งาน,ยูสเคส,,th_en,,use case นี้ลูกค้าองค์กรใช้เยอะ,คดีการใช้|กล่องใช้งาน,stable,ศัพท์ product ใช้อังกฤษ
+MVP,mvp|minimum viable product,product,keep_en,ผลิตภัณฑ์ขั้นต่ำที่ใช้งานได้,,,th_en,,ตัด scope ให้เหลือแค่ MVP ก่อน,ผู้เล่นทรงคุณค่า,stable,ศัพท์ product ใช้อังกฤษ
+launch,launched|launching,product,translate,เปิดตัว,ลอนช์,,,keep_en,เปิดตัวฟีเจอร์ใหม่ต้นเดือนหน้า,ปล่อยจรวด|ยิงขีปนาวุธ,stable,blognone ใช้ เปิดตัว
+go-live,go live|golive,product,keep_en,ขึ้นระบบจริง,โกไลฟ์,,th_en,,go-live วันที่ 1 ธันวาคม,ไปถ่ายทอดสด|ไปอยู่อาศัย,stable,ศัพท์โครงการ IT ไทยใช้อังกฤษ
+roadmap,roadmaps,product,keep_en,แผนงาน,โรดแมป,,th_en,,ฟีเจอร์นี้อยู่ใน roadmap Q2,แผนที่ถนน|แผนที่เส้นทาง,stable,ศัพท์ product; ทางการ แผนงาน (roadmap)
+product,products,product,keep_en,ผลิตภัณฑ์,โปรดักต์,ผลิตภัณฑ์,translate,,ทีม product ขอเพิ่ม tracking หน้านี้,ผลผลิต|โปรดักส์|โปรดัก,stable,skooldio เขียน Product เป็นอังกฤษ; ทางการใช้ ผลิตภัณฑ์
+stakeholder,stakeholders,business,keep_en,ผู้มีส่วนได้ส่วนเสีย,สเตกโฮลเดอร์,,th_en,,ต้องคุยกับ stakeholder ทุกฝ่ายก่อนตัด scope,ผู้ถือเดิมพัน|ผู้ถือหุ้น,stable,skooldio: บริหารความคาดหวังของ Stakeholders ทุกฝ่าย
+conversion,conversion rate|CVR,product,keep_en,อัตราการเปลี่ยนเป็นลูกค้า,คอนเวอร์ชัน,,th_en,,conversion หน้า checkout ตก 2%,การแปลง|การเปลี่ยนศาสนา|การแปลงสกุลเงิน,stable,ศัพท์ growth ใช้อังกฤษ
+engagement,,product,keep_en,การมีส่วนร่วม,เอนเกจเมนต์,,th_en,,engagement ของฟีเจอร์ใหม่ยังต่ำ,การหมั้น|การว่าจ้าง,stable,blognone เขียน Engagement เป็นอังกฤษ
+retention,retention rate,product,keep_en,อัตราการกลับมาใช้ซ้ำ,รีเทนชัน,,th_en,,retention วันที่ 7 อยู่ที่ 30%,การเก็บรักษา|การกักขัง,stable,ศัพท์ growth ใช้อังกฤษ
+insight,insights,data,translit,,อินไซต์,,,keep_en,ได้อินไซต์ว่าลูกค้าซื้อช่วงเที่ยงเยอะ,ความเข้าใจอย่างลึกซึ้ง|การหยั่งรู้|ญาณทัศนะ,stable,ใช้ทั่วไปในงานการตลาดและ data
+accessibility,a11y,ux,keep_en,การเข้าถึงได้,แอ็กเซสซิบิลิตี,,th_en,,เช็ก accessibility ด้วยนะ contrast ไม่ผ่าน,ความสามารถในการเข้าถึง (ในแชต)|การเข้าใกล้ได้,stable,ศัพท์ UX ใช้อังกฤษ
+user,users,ux,translate,ผู้ใช้,ยูสเซอร์,ผู้ใช้,,keep_en,ผู้ใช้กดปุ่มนี้แล้วงงว่าต้องทำอะไรต่อ,ผู้บริโภค (เมื่อหมายถึง user)|ยูเซอร์|ยูสเซอร์ (ในเอกสาร),stable,skooldio ใช้ ผู้ใช้งาน และใส่ (user) กำกับ; แชตเขียน user
+user-friendly,user friendly,ux,translate,ใช้งานง่าย,,,,,หน้าตาใหม่ใช้งานง่ายขึ้นเยอะ,เป็นมิตรกับผู้ใช้ (แปลตรงตัว)|ยูสเซอร์เฟรนด์ลี่,stable,ใช้งานง่าย เป็นภาษาธรรมชาติ
+customer,customers,business,translate,ลูกค้า,คัสโตเมอร์,,,,ลูกค้าแจ้งว่าจ่ายเงินแล้วแต่สถานะไม่เปลี่ยน,ผู้บริโภค|ขาประจำ,stable,ลูกค้า ใช้ทั่วไป; skooldio และ superdevacademy
+dashboard,dashboards,data,keep_en,,แดชบอร์ด,,translit,,ดูยอดขายใน dashboard ได้เลย,แผงหน้าปัด|หน้าปัดรถยนต์,stable,ใช้ทั้ง dashboard และ แดชบอร์ด
+metric,metrics,data,keep_en,ตัวชี้วัด,เมตริก,,translate,,metric หลักของไตรมาสนี้คือ retention,หน่วยเมตริก|ระบบเมตริก|เมตริกซ์,stable,แชต data ใช้ metric; ทางการใช้ ตัวชี้วัด
+KPI,KPIs|kpi,business,keep_en,ตัวชี้วัดผลงาน,เคพีไอ,,,,KPI ทีมปีนี้ผูกกับ uptime,ดัชนีชี้วัดความสำเร็จหลัก (ในแชต),stable,คนทำงานไทยพูด KPI ทั่วไป
+dataset,data set|datasets,data,keep_en,ชุดข้อมูล,ดาตาเซต,ชุดข้อมูล,translate,,dataset นี้ยังมีค่าซ้ำอยู่เยอะ,ดาต้าเซ็ต|เซตข้อมูล,stable,ทางการใช้ ชุดข้อมูล
+model,models,ai,translit,,โมเดล,แบบจำลอง,,keep_en,เทรนโมเดลใหม่ด้วยข้อมูลปีนี้,นางแบบ|แบบจำลอง (ในแชต)|โมเดิล,stable,blognone ใช้ โมเดล AI สม่ำเสมอ
+prompt,prompts|prompting,ai,keep_en,คำสั่ง,พรอมต์,,translit,,ปรับ prompt ให้ตอบเป็นภาษาไทยเสมอ,คำกระตุ้น|การชักนำ|พร้อมท์|พรอมพ์,trending,ตัวสะกดทับศัพท์ พรอมต์ ตามหลัก -pt ยังไม่ได้ยืนยันกับฐานข้อมูลราชบัณฑิตฯ
+training,train|trained,ai,translit,การฝึก,เทรน,,translate,keep_en,เทรนโมเดลรอบนี้ใช้ GPU 8 ตัว,การฝึกอบรม (เมื่อหมายถึงฝึกโมเดล)|เทรนนิ่ง,stable,blognone ใช้ เทรน ในบริบท MLOps
+inference,,ai,keep_en,การอนุมาน,อินเฟอเรนซ์,,th_en,,ค่า inference ต่อ request แพงขึ้น,ข้อสรุป|การลงความเห็น,stable,ศัพท์ AI ใช้อังกฤษ
+fine-tune,fine-tuning|finetune,ai,keep_en,ปรับจูนโมเดล,ไฟน์จูน,,th_en,,fine-tune โมเดลด้วยข้อมูลลูกค้าเรา,ปรับละเอียด|จูนละเอียด,trending,ศัพท์ AI ใช้อังกฤษ
+accuracy,acc,ai,keep_en,ความแม่นยำ,แอ็กคิวเรซี,,translate,,accuracy ขึ้นมาเป็น 92% แล้ว,ความเที่ยงตรง (ในบริบทโมเดล),stable,ทางการใช้ ความแม่นยำ
+LLM,LLMs|large language model,ai,keep_en,โมเดลภาษาขนาดใหญ่,,,th_en,,ลองใช้ LLM ช่วยสรุป ticket,แบบจำลองภาษาใหญ่,trending,blognone เขียน LLM เป็นอังกฤษ
+AI,artificial intelligence,ai,keep_en,ปัญญาประดิษฐ์,เอไอ,ปัญญาประดิษฐ์,,,ทีมเริ่มใช้ AI ช่วยรีวิวโค้ด,ความฉลาดเทียม|เอไอ (ในเอกสารที่เหลือเป็นอังกฤษ),stable,blognone และ skooldio เขียน AI เป็นอังกฤษ
+machine learning,ML,ai,keep_en,การเรียนรู้ของเครื่อง,แมชชีนเลิร์นนิง,การเรียนรู้ของเครื่อง,th_en,,ทีม ML กำลังทำระบบแนะนำสินค้า,การเรียนรู้ของจักรกล,stable,blognone: MLOps; ทางการใช้ การเรียนรู้ของเครื่อง (machine learning)
+agent,agents|AI agent,ai,keep_en,,เอเจนต์,,,,ให้ agent ช่วยเปิด PR อัตโนมัติ,ตัวแทนจำหน่าย|สายลับ|นายหน้า,trending,blognone: AWS DevOps Agent
+hallucination,hallucinate,ai,keep_en,คำตอบมั่ว,,,th_en,,โมเดลยัง hallucinate ชื่อ API ที่ไม่มีจริง,ภาพหลอนประสาท|อาการประสาทหลอน,trending,ศัพท์ AI ใช้อังกฤษ
+report,reports|reporting,business,translate,รายงาน,รีพอร์ต,รายงาน,,keep_en,ส่งรายงานสรุปให้หัวหน้าภายในศุกร์,ข่าวลือ|เสียงปืน,stable,รายงาน ใช้ทั่วไป
+chart,charts|graph,data,translate,กราฟ,ชาร์ต,แผนภูมิ,,keep_en,ใส่กราฟยอดขายรายสัปดาห์ในสไลด์,แผนที่เดินเรือ|ชาร์ท,stable,คนไทยพูด กราฟ เป็นหลัก; ทางการใช้ แผนภูมิ
+trend,trends|trending,data,translit,แนวโน้ม,เทรนด์,แนวโน้ม,translate,,เทรนด์การใช้งานเพิ่มขึ้นทุกเดือน,แฟชั่น|กระแสนิยม (ในรายงานข้อมูล),stable,ทางการใช้ แนวโน้ม
+tracking,track|event tracking,data,keep_en,การติดตาม,แทร็กกิง,,translate,,ยังไม่ได้ใส่ tracking ปุ่มสมัคร,การเดินป่า|ร่องรอยล้อ,stable,ศัพท์ data/growth ใช้อังกฤษ
+event,events,data,keep_en,อีเวนต์,อีเวนต์,,translit,,ยิง event purchase ซ้ำสองครั้ง,งานเลี้ยง|เหตุการณ์ (ในบริบท analytics),stable,ในบริบท analytics ใช้ event; งานกิจกรรมใช้ อีเวนต์
+chatbot,chat bot|chatbots,ai,translit,,แชตบอต,,,keep_en,ลูกค้าถามแชตบอตแล้วได้คำตอบผิด,แชทบอท|หุ่นยนต์สนทนา,stable,ตามหลัก แชต และ บอต
+meeting,meetings|mtg,business,translate,ประชุม,มีตติง,,,,บ่ายนี้มีประชุม sprint planning นะ,การพบปะ|การชุมนุม|การนัดพบ|มีตติ้ง (ในงานเขียน),stable,ประชุม เป็นคำที่ใช้จริงทุก register; borntodev สรุปการประชุม
+deadline,deadlines,business,translit,กำหนดส่ง,เดดไลน์,,translate,keep_en,เดดไลน์งานนี้คือศุกร์หน้า,เส้นตาย (ในแชตทีม)|วันตาย|เดทไลน์,stable,superdevacademy ใช้ เส้นตาย (deadlines) ในบทความ; แชตทีมใช้ เดดไลน์ หรือ deadline
+scope,scoping,business,keep_en,ขอบเขตงาน,สโคป,,th_en,,เรื่องนี้หลุด scope ของเฟสแรก,กล้องเล็ง|ขอบข่าย (ในแชต),stable,ศัพท์โครงการใช้อังกฤษ; ทางการ ขอบเขตงาน (scope)
+align,alignment|aligned,business,keep_en,ทำความเข้าใจให้ตรงกัน,อะไลน์,,translate,,ขอ align กับทีม design ก่อนเริ่มทำ,จัดตำแหน่ง|จัดแนว|ปรับให้สอดคล้อง (ในแชต),stable,skooldio: ให้ทีมเข้าใจตรงกัน; แชตออฟฟิศใช้ align ทั่วไป
+sync,sync up|catch up,business,keep_en,คุยอัปเดตกัน,ซิงก์,,translate,,ขอ sync สั้นๆ 15 นาทีได้ไหม,ประสานเวลา|ซิงโครไนซ์|ทำให้ตรงกัน (แปลตรงตัว),stable,ภาษาออฟฟิศไทยใช้ sync หรือ คุยกันหน่อย
+follow up,follow-up|f/u,business,keep_en,ติดตาม,ฟอลโลว์อัป,,translate,,เดี๋ยว follow up กับลูกค้าให้นะ,ตามมาข้างหลัง|การติดตามผลการรักษา,stable,ภาษาออฟฟิศไทยใช้ follow up หรือ ตามงาน
+action item,action items|AI|todo,business,keep_en,สิ่งที่ต้องทำต่อ,,,th_en,,สรุป action item หลังประชุมส่งในกลุ่มด้วย,รายการการกระทำ|รายการปฏิบัติการ|ไอเท็มแอ็กชัน,stable,ภาษาประชุมใช้อังกฤษ; ทางการ สิ่งที่ต้องดำเนินการต่อ (action item)
+approve,approval|approved,business,translate,อนุมัติ,แอปพรูฟ,,,keep_en,รอหัวหน้าอนุมัติงบก่อน,เห็นชอบ (ใช้กับงานทั่วไป)|รับรอง,stable,อนุมัติ ใช้ทั่วไป; ในบริบท PR ใช้ approve
+timeline,timelines,business,translit,,ไทม์ไลน์,,,keep_en,ไทม์ไลน์ใหม่เลื่อนไป 2 สัปดาห์,เส้นเวลา|ลำดับเหตุการณ์|ไทม์ไลท์,stable,ทับศัพท์ใช้ทั่วไป
+milestone,milestones,business,keep_en,หมุดหมายสำคัญ,ไมล์สโตน,,th_en,,milestone แรกคือ demo ให้ลูกค้าสิ้นเดือน,หลักกิโลเมตร|หลักไมล์ (เมื่อหมายถึงงวดงาน),stable,ศัพท์โครงการใช้อังกฤษ
+budget,budgets,business,translate,งบ,บัดเจต,งบประมาณ,,,งบไตรมาสนี้เหลือไม่พอซื้อ license,บัดเจ็ท (ในเอกสาร),stable,งบ หรือ งบประมาณ ใช้ทั่วไป
+proposal,proposals,business,keep_en,ข้อเสนอโครงการ,โพรโพซัล,,translate,,ส่ง proposal ให้ลูกค้าภายในวันพุธ,การขอแต่งงาน|ญัตติ,stable,ภาษาธุรกิจไทยใช้ proposal; ทางการใช้ ข้อเสนอโครงการ
+present,presented|presenting,business,translit,นำเสนอ,พรีเซนต์,,translate,,พรุ่งนี้ต้องพรีเซนต์งานให้ลูกค้า,ปัจจุบัน|ของขวัญ|มอบให้,stable,พรีเซนต์ ใช้ทั่วไปในออฟฟิศ; ทางการใช้ นำเสนอ
+presentation,presentations|prez,business,translate,การนำเสนอ,พรีเซนเทชัน,,,translit,เตรียมการนำเสนอผลงานไตรมาสสาม,การมอบรางวัล|พรีเซนเทชั่น,stable,skooldio เขียน Presentation เป็นอังกฤษ; ตามหลัก -tion = ชัน
+slide,slides,business,translit,,สไลด์,,,,ส่งสไลด์มาก่อนประชุมนะ,เลื่อน|ไถล|กระดานลื่น,stable,ทับศัพท์ใช้ทั่วไป
+deck,decks|pitch deck,business,keep_en,ชุดสไลด์,เด็ก,,translate,,ส่ง deck ฉบับล่าสุดให้ทีมขายด้วย,ดาดฟ้าเรือ|สำรับไพ่,stable,ภาษาธุรกิจใช้ deck; ทางการใช้ สไลด์ หรือ ชุดสไลด์
+update,updates|updated,business,translit,,อัปเดต,ปรับให้เป็นปัจจุบัน,,keep_en,ขออัปเดตความคืบหน้างานนี้หน่อย,อัพเดท|อัพเดต (ในงานทางการ)|ปรับให้เป็นปัจจุบัน (ในแชต),stable,trueplook (ถูก: อัปเดต); blognone ใช้ทั้ง อัพเดต และ อัปเดต
+risk,risks,business,translate,ความเสี่ยง,ริสก์,,,keep_en,ความเสี่ยงคือ partner ส่ง API ไม่ทัน,อันตราย|ภัย,stable,ความเสี่ยง ใช้ทั่วไป
+impact,impacts|impacted,business,translate,ผลกระทบ,อิมแพกต์,,,keep_en,เรื่องนี้กระทบลูกค้าประมาณ 2 พันราย,การกระแทก|การปะทะ|แรงกระแทก,stable,ผลกระทบ หรือ กระทบ ใช้ทั่วไป; แชตใช้ impact
+owner,owners|ownership,business,keep_en,เจ้าของงาน,โอนเนอร์,,translate,,ใครเป็น owner เรื่องนี้,เจ้าของกรรมสิทธิ์|เจ้าของบ้าน,stable,ภาษาออฟฟิศใช้ owner
+PIC,person in charge,business,keep_en,ผู้รับผิดชอบ,,,translate,,PIC ฝั่งลูกค้าคือคุณเอ,ภาพ|รูป,stable,ภาษาออฟฟิศไทยใช้ PIC บ่อย
+handover,hand over|hand-off|handoff,business,keep_en,ส่งมอบงาน,แฮนด์โอเวอร์,,translate,,handover งานให้น้องก่อนลาพักร้อน,การยื่นมือ|การส่งมอบอำนาจ,stable,ภาษาออฟฟิศใช้ handover หรือ ส่งต่องาน
+onboard,onboarding (HR)|onboarded,business,keep_en,รับพนักงานใหม่,ออนบอร์ด,,translate,,น้องใหม่ onboard วันจันทร์ เตรียม laptop ด้วย,ขึ้นเรือ|ขึ้นเครื่อง|การปฐมนิเทศ (ในแชต),stable,ภาษา HR/ออฟฟิศใช้ onboard; ทางการใช้ ปฐมนิเทศ หรือ รับพนักงานใหม่
+OKR,OKRs,business,keep_en,,,,,,OKR ไตรมาสนี้มี 3 ข้อ,วัตถุประสงค์และผลลัพธ์สำคัญ (ในแชต),stable,ภาษาองค์กรใช้อังกฤษ
+workshop,workshops,business,translit,,เวิร์กช็อป,,,,จัดเวิร์กช็อปกับลูกค้าวันอังคาร,โรงงาน|ห้องช่าง|เวิร์คช็อป,stable,ทับศัพท์ตามหลัก -k = ก
+brainstorm,brainstorming,business,translate,ระดมสมอง,เบรนสตอร์ม,,,keep_en,มาระดมสมองหาชื่อฟีเจอร์กัน,พายุสมอง|สมองระเบิด,stable,ระดมสมอง ใช้ทั่วไป
+Q&A,QnA|Q and A,business,keep_en,ถามตอบ,,,translate,,เหลือเวลา 10 นาทีสำหรับ Q&A,คำถามและคำตอบ (แปลตรงตัวในสไลด์),stable,สไลด์ไทยใช้ Q&A หรือ ช่วงถามตอบ
+agenda,agendas,business,keep_en,วาระ,อะเจนดา,วาระการประชุม,translate,,ส่ง agenda ก่อนประชุมด้วยนะ,วาระซ่อนเร้น|แผนลับ,stable,ทางการใช้ วาระการประชุม
+minutes,meeting minutes|MoM|MOM,business,translate,สรุปการประชุม,,รายงานการประชุม,,keep_en,ส่งสรุปการประชุมในกลุ่มแล้ว,นาที|วินาที,stable,ภาษาออฟฟิศใช้ สรุปประชุม หรือ MoM; ทางการใช้ รายงานการประชุม
+email,e-mail|emails|mail,business,translit,,อีเมล,ไปรษณีย์อิเล็กทรอนิกส์,,,ส่งอีเมลสรุปให้ลูกค้าหลังประชุม,อีเมล์|อี-เมล|อีเมลล์|จดหมายอิเล็กทรอนิกส์ (ในแชต),stable,trueplook (ถูก: อีเมล); mgronline คอลัมน์ราชบัณฑิตฯ; thestandard ใช้ อีเมล
+forward,fwd|fw,business,translit,ส่งต่อ,ฟอร์เวิร์ด,,translate,,ฟอร์เวิร์ดอีเมลลูกค้ามาให้หน่อย,ไปข้างหน้า|กองหน้า,stable,ภาษาออฟฟิศใช้ ฟอร์เวิร์ด; ตัวสะกดทับศัพท์ยังไม่ได้ยืนยันกับฐานข้อมูลราชบัณฑิตฯ
+attachment,attachments|attach|attached,business,translate,ไฟล์แนบ,แอตแทชเมนต์,,,,แนบไฟล์มาด้วยนะครับ,ความผูกพัน|สิ่งผูกพัน,stable,ไฟล์แนบ และ แนบ ใช้ทั่วไป
+file,files,general,translit,,ไฟล์,แฟ้ม,,,ส่งไฟล์มาในกลุ่มได้เลย,แฟ้ม (ในแชต)|ไฟล|ตะไบ,stable,ทับศัพท์ใช้ทั่วไป
+folder,folders,general,translit,,โฟลเดอร์,,,,เก็บไว้ในโฟลเดอร์ของโปรเจกต์,แฟ้มเอกสาร (ในแชต)|โฟลเดอ,stable,ทับศัพท์ใช้ทั่วไป
+document,documents|doc|docs|documentation,business,translate,เอกสาร,ด็อกคิวเมนต์,,,keep_en,อัปเดตเอกสาร API ให้ตรงกับของจริงด้วย,ด็อกคิวเมนต์ (ในงานเขียน)|หนังสือราชการ,stable,เอกสาร ใช้ทั่วไป; แชต dev ใช้ doc หรือ docs
+template,templates,general,translit,,เทมเพลต,แม่แบบ,,keep_en,ใช้เทมเพลตเดิมของบริษัทนะ,แม่แบบ (ในแชต)|เทมเพลท|เทมเพลจ,stable,หลัก -t = ต
+link,links,general,translit,,ลิงก์,,,,ส่งลิงก์ Figma มาให้หน่อย,ลิ้งค์|ลิงค์|ลิ้ง|ข้อต่อ|โซ่,stable,trueplook (ถูก: ลิงก์)
+share,shared|sharing,general,translit,แบ่งปัน,แชร์,,,,แชร์หน้าจอให้ดูหน่อย,หุ้น|ส่วนแบ่ง|แบ่งปัน (ในบริบทแชร์ไฟล์),stable,แชร์ ใช้ทั่วไป
+chat,chats|chatting,general,translit,,แชต,,,,ทักแชตมาได้เลยถ้าติดอะไร,แชท|แช็ต|การสนทนา (ในแชต),stable,blognone ใช้ ประวัติการแชต; trueplook ระบุ แช็ต; คนทั่วไปเขียน แชท — สรุปใช้ แชต (ตรวจซ้ำกับฐานข้อมูลราชบัณฑิตฯ)
+call,calls|video call,business,translit,ประชุมออนไลน์,คอล,,translate,,เดี๋ยวคอลคุยกันสิบนาทีนะ,การเรียก|เสียงร้อง|ประชุมทางโทรศัพท์ (ในแชต),stable,ภาษาออฟฟิศไทยใช้ คอล หรือ นัดคอล; ทางการใช้ ประชุมออนไลน์
+schedule,scheduled|scheduling,business,translate,ตารางเวลา,สเกดูล,,,keep_en,เช็กตารางว่างของทุกคนก่อนนัด,กำหนดการ (ในแชต)|ตารางสอน,stable,ภาษาออฟฟิศใช้ ตาราง นัด หรือ schedule
+invite,invitation|calendar invite,business,keep_en,ส่งนัด,อินไวต์,,translate,,ส่ง invite ไปแล้วนะ เช็กในปฏิทิน,คำเชิญชวน|การเชื้อเชิญ,stable,ภาษาออฟฟิศใช้ ส่ง invite
+reschedule,rescheduled,business,translate,เลื่อนนัด,รีสเกดูล,,,keep_en,ขอเลื่อนประชุมเป็นพรุ่งนี้บ่ายได้ไหม,กำหนดตารางใหม่ (แปลตรงตัว)|จัดตารางใหม่,stable,เลื่อน ใช้ทั่วไป
+cancel,cancelled|canceled,business,translate,ยกเลิก,แคนเซิล,,,translit,ยกเลิกประชุมวันนี้นะ ไม่มีวาระ,ลบล้าง|เพิกถอน,stable,ยกเลิก ใช้ทั่วไป; แชตใช้ แคนเซิล
+confirm,confirmed|confirmation,business,translate,ยืนยัน,คอนเฟิร์ม,,,translit,ลูกค้าคอนเฟิร์มวัน go-live แล้ว,รับรอง|ประกาศยืนยัน,stable,ภาษาออฟฟิศใช้ คอนเฟิร์ม มาก; ทางการใช้ ยืนยัน
+check,checked|checking,general,translit,ตรวจ,เช็ก,,translate,,เช็กอีเมลด้วยนะ ลูกค้าตอบมาแล้ว,เช็ค (ใช้กับ check)|ตรวจสอบอย่างละเอียด (ในแชต),stable,thestandard ใช้ เช็ก; blognone ใช้ เช็กโค้ด; เช็ค = cheque ตามพจนานุกรม
+remind,reminder|reminders,business,translate,เตือน,รีไมนด์,,,keep_en,เตือนทีมส่ง timesheet ก่อนศุกร์,ระลึกถึง|ทำให้นึกถึง,stable,เตือน ใช้ทั่วไป
+ASAP,asap,business,keep_en,ด่วนที่สุด,,,translate,,ขอไฟล์ ASAP นะครับ ลูกค้ารออยู่,เร็วเท่าที่จะเป็นไปได้ (แปลตรงตัว),stable,ภาษาออฟฟิศใช้ ASAP หรือ ด่วน
+FYI,fyi,business,keep_en,แจ้งเพื่อทราบ,,,translate,,FYI ลูกค้าขอเลื่อน UAT ไปสัปดาห์หน้า,เพื่อข้อมูลของคุณ (แปลตรงตัว),stable,ภาษาออฟฟิศใช้ FYI; ทางการใช้ เรียนเพื่อทราบ
+WFH,work from home,business,keep_en,ทำงานที่บ้าน,,,,,พรุ่งนี้ WFH นะครับ ติดต่อทาง Slack ได้,ทำงานจากบ้าน (ในแชต),stable,ภาษาออฟฟิศไทยใช้ WFH
+OT,overtime,business,keep_en,ทำงานล่วงเวลา,โอที,,translate,,คืนนี้ต้องอยู่ OT ปิด release,ล่วงเวลา (ในแชต),stable,ภาษาออฟฟิศไทยใช้ OT หรือ โอที
+manager,managers|mgr,business,translate,หัวหน้า,เมเนเจอร์,ผู้จัดการ,,,ถามหัวหน้าก่อนว่าอนุมัติไหม,ผู้บริหารจัดการ|ผู้จัดการ (ในแชตทีมเล็ก),stable,ทางการใช้ ผู้จัดการ
+team,teams,business,translit,,ทีม,คณะ,,,ทีมเราจะรับ dev เพิ่มอีก 2 คน,คณะทำงาน (ในแชต)|ทีมส์,stable,jobsdb และ superdevacademy ใช้ ทีม
+project,projects|proj,business,translit,โครงการ,โปรเจกต์,โครงการ,translate,keep_en,โปรเจกต์นี้ต้องเสร็จก่อนสิ้นปี,โปรเจค|โปรเจ็ค|โปรเจ็กต์,stable,superdevacademy ใช้ โปรเจกต์ (ถูกหลัก); blognone ใช้ โครงการ; ทางการใช้ โครงการ
+client,clients,business,translate,ลูกค้า,ไคลเอนต์,,,,ลูกค้าขอเพิ่มฟีเจอร์รายงานรายเดือน,ผู้รับบริการ (ใช้แข็งเกินไป),stable,superdevacademy ใช้ ลูกค้า; ความหมาย client-side ดู client (tech)
+vendor,vendors|supplier,business,keep_en,ผู้ให้บริการภายนอก,เวนเดอร์,,translate,,รอ vendor ส่ง API spec มาก่อน,พ่อค้าแม่ขาย|ผู้ขายของ,stable,ภาษาองค์กรใช้ vendor
+outsource,outsourcing|outsourced,business,translit,จ้างภายนอก,เอาต์ซอร์ส,,translate,keep_en,งาน mobile ส่วนนี้จ้างเอาต์ซอร์สทำ,การจ้างช่วง (ใช้แข็งเกินไป)|เอาท์ซอร์ส,stable,หลัก -t = ต
+performance review,perf review|appraisal,business,keep_en,การประเมินผลงาน,,,translate,,ใกล้ช่วง performance review แล้ว,การตรวจสอบประสิทธิภาพเครื่อง,stable,ภาษา HR ไทยใช้ ประเมินผลงาน
+target,targets,business,translate,เป้า,ทาร์เก็ต,,,keep_en,เป้ายอดขายไตรมาสนี้ยังไม่ถึง,เป้าหมายการยิง|ทาร์เก็ท,stable,เป้า หรือ เป้าหมาย ใช้ทั่วไป
+process,processes,business,translate,กระบวนการ,โพรเซส,,,translit,กระบวนการขออนุมัติงบใช้เวลาสองอาทิตย์,โปรเซส (ในงานทางการ)|การแปรรูป,stable,ราชบัณฑิตฯ ทับศัพท์ pro- เป็น โพร- แต่คนทั่วไปเขียน โปรเซส (ตรวจซ้ำ)
+guideline,guidelines,business,translate,แนวทาง,ไกด์ไลน์,,,keep_en,ทำตาม guideline ของ brand ด้วย,คู่มือนำทาง|เส้นนำทาง,stable,แนวทาง ใช้ทั่วไป; แชตใช้ guideline
+best practice,best practices,business,keep_en,แนวปฏิบัติที่ดี,,,th_en,,ตาม best practice ควรแยก env ให้ชัด,การปฏิบัติที่ดีที่สุด (แปลตรงตัว)|การฝึกซ้อมที่ดีที่สุด,stable,buu course notes ใช้ Best Practices เป็นอังกฤษ
+progress,,business,translate,ความคืบหน้า,โพรเกรส,,,keep_en,ขออัปเดตความคืบหน้าทุกเย็นวันศุกร์,ความก้าวหน้า (ในรายงานงาน)|พัฒนาการ,stable,ความคืบหน้า ใช้ทั่วไป
+resource,resources,business,keep_en,คน,รีซอร์ส,ทรัพยากร,translate,,resource ไม่พอ ต้องตัด scope,ทรัพยากรธรรมชาติ|แหล่งทรัพยากร,stable,ภาษาโครงการใช้ resource หมายถึงคน
+man-day,manday|man-days|MD,business,keep_en,วันทำงานต่อคน,แมนเดย์,,th_en,,งานนี้ประเมินไว้ 15 man-day,วันชาย|วันผู้ชาย,stable,ภาษาโครงการ IT ไทยใช้ man-day ในใบเสนอราคา
+change request,CR,business,keep_en,คำขอเปลี่ยนแปลง,,,th_en,,ฟีเจอร์นี้นอก scope ต้องเปิด CR,คำร้องขอเปลี่ยน|คำขอแก้ไขเพิ่มเติม,stable,ภาษาโครงการ IT ไทยใช้ CR
+kick-off,kickoff|kick off,business,keep_en,ประชุมเริ่มโครงการ,คิกออฟ,,th_en,,kick-off โปรเจกต์ใหม่วันจันทร์หน้า,การเตะลูกเริ่ม|เขี่ยลูก,stable,ภาษาโครงการใช้อังกฤษ
+recap,recapped,business,translate,สรุป,รีแคป,,,keep_en,สรุปสั้นๆ จากประชุมเมื่อเช้านะครับ,การหวนรำลึก|การเพิ่มดอกยาง,stable,สรุป ใช้ทั่วไป
+next step,next steps,business,keep_en,ขั้นตอนต่อไป,,,translate,,next step คือรอลูกค้าตอบเรื่องราคา,ก้าวต่อไป (เชิงวรรณกรรม),stable,ภาษาประชุมใช้ next step
+discuss,discussion|discussed,business,translate,คุย,ดิสคัส,หารือ,,,ขอคุยเรื่อง timeline หลังประชุมหน่อย,อภิปราย (ในแชต)|ถกเถียง,stable,คุย ใช้ในทีม; ทางการใช้ หารือ
+escalate,escalation|escalated,business,keep_en,แจ้งหัวหน้าให้ช่วยตัดสินใจ,เอสคาเลต,,translate,,ถ้าพรุ่งนี้ยังไม่ได้คำตอบ escalate ไปที่ผู้จัดการเลย,บานปลาย|ทวีความรุนแรง|ขึ้นบันไดเลื่อน,stable,ภาษาองค์กรใช้ escalate; Claude มักแปลเป็น บานปลาย
+trade-off,tradeoff|trade off,business,keep_en,ข้อแลกเปลี่ยน,,,th_en,,trade-off คือเร็วขึ้นแต่ค่า cloud แพงขึ้น,การค้าขาย|การแลกเปลี่ยนสินค้า,stable,ภาษา tech ใช้อังกฤษ
+context,contexts,business,keep_en,บริบท,คอนเทกซ์,บริบท,translate,,ขอ context เพิ่มหน่อยว่าทำไมลูกค้าต้องการแบบนี้,สิ่งแวดล้อม|ปริบท,stable,แชตใช้ context; ทางการใช้ บริบท
+concern,concerns,business,keep_en,ข้อกังวล,คอนเซิร์น,,translate,,มี concern เรื่อง security ของ flow นี้,ความห่วงใย|กิจการ (บริษัท),stable,ภาษาออฟฟิศใช้ concern
+support,supported|supporting,business,translit,สนับสนุน,ซัพพอร์ต,,,keep_en,ทีมซัพพอร์ตรับเรื่องจากลูกค้าแล้ว,ค้ำจุน|เสาค้ำ|ซัพพอท,stable,ซัพพอร์ต ใช้ทั่วไป; ทางการใช้ ฝ่ายบริการลูกค้า หรือ สนับสนุน
+mention,mentioned|@mention,business,translit,,เมนชัน,,,keep_en,เมนชันชื่อพี่ในเธรดนั้นด้วยนะ,การกล่าวถึง (ในแชต)|เม้นชั่น,stable,blognone ใช้ เมนชัน; ตามหลัก -tion = ชัน
+tag,tags|tagged,business,translit,,แท็ก,,,,แท็กคนที่เกี่ยวข้องในโพสต์ด้วย,ป้ายราคา|แท็ค|แท๊ก,stable,trueplook (ถูก: แท็ก)
+thread,thread|threads,business,keep_en,เธรด,เธรด,,translit,,ตอบใน thread นะ จะได้ไม่รก channel,ด้าย|เส้นด้าย|กระทู้ (ใน Slack),stable,Slack ใช้ thread; Pantip ใช้ กระทู้ ซึ่งต่างบริบท
+channel,channels,business,keep_en,ห้อง,แชนเนล,,translate,,โพสต์ใน channel ของทีมแทน DM,ช่องทีวี|คลอง|ช่องแคบ,stable,ภาษา Slack ใช้ channel
+DM,direct message|PM (private message),business,keep_en,ข้อความส่วนตัว,,,translate,,DM มาก็ได้ถ้าไม่สะดวกคุยในกลุ่ม,ข้อความตรง (แปลตรงตัว),stable,ภาษาแชตใช้ DM หรือ ทักส่วนตัว
+ping,pinged,business,translate,ทัก,ปิง,,,keep_en,ทักมาได้เลยถ้าติดอะไร,ส่งสัญญาณปิง|เสียงปิง,stable,ทัก ใช้ทั่วไป; dev ใช้ ping ได้
+post,posts|posted,business,translit,,โพสต์,,,,โพสต์ประกาศในกลุ่มแล้ว,ไปรษณีย์|เสา|ตำแหน่ง|โพส,stable,trueplook (ถูก: โพสต์)
+like,likes|liked,business,translit,,ไลก์,,,,กดไลก์โพสต์ของบริษัทหน่อย,ชอบ (เมื่อหมายถึงปุ่ม like)|ไลค์,stable,trueplook (ถูก: ไลก์)
+comment,comments|commented,general,translit,ความคิดเห็น,คอมเมนต์,,translate,keep_en,ฝากคอมเมนต์ใน PR ไว้แล้วนะครับ,หมายเหตุ|ข้อคิดเห็น (ในแชต)|คอมเม้นท์|คอมเม้น|เม้น (ในงานเขียน),stable,trueplook (ถูก: คอมเมนต์); ในแชต dev เขียน comment ได้; Claude มักแปลเป็น หมายเหตุ ซึ่งผิดความหมาย
+digital,,general,translit,,ดิจิทัล,ดิจิทัล,,,บริษัทกำลังทำ digital transformation ทั้งองค์กร,ดิจิตอล|ดิจิตัล,stable,trueplook (ถูก: ดิจิทัล); หน่วยงานรัฐใช้ ดิจิทัล
+technology,tech,general,translit,,เทคโนโลยี,,,keep_en,ทีมเทคโนโลยีดูแลระบบหลังบ้านทั้งหมด,เทคโนโลยี่|เท็คโนโลยี,stable,ใช้ทั่วไป; ข้อเสนอเติมวรรณยุกต์ปี 2555 ไม่ถูกนำมาใช้ (gotoknow.org)
+internet,net,general,translit,,อินเทอร์เน็ต,,,,อินเทอร์เน็ตที่ออฟฟิศช้ามากวันนี้,อินเตอร์เน็ต|อินเตอร์เน็ท,stable,trueplook (ถูก: อินเทอร์เน็ต); ในแชตพูด เน็ต
+software,,general,translit,,ซอฟต์แวร์,ส่วนชุดคำสั่ง,,,บริษัทซื้อ license ซอฟต์แวร์ใหม่,ซอฟท์แวร์|ซอฟแวร์|ส่วนชุดคำสั่ง,stable,blognone ใช้ ซอฟต์แวร์; gotoknow รายงานศัพท์บัญญัติ ส่วนชุดคำสั่ง ที่ไม่มีใครใช้
+computer,PC|laptop,general,translit,,คอมพิวเตอร์,,,,เครื่องคอมพิวเตอร์ของน้องใหม่ยังไม่มา,คณิตกรณ์|ค็อมพิวเตอร์,stable,bangkokbiznews: คณิตกรณ์ ไม่ติดตลาด; ในแชตพูด คอม
+platform,platforms,general,translit,,แพลตฟอร์ม,,,keep_en,แพลตฟอร์มของเรารองรับร้านค้ากว่าหมื่นราย,แพลทฟอร์ม|แพล็ตฟอร์ม|ชานชาลา,stable,blognone ใช้ แพลตฟอร์ม
+network,networks|networking,general,translate,เครือข่าย,เน็ตเวิร์ก,เครือข่าย,,translit,เครือข่ายภายในล่มตั้งแต่เช้า,เน็ตเวิร์ค|วงจรข่าย,stable,mgronline (ราชบัณฑิตฯ): เน็ตเวิร์ก หรือ เครือข่าย; blognone ใช้ อุปกรณ์เครือข่าย
+download,downloaded,general,translit,,ดาวน์โหลด,,,,ดาวน์โหลดไฟล์จากลิงก์นี้ได้เลย,ดาวโหลด|ดาวน์โหลท|บรรจุลง,stable,ใช้ทั่วไป; ในแชตพูดสั้นว่า โหลด
+upload,uploaded,general,translit,,อัปโหลด,,,,อัปโหลดรูปขึ้น Drive ให้แล้ว,อัพโหลด|อัพโหลท|บรรจุขึ้น,stable,trueplook (ถูก: อัปโหลด)
+website,web site|site,general,translit,,เว็บไซต์,,,,เว็บไซต์บริษัทล่มเมื่อเช้า,เว็ปไซต์|เวปไซต์|เว็บไซท์,stable,trueplook (ถูก: เว็บไซต์)
+browser,browsers,general,translit,,เบราว์เซอร์,,,keep_en,ลองเปิดในเบราว์เซอร์อื่นดู,บราวเซอร์|เบราเซอร์|ผู้ท่องเว็บ,stable,blognone ใช้ เบราว์เซอร์
+session,sessions,general,translit,,เซสชัน,,,keep_en,เซสชันหมดอายุ ต้องเข้าสู่ระบบใหม่,เซสชั่น|เซ็สชั่น|สมัยประชุม,stable,ORST -sion = ชัน
+content,contents,general,translit,เนื้อหา,คอนเทนต์,เนื้อหา,translate,,ทีมคอนเทนต์ขอแก้ข้อความหน้าแรก,คอนเท้นท์|คอนเทนท์|ความพอใจ,stable,ทางการใช้ เนื้อหา
+social media,social,general,translit,,โซเชียลมีเดีย,สื่อสังคม,,,ลงประกาศทางโซเชียลมีเดียของบริษัท,โซเชี่ยลมีเดีย|สื่อสังคมออนไลน์ (ในแชต),stable,trueplook (ถูก: โซเชียลมีเดีย)
+smartphone,smart phone,general,translit,,สมาร์ตโฟน,โทรศัพท์อัจฉริยะ,,,ผู้ใช้ส่วนใหญ่เข้าผ่านสมาร์ตโฟน,สมาร์ทโฟน (ในงานทางการ)|โทรศัพท์อัจฉริยะ (ในแชต),stable,ตามหลัก -t = ต แต่ blognone ใช้ สมาร์ทโฟน — เป็นเคสที่ใช้จริงต่างจากหลัก
+highlight,highlights,general,translit,,ไฮไลต์,,,,ไฮไลต์ของ release นี้คือ dark mode,ไฮไลท์|ไฮไล้ท์|จุดเด่น (บังคับแปล),stable,trueplook (ถูก: ไฮไลต์)
+profile,profiles,general,translit,,โพรไฟล์,,,,แก้รูปโพรไฟล์ไม่ได้,โปรไฟล์ (ตามหลักผิด แต่คนใช้มาก)|ประวัติส่วนตัว,stable,trueplook ระบุ โพรไฟล์ เป็นรูปถูก; คนส่วนใหญ่เขียน โปรไฟล์ — ควรพิจารณาเป็นข้อยกเว้น
+account,accounts|acct,general,translate,บัญชี,แอ็กเคานต์,บัญชี,,keep_en,บัญชีนี้ถูกล็อกเพราะใส่รหัสผิดหลายครั้ง,แอคเคาท์|แอคเค้าท์|การบัญชี,stable,UI ไทยใช้ บัญชี
+login,log in|sign in|signin,general,translit,เข้าสู่ระบบ,ล็อกอิน,,translate,keep_en,ล็อกอินไม่ได้ตั้งแต่อัปเดตแอป,ลงชื่อเข้าใช้ (ใน UI ไทยทั่วไป ใช้ เข้าสู่ระบบ)|ล็อคอิน|บันทึกเข้า,stable,UX microcopy ใช้ เข้าสู่ระบบ; แชตใช้ login หรือ ล็อกอิน
+logout,log out|sign out,general,translit,ออกจากระบบ,ล็อกเอาต์,,translate,keep_en,กดออกจากระบบแล้วยังเห็นข้อมูลเก่า,ล็อคเอาท์|บันทึกออก,stable,UX microcopy ใช้ ออกจากระบบ
+sign up,signup|register|registration,general,translate,สมัครสมาชิก,ไซน์อัป,,,keep_en,สมัครสมาชิกด้วยเบอร์โทรได้เลย,ลงนาม|ลงทะเบียนสมาชิกภาพ,stable,UI ไทยใช้ สมัครสมาชิก หรือ ลงทะเบียน
+copy,copied|copying,general,translate,คัดลอก,ก๊อปปี้,,,translit,คัดลอกลิงก์แล้วส่งในกลุ่มได้เลย,ฉบับ|สำเนาหนังสือ|ก๊อบปี้,stable,UI ไทยใช้ คัดลอก; แชตพูด ก๊อป; ตัวสะกดทับศัพท์ยังไม่ได้ยืนยัน
+save,saved|saving,general,translate,บันทึก,เซฟ,,,translit,กดบันทึกก่อนออกจากหน้านี้นะ,ช่วยชีวิต|ประหยัด|เก็บออม,stable,UI ไทยใช้ บันทึก; blognone ใช้ เซฟ ในข่าว
+search,searching,general,translate,ค้นหา,เสิร์ช,,,translit,ค้นหาชื่อลูกค้าแล้วไม่เจอ,สืบค้น (ใน UI ทั่วไป)|ตรวจค้น|เสิร์ท,stable,mgronline (ราชบัณฑิตฯ): ค้นหา
+filter,filters|filtering,general,translate,ตัวกรอง,ฟิลเตอร์,,,translit,กรองเฉพาะ ticket ที่เป็นบั๊กของ sprint นี้,ไส้กรอง|ที่กรองน้ำ,stable,UI ไทยใช้ ตัวกรอง; แชตใช้ ฟิลเตอร์
+option,options,general,translit,ตัวเลือก,ออปชัน,,translate,,มีให้เลือกสองออปชัน ลูกค้าอยากได้แบบไหน,ออปชั่น|ออฟชั่น|สิทธิซื้อหุ้น,stable,UI ไทยใช้ ตัวเลือก; ตามหลัก -tion = ชัน
+setting,settings,general,translate,การตั้งค่า,เซตติง,,,,เปิดการแจ้งเตือนได้ในหน้าการตั้งค่า,ฉาก|สภาพแวดล้อม|เซ็ตติ้ง,stable,UI ไทยใช้ การตั้งค่า
+setup,set up|set-up,general,keep_en,ตั้งค่า,เซ็ตอัป,,translate,,setup เครื่องใหม่ให้น้องเสร็จแล้ว,การจัดฉาก|การวางกับดัก|เซ็ทอัพ,stable,ภาษาออฟฟิศใช้ setup หรือ เซ็ตอัพ; ตัวสะกดทับศัพท์ยังไม่ได้ยืนยันกับฐานข้อมูลราชบัณฑิตฯ
+plugin,plug-in|plugins,code,translit,,ปลั๊กอิน,,,keep_en,ติดตั้งปลั๊กอินนี้ใน VS Code ด้วย,ปลั้กอิน|ปลักอิน|ส่วนเสริม (ในแชต),stable,blognone ใช้ ปลั๊กอิน (เป็นคำที่ใช้วรรณยุกต์ตามคำว่า ปลั๊ก ที่ใช้มานาน)
+note,notes,general,translit,,โน้ต,,,,จดโน้ตไว้ในเอกสารประชุมแล้ว,โน๊ต|ธนบัตร|ตัวโน้ตดนตรี (บริบทผิด),stable,โน้ต เป็นคำที่ใช้วรรณยุกต์ตามที่ใช้มานาน
+case,cases,general,translit,กรณี,เคส,,translate,,เคสนี้ลูกค้าจ่ายเงินซ้ำสองรอบ,คดีความ|กล่อง|เคท,stable,ใช้ทั่วไปในแชตทีม; ทางการใช้ กรณี
+detail,details,general,translate,รายละเอียด,ดีเทล,,,translit,ขอรายละเอียดเพิ่มอีกนิดครับ,ส่วนย่อย|ดีเทว,stable,รายละเอียด ใช้ทั่วไป; แชตใช้ ดีเทล
+concept,concepts,general,translit,แนวคิด,คอนเซปต์,มโนทัศน์,translate,,คอนเซปต์ของแคมเปญนี้คือความเรียบง่าย,คอนเซ็ปท์|มโนทัศน์|มโนคติ,stable,ทางการใช้ แนวคิด
+idea,ideas,general,translit,,ไอเดีย,,,,มีไอเดียเรื่องชื่อฟีเจอร์ไหม,ความคิด (ใช้แข็งไปในแชต)|ไอเดียร์,stable,ใช้ทั่วไป
+plan,plans|planned,general,translate,แผน,แพลน,,,translit,แผนคือปล่อย beta ก่อนสิ้นเดือน,แผนการณ์|แพลนท์,stable,ภาษาออฟฟิศใช้ แพลน มาก; ทางการใช้ แผน
+solution,solutions,general,translate,วิธีแก้,โซลูชัน,,translit,,ลองเสนอวิธีแก้มาสักสองทาง,สารละลาย|ทางออกของสมการ|โซลูชั่น,stable,ภาษาขายใช้ โซลูชัน; ทีมใช้ วิธีแก้ หรือ ทางออก
+step,steps,general,translate,ขั้นตอน,สเต็ป,,,translit,ขั้นตอนถัดไปคือส่งให้ลูกค้าตรวจ,ก้าวเดิน|บันได,stable,แชตใช้ สเต็ป
+handle,handled|handling,general,translate,จัดการ,แฮนเดิล,,,keep_en,เคสบัตรหมดอายุยังไม่ได้จัดการ,ด้ามจับ|ลูกบิดประตู|ควบคุม,stable,แชต dev ใช้ handle มาก
+run,running|ran,code,translit,,รัน,,,keep_en,รันเทสใหม่อีกรอบผ่านแล้ว,วิ่ง|ดำเนินกิจการ,stable,blognone: ไปรันบนชิป
+skip,skipped,general,translate,ข้าม,สกิป,,,keep_en,ข้ามหน้านี้ไปก่อนได้,กระโดดเชือก|โดดเรียน,stable,ข้าม ใช้ทั่วไป
+pending,,general,keep_en,รอดำเนินการ,เพนดิง,,translate,,ticket นี้ pending รอลูกค้าตอบ,ค้างคา|อยู่ระหว่างพิจารณาคดี,stable,ภาษาออฟฟิศใช้ pending
+on hold,hold,general,keep_en,พักไว้ก่อน,,,translate,,โปรเจกต์นี้ on hold ไปก่อนจนถึงไตรมาสหน้า,ถือสาย|รอสาย,stable,ภาษาออฟฟิศใช้ on hold
+reject,rejected|rejection,general,translate,ปฏิเสธ,รีเจกต์,,,keep_en,Apple reject build เพราะขาดหน้า privacy,ขับไล่|คัดทิ้ง,stable,บริบท store/PR แชตใช้ reject
+limit,limits|rate limit,code,keep_en,ขีดจำกัด,ลิมิต,,translate,,โดน rate limit ของ API ภายนอก,เขตแดน|พรมแดน|ลิมิท,stable,แชต dev ใช้ limit
+tool,tools|tooling,general,translate,เครื่องมือ,ทูล,,,keep_en,ใช้เครื่องมือตัวไหนทำ load test,อาวุธ|เครื่องมือช่าง,stable,blognone ใช้ เครื่องมือ
+beta,beta test|beta version,product,keep_en,,เบตา,,translit,,เปิด beta ให้ลูกค้า 100 รายก่อน,เบต้า (ในงานทางการ)|อักษรกรีก,stable,ตามหลักไม่ใช้วรรณยุกต์ เบตา; คนทั่วไปเขียน เบต้า
+partner,partners,business,translit,คู่ค้า,พาร์ตเนอร์,,translate,,พาร์ตเนอร์ขอเลื่อนเชื่อม API ไปเดือนหน้า,คู่ชีวิต|คู่เต้นรำ|พาร์ทเนอร์,stable,หลัก -t = ต; ทางการใช้ คู่ค้า หรือ พันธมิตร
+deal,deals,business,translit,,ดีล,,,,ดีลนี้ปิดได้ภายในเดือนนี้,แจกไพ่|การจัดการ,stable,blognone: มูลค่าดีล
+campaign,campaigns,business,translit,,แคมเปญ,,,,แคมเปญ 11.11 ต้องพร้อมก่อนวันที่ 5,การรณรงค์ (ในงานการตลาด)|สงคราม|แคมเปญจ์,stable,ใช้ทั่วไป
+brand,brands|branding,business,translit,,แบรนด์,ตราสินค้า,,,ใช้สีตามแบรนด์เท่านั้น,ยี่ห้อ (ในงาน marketing)|ตราประทับ|แบรน,stable,blognone: จำแบรนด์ได้ (skooldio)
+quarter,Q1|Q2|Q3|Q4,business,keep_en,ไตรมาส,ควอเตอร์,ไตรมาส,translate,,Q4 นี้ต้องปิดฟีเจอร์ใหญ่สองตัว,หนึ่งในสี่|ย่านชุมชน,stable,blognone ใช้ ไตรมาส 3/2026; แชตใช้ Q3
+available,availability,general,translate,ว่าง,อเวลาเบิล,,,keep_en,พรุ่งนี้บ่ายว่างไหม ขอคุยสั้นๆ,มีอยู่|หาได้|สามารถใช้ได้ (ใช้ทุกบริบท),stable,ในบริบทนัดหมายใช้ ว่าง; ในบริบทระบบใช้ ใช้งานได้

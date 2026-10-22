@@ -22,4 +22,13 @@ Workspace: /home/claude/thai-native → delivered to user's folder "Thai Native 
 - Placeholders to tell user: YOUR_GITHUB_USER, YOUR_NAME (LICENSE)
 - R7 (platform spec) DONE. Applied: data→assets/, project config .thai-native/config.json + glossary overlays (user+project), --project-dir, context never fails/never stderr. A/B tasks moved to bench/tasks.json (evals/ reserved for `claude plugin eval` cases).
 - Baseline responses DONE: scratchpad/evalrun/baseline.json (Opus subagent; Thai already decent — expect modest gains; main gaps: calques like ตรวจสอบให้แน่ใจ, heavy markdown, meta lead-ins, คุณ/ได้รับการ in UX copy)
+- R2, R3, R4, R6, R7 DONE. R1 (grammar) and R5 (tech vocab) still running.
+- Content agents running: translation+ai-isms refs; context-register+chat+email+official; jira+code-review+slides+docs+ux; lint rules (patterns.json + builtins + tests + docs/lint-calibration.md)
+- Done by me: SKILL.md core (~2.5k tok), 4 user-invoked skills, presets.json, plugin.json (userConfig), marketplace.json, hooks.json, icon.png, slang.csv (from R6), tools/package_skills.py, tools/bench.py, release workflow, docs/DESIGN.md, docs/CONTENT_GUIDE.md
+- Bench smoke test OK: default -p model = claude-sonnet-5-5; skill auto-triggers ('thai-native:thai-writing').
+- Backup tarball synced to user's folder: "Thai Native Plugin/thai-native-backup.tar.gz" (overwrite on each sync)
+- TODO after agents: vocab agent (glossary.csv final + vocabulary.md) after R5; grammar-cohesion.md + mechanics.md after R1; exports (tools/build_exports.py + sources); README.md/README.en.md/CONTRIBUTING/CHANGELOG; evals/ cases for claude plugin eval; bench run+judge+report; independent reviews; deliver.
+- R1 DONE → grammar/mechanics content agent launched; lint agent informed. Only R5 (tech vocab) research still running.
+- Written: evals/ (9 cases for claude plugin eval), tools/build_exports.py + tools/export_src/{rules.md,chatgpt-1500.txt}, README.md draft, CONTRIBUTING.md, CHANGELOG.md
+- TODO README: replace before/after with a VERBATIM bench example (current one trimmed the plugin output — don't ship trimmed); fill BENCH section; write README.en.md; bench/README.md (human rating protocol)
 - `claude` CLI v2.1.308 is available + authenticated in container → can run `claude plugin validate --strict`, real with/without runs (`claude -p --plugin-dir`?), `claude plugin eval`.
