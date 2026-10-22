@@ -2,12 +2,13 @@ name: validate
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # pinned: setup-python has no Python 3.8 build for ubuntu-26.04 (the next ubuntu-latest)
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python: ["3.8", "3.12"]
@@ -25,4 +26,15 @@ jobs:
       - name: Exports are up to date
         run: |
           python tools/build_exports.py
-          git diff --exit-code exports/ || (echo "::error::exports/ is stale — run python tools/build_exports.py and commit" && exit 1)
+          # status, not diff: a new or never-committed export file is untracked and invisible to git diff
+          test -z "$(git status --porcelain exports/)" || (git status --short exports/ && echo "::error::exports/ is stale or uncommitted — run python tools/build_exports.py and commit" && exit 1)
+
+  plugin:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: claude plugin validate --strict (manifests, hooks, skills; needs no login)
+        run: npx -y @anthropic-ai/claude-code@2.1.308 plugin validate . --strict

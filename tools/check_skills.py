@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 # measured on Claude (Oct 2026, claude -p usage): Thai ≈ 3.0 chars/token, English ≈ 3.1-4 chars/token
 BUDGET_TOKENS = {"thai-writing": 3200}
 
@@ -56,6 +57,11 @@ def main() -> int:
             problems.append("%s: name %r != folder %r" % (rel, name, folder.name))
         if not NAME_RE.match(name) or len(name) > 64:
             problems.append("%s: invalid name %r" % (rel, name))
+        # skills Claude loads on its own are the portable ones (claude.ai zip, npx skills):
+        # Agent Skills spec keys only, or claude.ai rejects the upload
+        extra = set(fm) - SPEC_KEYS
+        if fm.get("disable-model-invocation", "").lower() != "true" and extra:
+            problems.append("%s: non-spec frontmatter keys in a portable skill: %s" % (rel, ", ".join(sorted(extra))))
         desc = fm.get("description", "")
         if not desc:
             problems.append("%s: missing description" % rel)

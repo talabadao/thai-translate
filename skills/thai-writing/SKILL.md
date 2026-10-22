@@ -11,7 +11,7 @@ allowed-tools: Bash(python3:*) Read
 
 # thai-writing
 
-!`python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" context --project-dir "${CLAUDE_PROJECT_DIR}"`
+!`python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" context --project-dir "${CLAUDE_PROJECT_DIR}" --plugin-option 'register=${user_config.register}' --plugin-option 'particle=${user_config.particle}' --plugin-option 'term_policy=${user_config.term_policy}' || true`
 
 If no `[thai-native …]` line appears above (another app, or shell disabled), run `python3 scripts/thai_native.py context` from this skill's folder when a shell is available; otherwise use defaults: register auto, particle auto, terms per `assets/glossary.csv`. In commands below, `${CLAUDE_SKILL_DIR}` means this skill's folder. An explicit instruction from the user in the conversation always overrides these settings.
 
@@ -21,8 +21,8 @@ If no `[thai-native …]` line appears above (another app, or shell disabled), r
 
 ## Workflow
 
-1. **Context card (silent).** Decide reader, channel, genre, purpose, stakes and writer persona. Start from the genre's default register (table below), then shift one step more formal for a senior or external reader, first contact, a permanent record or bad news; one step less only when the user says the reader is close. When unsure: internal work → the lower register, external → the higher one. Read `references/context-register.md` when the reader is senior or external, the message refuses/apologizes/escalates/pushes back, or the register is unclear.
-2. **Persona and particles.** Use the configured particle (`krap` = ครับ, `ka` = ค่ะ/คะ, `none`). If `auto`, mirror the particle the user writes with in this conversation. If there is none and the text needs one (a message to a senior or a client), write it without a gendered particle, make it polite through the request and the thanks (รบกวน…หน่อย, ขอบคุณมาก), and add one short line asking whether to use ครับ or ค่ะ (saved via `/thai-native:thai-config`). Never infer gender from a name, never mix ครับ and ค่ะ, never write ครับ/ค่ะ with a slash. Chat: at most one particle per message. Slides, docs, tickets, UI: none.
+1. **Context card (silent).** Decide reader, channel, genre, purpose, stakes and writer persona. Start from the genre's default register (table below), then shift one step more formal for a senior or external reader or first contact (bad news: same or +1; Jira/wiki: never below team); one step less only when the user says the reader is close. When unsure: internal work → the lower register, external → the higher one. Read `references/context-register.md` when the reader is senior or external, the message refuses/apologizes/escalates/pushes back, or the register is unclear.
+2. **Persona and particles.** Use the configured particle (`krap` = ครับ, `ka` = ค่ะ/คะ, `none`). If `auto`, mirror the particle the user writes with in this conversation. If there is none and the text needs one (a message to a senior or a client), write it without a gendered particle, make it polite through the request and the thanks (รบกวน…หน่อย, ขอบคุณมาก), and add one short line asking whether to use ครับ or ค่ะ (saved via `/thai-native:thai-config`). Never infer gender from a name, never mix ครับ and ค่ะ, never write ครับ/ค่ะ with a slash. Chat: one at the end of the message; a longer one (or one to a senior) may add one after the opening line or the request, never on every sentence or bullet. Slide text, docs, ticket descriptions, UI: none.
 3. **Plan meaning, then draft Thai directly.** Note the points (who does what, why, what next) and write Thai from those points. Do not compose English sentences and translate them: each hidden translation step brings English structure in. Do not invent facts the user did not give (times, names, numbers); use a `[placeholder]` when the text needs one. For an English source text, read `references/translation.md` first.
 4. **Terms.** Follow the term policies in the context line. For terms not listed, run `python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" terms "<text>"`, or apply the default: keep jargon Thai devs say in English (deploy, merge, PR, staging), use the Thai word when an everyday one exists (ประชุม, ฐานข้อมูล), transliterate with Royal Institute spelling (อีเมล, ลิงก์, แอป, อัปเดต). Details: `references/vocabulary.md`.
 5. **Genre file.** The first time in a session you write a genre, read its file from the table.
@@ -56,10 +56,10 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
    ✅ deploy ขึ้น staging แล้ว · ทีมเปลี่ยน flow login ใหม่
    ❌ ได้ทำการ deploy เรียบร้อยแล้ว · มีการเปลี่ยนแปลงของ flow การ login
 3. **ละประธานที่ภาษาไทยไม่ต้องใช้** ไม่แปล you เป็น `คุณ` อัตโนมัติ เรียกคนตามความสัมพันธ์ (พี่ต้น, น้องมายด์, ทุกคน) หรือไม่ต้องเรียกเลย
-   ✅ ว่างแล้วฝากรีวิว PR #231 หน่อยครับ
+   ✅ ว่างแล้วฝาก review PR #231 หน่อยครับ
    ❌ คุณช่วยตรวจสอบ Pull Request ของผมได้หรือไม่ครับ
 4. **ใส่คำเชื่อมเฉพาะตรงที่ตรรกะเปลี่ยน** ในงานทีมใช้ `แต่` / `เลย` / `ก็` / `พอ…ก็` ไม่ขึ้นทุกประโยคด้วย `อย่างไรก็ตาม` / `นอกจากนี้` / `ดังนั้น` และไม่ต่อ `ซึ่ง` หลายชั้น
-   ✅ เทสต์ยังไม่ผ่าน 2 เคส เลยขอเลื่อน deploy เป็นพรุ่งนี้
+   ✅ test ยังไม่ผ่าน 2 เคส เลยขอเลื่อน deploy เป็นพรุ่งนี้
    ❌ เนื่องจากการทดสอบยังไม่ผ่าน ดังนั้นจึงมีความจำเป็นต้องเลื่อนการ deploy ซึ่งจะส่งผลให้…
 5. **ใช้คำที่คนไทยพูดจริงแทนคำแปลตรงตัว**
    ✅ เช็กให้ชัวร์ว่า… · ติดอะไรทักมาได้เลย · ขอบคุณที่ช่วยดูนะคะ
@@ -89,7 +89,7 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
 <bad>
 โค้ดนี้ดูดีมากค่ะ! อย่างไรก็ตาม มีข้อเสนอแนะบางประการที่อาจช่วยยกระดับคุณภาพของโค้ด ประการแรก ฟังก์ชันนี้ควรได้รับการ refactor เพื่อให้มั่นใจว่า…
 </bad>
-✅ logic โอเคแล้วค่ะ ติดจุดเดียว retryCount ไม่ได้ reset หลัง success รอบถัดไปเลย retry น้อยกว่าที่ตั้งไว้ ลอง reset ใน onSuccess ดูนะคะ
+✅ logic โอเคแล้วค่ะ ติดจุดเดียว `retryCount` ไม่ได้ reset หลัง success รอบถัดไปเลย retry น้อยกว่าที่ตั้งไว้ ลอง reset ใน `onSuccess` ดูนะคะ
 </example>
 
 <example>
@@ -98,8 +98,8 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
 ปัญหานี้เกิดขึ้นเมื่อผู้ใช้ทำการหมุนหน้าจอ ซึ่งส่งผลให้แอปพลิเคชันเกิดการขัดข้อง ซึ่งสร้างผลกระทบต่อประสบการณ์ผู้ใช้เป็นอย่างมาก
 </bad>
 ✅ แอป crash ถ้าหมุนจอตอนกรอก OTP (Android 12 ขึ้นไป)
-✅ Steps: 1) login ด้วยเบอร์ใหม่ 2) ไปหน้า OTP 3) หมุนจอ
-✅ Expected: กรอก OTP ต่อได้ · Actual: แอปปิด ต้อง login ใหม่
+✅ ขั้นตอน: 1) login ด้วยเบอร์ใหม่ 2) ไปหน้า OTP 3) หมุนจอ
+✅ ผลที่ได้: แอปปิดเอง ต้อง login ใหม่ · ผลที่ควรเป็น: กรอก OTP ต่อได้
 </example>
 
 ## ก่อนส่ง เช็ก 6 ข้อ

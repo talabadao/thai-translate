@@ -45,6 +45,7 @@ USER_GLOSSARY_NAME = "glossary.csv"
 
 _QUIET = False             # set for `context` (skill injection must never write stderr)
 _PROJECT_START = None     # --project-dir
+_PLUGIN_OPTIONS = {}      # --plugin-option KEY=VALUE (Claude Code userConfig, see load_config)
 
 THAI_RE = re.compile(r"[฀-๿]")
 THAI_CHAR_CLASS = "฀-๿"
@@ -101,9 +102,14 @@ TEXT_EXTENSIONS = {".md", ".mdx", ".markdown", ".txt", ".rst", ".html", ".htm", 
 # --------------------------------------------------------------------------- io helpers
 
 def _setup_stdio() -> None:
-    for stream in (sys.stdout, sys.stderr):
+    # stdin too: hook payloads and piped text are UTF-8, but on Windows Python decodes
+    # pipes with the ANSI code page (cp1252/cp874) unless told otherwise
+    for stream, errors in ((sys.stdin, "replace"), (sys.stdout, None), (sys.stderr, None)):
         try:
-            stream.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+            if errors:
+                stream.reconfigure(encoding="utf-8", errors=errors)  # type: ignore[attr-defined]
+            else:
+                stream.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
         except Exception:
             pass
 
@@ -211,6 +217,11 @@ def load_config(cli_overrides: dict | None = None) -> tuple[dict, dict, list]:
             if val:
                 env_layer[key] = val
                 break
+        # userConfig values reach `!` injection lines only as ${user_config.KEY} text, not as
+        # CLAUDE_PLUGIN_OPTION_* env; an option the user never set stays a literal placeholder
+        val = _PLUGIN_OPTIONS.get(key)
+        if key not in env_layer and val and "${" not in val:
+            env_layer[key] = val
     layers = [("env", env_layer), ("user", _load_json(user_config_path()))]
     proj = find_project_config()
     if proj:
@@ -323,10 +334,13 @@ def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
 
     if isinstance(override, str) and override in POLICIES:
         policy = override
-    elif isinstance(override, dict):
-        policy = override.get("policy", policy)
-        th = override.get("th", th)
-        translit = override.get("translit", translit)
+    elif isinstance(override, dict):  # hand-edited config: ignore non-string values
+        if override.get("policy") in POLICIES:
+            policy = override["policy"]
+        if isinstance(override.get("th"), str):
+            th = override["th"]
+        if isinstance(override.get("translit"), str):
+            translit = override["translit"]
 
     # graceful fallbacks when a rendering is missing
     if policy in ("translate", "th_en") and not th:
@@ -515,11 +529,12 @@ def mask_non_prose(text: str) -> str:
     text = re.sub(r"`[^`\n]*`", blank, text)  # before <bad>: a quoted `<bad>` must not open a block
     # deliberate bad examples in docs/skills: <bad>…</bad> and "❌ ..." up to end of line.
     # Must run before the generic HTML-tag mask, which would otherwise blank the <bad> tags.
-    text = re.sub(r"<bad>.*?</bad>", blank, text, flags=re.S)
+    # (?!<bad>) stops an unclosed <bad> at the next one: no quadratic rescans of the text
+    text = re.sub(r"<bad>(?:(?!<bad>).)*?</bad>", blank, text, flags=re.S)
     text = re.sub(r"❌[^\n]*", blank, text)
     text = re.sub(r"https?://\S+", blank, text)
     text = re.sub(r"<[^>\n]{1,200}>", blank, text)
-    text = re.sub(r"(?<=\])\([^)\n]*\)", blank, text)  # markdown link targets
+    text = re.sub(r"(?<=\])\([^()\n]*\)", blank, text)  # markdown link targets (no "(" inside: linear)
     return text
 
 
@@ -687,7 +702,9 @@ def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) ->
                     start = masked.find(bad, start + len(bad))
         hits.sort()
     elif name == "thai_en_spacing":
-        rx = re.compile(r"([" + THAI_CHAR_CLASS + r"])([A-Za-z][A-Za-z0-9]*)|([A-Za-z0-9]*[A-Za-z])([" + THAI_CHAR_CLASS + r"])")
+        # the lookbehind starts the 2nd branch only at the start of a Latin/digit run; without it a
+        # long run not followed by Thai (base64, hashes) is rescanned from every position
+        rx = re.compile(r"([" + THAI_CHAR_CLASS + r"])([A-Za-z][A-Za-z0-9]*)|(?<![A-Za-z0-9])([A-Za-z0-9]*[A-Za-z])([" + THAI_CHAR_CLASS + r"])")
         for m in rx.finditer(masked):
             seg = m.group(0)
             if "ๆ" in seg:
@@ -912,8 +929,13 @@ def apply_autofix(text: str, rules: list) -> tuple:
             rx = re.compile(rule["pattern"], re.M)
         except re.error:
             continue
-        text, n = rx.subn(rule["replace"], text)
-        changed += n
+        # same as above: match on the masked text so code blocks, inline code and URLs keep
+        # their exact bytes (a "ไหมค่ะ" string in a test fixture is data, not prose)
+        hits = list(rx.finditer(mask_non_prose(text)))
+        for m in reversed(hits):
+            if m.end() > m.start():
+                text = text[:m.start()] + m.expand(rule["replace"]) + text[m.end():]
+                changed += 1
     return text, changed
 
 
@@ -954,7 +976,12 @@ def cmd_lint(args) -> int:
     if args.fix:
         fixed, n = apply_autofix(text, rules)
         if args.file and args.write:
-            Path(args.file).write_text(fixed, encoding="utf-8")
+            # keep the file's line endings: write_text() would turn LF into CRLF on Windows,
+            # and read_text() already turned CRLF into LF everywhere
+            with open(args.file, encoding="utf-8", newline="") as fh:
+                crlf = "\r\n" in fh.read()
+            with open(args.file, "w", encoding="utf-8", newline="") as fh:
+                fh.write(fixed.replace("\n", "\r\n") if crlf else fixed)
             print("autofix: %d replacements written to %s" % (n, args.file))
         else:
             sys.stdout.write(fixed)
@@ -1074,16 +1101,19 @@ def _hook_genre(tool_input: dict) -> str:
 
 
 def _seen_before(digest: str) -> bool:
-    state = Path(tempfile.gettempdir()) / "thai-native-hook-seen.txt"
+    # per-user plugin data dir (set for hooks); the shared temp dir only as a fallback
+    data_dir = _clean_path_arg(os.environ.get("CLAUDE_PLUGIN_DATA"))
+    state = Path(data_dir or tempfile.gettempdir()) / "thai-native-hook-seen.txt"
     try:
-        seen = set(state.read_text(encoding="utf-8").split()) if state.is_file() else set()
+        seen = state.read_text(encoding="utf-8").split() if state.is_file() else []
     except Exception:
-        seen = set()
+        seen = []
     if digest in seen:
         return True
     try:
-        with state.open("a", encoding="utf-8") as fh:
-            fh.write(digest + "\n")
+        state.parent.mkdir(parents=True, exist_ok=True)
+        # keep the file small: only the most recent digests matter for "block once"
+        state.write_text("\n".join(seen[-199:] + [digest]) + "\n", encoding="utf-8")
     except Exception:
         pass
     return False
@@ -1307,6 +1337,9 @@ def build_parser():
     shared = argparse.ArgumentParser(add_help=False)
     shared.add_argument("--project-dir", dest="project_dir", default=argparse.SUPPRESS,
                         help="where to look for .thai-native/ (default: cwd)")
+    shared.add_argument("--plugin-option", dest="plugin_option", action="append", default=argparse.SUPPRESS,
+                        metavar="KEY=VALUE", help="Claude Code userConfig value (lowest precedence after "
+                        "defaults; literal ${...} placeholders are ignored)")
     p = argparse.ArgumentParser(prog="thai_native.py", description="thai-native helper CLI",
                                 parents=[shared])
     p.add_argument("--version", action="version", version=VERSION)
@@ -1355,12 +1388,13 @@ def build_parser():
 def main(argv=None) -> int:
     _setup_stdio()
     parser = build_parser()
-    global _QUIET, _PROJECT_START
+    global _QUIET, _PROJECT_START, _PLUGIN_OPTIONS
     argv = list(sys.argv[1:] if argv is None else argv)
     is_context = "context" in argv
+    is_hook = "hook" in argv
     real_stderr = sys.stderr
-    if is_context:
-        _QUIET = True  # injected into SKILL.md: never fail, never write stderr
+    _QUIET = is_context or is_hook
+    if _QUIET:  # context is injected into SKILL.md, hooks gate tool calls: never fail, never write stderr
         sys.stderr = io.StringIO()
     try:
         args = parser.parse_args(argv)
@@ -1368,11 +1402,18 @@ def main(argv=None) -> int:
         if is_context:
             print("[thai-native] context unavailable (bad arguments) — using SKILL.md defaults")
             return 0
+        if is_hook:
+            return 0  # argparse exits 2, which would block the tool call in a PreToolUse hook
         raise
     finally:
         if not is_context:
             sys.stderr = real_stderr
     _PROJECT_START = _clean_path_arg(getattr(args, "project_dir", None))
+    _PLUGIN_OPTIONS = {}
+    for item in getattr(args, "plugin_option", None) or []:
+        key, sep, value = item.partition("=")
+        if sep and key.strip() in CONFIG_SCHEMA:
+            _PLUGIN_OPTIONS[key.strip()] = value.strip()
     if getattr(args, "event", "").endswith("-tool-use"):
         args.event = args.event.split("-")[0]
     if not getattr(args, "func", None):

@@ -45,6 +45,7 @@ class IsolatedConfig(unittest.TestCase):
         for k in list(os.environ):
             if k.startswith("CLAUDE_PLUGIN_OPTION_") or (k.startswith("THAI_NATIVE_") and k != "THAI_NATIVE_HOME"):
                 del os.environ[k]
+        tn._PLUGIN_OPTIONS = {}  # set by main() from --plugin-option; must not leak between tests
 
     def tearDown(self):
         os.chdir(self.old_cwd)
@@ -158,6 +159,26 @@ class ConfigTests(IsolatedConfig):
         code, _ = run_cli(["config", "set", "colour", "red"])
         self.assertEqual(code, 2)
 
+    def test_plugin_option_layer(self):
+        # SKILL.md passes userConfig as --plugin-option 'particle=${user_config.particle}':
+        # substituted when the user set it, a literal placeholder when not
+        code, out = run_cli(["context", "--plugin-option", "particle=ka", "--plugin-option", "register=team"])
+        self.assertEqual(code, 0)
+        self.assertIn("register=team particle=ka", out)
+        code, out = run_cli(["context", "--plugin-option", "particle=${user_config.particle}"])
+        self.assertIn("particle=auto", out)
+        self.assertNotIn("warning", out)
+        run_cli(["config", "set", "particle", "krap"])  # the config file wins over userConfig
+        code, out = run_cli(["context", "--plugin-option", "particle=ka"])
+        self.assertIn("particle=krap", out)
+
+    def test_non_string_term_override_does_not_crash(self):
+        cfg, _, _ = tn.load_config()
+        cfg["term_overrides"] = {"deploy": {"policy": "translate", "th": 5}, "bug": {"policy": 7}}
+        row = {"term": "deploy", "policy": "keep_en", "th": "นำขึ้นระบบ", "translit": ""}
+        self.assertEqual(tn.resolve_term(row, "team", cfg), ("translate", "นำขึ้นระบบ"))
+        tn.lint_text("แก้บั๊กแล้ว เดี๋ยว deploy ขึ้น staging บ่ายนี้", cfg, "team", "")
+
 
 class LintTests(IsolatedConfig):
     def lint(self, text, **cfg_over):
@@ -227,6 +248,39 @@ class LintTests(IsolatedConfig):
     def test_question_particle_autofix(self):
         fixed, _ = tn.apply_autofix("สะดวกไหมค่ะ ขอบคุณคะ เป็นผ้าไหมค่ะ", tn.load_patterns())
         self.assertEqual(fixed, "สะดวกไหมคะ ขอบคุณค่ะ เป็นผ้าไหมค่ะ")
+
+    def test_regex_autofix_leaves_code_untouched(self):
+        text = ("สะดวกไหมค่ะ ฝากด้วยนะค่ะ\n```js\nexpect(msg).toBe(\"สะดวกไหมค่ะ ฝากด้วยนะค่ะ\")\n```\n"
+                "ข้อความ `ขอบคุณคะ` ใน test ขอบคุณคะ")
+        fixed, n = tn.apply_autofix(text, tn.load_patterns())
+        self.assertTrue(fixed.startswith("สะดวกไหมคะ ฝากด้วยนะคะ\n"))
+        self.assertIn("toBe(\"สะดวกไหมค่ะ ฝากด้วยนะค่ะ\")", fixed)
+        self.assertIn("`ขอบคุณคะ`", fixed)
+        self.assertTrue(fixed.endswith("ใน test ขอบคุณค่ะ"))
+        self.assertEqual(n, 3)
+
+    def test_fix_write_keeps_line_endings(self):
+        for nl in ("\r\n", "\n"):
+            path = Path(self.tmp.name) / "note.md"
+            path.write_bytes(("หัวข้อ" + nl + "ส่งอีเมล์ให้แล้ว" + nl).encode("utf-8"))
+            code, _ = run_cli(["lint", "--fix", "--write", "--file", str(path)])
+            self.assertEqual(code, 0)
+            self.assertEqual(path.read_bytes().decode("utf-8"), "หัวข้อ" + nl + "ส่งอีเมลให้แล้ว" + nl)
+
+    def test_pathological_input_is_linear(self):
+        # unclosed <bad>, unclosed link targets and long Latin runs used to rescan the text
+        # from every position (O(n^2): ~30 s for 200 KB); the hook has a 15 s timeout
+        import time
+        cfg, _, _ = tn.load_config()
+        for text in ("[x](" * 50000, "<bad>" * 40000, "ก " + "a" * 200000, "ก " + "1" * 200000):
+            start = time.time()
+            tn.lint_text(text, cfg, "team", "")
+            self.assertLess(time.time() - start, 3, text[:12])
+        ids, _, _ = self.lint("แก้bugแล้ว ส่งPRให้แล้ว")  # MC02 still finds both spacing issues
+        self.assertIn("MC02", ids)
+        masked = tn.mask_non_prose("ดู [ลิงก์](docs/a.md) และ <bad>ทำการ x</bad> <bad> ทำการ y")
+        self.assertNotIn("docs/a.md", masked)
+        self.assertEqual(masked.count("ทำการ"), 1)  # the closed block is masked, the stray tag is not
 
     def test_json_output(self):
         code, out = run_cli(["lint", "--json", "ระบบถูกพัฒนาโดยทีมงานของเรา"])
@@ -393,6 +447,34 @@ class HookTests(IsolatedConfig):
                    "tool_input": {"file_path": "deck/sprint-24-slides.md", "content": self.SLIDE_TEXT}}
         code, out = run_cli(["hook", "post"], stdin_text=json.dumps(payload, ensure_ascii=False))
         self.assertIn("RG06", json.loads(out)["hookSpecificOutput"]["additionalContext"])
+
+    def test_hook_bad_arguments_never_exit_2(self):
+        # exit 2 from argparse would block the tool call in a PreToolUse hook
+        code, out = run_cli(["hook", "pre", "--unknown"], stdin_text=json.dumps(self.PAYLOAD))
+        self.assertEqual((code, out.strip()), (0, ""))
+
+    def test_hook_reads_utf8_stdin_on_non_utf8_locale(self):
+        # Windows pipes default to the ANSI code page; Claude Code sends UTF-8 JSON
+        import subprocess
+        script = ROOT / "skills" / "thai-writing" / "scripts" / "thai_native.py"
+        env = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0", THAI_NATIVE_HOME=self.tmp.name)
+        proc = subprocess.run([sys.executable, str(script), "hook", "post"],
+                              input=json.dumps(self.PAYLOAD, ensure_ascii=False).encode("utf-8"),
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, cwd=self.tmp.name)
+        self.assertEqual(proc.returncode, 0)
+        data = json.loads(proc.stdout.decode("utf-8"))
+        self.assertIn("ทำการ", data["hookSpecificOutput"]["additionalContext"])
+
+    def test_pre_hook_block_once_state_in_plugin_data(self):
+        run_cli(["config", "set", "post_hook", "block-once"])
+        payload = {"tool_name": "mcp__jira__add_comment",
+                   "tool_input": {"body": self.PAYLOAD["tool_input"]["content"] + " อย่างไรก็ตาม นอกจากนี้ ยังมีการปรับปรุง"}}
+        env = {"CLAUDE_PLUGIN_DATA": self.tmp.name}
+        _, first = run_cli(["hook", "pre"], stdin_text=json.dumps(payload), env=env)
+        _, second = run_cli(["hook", "pre"], stdin_text=json.dumps(payload), env=env)
+        self.assertEqual(json.loads(first)["hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertNotIn("permissionDecision", json.loads(second)["hookSpecificOutput"])
+        self.assertTrue((Path(self.tmp.name) / "thai-native-hook-seen.txt").is_file())
 
     def test_hook_genre_helper(self):
         self.assertEqual(tn._hook_genre({"file_path": "docs/สไลด์-q3.md"}), "slides")

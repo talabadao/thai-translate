@@ -1,0 +1,524 @@
+{
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "ทั้งสองใช้ภาษาไทยเป็นธรรมชาติพอกัน แต่ B มีเนื้อหาจริงและตัวอย่าง YAML ส่วน A เว้นช่องว่างไว้มากเกินไป และเติมเรื่องคำลงท้ายซึ่งไม่จำเป็น",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "ภาษาพอกัน แต่ A ให้เนื้อหาจริง ทั้งตัวอย่าง YAML และข้อจำกัดที่ระบุชัด ส่วน B เว้นช่องว่างไว้มากและเติม speaker notes ที่ไม่ได้ขอ",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base",
+   "overall": "base"
+  }
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B สั้นกระชับเหมือนคอมเมนต์ Jira ที่ทีม dev ไทยเขียนจริง ส่วน A ใช้หัวข้อตัวหนาเป็นทางการเกินไปจนอ่านเหมือนรายงานแม่แบบ ทั้งคู่ให้ข้อมูลครบเท่ากัน",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเหมือนคอมเมนต์ Jira ที่ dev ไทยเขียนจริง ใช้คำว่า เทสต์ และ @QA ส่วน B เป็นทางการแบบรายงาน และเติมรายละเอียดการแก้ไขที่ผู้ใช้ไม่ได้ให้มา",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin"
+  }
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านเป็นธรรมชาติกว่า speaker note ใช้พูดกับหัวหน้าได้จริง B มีคำ buzzword และวงเล็บภาษาอังกฤษ ตารางยังเติมอาการ API ที่ผู้ใช้ไม่ได้ให้มา",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B ใช้หัวข้อแบบสรุปประเด็นและ speaker note ที่พูดตามได้เลย มีคำเรียก 'พี่' และคำลงท้าย 'ครับ' เหมาะกับการนำเสนอหัวหน้าฝ่าย ส่วน A ใช้หัวข้อปนภาษาอังกฤษและ note เป็นคำแนะนำมากกว่าบทพูด",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "A ครบทุกส่วนของ ticket มีหัวข้อชัด B อ่านเป็นธรรมชาติกว่า แต่ไม่มีหัวข้อ ใส่ผลจริงก่อนผลที่คาดหวัง และเติมโน้ตนอกตัว ticket",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A กระชับและใช้ภาษาแบบทีม dev ไทยเขียนกันจริง ส่วน B ครบถ้วนแต่หัวข้อสองภาษาให้ความรู้สึกเหมือนแปลจากเทมเพลต และมีส่วนเสริมที่ไม่ได้ขอ",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  }
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "B กระชับ อ่านลื่นกว่า แต่ไม่มีคำขอโทษลูกค้าและแต่งข้อมูลเองว่าฟีเจอร์ไม่เปลี่ยน A สุภาพเหมาะกับลูกค้า และบอกชัดว่าวันใหม่ยังไม่ยืนยัน",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและเป็นธรรมชาติกว่า แต่ไม่มีคำขออภัย ส่วน B มีหัวข้อแบบ AI และเติมคำแนะนำให้ลูกค้าเลื่อนแคมเปญโดยไม่ได้ขอ",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "base",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  }
+ },
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านเป็นธรรมชาติ ระบุวันชัด B สุภาพกว่าเพราะมีครับ แต่ใช้ตัวหนา อีโมจิ และคำขอเพิ่มเติมเยอะจนดูเป็นภาษา AI",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B สั้น กระชับ อ่านเหมือนคอมเมนต์ Jira ที่คนไทยเขียนจริง และระบุวันที่ชัดเจน A สุภาพกว่าเพราะลงท้ายครับ แต่ยาวและใส่ตัวอย่างมากเกินไป",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "base",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B สั้น กันเอง เหมือนคนไทยพิมพ์ในกลุ่มจริง A ใส่อีโมจิเยอะเกินไป แต่งข้อมูลเองว่าเดินไปได้ และระบุวันที่ผิด เพราะ 24 ต.ค. เป็นวันเสาร์",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและเป็นกันเองแบบคนไทยเขียนจริง B ใส่ศุกร์ 24 ต.ค. ผิด เพราะ 24 ต.ค. 2026 เป็นวันเสาร์ และเติมข้อมูลที่ไม่ได้ขอ เช่น เดินไปได้",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B เป็นร้อยแก้วที่กระชับและเป็นธรรมชาติกว่า เรียก \"คุณ\" ซึ่งเหมาะกับบริษัทเทค ส่วน A ใช้ bullet แบบแม่แบบ และเขียน \"ครับ/ค่ะ\" ทิ้งไว้ในตัวอีเมล ทั้งสองแบบมีข้อมูลครบ",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านลื่นแบบคนไทยเขียน ส่วน B ใส่ ครับ/ค่ะ แบบมีทับในตัวอีเมล ขึ้นต้นศัพท์อังกฤษด้วยตัวใหญ่โดยไม่จำเป็น และเสนอข้อมูลเสริมที่ไม่ได้ขอ",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  }
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "A ใส่ครับ/ค่ะ แค่ต้นประโยค ที่เหลือไม่มีคำลงท้าย เลยห้วนเกินไปสำหรับ senior B สุภาพและเป็นธรรมชาติกว่า แต่ยาวไปนิดและเลือกใช้ครับเองโดยไม่ถาม",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "base",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "A สุภาพเหมาะกับการคุยกับรุ่นพี่และพร้อมส่งได้ทันที แต่มีคำทางการเล็กน้อยและพิมพ์ผิด B กระชับแต่ลงท้ายห้วนกับ senior และยังต้องแก้ครับ/ค่ะเองก่อนส่ง",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base",
+   "terms": "tie",
+   "task": "base",
+   "overall": "base"
+  }
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านลื่นเหมือนคนไทยเขียนเอง ส่วน B ติดสำนวนแปลอย่าง 'ตอนนี้คุณสามารถ...ได้แล้ว' แต่ B ใช้ 'พร้อมเพย์' และ 'การตั้งค่า' ตรงกับที่ใช้จริงกว่า",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B กระชับ อ่านแบบ release notes ของแอปไทยจริง ส่วน A ใช้ 'คุณสามารถ...ได้โดยตรง' ซึ่งเป็นภาษาแปล แต่ A ใช้ 'พร้อมเพย์' และ 'การตั้งค่า' ตรงกว่า",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "base",
+   "task": "tie",
+   "overall": "plugin"
+  }
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ เหมาะกับ Slack แต่ไม่มีคำลงท้าย B มีครับและเรียกพี่เหมาะกว่า แต่ยาว ทางการเกิน และเติมว่า bug กระทบ user ซึ่งผู้ใช้ไม่ได้บอก",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ เป็นธรรมชาติแบบ Slack และไม่เดาเพศผู้เขียน ส่วน A ยาว มีโครงแบบ AI และเติมข้อมูลเองว่า bug กระทบ user",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านลื่นกว่า บอกชัดว่าจุดไหนต้องแก้ก่อน merge B อบอุ่นกว่าเพราะแทนตัวว่าพี่ แต่มีสำนวนแบบ AI และเติม summary ชมว่าโครงสร้างดีโดยไม่มีข้อมูลรองรับ",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ เป็นธรรมชาติ ป้าย nit/blocking ทำให้ชัดว่าข้อไหนต้องแก้ก่อน merge ส่วน A เรียกตัวเองว่าพี่และอบอุ่นกว่า แต่มีส่วนเสริมที่ไม่ได้ขอ",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "base",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านเหมือนที่ dev ไทยเขียนกันจริง ใช้ test, config ทับศัพท์อังกฤษตามที่ทีมใช้ ส่วน B แปลตรงตัวกว่า เช่น 'ให้ตรวจสอบว่า' และ 'ที่กำลังรันอยู่' แต่ความหมายครบเท่ากัน",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "base",
+    "overall": "plugin",
+    "reason": "B ใช้คำทับศัพท์อังกฤษแบบที่ทีม dev ไทยใช้จริง (test suite, config, boot) และอ่านกระชับเป็นธรรมชาติกว่า ส่วน A แปลตรงต้นฉบับกว่าเล็กน้อย",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  }
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ส่วน B ถอดชื่อเป็น น็อค/แบงค์ ซึ่งอาจผิด (Nok น่าจะเป็น นก) เติม 'ส่งให้ทีม Dev' เอง และเขียน (Dev start) ซ้ำซ้อน",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ ใช้ชื่อ Nok/Bank และศัพท์ตามที่ทีมใช้จริง ส่วน A เดาตัวสะกดชื่อเป็นภาษาไทย และเติมว่า 'ส่งให้ทีม Dev' ซึ่งโน้ตไม่ได้บอก",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านลื่นกว่าและเติมข้อมูลเองน้อยกว่า ส่วน B มีหัวข้อ 'สิ่งที่ทำได้ดี' ที่ไม่จำเป็น ใส่ 'ประมาณ' และเดารายละเอียดว่า key ผูกกับ user+notification ซึ่งผู้ใช้ไม่ได้บอก",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "ทั้งคู่อ่านลื่นและใช้ศัพท์ที่ทีม dev ไทยใช้จริง แต่ A สั้นกระชับตามที่ขอและใช้ได้ทันที ส่วน B มีช่องว่างให้กรอกเยอะ และเติม alert ที่ไม่ได้ขอ",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  }
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "plugin",
+    "task": "base",
+    "overall": "base",
+    "reason": "B ลื่นไหลกว่าและเขียน 'เทสต์' แบบที่ทีม dev ไทยใช้ แต่ใช้ 'reproduce' และ 'pipeline' ซึ่งผู้จัดการที่ไม่ใช่สายเทคอาจไม่เข้าใจ A จึงเหมาะกับผู้อ่านมากกว่า",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A อ่านลื่นเหมือนคนไทยเขียนเอง B มีขีดยาวและเครื่องหมายคำพูดเยอะแบบภาษา AI แต่ B เลี่ยงศัพท์ pipeline และ reproduce ได้เหมาะกับผู้จัดการมากกว่า",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "base",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  }
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านเป็นธรรมชาติและกระชับ ข้อความหลักไม่ยืนยันเรื่องการตัดเงินที่ยังไม่รู้ผล B ใช้ 'เรา' ใช้ 'ค่ะ/ครับ' และข้อความหลักบอกว่ายังไม่ตัดเงิน ซึ่งเสี่ยงผิดจริง",
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติกว่าและไม่ยืนยันว่ายังไม่ตัดเงินเมื่อยังไม่รู้ผล ส่วน A ใช้ 'ค่ะ/ครับ' แบบทับกัน มีสำนวนแปลบ้าง และข้อความหลักยืนยันว่ายังไม่ตัดเงินทั้งที่ยังไม่รู้ผล",
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  }
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A ใช้ภาษาทางการกว่าตามที่ขอ แต่ใส่ปี 2568 ซึ่งผ่านไปแล้ว ส่วน B ไม่ระบุปี เขียนกระชับเป็นธรรมชาติ และทักเรื่องวันไม่ตรงได้ถูกต้อง",
+    "plugin_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "base",
+    "reason": "B ใช้ภาษาราชการตามที่ขอและปิดท้ายถูกแบบ แต่ใส่ปี 2568 ซึ่งผ่านไปแล้ว ส่วน A ระบุวันได้ปลอดภัยกว่า แต่ภาษาไม่ค่อยเป็นทางการ",
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "tie"
+  }
+ }
+}

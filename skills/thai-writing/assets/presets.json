@@ -27,7 +27,7 @@
     "team": {
       "label": "ทีม",
       "school_level": "ไม่เป็นทางการ/สนทนา",
-      "brief": "สั้น ตรง ละประธานได้ พี่/น้อง + ชื่อ ไม่ใช้ คุณ กับเพื่อนร่วมทีม คำลงท้าย 1 ต่อข้อความ ศัพท์ dev คงอังกฤษ ใช้ เช็ก แก้ ฝาก เดี๋ยว ได้",
+      "brief": "สั้น ตรง ละประธานได้ พี่/น้อง + ชื่อ ไม่ใช้ คุณ กับเพื่อนร่วมทีม คำลงท้ายท้ายข้อความ (ข้อความยาวหรือถึงผู้ใหญ่เพิ่มได้อีก 1) ศัพท์ dev คงอังกฤษ ใช้ เช็ก แก้ ฝาก เดี๋ยว ได้",
       "self": ["ละ", "ผม/ดิฉัน", "เรา"],
       "address": ["พี่/น้อง + ชื่อ", "ชื่อ", "ทุกคน"],
       "particles": "end-of-message",
@@ -64,7 +64,7 @@
     "code-review": {"register": "team", "reference": "references/genres/code-review.md", "brief": "พูดถึงโค้ด ไม่พูดถึงคน · เสนอ ไม่สั่ง · ป้าย nit:/suggestion:/blocking: เป็นอังกฤษได้"},
     "pr": {"register": "team", "reference": "references/genres/code-review.md", "brief": "ทำอะไร/ทำไม/ทดสอบยังไง · ไม่มีคำลงท้าย"},
     "commit": {"register": "team", "reference": "references/genres/code-review.md", "brief": "ตามภาษาเดิมของ repo (ส่วนใหญ่อังกฤษ) · สั้น · ขึ้นด้วยกริยา"},
-    "chat": {"register": "team", "reference": "references/genres/chat.md", "brief": "เข้าเรื่องเลย · คำลงท้าย 1 ต่อข้อความ · ไม่มี header/ตัวหนา · อีโมจิ ≤1"},
+    "chat": {"register": "team", "reference": "references/genres/chat.md", "brief": "เข้าเรื่องเลย · คำลงท้ายท้ายข้อความ ไม่ใส่ทุกประโยค · ไม่มี header/ตัวหนา · อีโมจิ ≤1"},
     "line-oa": {"register": "social", "reference": "references/genres/chat.md", "brief": "ตอบลูกค้า: อบอุ่น สั้น คำลงท้ายทุก bubble · ขอโทษพอดีกับเรื่อง"},
     "email": {"register": "business", "reference": "references/genres/email.md", "brief": "หัวเรื่องชัด · ข้อสรุป/คำขอก่อน · ปิดด้วย ขอบคุณครับ/ค่ะ หรือ ขอแสดงความนับถือ"},
     "email-client": {"register": "business", "reference": "references/genres/email.md", "brief": "คุณ + ชื่อ · ไม่มีศัพท์ภายใน · ขอโทษพอดี · วันที่และขั้นต่อไปชัด"},
