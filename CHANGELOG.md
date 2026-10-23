@@ -1,11 +1,21 @@
 # Changelog
 
+## 0.2.1 (2026-10-23)
+
+วัดผลให้เชื่อได้ขึ้น และแก้จุดที่ judge ชี้
+
+- **ศัพท์ตามผู้อ่าน** ระดับ business (อีเมล สไลด์ เอกสาร MoM) ใช้นโยบายศัพท์ของทีม ใช้ ไทย (อังกฤษ) เฉพาะหนังสือทางการ (`term_bucket`) · ข้อความถึงผู้บริหาร ลูกค้า และสาธารณะเลี่ยงคำพูด (`ล่ม`, `จะได้…`)
+- RG06 ไม่เตือนคำลงท้ายใน speaker notes ของสไลด์
+- bench: ระบุรุ่น judge ชัดเจน (ค่าเริ่มต้น Opus, รุ่นอื่นเขียน `judgments-A-vs-B@MODEL.json`, ทุกคำตัดสินบันทึกรุ่น) · ผลชุดแรกของ 0.2.0 ติดป้าย `@sonnet` เพราะจริง ๆ Sonnet 5.5 ตัดสิน · arm `plugin-krap` จำลองคนที่ตั้งค่าคำลงท้ายแล้ว
+- `tools/bench_session.py` วัดการใช้ต่อเนื่องหลายรอบใน session เดียว · `tools/bench_stats.py` รวมผลหลายรอบและหลาย judge
+- ผล: ศัพท์ตรงคลังคำ 93% เทียบ 87–88% · lint 0.50 เทียบ 1.14–1.40 · ชนะ Claude ปกติทุก judge (เสียงข้างมาก 18–4) แต่ Opus ให้เสมอกับคำสั่งหนึ่งประโยค (37–33 จาก 3 รอบ) · ใช้ต่อเนื่องแพงขึ้น 18% ช้าลง 30% · judge ต่างรุ่นตรงกันแค่ 44–50%
+
 ## 0.2.0 (2026-10-23)
 
 ดันความรู้เข้า context ให้ตรงงาน แทนรอให้ Claude ไปค้นเอง และเพิ่มด่านตรวจที่ script ตัดสินได้แน่นอน
 
 - **การ์ดความรู้** `assets/cards.jsonl` สร้างจาก `references/` และ `patterns.json` ด้วย `tools/build_cards.py` (CI ตรวจความสด): core 9 · register 3 · pattern 70 · lint หนึ่งใบต่อกฎ · example 26
-- **prompt hook** บอกว่าศัพท์ในข้อความเขียนแบบไหน (`prompt_hook`) และส่งการ์ด core ของ genre, register และ pattern ของงานแปลได้ถ้าเปิด `prompt_cards` (ค่าเริ่มต้น off เพราะ A/B 30 โจทย์ ดันการ์ดชนะ 4 แพ้ 11 เสมอ 15 ดู docs/DESIGN.md §7) · SessionStart หลัง compact ให้การ์ดกลับมาได้
+- **prompt hook** บอกว่าศัพท์ในข้อความเขียนแบบไหน (`prompt_hook`) และส่งการ์ด core ของ genre, register และ pattern ของงานแปลได้ถ้าเปิด `prompt_cards` (ค่าเริ่มต้น off เพราะ A/B 30 โจทย์ ดันการ์ดชนะ 4 แพ้ 11 เสมอ 15 ดู docs/DESIGN.md §7 ภายหลังพบว่าเป็นผลของ Sonnet judge ส่วน Opus ให้ 14–12) · SessionStart หลัง compact ให้การ์ดกลับมาได้
 - **lint hook** แนบ ❌/✅ ของกฎที่เจอไม่เกิน 3 กฎ
 - คำสั่ง `card`, `search`, `examples`, `prep`, `terms --domain` · ศัพท์อังกฤษรูปผัน (plural, -ed, -ing) ตรงคลังคำ
 - **`check-source`** เทียบคำแปลกับต้นฉบับ: ตัวเลข, URL, code, placeholder, คำปฏิเสธ, modality, ศัพท์ · **`compare`** ตัดสิน keep / revert / review รายย่อหน้าระหว่างร่างแรกกับฉบับแก้ (`--merged` คืนย่อหน้าที่แย่ลง) · `thai-translate` แก้หนึ่งรอบแบบมีด่าน `thai-polish` ใช้ `compare`

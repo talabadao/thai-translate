@@ -1,0 +1,434 @@
+{
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์แบบที่ทีม dev พูดจริง ส่วน A วงเล็บอธิบายคำที่ dev รู้อยู่แล้ว เช่น request, limit, sandbox จนอ่านติดขัด และเรียก request ไม่เหมือนกันทั้งข้อความ",
+    "_cost_usd": 0.040040900000000004,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์แบบที่ทีม dev ไทยพูดกันจริงและใช้คงที่ ส่วน B ใส่คำแปลในวงเล็บเกินจำเป็น เช่น sandbox และ event ทั้งยังเขียน request ไม่เหมือนกันตลอด",
+    "_cost_usd": 0.03903040000000001,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้ภาษาลื่นกว่า เช่น 'commit ทีละน้อยๆ' ส่วน B มีสำนวนแปลตรงตัวว่า 'ทีละการเปลี่ยนแปลงเล็กๆ' ใช้ e2e และ lint ต่างจากต้นฉบับ และอ้าง glossary ของทีมที่ไม่มีอยู่จริง",
+    "_cost_usd": 0.0430008,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A แปลครบและตรงต้นฉบับ B อ่านลื่นกว่าเล็กน้อย แต่เติมหัวข้อ 'อัตโนมัติ' 'ให้ผ่าน' ที่ต้นฉบับไม่มี และเขียนซ้ำซ้อน 're-run...ใหม่'",
+    "_cost_usd": 0.0438248,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B แปล crash เป็น 'หลุดออกเอง' ได้ตรงกว่า 'ค้าง' ของ A และอ่านเป็นธรรมชาติกว่า แต่คำว่า 'กินแบต' กับ 'ฟีดแบ็ก' ฟังเป็นกันเองไปหน่อย",
+    "_cost_usd": 0.0439053,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A แปล crash เป็น \"หลุดออกเอง\" ซึ่งถูกต้อง ส่วน B ใช้ \"ค้าง\" ซึ่งแปลว่า freeze ไม่ตรงความหมาย สำนวน \"กินแบต\" ของ A ก็เป็นธรรมชาติกว่า B ที่ใช้ \"ปรับปรุง...ให้ดียิ่งขึ้น\"",
+    "_cost_usd": 0.0442518,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นกว่าแต่ใช้ 'ล่ม' และ 'จะได้รู้ทันที' ซึ่งเป็นภาษาพูด B ใช้ภาษาทางการเหมาะกับผู้บริหารกว่า และข้อมูลครบเท่ากัน",
+    "_cost_usd": 0.0431172,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียนเองและอธิบายประโยชน์ของ canary ชัดกว่า ส่วน A ใช้ภาษาทางการกว่า แต่มีสำนวนแปลอย่าง 'ทำการปรับปรุง' ทั้งสองแบบให้ข้อมูลครบ",
+    "_cost_usd": 0.0437727,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับและอ่านเหมือน dev ไทยเขียนคอมเมนต์จริง ส่วน B ใช้หัวข้อแบบ template คล้ายภาษา AI และเติมสาเหตุที่ผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.0419251,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ อ่านเหมือน dev ไทยเขียน comment จริง ส่วน A ใส่หัวข้อเยอะเกินไปสำหรับ comment และเติมสาเหตุที่ผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.040345099999999995,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นและใช้ศัพท์ทับศัพท์แบบที่ทีม dev ไทยพูดกันจริง ส่วน B แปลหัวข้อแบบเกินจำเป็น เช่น “การทดสอบซ้ำ (regression)” แต่ B สั้นกว่าตามคำขอ และใช้ placeholder แทนการเดาตัวเลข",
+    "_cost_usd": 0.0753113,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A ครบทุกหัวข้อและสั้นตามที่ขอ แต่แปลศัพท์อย่าง regression และ automate ไม่จำเป็น B ใช้ศัพท์แบบทีม dev ไทยกว่า แต่ยาวเกิน และเติม accessibility ความเสี่ยง และข้อเสนอท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.0724113,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B แปลศัพท์ที่ทีม dev พูดเป็นอังกฤษอยู่แล้ว เช่น refactor, breaking change, e2e และเขียนคำเดียวกันไม่เหมือนกันทั้งข้อความ ส่วน A ใช้ศัพท์เป็นธรรมชาติกว่าและครบประเด็นกว่า",
+    "_cost_usd": 0.0513677,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A แปลศัพท์ที่ dev ใช้ทับศัพท์กันอยู่แล้ว เช่น refactor, breaking change, e2e จนอ่านแข็ง ส่วน B ใช้ศัพท์แบบที่ทีมพูดกันจริง แต่เติมรายละเอียดที่ผู้ใช้ไม่ได้ให้มาเกินจำเป็น",
+    "_cost_usd": 0.0508637,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งสองอ่านเป็นธรรมชาติและใช้ศัพท์แบบทีม dev ไทย แต่ A กระชับ ครบถ้วน ไม่เดาเพศผู้ส่ง ส่วน B ใส่ ครับ เองและแถมคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.0399413,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ เป็นธรรมชาติ ข้อมูลตรงคำขอ ส่วน A ใส่ format แบบเทมเพลต เติม ~ กับ ประมาณ และแนบคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.038848799999999996,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นเป็นธรรมชาติ ใช้ศัพท์อังกฤษน้อยและอธิบายครบ ส่วน B ใช้ deploy โดยไม่อธิบาย ใช้ตัวหนาเกินจำเป็น และบอกว่า staging คือสภาพแวดล้อมจริง",
+    "_cost_usd": 0.04752579999999999,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียนเองมากกว่า เลี่ยงศัพท์เทคนิคอย่าง deploy ส่วน A มีสำนวนแปลอย่าง \"สภาพแวดล้อมจริง\" และ \"ล่มสั้นลง\" ทั้งคู่ทำตามคำขอครบ",
+    "_cost_usd": 0.0499473,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ 'ท่าน' และ 'ทางเรา' เหมาะกับลูกค้าธนาคาร และใช้ศัพท์ dev ตามที่ทีมพูดจริง ส่วน A แปลคำอย่าง sandbox กับ changelog เกินจำเป็น ทำให้อ่านติดขัด",
+    "_cost_usd": 0.05358040000000001,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A สุภาพเหมาะกับลูกค้าธนาคาร และใช้ศัพท์อังกฤษตามที่ทีม dev พูดกันจริง ส่วน B ใช้ภาษากันเองไปและแปลคำอย่าง sandbox กับ changelog โดยไม่จำเป็น",
+    "_cost_usd": 0.0542044,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งสองอ่านลื่น A ใช้ศัพท์ตรงกับที่ dev พูดกว่า แต่เติม Draft PR, ห้ามเข้า main และหมายเหตุยาวเกินคำขอ ส่วน B ครบและกระชับกว่า",
+    "_cost_usd": 0.06386850000000001,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ภาษาของทั้งสองแบบเป็นธรรมชาติพอกัน B ใช้ศัพท์ใกล้กับที่ dev ไทยพูดกันจริงกว่า แต่เพิ่มกติกาที่ผู้ใช้ไม่ได้ขอ เช่น Draft PR และให้คุยกับ tech lead ส่วน A ครบตามคำขอ กระชับ และไม่แต่งกติกาเพิ่มเอง",
+    "_cost_usd": 0.06559749999999999,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A ครบ กระชับ และไม่เติมข้อมูลเอง B ใช้ศัพท์ที่ทีม dev พูดจริงกว่า แต่ใส่ owner \"ทั้งทีม\" และวิเคราะห์สาเหตุเพิ่มเองโดยไม่มีใครขอ",
+    "_cost_usd": 0.038939999999999995,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B สรุปครบ กระชับ และไม่เติมข้อมูลเอง ส่วน A ใส่ owner 'ทั้งทีม' ที่โน้ตไม่ได้ระบุ เพิ่มบทวิเคราะห์ที่ไม่ได้ขอ และเขียน E2E/e2e ไม่เหมือนกันทั้งข้อความ",
+    "_cost_usd": 0.038077,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

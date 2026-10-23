@@ -1,0 +1,434 @@
+{
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นเหมือนคนไทยเขียนและกระชับ B เติมหัวข้อและหมายเหตุที่ไม่ได้ขอ บางประโยคยังติดสำนวนแปล ส่วนศัพท์ dev ทั้งสองแบบใช้ได้ใกล้เคียงกัน",
+    "_cost_usd": 0.042600200000000005,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นเหมือน dev ไทยเขียนเอง กระชับ ไม่เติมหัวข้อหรือหมายเหตุเกิน A ใช้ศัพท์อังกฤษสม่ำเสมอกว่า แต่เพิ่มคำอธิบายและข้อเสนอที่ไม่ได้ขอ",
+    "_cost_usd": 0.0421297,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเหมือน dev ไทยพูดจริงกว่า เช่น \"แตก branch\" และ \"เช็ก\" ส่วน A เติมหัวข้อและคำว่า \"อัตโนมัติ\" ที่ต้นฉบับไม่มี B มีหมายเหตุท้ายเกินมา แต่สั้น",
+    "_cost_usd": 0.039625799999999996,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นกว่า แต่ใช้ 'ไม่ต้อง force-push' ทำให้ข้อห้ามอ่อนลงจากต้นฉบับ B ห้ามชัดกว่าและนำไปใส่เอกสารได้ทันที แม้จะเติมหัวข้อและคำว่า 'อัตโนมัติ'",
+    "_cost_usd": 0.041985800000000004,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นกว่า เช่น 'สะดวกขึ้น' 'ประหยัดแบตเตอรี่' และไม่ใช้ 'ฟีดแบ็ก' แต่ B แปลครบตรงต้นฉบับกว่าและมีหมายเหตุน้อยกว่า",
+    "_cost_usd": 0.0436823,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นกว่าและเน้นสิ่งที่ผู้ใช้ได้รับ เช่น สะดวกขึ้น ประหยัดแบตเตอรี่ แจ้งให้เราทราบ ส่วน A ใช้คำว่าฟีดแบ็ก แต่หมายเหตุของ B ยาวเกินจำเป็น",
+    "_cost_usd": 0.0428908,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ อ่านเหมือน dev ไทยเขียนคอมเมนต์จริง B ใช้หัวข้อเยอะแบบเทมเพลต ทิ้ง 'ครับ/ค่ะ' ไว้ให้เลือก และอธิบายยาวเกินจำเป็น",
+    "_cost_usd": 0.0377491,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ อ่านเหมือน dev ไทยเขียนเองและขึ้นต้นด้วยผลลัพธ์ ส่วน A ใช้หัวข้อเยอะเหมือนแบบฟอร์ม เขียน 'ครับ/ค่ะ' ดูไม่เป็นธรรมชาติ และเติมสาเหตุที่ผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.039861100000000003,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "A ใช้คำง่ายอย่าง 'ฐานข้อมูลค้าง' จึงอ่านลื่นและเหมาะกับผู้บริหาร ส่วน B ยังใช้คำว่า 'ล็อก' และหัวข้อมีลักษณะเป็นแม่แบบ ทั้งสองแบบเติมข้อความเล็กน้อยที่ต้นฉบับไม่มี",
+    "_cost_usd": 0.0430618,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "base-hint",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นกว่าและใช้คำว่า 'ฐานข้อมูลค้าง' ที่ผู้บริหารเข้าใจง่ายและใช้เหมือนกันตลอด ส่วน A ตรงต้นฉบับกว่าเล็กน้อย แต่ใช้คำว่า 'ล็อก' ซึ่งยังเป็นศัพท์เทคนิค",
+    "_cost_usd": 0.0469433,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์ที่ทีม dev ไทยพูดกันจริงตลอดทั้งฉบับ ส่วน B แปลศัพท์ เช่น 'การทดสอบซ้ำ (regression)' ซึ่งดูแข็งและไม่ตรงความหมาย เนื้อหาครบพอกันทั้งสองฉบับ",
+    "_cost_usd": 0.0668041,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์อังกฤษแบบที่ทีม dev ไทยพูดกันจริงอย่างสม่ำเสมอ ส่วน A แปลศัพท์เป็นไทยแล้ววงเล็บอังกฤษ ซึ่งดูแข็ง ทั้งสองครอบคลุมคำขอครบ A กระชับกว่า B ละเอียดกว่า",
+    "_cost_usd": 0.0662201,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B แปลศัพท์ที่ dev ไทยพูดทับศัพท์อยู่แล้ว เช่น refactor, breaking change, e2e และแปลไม่สม่ำเสมอ A อ่านเป็นธรรมชาติกว่าสำหรับทีม dev",
+    "_cost_usd": 0.04911599999999999,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แปลศัพท์ที่ dev ใช้กันอยู่แล้วโดยไม่จำเป็น เช่น refactor, breaking change, e2e และเขียนไม่สม่ำเสมอ ส่วน B ใช้ศัพท์แบบที่ทีม dev ไทยพูดจริง ครอบคลุมครบและเป็นธรรมชาติกว่า",
+    "_cost_usd": 0.0505875,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "base-hint",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นเหมือนคนไทยเขียนเองและไม่ใช้คำว่า deploy กับคนที่ไม่ใช่สายเทค B ใช้ตัวหนาและศัพท์อังกฤษมากกว่า แต่ตอบเรื่องลด bug และ downtime ได้ตรงกว่า",
+    "_cost_usd": 0.0496708,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้คำไทยแทนศัพท์ deploy และเปรียบเทียบว่าห้องซ้อม ซึ่งผู้อ่านที่ไม่ใช่สายเทคเข้าใจง่าย ส่วน A ใช้ deploy โดยไม่อธิบาย และใส่ตัวหนาเกินจำเป็น",
+    "_cost_usd": 0.05027329999999999,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งสองแบบใช้ภาษาที่ทีม dev ไทยใช้จริง แต่ B สั่งให้ hold deploy ทั้งที่ผู้ใช้ไม่ได้ขอ ส่วน A ให้ข้อมูลครบ ถูกต้อง และกระชับ แม้คำเปิด 'แจ้งทีม' จะห้วนไปหน่อย",
+    "_cost_usd": 0.0428081,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A อ่านเป็นข้อความแจ้ง incident ที่ทีม dev ใช้จริง แต่เติมคำสั่งให้หยุด deploy เองโดยไม่ได้ขอ ส่วน B แทบลอกคำขอมาทั้งดุ้น ขึ้นต้นห้วนและประโยคยาวติดกัน",
+    "_cost_usd": 0.04359659999999999,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับและอ่านลื่น แต่วงเล็บอธิบายศัพท์ที่ dev รู้อยู่แล้ว B ใช้ 'ท่าน' เหมาะกับธนาคาร แต่แต่งเองว่า v1 ใช้ไม่ได้หลัง deprecate และเติมขั้นตอนที่ไม่ได้ขอ",
+    "_cost_usd": 0.0552223,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นกว่าแต่แต่งเองว่า v1 จะใช้ไม่ได้หลังวันนั้นและเติมส่วนที่ไม่ได้ขอ B ข้อมูลถูกต้องกว่าแม้วงเล็บอธิบายศัพท์ที่ dev รู้อยู่แล้ว",
+    "_cost_usd": 0.0561893,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ตรงคำขอ ไม่เดาขั้นตอน release เอง A ใช้ศัพท์ dev ได้เป็นธรรมชาติกว่า แต่เติม checklist และใช้ 'ผม' ในหมายเหตุท้ายคำตอบ",
+    "_cost_usd": 0.0646047,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับและตรงคำขอ แม้แปล lint/production เกินจำเป็นสำหรับ dev ส่วน B ใช้ศัพท์ที่ dev พูดจริงกว่า แต่เติมขั้นตอน release กฎ และ checklist ที่ไม่ได้ขอ",
+    "_cost_usd": 0.06443969999999999,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ข้อมูลครบและตรงต้นฉบับ B ระบุ owner ข้อ WIP ว่า 'ทั้งทีม' ซึ่งต้นฉบับไม่มี และเติมย่อหน้าภาพรวมที่ไม่ได้ขอจนเกะกะ",
+    "_cost_usd": 0.037841200000000005,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A ใส่ owner \"ทั้งทีม\" ซึ่งโน้ตไม่ได้ระบุ และเติมย่อหน้าวิเคราะห์สาเหตุที่ไม่ได้ขอ ส่วน B สรุปครบ ถูกต้อง กระชับ อ่านเป็นธรรมชาติ",
+    "_cost_usd": 0.0397612,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

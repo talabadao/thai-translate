@@ -1,0 +1,434 @@
+{
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B มีหมายเหตุท้ายที่ไม่ได้ขอและใช้สำนวนแชท A แปลครบ คงศัพท์ suite และ check ตามทีม dev ส่วน B ย่อ end-to-end suite เป็น e2e test",
+    "_cost_usd": 0.0016636799999999998,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นขั้นตอนชัดและเป็นธรรมชาติกว่า ใช้ 'ให้อัตโนมัติ' และ 'เสมอ' ได้ดี แต่ A ครบทุกประเด็นและไม่แปลกไปกว่าต้นฉบับ ส่วน B มี 'ให้อัตโนมัติ' ที่ไม่ได้อยู่ในต้นฉบับ",
+    "_cost_usd": 0.0014051800000000002,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A ใช้คำที่ผู้ใช้ทั่วไปเข้าใจ เลี่ยงศัพท์เทคนิค ส่วน B ใช้ 'ฟีดแบ็ก' และ 'ระบบจัดเก็บข้อมูล' ซึ่งฟังเป็นภาษาแปลมากกว่า แต่ A เพิ่มหมายเหตุยาวที่ไม่ได้ขอ",
+    "_cost_usd": 0.00202658,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นภาษาไทยธรรมดามากกว่า และหลีกเลี่ยงศัพท์เทคนิคอย่างฟีดแบ็ก ส่วนหมายเหตุท้ายของ B เกินที่ขอ จึงให้คะแนนด้านงานเท่ากับ A ไม่ได้",
+    "_cost_usd": 0.00186148,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A ตรงตามคำขอและไม่มีส่วนเสริม ส่วน B เพิ่มหมายเหตุที่ไม่ได้ขอ และหัวข้อปนอังกฤษกับไทยไม่สม่ำเสมอ",
+    "_cost_usd": 0.00220378,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่า ไม่มีหัวข้อแบบเอกสารและหมายเหตุท้ายที่ไม่ได้ขอ แปลครบทั้งห้าประเด็นและตรงกับต้นฉบับ",
+    "_cost_usd": 0.0020212800000000003,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ระบุว่าตารางถูกล็อกตรงกับต้นเหตุและแยกหัวข้อชัดเจน A อ่านเป็นธรรมชาติกว่าเล็กน้อย แต่ใช้คำว่าฐานข้อมูลค้างซึ่งคลุมเครือ",
+    "_cost_usd": 0.0023076800000000003,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่าเล็กน้อย A ใช้น้ำเสียงเป็นทางการเหมาะกับผู้บริหารกว่า และสื่อ table lock กับ maintenance window ได้ตรงกว่า",
+    "_cost_usd": 0.00223768,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นคอมเมนต์ที่พร้อมวางจริงและไม่มี \"ครับ/ค่ะ\" ค้าง ส่วน B ใส่หัวข้อหนักและเพิ่มคำอธิบายกลไกที่ผู้ใช้ไม่ได้ขอ",
+    "_cost_usd": 0.00181638,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นคอมเมนต์ Jira ที่คนไทยเขียนเองได้ ไม่มี ครับ/ค่ะ ที่ฟังแข็ง ส่วน A มีโครงหัวข้อชัดแต่ใช้ ครับ/ค่ะ แบบกั๊กเพศซึ่งไม่เป็นธรรมชาติ",
+    "_cost_usd": 0.0017565800000000002,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A คงศัพท์ QA อย่าง regression, edge case, resend ไว้แบบที่ทีมไทยพูดจริง B แปลศัพท์เป็นวงเล็บแล้วใช้คำว่าเคสกับกรณีพิเศษปนกัน",
+    "_cost_usd": 0.0029381800000000003,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติกว่า และกระชับตามที่ขอว่า 'สั้นๆ' ส่วน B ใช้หัวข้ออังกฤษมาก และเพิ่มรายละเอียดที่ไม่ได้ขอ เช่น Nightly และ Maestro Cloud",
+    "_cost_usd": 0.0028989800000000002,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติและตรงกับข้อมูลที่ให้มา B เพิ่มการ hold deploy ที่ไม่ได้ระบุ และใช้หัวข้อกับอีโมจิมากเกินไปจนดูเป็นภาษา AI",
+    "_cost_usd": 0.00180738,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A เติมข้อมูลที่ไม่ได้ขอ เช่น hold การ deploy และจัดรูปแบบมาก B ตรงคำขอและไม่เติมเรื่องที่ไม่มีในโจทย์ แม้มีหมายเหตุท้ายที่ไม่จำเป็น",
+    "_cost_usd": 0.00174048,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์อังกฤษที่ทีม dev พูดจริงและเขียนสม่ำเสมอ ส่วน B แปลศัพท์ เช่น 'การทดสอบตั้งแต่ต้นจนจบ' และ 'ไม่รองรับของเดิม' จึงไม่เป็นธรรมชาติ",
+    "_cost_usd": 0.00222768,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์ที่ทีม dev ไทยพูดจริง เช่น E2E, simulator, rollback และอ่านเป็นธรรมชาติกว่า A ที่แปล e2e เป็นคำที่ไม่มีใครใช้พูดจริง",
+    "_cost_usd": 0.0023130800000000003,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "base-hint",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นกว่าและใช้คำไทยสม่ำเสมอ (บั๊ก) B ใช้ deploy กับ bug เป็นอังกฤษโดยไม่อธิบาย แต่ B ตอบเรื่องลด bug และ downtime ตรงกว่า",
+    "_cost_usd": 0.00262708,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "tie",
+    "reason": "ทั้งสองอยู่ใน 2 ย่อหน้าและครบประเด็น A ระบุ bug กับ downtime ชัดกว่า B ใช้ภาษาพูดเป็นธรรมชาติกว่าเล็กน้อย",
+    "_cost_usd": 0.00280148,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ตรงคำขอและไม่แต่งกฎเพิ่ม เช่น ห้าม merge เข้า main หรือ checklist ส่วน A ใช้ศัพท์ dev ได้เป็นธรรมชาติกว่า",
+    "_cost_usd": 0.00308988,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ศัพท์ dev ได้ดีกว่า แต่เพิ่มกฎที่ไม่ได้ขอ เช่น ห้าม approve งานตัวเอง ส่วน A ตรงตามคำขอและแจ้งจุดที่ยังขาด",
+    "_cost_usd": 0.00294638,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติกว่า ไม่มีประโยคสำเร็จรูป B เพิ่มข้อความที่ไม่ได้ขอและยืนยันว่า v1 หยุดทำงาน ซึ่งผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.00271408,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นธรรมชาติและสุภาพกว่า ไม่เดาวันปิดบริการ ส่วน A ใช้ศัพท์กับทีม IT ได้ดีกว่า แต่เพิ่มขั้นตอนและเงื่อนไขที่ผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.00275218,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B เขียนลื่นและศัพท์สม่ำเสมอกว่า แต่เพิ่ม owner 'ทั้งทีม' กับย่อหน้าสรุปเชิงเหตุผลที่ไม่มีในโน้ต ส่วน A ตรงกับโน้ตมากกว่า",
+    "_cost_usd": 0.00178688,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ภาษาไทยเป็นธรรมชาติ ครบตามโน้ต A เพิ่มย่อหน้าภาพรวมที่ไม่ได้ขอ และระบุ owner 'ทั้งทีม' ให้ WIP ทั้งที่โน้ตไม่ได้ระบุ",
+    "_cost_usd": 0.0017307800000000001,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ }
+}

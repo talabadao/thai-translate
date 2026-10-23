@@ -80,21 +80,36 @@ In Claude Code, a hook lints Markdown and other text files Claude just wrote (tu
 
 ## Results
 
-30 real tasks (Jira, tickets, slides, email, code review, Slack, LINE, translation, meeting notes, postmortem, UX copy, formal announcement, and term-heavy tasks), run in Claude Code + Sonnet 5.5. Claude Opus judged blind, twice with A/B swapped; a win counts only when both orders agree. Two baselines: plain Claude, and Claude with a one-sentence system prompt ("write natural Thai the way Thai tech teams write"), which separates the plugin's effect from simply asking for good Thai.
+30 real tasks (Jira, tickets, slides, email, code review, Slack, LINE, translation, meeting notes, postmortem, UX copy, formal announcement, and term-heavy tasks). Answers come from Claude Code + Sonnet 5.5; judges compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. Two baselines: plain Claude, and Claude with a one-sentence system prompt ("write natural Thai the way Thai tech teams write"), which separates the plugin's effect from simply asking for good Thai.
 
-| thai-native 0.2.0 vs | Wins | Losses | Ties | Sign test |
-|---|---|---|---|---|
-| Plain Claude | **21** | 2 | 7 | p < 0.001 |
-| Claude + one-sentence hint | **16** | 8 | 6 | p = 0.15 (not significant yet) |
+**Measured by script: clearly better**
 
 | | Plain Claude | + one-sentence hint | thai-native |
 |---|---|---|---|
 | Task terms written as the glossary says | 87% | 88% | **93%** |
-| Lint errors+warnings per 1,000 Thai chars | 1.40 | 1.14 | **0.69** |
-| Skill fired without being asked | – | – | 29/30 |
-| Cost per task (single-shot) | $0.057 | $0.083 | $0.092 |
+| Lint errors+warnings per 1,000 Thai chars (single-shot) | 1.40 | 1.14 | **0.50** |
+| Lint errors+warnings per 1,000 Thai chars (multi-turn sessions) | 1.71 | 1.30 | **0.81** |
+| Answers with "ครับ/ค่ะ" written with a slash | 5/30 (17%) | 4/90 (4%) | **0/90** |
 
-Read with care: the gap to the one-sentence hint is much smaller than the gap to plain Claude, so part of the effect is just asking Claude to care about Thai. The judge is also Claude (both orders agreed about 80% of the time), so treat this as a smoke test; human Thai raters are the real benchmark. In 0.2.0 we also tried pushing knowledge cards into every message; it lost 4–11 (15 ties) against not pushing, so it is off by default (see `docs/DESIGN.md` §7). The 0.1.0 result reported earlier (10 wins, 8 ties) counted 13 failed judge calls as ties; re-judged, it is 14–0 with 4 ties. All answers, judge reasons and blind rating sheets are in [`bench/`](bench/).
+**Judged by LLMs: beats plain Claude, not yet distinguishable from the one-sentence hint**
+
+| thai-native vs | Judge | Wins | Losses | Ties |
+|---|---|---|---|---|
+| Plain Claude (1 run) | Opus | **17** | 8 | 5 |
+| Plain Claude (1 run) | Haiku | **17** | 4 | 9 |
+| Plain Claude (1 run) | Majority of 3 judges | **18** | 4 | 8 |
+| One-sentence hint (3 runs) | Opus | 37 | 33 | 20 |
+| One-sentence hint (3 runs) | Haiku | **38** | 16 | 36 |
+
+**Cost and time**
+
+| | Plain Claude | + one-sentence hint | thai-native |
+|---|---|---|---|
+| Per task, single-shot | $0.057 | $0.083 | $0.092 |
+| Per 4–6 turn session | $0.133 | $0.115 | $0.156 (+18%) |
+| Wall-clock per session | 44 s | 45 s | 56 s (+30%) |
+
+Read with care: judges disagree with each other (Opus and Haiku agree on 44% of verdicts, kappa 0.17), and 14 of 30 tasks flip between a win and a loss across three runs, so the judged gap to the one-sentence hint is within noise. Opus's reasons point to two fixable causes, both fixed after this run and not yet re-measured: no polite particle when the user hasn't set one (installation asks for it), and translating team terms in documents for developers. The 0.2.0 numbers first published here (21–2, "judged by Opus") were in fact judged by Sonnet 5.5, because the bench didn't pin the judge model; it does now. All answers, judge reasons and blind rating sheets are in [`bench/`](bench/). With judges this inconsistent, 3–5 Thai developers rating blind will settle more than any model can.
 
 ## Design
 
@@ -121,7 +136,7 @@ python3 tools/set_owner.py <github-user> "<Your Name>"
 python3 tools/build_exports.py
 ```
 
-Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.2.0`).
+Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.2.1`).
 
 ## License
 

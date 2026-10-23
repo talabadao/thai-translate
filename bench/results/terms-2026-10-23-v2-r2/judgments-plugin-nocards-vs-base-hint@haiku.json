@@ -1,0 +1,434 @@
+{
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นกว่า เช่น 'เข้าสู่ระบบง่ายขึ้น' และ 'แจ้งเราได้' ส่วน A มีโครงประโยคแบบแปลและน้ำเสียงทางการกว่า ความถูกต้องและศัพท์ใกล้เคียงกัน",
+    "_cost_usd": 0.00207038,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งคู่อ่านเป็นธรรมชาติและครบตามคำขอ B ใช้ 'เด้งออกเอง' ที่คนไทยพูดจริงกว่า และแปล improved กับ reduced ตรงกว่า แต่ประโยค login ของ B ยาวไป",
+    "_cost_usd": 0.00203868,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติและตรงกับคำขอกว่า B มีหมายเหตุที่ไม่ได้ขอและจัดรูปแบบมากเกินไป แต่ B ใช้ศัพท์ dev ได้ดีกว่า เช่น sandbox และ payment event",
+    "_cost_usd": 0.00192568,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์อังกฤษแบบที่ dev ไทยพูดจริงและอ่านลื่นกว่า แต่เพิ่มหมายเหตุ retry และ infinite scroll ที่ไม่ได้ขอ B ตรงคำขอกว่า แต่คำแปลศัพท์ฟังแข็ง",
+    "_cost_usd": 0.0020870800000000003,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งสองคงศัพท์เทคนิคและน้ำเสียงเหมาะกับ dev ได้พอกัน B เติม 'ทุกครั้ง' ที่ต้นฉบับไม่มี ส่วน A ตรงกว่าเล็กน้อย",
+    "_cost_usd": 0.0019787800000000003,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "A คงศัพท์ dev ไว้ตามที่ทีมพูดจริง ไม่มีคำว่า 'ผม' หรือหัวข้อเพิ่ม ส่วน B อธิบาย flaky เกินจำเป็น และเพิ่มหัวข้อกับหมายเหตุท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.00203518,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A เขียนเป็นธรรมชาติและกระชับกว่า เหมาะกับคอมเมนต์ Jira ส่วน B จัดรูปแบบหนักและเพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.0020793800000000005,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเหมือนคอมเมนต์ที่ dev ไทยเขียนจริง กระชับ ส่วน A ใช้หัวข้อตัวหนาแบบเอกสาร และเสนอสิ่งที่ไม่ได้ขอเพิ่ม",
+    "_cost_usd": 0.00204848,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นร้อยแก้วที่ลื่นกว่า อธิบาย canary ด้วยคำไทยโดยไม่ใช้ศัพท์อังกฤษ เหมาะกับผู้บริหาร ส่วน B แบ่งหัวข้อเป็นรายการ และคง maintenance window ไว้ในวงเล็บ",
+    "_cost_usd": 0.00193708,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใส่คำอังกฤษ maintenance window พร้อมคำอธิบายไทยให้ผู้บริหารเข้าใจ และไม่เพิ่มรายละเอียดเกินต้นฉบับ B ใช้คำว่า 'ทุกครั้ง' ซึ่งต้นฉบับไม่ได้ระบุ",
+    "_cost_usd": 0.00217618,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่า ใช้ศัพท์อังกฤษน้อยกว่า และกระชับตามที่ขอว่า \"สั้นๆ\" ส่วน A ยาวและเพิ่มรายละเอียดที่ไม่ได้ขอ เช่น โค้ด YAML และ timeline",
+    "_cost_usd": 0.00303638,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติกว่า สั้นตามที่ขอ และใช้ศัพท์ชุดเดียวกันทั้งข้อความ B แทรกอังกฤษมาก และ Maestro flow มีลำดับขั้นตอนผิด",
+    "_cost_usd": 0.0030548800000000003,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติและตรงคำขอ B เป็นโครงแบบ template มีอิโมจิ และเพิ่มคำแนะนำ deploy ซ้ำที่ไม่ได้ถาม",
+    "_cost_usd": 0.0015613800000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเหมือนคนในทีมพิมพ์เอง สั้น ตรงคำขอ A เป็นโครงแบบ template และเพิ่มคำสั่งที่ไม่ได้ขอว่าห้าม deploy ซ้ำ",
+    "_cost_usd": 0.0016908800000000003,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ศัพท์เทคนิคและรูปแบบคำเขียนสม่ำเสมอทั้งข้อความ และไม่เพิ่มแผน monitoring หรือ TODO ที่ไม่ได้ขอ ส่วน A มี E2E/e2e ปนกันและมี TODO ค้างอยู่",
+    "_cost_usd": 0.00251758,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติกว่า ไม่มี emoji หรือ TODO และไม่เพิ่มแผน rollout ที่ไม่ได้ขอ ส่วน B มีศัพท์อังกฤษปนและเนื้อหาส่วนเกินมาก",
+    "_cost_usd": 0.00226078,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อธิบายเป้าหมายและศัพท์ได้ชัดกว่าสำหรับผู้อ่านที่ไม่ใช่สายเทค แม้ A อ่านเป็นธรรมชาติกว่าเล็กน้อย",
+    "_cost_usd": 0.00246408,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่า เช่น ซ้อมใหญ่ ไม่ต้องรอแก้ทั้งคืน และใช้ศัพท์อังกฤษน้อยกว่า A ใช้ automated test และ production ตรง ๆ มากกว่า",
+    "_cost_usd": 0.00279578,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นธรรมชาติกว่าและเติมรายละเอียดที่ไม่ได้ขอน้อยกว่า A เพิ่ม checklist และคำแนะนำเสริมหลายจุด ทั้งที่ไม่ได้ร้องขอ",
+    "_cost_usd": 0.00284658,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติและกระชับกว่า B ใส่ตารางและ checklist ที่ไม่ได้ขอ และเพิ่มคำแนะนำเสริมหลายข้อ",
+    "_cost_usd": 0.00239718,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "tie",
+    "reason": "A อ่านเป็นธรรมชาติและกระชับกว่า B ใช้ภาษาทางการกับลูกค้าได้ดีกว่า แต่ B เพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.0024560800000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติและกระชับกว่า A ใช้ศัพท์เทคนิคสม่ำเสมอกว่า แต่ A เพิ่มคำแนะนำที่ไม่ได้ขอและบอกว่า v1 ใช้ไม่ได้เลย ซึ่งไม่ตรงกับ deprecate",
+    "_cost_usd": 0.00293058,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ และตรงกับโน้ต ส่วน B เพิ่มการวิเคราะห์สาเหตุที่ไม่มีในโน้ต และประโยคสรุปฟังเป็นภาษา AI",
+    "_cost_usd": 0.00175768,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A เพิ่มบทวิเคราะห์ที่ไม่ได้ขอและใช้ตารางกับหัวข้อมาก ส่วน B กระชับ ตรงกับคำขอ และอ่านเหมือนโน้ต retro ที่ทีมไทยเขียนจริงมากกว่า",
+    "_cost_usd": 0.00173558,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ }
+}

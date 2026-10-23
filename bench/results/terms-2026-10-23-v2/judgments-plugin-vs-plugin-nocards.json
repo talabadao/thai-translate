@@ -1,0 +1,434 @@
+{
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและตรงต้นฉบับ ส่วน B ใส่วงเล็บอังกฤษเกินจำเป็นสำหรับ dev เช่น (limit) (event) (retry) และอธิบาย Retry-After เพิ่มเองจากต้นฉบับ",
+    "_cost_usd": 0.0376086,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ ไม่วงเล็บศัพท์อังกฤษเกินจำเป็นอย่าง limit หรือ event และไม่เติมคำอธิบาย Retry-After หรือ 'ระหว่างพัฒนา' ที่ต้นฉบับไม่มี",
+    "_cost_usd": 0.0376086,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้คำแบบ dev พูดจริงกว่า เช่น 'แตก branch' แต่ใช้ 'ไม่ต้อง force-push' ทำให้คำห้ามเบาลง และเขียนให้การอัปเดต changelog ขึ้นกับการมี conflict ส่วน A แปลความหมายได้ตรงกว่า",
+    "_cost_usd": 0.0427581,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นกว่า แต่เติม 'ทำงานทีละน้อย' และเขียนข้อ 7 จนเรื่อง changelog ดูผูกกับกรณีมี conflict ส่วน B ตรงต้นฉบับกว่า แม้ 'ทีละการเปลี่ยนแปลงเล็กๆ' ยังติดสำนวนแปล",
+    "_cost_usd": 0.0439441,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติกว่า เช่น 'แอปหลุดออกเอง' และ 'เข้าสู่ระบบได้สะดวกขึ้น' ส่วน B ใช้ภาษากลางกว่าและหมายเหตุสั้นกระชับกว่า",
+    "_cost_usd": 0.04083219999999999,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นกว่า เช่น 'หลุดออกเอง' และ 'สะดวกขึ้น' ส่วน 'ปรับปรุงการเข้าสู่ระบบด้วย' ของ A ยังเหมือนแปลมา แต่หมายเหตุของ B ยาวเกินจำเป็น",
+    "_cost_usd": 0.0414672,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "ทั้งสองอ่านเป็นธรรมชาติและเหมาะกับผู้บริหาร แต่ A ใช้คำว่าปรับโครงสร้างฐานข้อมูลเหมือนกันตลอด และไม่เติมคำว่า 'ประมาณ' หน้า 40 นาทีที่ต้นฉบับไม่มี",
+    "_cost_usd": 0.045444,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B ระบุ 40 นาทีตรงต้นฉบับ อธิบายสาเหตุชัดกว่า ส่วน A เติม 'ประมาณ' และ 'อัปเดตระบบที่นำขึ้นไป' ฟังแปร่งเล็กน้อย",
+    "_cost_usd": 0.043581999999999996,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "ทั้งสองแบบให้ข้อมูลครบและถูกต้อง แต่ A ขึ้นต้นด้วยผลลัพธ์และอ่านลื่นกว่า ส่วนประโยคแรกของ B ลอกคำขอมาเกือบทั้งหมด จึงอ่านแข็งกว่าเล็กน้อย",
+    "_cost_usd": 0.039401399999999996,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B เปิดด้วยผลลัพธ์และขอ approve ได้ลื่นแบบ dev ไทยเขียน ส่วน A ลอกโครงประโยคจากคำขอ อ่านแข็งกว่าเล็กน้อย ทั้งคู่ข้อมูลครบและใช้ศัพท์ถูก",
+    "_cost_usd": 0.0383284,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin-nocards",
+    "overall": "plugin",
+    "reason": "B ใช้ศัพท์แบบที่ทีม dev ไทยพูดกันจริง เช่น Automation, UAT ส่วน A แปลศัพท์จนแข็ง แต่ A กระชับตรงกับที่ขอแบบสั้นกว่า B มีส่วนเสริมที่ไม่ได้ขอ",
+    "_cost_usd": 0.06902140000000001,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A อ่านลื่นเหมือนทีมไทยเขียนจริง B แปลศัพท์แข็ง เช่น 'การทดสอบเพื่อการยอมรับของผู้ใช้' และ 'ลืมรหัส' ไม่เข้ากับ OTP แม้ placeholder ระวังกว่า",
+    "_cost_usd": 0.0671839,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A แปลศัพท์ที่ dev ใช้ทับศัพท์กันอยู่แล้ว เช่น refactor, breaking change, e2e จนอ่านเหมือนภาษาแปล B ใช้ศัพท์แบบที่ทีม dev พูดจริงและครบตามคำขอ",
+    "_cost_usd": 0.0477869,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B แปลศัพท์ที่ dev ใช้กันอยู่แล้ว เช่น refactor, breaking change, e2e และแปลไม่สม่ำเสมอ ยังมีลิงก์ Claude Code ติดมาเกะกะ ส่วน A อ่านลื่นเหมือนทีม dev ไทยเขียนเอง",
+    "_cost_usd": 0.0465729,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B เปิดด้วย 'แจ้งทีมเรื่อง production:' และใช้ 'เลยดัง' เชื่อมเหตุผลลื่นกว่า ส่วน A ขึ้นต้นห้วนและแทบลอกคำขอมาทั้งประโยค ข้อมูลครบเท่ากันทั้งสองแบบ",
+    "_cost_usd": 0.033584699999999995,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านลื่นกว่า มีโคลอนแยกหัวข้อ ใช้ 'เลยดัง' โยงเหตุผลได้เป็นธรรมชาติ ส่วน B ขึ้นต้น 'แจ้งทีม hotfix' ติดกันจนอ่านสะดุด ศัพท์และข้อมูลครบเท่ากัน",
+    "_cost_usd": 0.03530369999999999,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งสองเขียนเป็นธรรมชาติและใช้อุปมาเหมาะกับฝ่ายขาย แต่ B อธิบายเหตุผลของแต่ละขั้นตอนได้ครบกว่า เช่นไม่ต้องพึ่งความจำคน และจำกัดผลกระทบ ส่วน A จัด feature flag เป็นด่านตรวจซึ่งคลาดเคลื่อนเล็กน้อย",
+    "_cost_usd": 0.053919999999999996,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "ภาษาทั้งสองแบบเป็นธรรมชาติ แต่ B เรียงขั้นตอนเป็นด่านชัดกว่า เปรียบกับการตรวจทานสัญญา และพูดถึงการเสียหน้าลูกค้าหรือเสียดีล ซึ่งตรงกับเรื่องที่ฝ่ายขายสนใจกว่า",
+    "_cost_usd": 0.05118399999999999,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A ใช้ภาษาลื่นและสุภาพเหมาะกับลูกค้าธนาคาร B ใช้คำค่อนข้างกันเอง อธิบาย sandbox เกินจำเป็นสำหรับทีม dev และบอกว่ามีช่องให้กรอก 3 จุด ซึ่งไม่ครบ",
+    "_cost_usd": 0.0548979,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B ใช้ 'ทีมของท่าน' สุภาพเหมาะกับลูกค้าธนาคาร A อธิบาย sandbox ยืดยาวเกินจำเป็นสำหรับทีม IT ทั้งคู่เนื้อหาครบ",
+    "_cost_usd": 0.046937400000000004,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ศัพท์แบบที่ทีม dev ไทยพูดกันจริง เช่น blocker, carry-over, e2e ส่วน A แปล e2e ว่า 'การทดสอบตั้งแต่ต้นจนจบ' ซึ่งไม่จำเป็นสำหรับ dev และอ่านแล้วเหมือนภาษาแปล",
+    "_cost_usd": 0.0361446,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งสองแบบครบและถูกต้อง แต่ B แปล e2e ยืดยาวเกินจำเป็นสำหรับทีม dev และมีวงเล็บซ้ำซ้อน A ใช้ศัพท์ตามที่ทีมพูดจริง",
+    "_cost_usd": 0.0392201,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin-nocards",
+    "overall": "plugin",
+    "reason": "B ใช้คำแบบที่ทีม dev ไทยพูดกันจริงและกระชับกว่า ส่วน A ใช้ทับศัพท์ 'เวิร์กโฟลว์' และ 'ระบบจริง (production)' แต่ A อธิบาย release branch ชัดกว่า B",
+    "_cost_usd": 0.0613382,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและเป็นธรรมชาติ ใช้ศัพท์แบบที่ dev พูดกันจริงและสม่ำเสมอ ส่วน B ทับศัพท์เป็นไทยเกินจำเป็น สรุปซ้ำสองรอบ และเติมคำอธิบายที่ไม่ได้ขอ",
+    "_cost_usd": 0.060339199999999996,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "plugin-nocards"
+  ],
+  "judge": "opus"
+ }
+}
