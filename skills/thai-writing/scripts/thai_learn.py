@@ -625,7 +625,7 @@ def _lint_rule(pid: str, kind: str, before: str, after: str, examples: list) -> 
             good.append(g)
     rule = {"id": "L-" + pid, "category": category, "severity": "info", "pattern": pattern,
             "message": message, "fix": fix, "examples": {"bad": bad, "good": good},
-            "learned": {"kind": kind, "before": before, "after": after, "ts": int(time.time())}}
+            "learned": {"kind": kind, "before": before, "after": after}}  # ts stamped by apply
     if flags:
         rule["flags"] = flags
     return rule
@@ -800,7 +800,8 @@ def _apply_one(prop: dict) -> str:
         path = tn.local_patterns_path()
         data = tn._load_json(path) if path.is_file() else {}
         local = data.get("rules") if isinstance(data.get("rules"), list) else []
-        rule = change["rule"]
+        rule = json.loads(json.dumps(change["rule"]))
+        rule.setdefault("learned", {})["ts"] = int(time.time())  # proposals stay identical between runs
         if not any(isinstance(r, dict) and r.get("id") == rule["id"] for r in local):
             if len(local) >= MAX_LOCAL_RULES:
                 raise ValueError("กฎ lint ส่วนตัวครบ %d ข้อแล้ว ลบข้อที่ไม่ใช้ใน %s ก่อน" % (MAX_LOCAL_RULES, path))
