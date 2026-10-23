@@ -1156,7 +1156,9 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
     if write:
         parts.append("write as: " + " · ".join(write))
     if formal:
-        parts.append("for formal or non-technical readers: " + " · ".join(formal))
+        parts.append("formal writing for technical readers (first mention only): " + " · ".join(formal))
+    parts.append("non-technical readers (users, executives, sales): say what it means for them in everyday Thai, "
+                 "no English in brackets")
     return "\n".join(parts)
 
 
