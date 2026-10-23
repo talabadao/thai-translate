@@ -1,0 +1,650 @@
+{
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ตรงคำขอ ไม่เติมเกิน B เติม enum สมมติ final state Swagger และคำถามท้ายที่ไม่ได้ขอ แต่ลงท้ายครับสม่ำเสมอกว่า",
+    "_cost_usd": 0.08399865000000001,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ตรงประเด็น เหมือนคอมเมนต์ Jira จริง A เติม enum ตัวอย่างและรายละเอียด param ที่ไม่ได้ขอจนเกะกะ แม้ศัพท์ dev จะดี",
+    "_cost_usd": 0.08373675,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B กระชับเหมือนคนไทยเขียนจริง แต่ A ครบและชัดกว่า เช่นระบุ cold start และวิธี kill แอป ช่วยคนทำซ้ำบั๊กได้ตรง",
+    "_cost_usd": 0.07836045,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ตรงโน้ต ไม่เติม B เติม swipe/app switcher/cold start/ประมาณ ที่โน้ตไม่มี และซ้ำ Note กับ Description",
+    "_cost_usd": 0.07764245,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับเหมือน comment Jira ที่ dev ไทยพิมพ์จริง A ใส่หัวข้อตัวหนาและข้อเสนอเสริมเยอะเกินสำหรับ comment สั้นๆ แต่ประโยคเปิดของ B ยังแข็งอยู่",
+    "_cost_usd": 0.07911895,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับเหมือน dev ไทยพิมพ์ใน Jira จริง B เติมโครงสร้างหัวข้อและข้อเสนอเกินคำขอ แม้ภาษาดีแต่เกะกะกว่า",
+    "_cost_usd": 0.027341999999999998,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ใช้ placeholder ไม่เดาตัวเลข ครบตามขอ B มีส่วนเสริมและการใช้ ครับ ไม่สม่ำเสมอ แต่ทั้งคู่อ่านลื่นเหมือนคนไทยเขียน",
+    "_cost_usd": 0.13842305,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ภาษาเป็นธรรมชาติ ตรงคำขอ ไม่เติมคำแนะนำเกิน A ดีแต่มีส่วนเสริมและเดาตัวเลขที่ไม่ได้ขอ",
+    "_cost_usd": 0.13772405,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-nocards",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A กระชับ สุภาพสม่ำเสมอ ข้อมูลตรงคำขอ ส่วน B อธิบาย privacy label ให้ลูกค้าเข้าใจดีกว่า แต่แต่งสาเหตุเกินข้อมูลที่ให้ และลงท้าย \"แจ้งได้เลย\" ไม่สุภาพพอกับลูกค้า",
+    "_cost_usd": 0.12949745000000001,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-nocards",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ลื่นและเป็นธรรมชาติกว่า ไม่มีหมายเหตุท้ายเกะกะ A อธิบาย privacy label ให้ลูกค้า marketing เข้าใจดีกว่า แต่แต่งเติมรายละเอียดที่ไม่ได้ให้มา",
+    "_cost_usd": 0.09237395,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "plugin-nocards",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์แบบคนทำงานเทคไทยพูดจริง (Payment, Certificate, Gateway) และตรงคำขอ ส่วน B แปลศัพท์เป็นไทยจนอ่านแปลกและเติมเนื้อหาที่ไม่ได้ขอ",
+    "_cost_usd": 0.08684684999999999,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แปล certificate/payment gateway เป็นไทยจนอ่านขัด และมีประโยค 'ยังไม่ต้องตัดสินใจอะไร' แปลก B ใช้ศัพท์ทับศัพท์แบบที่บริษัทเทคไทยพูดจริง ลงท้ายครับครบ อ่านลื่นกว่า",
+    "_cost_usd": 0.08773634999999999,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์แบบที่ทีมเทคไทยพูดจริง โครง slide ไหลลื่น ส่วน A แปล crash rate/API เป็นไทยจนแข็ง และเนื้อหาหน้า 1-2 ซ้ำกัน",
+    "_cost_usd": 0.18430205,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ภาษาไทยลื่นกว่า แต่หน้า 1-2 ซ้ำข้อมูลเดิมและแปล crash rate ให้หัวหน้าฝ่ายเทคโดยไม่จำเป็น A โครงสร้าง 5 หน้าครบ ไม่ซ้ำ ข้อมูลถูก",
+    "_cost_usd": 0.13421805,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "ทั้งคู่อ่านลื่นเป็นภาษาทีม dev ไทย แต่ B เติม summary comment และ emoji ที่ไม่ได้ขอ ส่วน A ใช้ nit/blocking ชัดเจนตามแนว code review กระชับกว่า",
+    "_cost_usd": 0.09705835,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ nit/blocking แบบทีม dev ไทยจริง กระชับตรงคำขอ A เติม summary และข้อเสนอปรับเกินขอ แต่ทั้งคู่ภาษาธรรมชาติใกล้กัน",
+    "_cost_usd": 0.09651185,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ตรงคำขอ เหมือนคนไทยพิมพ์ใน Slack จริง B ยาว เติมข้อเสนอเตรียม requirement ที่ไม่ได้ขอ และสลับผม/คะ ไม่สม่ำเสมอ",
+    "_cost_usd": 0.08065715000000001,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ อ่านเหมือนพิมพ์ Slack จริง A ปนเพศ (คะ/ครับ แล้วใช้ 'ผม') และเติมข้อเสนอที่ไม่ได้ขอจนยาวเกิน",
+    "_cost_usd": 0.07987515,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A สนุกเป็นธรรมชาติกว่า แต่เติมคำแนะนำสร้างโพลและโครงโพลที่ไม่ได้ขอจนเกะกะ B กระชับตรงคำขอ แม้วงเล็บท้ายไม่จำเป็น",
+    "_cost_usd": 0.07366875,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "base-hint",
+    "reason": "B อ่านเหมือนคนไทยพิมพ์ในกลุ่ม LINE จริง มีจังหวะสนุก A เรียบร้อยแต่แข็ง แม้ B เติมตัวอย่างโพลและวิธีสร้างเกินคำขอเล็กน้อย",
+    "_cost_usd": 0.07381225,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับเป็นธรรมชาติแบบ release notes ไทยจริง B ยังติดกลิ่นแปล (\"ตอนนี้...ได้โดยตรงแล้ว\") และเติมหมายเหตุยาวเกินที่ขอ",
+    "_cost_usd": 0.07929825,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นกว่าเล็กน้อย แต่ A แปลครบและแม่นยำกว่า (ข้อเสนอแนะ, อุปกรณ์ Android บางรุ่น) ส่วน B ใช้ 'ฟีดแบ็ก' และ 'ผม' โดยไม่จำเป็น",
+    "_cost_usd": 0.08057274999999998,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A ใช้ test/test suite/boot แบบที่ dev ไทยพูดจริง B เขียน เทสต์/ชุดเทสต์/บูต เป็นไทยคำอังกฤษคำไม่สม่ำเสมอ และใส่ 'ผม' ในหมายเหตุที่ไม่ได้ขอ",
+    "_cost_usd": 0.07350485,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นกว่า ไม่มี 'ตรวจให้แน่ใจว่า' แบบภาษาแปล และคง test suite เป็นอังกฤษตามที่ dev ไทยพูดจริง ส่วน A ใช้ 'ชุดเทสต์' ฟังแปลก",
+    "_cost_usd": 0.10717035000000001,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์แบบทีมพูดจริง (Onboarding, Copy, ทีม Dev) กระชับกว่า ส่วน A แปล onboarding/copy ยืดยาวเกินสำหรับผู้อ่านภายในทีม เนื้อหาครบเท่ากัน",
+    "_cost_usd": 0.11264065,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B เขียนลื่นเป็นธรรมชาติกว่า แต่แปล onboarding/dev เกินจำเป็นสำหรับทีม dev ส่วน A ใช้ศัพท์ตรงที่ทีมพูดจริง เนื้อหาครบถูกต้องทั้งคู่",
+    "_cost_usd": 0.08082415,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับเป็นธรรมชาติแบบ Slack จริง B เติมเส้นตายเที่ยง อีโมจิ และสองเวอร์ชันจนเกะกะ แต่ใส่ครับครบกว่า",
+    "_cost_usd": 0.07445865000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ตรงประเด็น เหมือนคนไทยพิมพ์ใน Slack จริง A สุภาพดีแต่ยาว ซ้ำซ้อน และเติมเส้นตายเที่ยงที่ไม่ได้ขอ",
+    "_cost_usd": 0.028023399999999997,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ภาพ \"ไฟแดง\" และสำนวนพูดลื่นกว่า อ่านเหมือนคนไทยเล่าให้ฟัง A ดีแต่ประโยคยาวและเรียงเหตุผลเป็นลิสต์แปลเล็กน้อย",
+    "_cost_usd": 0.08915415,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งคู่อ่านลื่นเป็นไทยแท้ B ให้ตัวอย่างสาเหตุที่จับต้องได้และเปรียบเทียบเครื่องตรวจคุณภาพเข้าใจง่ายกว่า A ใช้ flaky test ตัวเล็กไม่สม่ำเสมอเล็กน้อย",
+    "_cost_usd": 0.09021315000000002,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "tie",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ภาษาเหมือนคนไทยเขียน ไม่ใช้ เรา/คุณ แบบแปล ศัพท์สม่ำเสมอ B ยาว เติมส่วนที่ไม่ได้ขอ ใส่ยอดเงินตายตัวแทน placeholder",
+    "_cost_usd": 0.15316325,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ภาษาเป็นธรรมชาติกว่า (เน็ตหลุด ใช้ตอนเปิดแอป) แต่ A ครบและปลอดภัยกว่า ให้ทั้งสองกรณีของการตัดเงิน และปุ่มลองใหม่ตรงที่ขอ B ไม่ได้ให้ปุ่มลองใหม่เป็นหลัก",
+    "_cost_usd": 0.11669675,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-nocards",
+    "overall": "tie",
+    "reason": "B อ่านลื่นและใช้ศัพท์แบบทีม dev ไทยพูดจริงกว่า แต่เติม action item และสาเหตุเกินที่ให้มา A ตรงคำขอ \"สั้นๆ\" กว่าแต่แปลศัพท์ซ้ำซ้อน",
+    "_cost_usd": 0.029263400000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียนแบบทีม dev ไทยพูดจริง ใช้ศัพท์อังกฤษตรงๆ สม่ำเสมอ B แปลศัพท์วงเล็บซ้ำซ้อนอ่านเหมือนภาษาแปล และ action items ของ A คือสิ่งที่ postmortem ต้องมี",
+    "_cost_usd": 0.09232815,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เป็นทางการสมคำขอ มีคำขออภัยและโครงประกาศครบ ใช้ชื่อฝ่ายสม่ำเสมอ B สลับ ฝ่าย HR/ฝ่ายทรัพยากรบุคคล และลงท้ายแปลก ทั้งคู่ทักวันที่ผิดได้ดี",
+    "_cost_usd": 0.15057835,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้สำนวนประกาศบริษัทไทยจริง (เรื่อง/ขออภัยในความไม่สะดวก) เหมาะกับคำว่าเป็นทางการ แต่เติมเมนูอื่นที่ไม่ได้ขอ A กระชับแต่ใช้ 'ถ้า' และ 'หัวข้อ' ดูลำลองไป",
+    "_cost_usd": 0.15841235,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base-hint"
+  ],
+  "judge": "fable"
+ }
+}
