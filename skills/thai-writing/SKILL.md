@@ -4,7 +4,7 @@ description: Writes and edits natural Thai for Thai tech workplaces (Jira commen
 license: MIT
 compatibility: Any Agent Skills client. Python 3.8+ (standard library only) enables glossary lookup and the Thai lint; without it the text rules still work.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   repository: "https://github.com/YOUR_GITHUB_USER/thai-native"
 allowed-tools: Bash(python3:*) Read
 ---

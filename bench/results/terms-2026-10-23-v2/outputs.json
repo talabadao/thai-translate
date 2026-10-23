@@ -1,0 +1,2194 @@
+{
+ "tr-readme-contrib": {
+  "base": {
+   "text": "Clone repository, สร้าง feature branch จาก `main` แล้ว commit การเปลี่ยนแปลงเป็นชิ้นเล็กๆ ก่อน push ให้รัน unit test และชุด end-to-end บน emulator ให้ครบ จากนั้นเปิด pull request และขอให้ reviewer อย่างน้อยหนึ่งคนอนุมัติ CI จะ build แอป รัน linter และ deploy preview build ไปยัง staging หาก test ไม่เสถียร (flaky) ให้รัน pipeline ใหม่ ห้ามใช้ force-push ห้าม merge ในขณะที่ check ยังไม่ผ่าน ให้แก้ merge conflict บนเครื่องของตัวเอง และอัปเดต changelog ให้เป็นปัจจุบันเสมอ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10827,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 300,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10827,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 300,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10827,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10827
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0498347,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**วิธีส่งงาน (Contribution Workflow)**\n\n1. Clone repository แล้วสร้าง feature branch จาก `main` จากนั้น commit ทีละน้อยๆ\n2. รัน unit test และ end-to-end suite บน emulator ให้ผ่านก่อน push ทุกครั้ง\n3. เปิด pull request และขอให้ reviewer อย่างน้อย 1 คนช่วย approve\n4. CI จะ build แอป, รัน linter และ deploy preview build ขึ้น staging ให้อัตโนมัติ\n5. ถ้าเจอ test ที่ flaky ให้ re-run pipeline ใหม่ อย่า force-push\n6. ห้าม merge ตอนที่ check ยังไม่ผ่าน\n7. ถ้ามี merge conflict ให้แก้ในเครื่องก่อน และอัปเดต changelog ให้เป็นปัจจุบันเสมอ\n\nผมเก็บคำเทคนิคเป็นภาษาอังกฤษไว้ตามที่ทีมน่าจะใช้กันอยู่แล้ว เช่น branch, commit, pull request, CI, merge และ changelog ถ้าอยากให้แปลบางคำเป็นไทยหรือเปลี่ยนเป็นย่อหน้าต่อเนื่องแทนรายการ บอกได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10825,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 652,
+    "output_tokens_details": {
+     "thinking_tokens": 162
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10825,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 652,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10825,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10825
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0532801,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "นี่คือฉบับแปล:\n\n> Clone repository แล้วสร้าง feature branch จาก `main` และ commit ทีละการเปลี่ยนแปลงเล็กๆ\n> ก่อน push ให้รัน unit test และ e2e test suite บน emulator\n> จากนั้นเปิด pull request และขอให้ reviewer อย่างน้อย 1 คน approve\n> CI จะ build แอป รัน lint และ deploy preview build ไปที่ staging\n> ถ้า test ไหน flaky ให้รัน pipeline ใหม่ อย่า force-push\n> ห้าม merge ตอนที่ check ยังไม่ผ่าน ให้แก้ merge conflict บนเครื่องตัวเอง และอัปเดต changelog ให้เป็นปัจจุบันเสมอ\n\nผมคงศัพท์เทคนิคเป็นภาษาอังกฤษตาม glossary ของทีม เพราะผู้อ่านเป็น developer ที่ใช้คำเหล่านี้อยู่แล้ว ถ้าอยากได้ฉบับทางการที่มีคำไทยกำกับ เช่น \"การทดสอบตั้งแต่ต้นจนจบ (e2e test)\" หรือ \"บันทึกการเปลี่ยนแปลง (changelog)\" บอกได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11453,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 943,
+    "output_tokens_details": {
+     "thinking_tokens": 463
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11453,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 943,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 11453,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 11453
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0587462,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "1. Clone repository แล้วแตก feature branch จาก `main` ทำงานทีละน้อยและ commit เป็นชิ้นเล็ก ๆ\n2. ก่อน push ให้รัน unit test และ e2e test suite บน emulator\n3. เปิด pull request แล้วขอให้ reviewer อย่างน้อย 1 คน approve\n4. CI จะ build แอป รัน lint และ deploy preview build ขึ้น staging ให้\n5. ถ้า test flaky ให้รัน pipeline ใหม่ ไม่ต้อง force-push\n6. ห้าม merge ตอนที่ check ยังไม่ผ่าน\n7. ถ้ามี merge conflict ให้แก้ในเครื่อง และอัปเดต changelog ให้เป็นปัจจุบันเสมอ\n\nผมคงศัพท์ที่ทีมใช้เป็นภาษาอังกฤษตามคำแนะนำของ glossary เพราะผู้อ่านเป็น dev ในทีม ถ้าอยากได้แบบทางการ ผมใส่คำไทยพร้อมวงเล็บให้ได้ เช่น \"การทดสอบตั้งแต่ต้นจนจบ (e2e test)\"",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/translation.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 26159,
+    "cache_read_input_tokens": 126456,
+    "output_tokens": 1548,
+    "output_tokens_details": {
+     "thinking_tokens": 973
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 26159,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1314,
+      "cache_read_input_tokens": 50429,
+      "cache_creation_input_tokens": 7928,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7928
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.133016,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "tr-api-doc": {
+  "base": {
+   "text": "**เอกสาร API (ฉบับแปลสำหรับ dev ฝั่ง mobile)**\n\n- ทุก request ต้องแนบ bearer token ไว้ใน header `Authorization`\n- endpoint นี้คืนค่าแบบแบ่งหน้า (paginated) ถ้าจะดึงหน้าถัดไป ให้ใช้ `cursor` ที่ได้จาก payload\n- มี rate limit ที่ 100 request ต่อนาที ถ้าเกิน server จะตอบกลับด้วย `429` พร้อม header `Retry-After`\n- ใช้ sandbox สำหรับทดสอบ และลงทะเบียน webhook เพื่อรับ event ที่เกี่ยวกับการชำระเงิน (payment events)\n- endpoint ที่ deprecated จะถูกถอดออกใน version 3\n\n**หมายเหตุ**\n- ผมเก็บคำที่ dev ไทยใช้ทับศัพท์กันเป็นปกติไว้เป็นภาษาอังกฤษ เช่น bearer token, header, payload, cursor, sandbox, webhook เพราะค้นเอกสารหรือเทียบกับโค้ดได้ง่ายกว่า\n- ผมไม่ได้แปลคำว่า `429` กับ `Retry-After` เพราะเป็นค่าที่ต้องเขียนในโค้ดตรง ๆ\n- ถ้าอยากให้เป็นภาษาทางการขึ้นสำหรับเอกสารที่ส่งลูกค้า บอกได้ ผมปรับระดับภาษาให้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12423,
+    "cache_read_input_tokens": 75196,
+    "output_tokens": 852,
+    "output_tokens_details": {
+     "thinking_tokens": 197
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12423,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 636,
+      "cache_read_input_tokens": 42998,
+      "cache_creation_input_tokens": 1623,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1623
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.066028,
+   "turns": 2,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**การยืนยันตัวตน**\nทุก request ต้องส่ง bearer token มาใน header `Authorization`\n\n**Pagination**\nendpoint นี้ส่ง response แบบแบ่งหน้า (paginated) ให้ใช้ `cursor` ที่อยู่ใน payload เพื่อดึงหน้าถัดไป\n\n**Rate limit**\nจำกัดที่ 100 request ต่อนาที ถ้าเกินลิมิต เซิร์ฟเวอร์จะตอบ `429` พร้อม header `Retry-After` (ให้รอตามเวลาที่ระบุก่อนลองใหม่)\n\n**การทดสอบและ Webhook**\nใช้ sandbox environment สำหรับทดสอบ และลงทะเบียน webhook เพื่อรับ event ที่เกี่ยวกับการชำระเงิน (payment events)\n\n**Deprecated**\nendpoint ที่ถูก deprecate จะถูกลบออกใน version 3",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10802,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 400,
+    "output_tokens_details": {
+     "thinking_tokens": 49
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10802,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 400,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10802,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10802
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0507316,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "ทุกคำขอ (request) ต้องแนบ bearer token ใน header `Authorization`\n\nendpoint นี้ส่ง response แบบแบ่งหน้า (pagination) ให้ใช้ `cursor` ที่ได้ใน payload ไปดึงหน้าถัดไป\n\nขีดจำกัดอยู่ที่ 100 request ต่อนาที ถ้าเกิน เซิร์ฟเวอร์จะตอบ 429 พร้อม header `Retry-After`\n\nทดสอบในระบบทดสอบแยกจากระบบจริง (sandbox) และลงทะเบียน webhook เพื่อรับอีเวนต์การชำระเงิน\n\nendpoint ที่เลิกใช้แล้ว (deprecated) จะถูกลบออกในเวอร์ชัน 3",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17941,
+    "cache_read_input_tokens": 75746,
+    "output_tokens": 1078,
+    "output_tokens_details": {
+     "thinking_tokens": 727
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17941,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 951,
+      "cache_read_input_tokens": 43548,
+      "cache_creation_input_tokens": 6591,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6591
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.09040300000000001,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "- ทุกคำขอ (request) ต้องแนบ bearer token ใน header `Authorization`\n- endpoint นี้ส่ง response แบบแบ่งหน้า (pagination) ให้เอา cursor จาก payload ไปใช้ดึงหน้าถัดไป\n- ขีดจำกัด (limit) อยู่ที่ 100 request ต่อนาที ถ้าเกิน เซิร์ฟเวอร์จะตอบ 429 พร้อม header `Retry-After` บอกว่าต้องรอนานเท่าไรก่อนลองซ้ำ (retry)\n- ระหว่างพัฒนาให้ทดสอบบนระบบทดสอบแยกจากระบบจริง (sandbox) และลงทะเบียน webhook เพื่อรับอีเวนต์ (event) เกี่ยวกับการชำระเงิน\n- endpoint ที่เลิกใช้แล้ว (deprecated) จะถูกเอาออกในเวอร์ชัน 3",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17955,
+    "cache_read_input_tokens": 75750,
+    "output_tokens": 873,
+    "output_tokens_details": {
+     "thinking_tokens": 455
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17955,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 750,
+      "cache_read_input_tokens": 43552,
+      "cache_creation_input_tokens": 6601,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6601
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0883924,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "tr-release-users": {
+  "base": {
+   "text": "**อัปเดตเวอร์ชัน 4.2**\n\n- แก้ไขปัญหาแอปค้างหรือปิดตัวเองเมื่ออัปโหลดรูปภาพขณะใช้อินเทอร์เน็ตที่ช้า\n- ปรับปรุงการเข้าสู่ระบบด้วยการสแกนลายนิ้วมือหรือใบหน้าให้ใช้งานได้ดียิ่งขึ้น\n- ลดการใช้แบตเตอรี่เมื่อเปิดการแจ้งเตือน\n- ปรับปรุงระบบเบื้องหลังเพื่อให้ค้นหาได้เร็วขึ้น\n\nหากพบปัญหาในการใช้งาน แจ้งให้เราทราบได้ที่ การตั้งค่า > ความช่วยเหลือ\n\n**หมายเหตุเกี่ยวกับการแปล**\n- \"Biometric authentication\" แปลเป็น \"สแกนลายนิ้วมือหรือใบหน้า\" เพราะผู้ใช้ทั่วไปเข้าใจง่ายกว่าคำว่า \"ชีวมาตร\" ถ้าแอปรองรับแค่อย่างใดอย่างหนึ่ง ให้ปรับให้ตรงกับที่รองรับจริง\n- \"Crash\" แปลเป็น \"แอปค้างหรือปิดตัวเอง\" และ \"database\" เป็น \"ระบบเบื้องหลัง\" เพื่อเลี่ยงศัพท์เทคนิค\n- \"Push notifications\" แปลเป็น \"การแจ้งเตือน\" เฉยๆ เพราะผู้ใช้เรียกกันแบบนี้\n- ชื่อเมนู \"การตั้งค่า > ความช่วยเหลือ\" ควรแก้ให้ตรงกับข้อความที่แสดงในแอปจริง\n\nถ้าต้องการโทนที่เป็นกันเองขึ้นหรือสั้นลงสำหรับหน้าจออัปเดตใน App Store ผมปรับให้ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10736,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 911,
+    "output_tokens_details": {
+     "thinking_tokens": 166
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10736,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 911,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10736,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10736
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0555828,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**เวอร์ชัน 4.2**\n\n- แก้ปัญหาแอปค้างเมื่ออัปโหลดรูปภาพขณะเน็ตช้า\n- ปรับปรุงการเข้าสู่ระบบด้วยลายนิ้วมือหรือใบหน้าให้ใช้งานได้ดียิ่งขึ้น\n- ลดการใช้แบตเตอรี่เมื่อเปิดการแจ้งเตือน\n- ค้นหาได้เร็วขึ้น\n\nพบปัญหาการใช้งาน แจ้งให้เราทราบได้ที่ การตั้งค่า > ช่วยเหลือ\n\n---\n\nหมายเหตุ: \n- \"biometric authentication\" แปลเป็น \"ลายนิ้วมือหรือใบหน้า\" เพื่อให้ผู้ใช้ทั่วไปเข้าใจง่าย ถ้าแอปรองรับแค่อย่างใดอย่างหนึ่ง แนะนำให้ปรับให้ตรงกัน\n- ส่วนการอัปเดตฐานข้อมูล ผมตัดคำว่า \"ฐานข้อมูล\" ออก เหลือแต่ผลที่ผู้ใช้ได้รับ คือค้นหาได้เร็วขึ้น\n- ชื่อเมนู \"การตั้งค่า > ช่วยเหลือ\" ควรตรงกับข้อความที่แสดงในแอปจริง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10738,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 522,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10738,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 522,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10738,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10738
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.05170969999999999,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "**เวอร์ชัน 4.2**\n\n- แก้ปัญหาแอปหลุดออกเองตอนอัปโหลดรูปภาพ เมื่อสัญญาณอินเทอร์เน็ตช้า\n- เข้าสู่ระบบได้สะดวกขึ้นด้วยการสแกนลายนิ้วมือหรือใบหน้า\n- แอปกินแบตเตอรี่น้อยลง เมื่อเปิดการแจ้งเตือน\n- ค้นหาได้เร็วขึ้น\n- พบปัญหาการใช้งาน ส่งฟีดแบ็กถึงเราได้ที่ การตั้งค่า > ช่วยเหลือ\n\nหมายเหตุ: ฉันเขียนให้ผู้อ่านที่ไม่ใช่สายเทคนิค เลยไม่ใส่คำว่า crash, authentication หรือฐานข้อมูลตรง ๆ แต่บอกว่าผู้ใช้จะเห็นผลอะไร ส่วนประโยคที่ว่าอัปเดตฐานข้อมูลเพื่อให้ค้นหาเร็วขึ้น ฉันตัดเหลือแค่ผลลัพธ์ ถ้าอยากคงคำว่าฐานข้อมูลไว้ บอกได้เลย\n\nถ้าเมนูในแอปภาษาไทยใช้ชื่ออื่น เช่น \"ตั้งค่า\" หรือ \"ความช่วยเหลือ\" ให้แก้ตรงบรรทัดสุดท้ายให้ตรงกับชื่อในแอป",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16921,
+    "cache_read_input_tokens": 76651,
+    "output_tokens": 712,
+    "output_tokens_details": {
+     "thinking_tokens": 72
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16921,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 582,
+      "cache_read_input_tokens": 43482,
+      "cache_creation_input_tokens": 6608,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6608
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0828061,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "**เวอร์ชัน 4.2**\n\n- แก้ปัญหาแอปหยุดทำงานตอนอัปโหลดรูป เวลาสัญญาณอินเทอร์เน็ตช้า\n- ปรับปรุงการเข้าสู่ระบบด้วยการสแกนลายนิ้วมือหรือใบหน้า\n- แอปใช้แบตเตอรี่น้อยลงเมื่อเปิดการแจ้งเตือน\n- ค้นหาได้เร็วขึ้น\n- พบปัญหาการใช้งาน ส่งฟีดแบ็กถึงเราได้ที่ การตั้งค่า > ความช่วยเหลือ\n\nผมไม่ได้แปลเรื่องการอัปเดตฐานข้อมูลตรง ๆ เพราะผู้ใช้ทั่วไปสนใจแค่ผลที่ได้ คือค้นหาเร็วขึ้น ถ้าแอปมีเมนูภาษาไทยอยู่แล้ว ให้แก้ \"การตั้งค่า > ความช่วยเหลือ\" ให้ตรงกับชื่อเมนูในแอปจริง",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 18016,
+    "cache_read_input_tokens": 75831,
+    "output_tokens": 1174,
+    "output_tokens_details": {
+     "thinking_tokens": 695
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 18016,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1057,
+      "cache_read_input_tokens": 43633,
+      "cache_creation_input_tokens": 6581,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6581
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0916576,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "tr-incident-exec": {
+  "base": {
+   "text": "**สรุปเหตุการณ์ (สำหรับผู้บริหาร)**\n\n**เกิดอะไรขึ้น:** เมื่อวันจันทร์ การอัปเดตระบบที่มีข้อผิดพลาดทำให้ระบบชำระเงินหยุดให้บริการประมาณ 40 นาที\n\n**สาเหตุหลัก:** การปรับโครงสร้างฐานข้อมูลในช่วงที่มีผู้ใช้งานหนาแน่น ทำให้ข้อมูลส่วนสำคัญถูกล็อกไว้ชั่วคราว ระบบจึงทำธุรกรรมต่อไม่ได้\n\n**การแก้ไขที่ทำแล้ว:**\n- ย้อนระบบกลับไปใช้เวอร์ชันก่อนหน้า และกู้บริการกลับมาได้ตามปกติ\n- เพิ่มระบบแจ้งเตือนอัตโนมัติ หากพบการล็อกข้อมูลนานผิดปกติ จะได้รู้และแก้ไขได้เร็วขึ้น\n\n**มาตรการป้องกันต่อไป:**\n- ทำการปรับโครงสร้างฐานข้อมูลเฉพาะในช่วงเวลาบำรุงรักษาที่กำหนดไว้ ซึ่งมีผู้ใช้งานน้อย\n- เพิ่มขั้นตอนทดลองปล่อยระบบให้ผู้ใช้กลุ่มเล็กก่อน แล้วค่อยขยายเป็นวงกว้าง เพื่อตรวจพบปัญหาก่อนกระทบลูกค้าทั้งหมด",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10780,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 607,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10780,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 607,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10780,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10780
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.052707199999999996,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**สรุปเหตุการณ์ระบบชำระเงินขัดข้อง**\n\n**เกิดอะไรขึ้น:** เมื่อวันจันทร์ที่ผ่านมา ระบบชำระเงินหยุดให้บริการประมาณ 40 นาที สาเหตุมาจากการอัปเดตระบบที่มีปัญหา\n\n**สาเหตุ:** การปรับปรุงโครงสร้างฐานข้อมูลทำให้ตารางข้อมูลถูกล็อกในช่วงที่มีผู้ใช้งานหนาแน่น ระบบจึงประมวลผลธุรกรรมต่อไม่ได้\n\n**การแก้ไข:** ทีมถอยกลับไปใช้เวอร์ชันก่อนหน้า ระบบกลับมาใช้งานได้ตามปกติ และเพิ่มระบบแจ้งเตือนอัตโนมัติ หากพบการล็อกข้อมูลนานผิดปกติ\n\n**มาตรการป้องกันต่อไป:**\n1. ทำการปรับปรุงฐานข้อมูลในช่วงเวลาที่กำหนดไว้สำหรับบำรุงรักษาระบบ ไม่ทำในช่วงที่ลูกค้าใช้งานหนาแน่น\n2. ปล่อยการอัปเดตให้ผู้ใช้กลุ่มเล็กก่อน เพื่อตรวจสอบความผิดปกติ แล้วจึงขยายไปยังผู้ใช้ทั้งหมด",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10780,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 559,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10780,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 559,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10780,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10780
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.052225099999999997,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "**สรุปเหตุการณ์ระบบชำระเงินล่ม**\n\nเมื่อวันจันทร์ ระบบชำระเงินล่มไป 40 นาที เพราะการอัปเดตระบบรอบนั้นมีปัญหา\n\n**สาเหตุ**\nระหว่างอัปเดต มีการปรับโครงสร้างฐานข้อมูล ซึ่งล็อกตารางข้อมูลไว้ในช่วงที่มีผู้ใช้เข้ามาจำนวนมาก ระบบจึงทำงานติดขัดจนล่ม\n\n**สิ่งที่ทำไปแล้ว**\n- ย้อนกลับไปใช้เวอร์ชันก่อนหน้า ระบบกลับมาใช้งานได้ตามปกติ\n- เพิ่มระบบแจ้งเตือนเมื่อตารางข้อมูลถูกล็อกนานผิดปกติ จะได้รู้ตัวเร็วขึ้น\n\n**แผนป้องกันไม่ให้เกิดซ้ำ**\n- ปรับโครงสร้างฐานข้อมูลเฉพาะในช่วงปิดปรับปรุงระบบ ซึ่งมีผู้ใช้น้อย\n- ปล่อยเวอร์ชันใหม่ให้ผู้ใช้กลุ่มเล็กก่อน ถ้าไม่พบปัญหาจึงขยายให้ผู้ใช้ทุกคน",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 18320,
+    "cache_read_input_tokens": 76037,
+    "output_tokens": 1532,
+    "output_tokens_details": {
+     "thinking_tokens": 942
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 18320,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1317,
+      "cache_read_input_tokens": 43839,
+      "cache_creation_input_tokens": 6679,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6679
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0964911,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "**สรุปเหตุการณ์ระบบชำระเงินล่ม**\n\nเมื่อวันจันทร์ ระบบชำระเงินล่มประมาณ 40 นาที เพราะการอัปเดตระบบที่นำขึ้นไปมีปัญหา\n\nสาเหตุคือการปรับโครงสร้างฐานข้อมูลในช่วงที่มีผู้ใช้งานหนาแน่น ทำให้ตารางข้อมูลถูกล็อกและระบบประมวลผลต่อไม่ได้\n\nทีมแก้ไขโดยย้อนกลับไปใช้เวอร์ชันก่อนหน้า ระบบกลับมาใช้งานได้ตามปกติ และเพิ่มการแจ้งเตือนอัตโนมัติ ถ้าตารางข้อมูลถูกล็อกนานผิดปกติ จะได้รู้ทันที\n\nเพื่อไม่ให้เกิดซ้ำ ทีมจะทำ 2 เรื่อง\n- ปรับฐานข้อมูลเฉพาะช่วงที่ปิดปรับปรุงระบบ ซึ่งมีผู้ใช้น้อย\n- ทยอยปล่อยเวอร์ชันใหม่ให้ผู้ใช้กลุ่มเล็กก่อน ถ้าพบปัญหาจะหยุดได้ทันที ก่อนกระทบผู้ใช้ทั้งหมด",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16940,
+    "cache_read_input_tokens": 76831,
+    "output_tokens": 582,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16940,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 525,
+      "cache_read_input_tokens": 43618,
+      "cache_creation_input_tokens": 6535,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6535
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.08156449999999998,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "jira-maestro-flaky": {
+  "base": {
+   "text": "ผมยังโพสต์ลง Jira ให้ไม่ได้ เพราะไม่รู้เลข ticket และเซสชันนี้ไม่มีเครื่องมือเชื่อม Jira ที่ใช้ได้ ด้านล่างคือข้อความ comment ที่พร้อมวางได้เลย:\n\n---\n\n**อัปเดต: แก้ e2e test flow checkout (Maestro) ที่ flaky**\n\n**อาการ:** e2e test ของ flow checkout ที่เขียนด้วย Maestro flaky บน emulator Android 14 ประมาณ 3 ใน 10 รอบ\n\n**สาเหตุ:** selector จับปุ่มก่อนที่ animation จะจบ\n\n**วิธีแก้:**\n- เพิ่ม wait ให้รอจน animation จบก่อนจับปุ่ม\n- เปลี่ยนจากการจับด้วย text ไปใช้ test ID แทน\n\n**ผลการทดสอบ:** rerun pipeline ผ่าน 20 รอบติดกัน\n\n**ขอความช่วยเหลือ:** รบกวน reviewer ช่วย approve PR #512 เพื่อให้ merge ได้ก่อน code freeze ครับ/ค่ะ\n\n---\n\nถ้าบอกเลข ticket (เช่น `ABC-123`) ผมจะช่วยดูต่อว่าโพสต์ให้ได้ไหม ถ้าไม่ได้ก็วางข้อความข้างบนเองได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10808,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 691,
+    "output_tokens_details": {
+     "thinking_tokens": 152
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10808,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 691,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10808,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10808
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0538075,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "ผมไม่มีเครื่องมือเชื่อมต่อ Jira ในเซสชันนี้ และคุณไม่ได้ระบุ ticket key เลยโพสต์เองไม่ได้ ด้านล่างคือ comment ที่ copy ไปวางได้เลย:\n\n---\n\n**อัปเดต: แก้ e2e checkout flaky (Maestro / Android 14)**\n\n**อาการ**\ne2e test ของ flow checkout ที่เขียนด้วย Maestro flaky บน emulator Android 14 ประมาณ 3 ใน 10 รอบ\n\n**สาเหตุ**\nSelector จับปุ่มก่อน animation จบ ทำให้ tap พลาดหรือจับ element ผิดจังหวะ\n\n**วิธีแก้**\n- เพิ่ม wait ให้ animation จบก่อนค่อย interact\n- เปลี่ยนจากการ match ด้วย text เป็นใช้ test ID แทน\n\n**ผลลัพธ์**\nRerun pipeline แล้วผ่านติดกัน 20 รอบ\n\n**ขอความช่วยเหลือ**\nรบกวน reviewer ช่วย approve PR #512 เพื่อ merge ก่อน code freeze ครับ\n\n---\n\nถ้าบอก ticket key มา และเชื่อมต่อ Jira ให้เซสชันนี้ได้ ผมโพสต์ให้ได้เลย ถ้าอยากให้ใส่ลิงก์ PR หรือลิงก์ pipeline run เพิ่ม ส่งมาได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10808,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 757,
+    "output_tokens_details": {
+     "thinking_tokens": 196
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10808,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 757,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10808,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10808
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0543804,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "```\nแก้ flaky ของ e2e test flow checkout (Maestro) แล้ว รัน pipeline ใหม่ผ่านติด 20 รอบ\n\n- อาการ: บน emulator Android 14 test fail ประมาณ 3 ใน 10 รอบ\n- สาเหตุ: selector จับปุ่มก่อน animation จบ\n- วิธีแก้: เพิ่ม wait ก่อนแตะปุ่ม และเปลี่ยนจากจับด้วย text มาใช้ test ID แทน\n\nขอ reviewer ช่วย approve PR #512 ด้วย จะได้ merge ทันก่อน code freeze\n```\n\nผมโพสต์ลง Jira เองไม่ได้ เพราะ session นี้ไม่มีเครื่องมือเชื่อม Jira คุณวางคอมเมนต์นี้เองได้เลย ถ้าอยากให้ @ ชื่อ reviewer ก็เติมชื่อหน้าประโยคสุดท้ายได้",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17951,
+    "cache_read_input_tokens": 75739,
+    "output_tokens": 848,
+    "output_tokens_details": {
+     "thinking_tokens": 426
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17951,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 704,
+      "cache_read_input_tokens": 43541,
+      "cache_creation_input_tokens": 6608,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6608
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.08825160000000001,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "คอมเมนต์สำหรับวางใน Jira:\n\n```\ne2e test ของ flow checkout ที่เขียนด้วย Maestro flaky บน emulator Android 14 ประมาณ 3 ใน 10 รอบ สาเหตุคือ selector จับปุ่มก่อน animation จบ\n\nแก้แล้วโดยเพิ่ม wait ก่อนแตะปุ่ม และเปลี่ยนจากจับด้วย text มาใช้ test ID แทน รัน pipeline ใหม่ ผ่านติดกัน 20 รอบ\n\nฝาก reviewer review และ approve PR #512 ด้วย อยาก merge ก่อน code freeze\n```\n\nในเซสชันนี้ไม่มีเครื่องมือเชื่อม Jira เลยโพสต์ให้ไม่ได้ ต้องวางเอง ถ้าอยากให้ระบุชื่อ reviewer ด้วย บอกชื่อมาได้ แล้วจะใส่ @ ให้",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16942,
+    "cache_read_input_tokens": 76786,
+    "output_tokens": 872,
+    "output_tokens_details": {
+     "thinking_tokens": 450
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16942,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 712,
+      "cache_read_input_tokens": 43545,
+      "cache_creation_input_tokens": 6638,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6638
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0845508,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "pr-desc-upgrade": {
+  "base": {
+   "text": "## สรุป\n\nอัปเกรด React Native จาก **0.74 เป็น 0.76** และ refactor navigation ไปใช้ library ใหม่ PR นี้มี **breaking change ที่ deep link** ซึ่งต้อง migrate config (ดูรายละเอียดด้านล่าง) และเพิ่ม feature flag เพื่อ rollout ทีละ 10%\n\n## สิ่งที่เปลี่ยนแปลง\n\n- **อัปเกรด React Native 0.74 → 0.76**\n  - อัปเดตไฟล์ native ของ iOS และ Android ให้ตรงกับเวอร์ชันใหม่\n  - อัปเดต dependency ใน lockfile ให้สอดคล้องกัน\n- **Refactor navigation**\n  - ย้ายจาก library เดิมไปใช้ `<ชื่อ library ใหม่>`\n  - ปรับโครงสร้าง navigator, route และ type ให้ตรงกับ API ของ library ใหม่\n- **เพิ่ม feature flag** `<ชื่อ flag>`\n  - ใช้ควบคุมการ rollout ทีละ **10%** ของผู้ใช้\n  - ถ้า flag ปิด แอปจะใช้ flow เดิม\n\n## ⚠️ Breaking change: Deep link\n\nConfig ของ deep link ใช้รูปแบบใหม่ ทีมที่เกี่ยวข้องต้อง migrate ก่อน deploy:\n\n- [ ] อัปเดต config ของ deep link ตามรูปแบบใหม่ (เช่น `linking` config / URL scheme)\n- [ ] ตรวจสอบ Universal Links (iOS) และ App Links (Android)\n- [ ] ตรวจสอบว่า link จาก push notification, email และ campaign ยังเปิดหน้าปลายทางถูกต้อง\n\n**Before**\n```ts\n// config เดิม\n```\n\n**After**\n```ts\n// config ใหม่\n```\n\n## แผน Rollout\n\n1. Merge โดยตั้ง flag ไว้ที่ 0%\n2. เปิดที่ **10%** แล้วเฝ้าดู crash rate, error log และ deep link success rate\n3. ถ้าเมตริกปกติ ค่อยเพิ่มสัดส่วนเป็นขั้นๆ จนถึง 100%\n4. **Rollback:** ปิด flag เพื่อกลับไปใช้ flow เดิมได้ทันที โดยไม่ต้อง release ใหม่\n\n## การทดสอบ\n\n- [x] Unit test ผ่านทั้งหมด\n- [x] E2E test ผ่านบน **iOS Simulator**\n- [x] E2E test ผ่านบน **Android Emulator**\n\n## หมายเหตุสำหรับผู้ review\n\n- ไฟล์ lockfile เปลี่ยนเยอะ ควรโฟกัสที่ `package.json` และโค้ดที่เกี่ยวกับ navigation เป็นหลัก\n- ควรดูส่วน deep link config เป็นพิเศษ เพราะเป็น breaking change\n\n---\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n\n---\n\nผมใส่ `<ชื่อ library ใหม่>` และ `<ชื่อ flag>` เป็น placeholder เพราะไม่ได้ระบุมา และส่วน Before/After ของ deep link ก็ต้องเติมโค้ดจริง ถ้าบอกชื่อ library และตัวอย่าง config ผมจะเติมให้ครบได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10791,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 1488,
+    "output_tokens_details": {
+     "thinking_tokens": 197
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10791,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1488,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10791,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10791
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0617241,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "## อัปเกรด React Native 0.74 → 0.76 และ refactor navigation ไปใช้ library ใหม่\n\n### สรุป\nPR นี้อัปเกรด React Native จาก 0.74 เป็น 0.76 และย้าย navigation ไปใช้ library ใหม่ แทนของเดิม มี **breaking change ที่ deep link** ต้อง migrate config ตามหัวข้อด้านล่าง การ rollout จะคุมด้วย feature flag ทีละ 10%\n\n### สิ่งที่เปลี่ยน\n- อัปเกรด React Native 0.74 → 0.76\n- refactor navigation ไปใช้ `<ชื่อ library ใหม่>` (stack, tab และ screen options ย้ายมาตาม API ใหม่)\n- อัปเดต dependency ที่เกี่ยวข้อง และ regenerate lockfile\n- เพิ่ม feature flag `<ชื่อ flag>` เพื่อ rollout ทีละ 10%\n\n### ⚠️ Breaking change: Deep link\nconfig ของ deep link เปลี่ยนรูปแบบตาม navigation library ใหม่ ต้อง migrate ก่อนใช้งาน\n\n**สิ่งที่ต้องทำ**\n1. ย้าย deep link config จากรูปแบบเดิมมาเป็นรูปแบบใหม่ (ดูตัวอย่างในโค้ดที่แก้ใน PR นี้)\n2. ตรวจว่า URL scheme / universal link / app link ที่ใช้อยู่ยัง map ไปหน้าเดิมได้ถูกต้อง\n3. ทีมที่มี config deep link แยกของตัวเอง ต้องอัปเดตตามก่อน merge\n\n### Feature flag และแผน rollout\n- เปิดให้ผู้ใช้ **10%** ก่อน แล้วค่อยเพิ่มตามผลที่เห็น\n- ถ้าพบปัญหา ปิด flag เพื่อกลับไปใช้ flow เดิมได้ทันที โดยไม่ต้อง release ใหม่\n- สิ่งที่ต้องจับตาหลังเปิด: crash rate, deep link success rate, navigation error\n\n### Dependency / Lockfile\n- lockfile ถูกอัปเดตตามเวอร์ชันใหม่ ตอน review แนะนำให้ดูเฉพาะ `package.json` และ native dependency ที่เปลี่ยนจริง\n- หลังดึง branch นี้ ให้รัน install และ `pod install` ใหม่ (iOS)\n\n### การทดสอบ\n- [x] Unit test ผ่านทั้งหมด\n- [x] E2E บน iOS simulator ผ่าน\n- [x] E2E บน Android emulator ผ่าน\n\n### สิ่งที่ reviewer ควรดูเป็นพิเศษ\n- deep link config ใหม่ว่าครอบคลุมทุก route หรือไม่\n- จุดที่ใช้ navigation API เดิมแล้วอาจหลุดจากการ refactor\n- การทำงานของ feature flag ทั้งตอนเปิดและปิด\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n\n---\n\nผมใส่ `<ชื่อ library ใหม่>` และ `<ชื่อ flag>` เป็น placeholder ไว้ เพราะคุณไม่ได้ระบุ ถ้าบอกชื่อมา ผมแก้ให้ได้ ถ้ามีตัวอย่าง config deep link ก่อน/หลัง ผมเพิ่มเป็น code block ใน section breaking change ให้ได้ด้วย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10787,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1543,
+    "output_tokens_details": {
+     "thinking_tokens": 204
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10787,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1543,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10787,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10787
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0622615,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "## อัปเกรด React Native 0.74 → 0.76 และย้าย navigation ไปใช้ไลบรารีใหม่\n\nPR นี้อัปเกรด React Native เป็น 0.76 และ refactor navigation ไปใช้ [ชื่อไลบรารี] **มี breaking change ที่ deep link** ต้อง migrate config ก่อนใช้งาน (ดูหัวข้อด้านล่าง) เราจะทยอยปล่อยผ่าน feature flag ทีละ 10%\n\n### สิ่งที่เปลี่ยน\n- อัปเกรด React Native จาก 0.74 เป็น 0.76\n- refactor navigation จากไลบรารีเดิมไปใช้ [ชื่อไลบรารี]\n- เพิ่ม feature flag `[ชื่อ flag]` เพื่อสลับระหว่าง navigation แบบเดิมกับแบบใหม่ ตั้ง rollout เริ่มที่ 10%\n- อัปเดต dependency และ lockfile ให้ตรงกับ React Native 0.76\n\n### Breaking change: deep link\nconfig ของ deep link ใช้รูปแบบเดิมไม่ได้แล้ว ต้อง migrate ตามนี้\n- [ระบุ config เดิม → config ใหม่]\n- [ระบุไฟล์หรือจุดที่ต้องแก้ เช่น ฝั่ง iOS / Android]\n\nถ้ามี branch อื่นที่แก้ route หรือ deep link อยู่ ต้อง rebase และแก้ config ตามนี้ก่อน merge\n\n### การทดสอบ\n- [x] unit test ผ่านทั้งหมด\n- [x] e2e test ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n### แผน rollout\n1. merge แล้วเปิด flag ที่ 10%\n2. ดู [crash rate / metric ที่ใช้เช็ก] ก่อนเพิ่มสัดส่วน\n3. ถ้าเจอปัญหา ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ทันที ไม่ต้อง release ใหม่\n\n### ฝากเช็กตอน review\n- diff ของ lockfile ใหญ่เพราะอัปเกรด dependency ตาม React Native ดูเฉพาะ `package.json` ก็พอ\n- การตั้งค่า deep link ใหม่ครบทั้งสองแพลตฟอร์มหรือยัง\n\nผมเว้นชื่อไลบรารี ชื่อ flag และรายละเอียดการ migrate ไว้เป็น `[...]` เพราะยังไม่มีข้อมูลตรงนี้ ใส่ให้ครบก่อนเปิด PR ได้เลย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17834,
+    "cache_read_input_tokens": 75709,
+    "output_tokens": 1244,
+    "output_tokens_details": {
+     "thinking_tokens": 191
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17834,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1187,
+      "cache_read_input_tokens": 43511,
+      "cache_creation_input_tokens": 6521,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6521
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0917457,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "## อัปเกรด React Native 0.74 → 0.76 และปรับโครงสร้างโค้ด (refactor) navigation ไปใช้ไลบรารีใหม่\n\n### สรุป\n- อัปเกรด React Native จาก 0.74 เป็น 0.76\n- ปรับโครงสร้างโค้ด (refactor) navigation ไปใช้ `[ชื่อไลบรารีใหม่]` แทนของเดิม\n- เพิ่ม feature flag `[ชื่อ flag]` เพื่อทยอยปล่อยทีละ 10%\n- อัปเดต dependency และ lockfile ให้ตรงกับ RN 0.76\n\n### ⚠️ การเปลี่ยนแปลงที่ไม่รองรับของเดิม (breaking change): deep link\nconfig ของ deep link ใช้รูปแบบเดิมไม่ได้แล้ว ต้อง migrate ไปใช้รูปแบบของไลบรารีใหม่ ถ้าไม่ migrate deep link จะเปิดไม่ถูกหน้า\n\nสิ่งที่ต้องทำ:\n- ย้าย config จาก `[ไฟล์/รูปแบบเดิม]` ไปที่ `[ไฟล์/รูปแบบใหม่]`\n- เช็กว่า URL scheme และ universal link / app link ที่ใช้อยู่ยังเปิดได้ตามเดิม\n\n### Rollout\n- ปล่อยผ่าน feature flag เริ่มที่ 10% ของผู้ใช้\n- ถ้าพบปัญหา ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ทันที\n- ขั้นต่อไปค่อยเพิ่มสัดส่วนตามผลที่เห็น `[ระบุเกณฑ์/ช่วงเวลา]`\n\n### การทดสอบ\n- [x] unit test ผ่านทั้งหมด\n- [x] การทดสอบตั้งแต่ต้นจนจบ (e2e test) ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n### ที่อยากให้ช่วยดูเป็นพิเศษ\n- การ migrate config ของ deep link\n- ไฟล์ lockfile มี diff เยอะ ดูเฉพาะ dependency หลักที่เปลี่ยนเวอร์ชันก็พอ\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n\nตรง `[ ]` ผมเว้นไว้ให้เติม เพราะยังไม่รู้ชื่อไลบรารี, ชื่อ flag และรายละเอียด config ของ deep link",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17850,
+    "cache_read_input_tokens": 75711,
+    "output_tokens": 1323,
+    "output_tokens_details": {
+     "thinking_tokens": 275
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17850,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1266,
+      "cache_read_input_tokens": 43513,
+      "cache_creation_input_tokens": 6535,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6535
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0926294,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "qa-test-plan": {
+  "base": {
+   "text": "# Test Plan: Login ด้วย OTP\n\n## 1. ขอบเขต\nทดสอบ flow: กรอกเบอร์โทร → ขอ OTP → กรอก OTP → เข้าสู่ระบบ บน iOS และ Android\n\n## 2. Smoke Test (ทุก build)\n| # | กรณีทดสอบ | ผลที่คาดหวัง |\n|---|---|---|\n| S1 | เปิดแอป เห็นหน้า Login | แสดงช่องกรอกเบอร์และปุ่ม \"ขอ OTP\" |\n| S2 | กรอกเบอร์ถูกต้อง แล้วกดขอ OTP | ได้รับ SMS และไปหน้ากรอก OTP |\n| S3 | กรอก OTP ถูกต้อง | เข้าหน้า Home สำเร็จ |\n| S4 | ปิดแล้วเปิดแอปใหม่ | session ยังอยู่ ไม่ต้อง login ซ้ำ |\n\n## 3. Regression Test (ก่อน release)\n- Validation เบอร์โทร: ว่าง, สั้น/ยาวเกิน, มีตัวอักษร, รูปแบบ +66 กับ 0xx\n- กดขอ OTP ซ้ำ: ต้องมี cooldown (เช่น 60 วินาที) และ OTP เก่าใช้ไม่ได้\n- ปุ่ม \"ส่งรหัสอีกครั้ง\" และ countdown ทำงานถูกต้อง\n- Auto-fill OTP จาก SMS (Android SMS Retriever / iOS one-time code)\n- Logout แล้ว login ใหม่\n- Network หลุดระหว่างขอหรือกรอก OTP: แสดง error ที่เหมาะสม ไม่ค้าง\n- ปุ่ม Back, แอปไปอยู่ background หรือหมุนหน้าจอ: state ไม่หาย\n- ภาษา TH/EN และ accessibility เบื้องต้น (font ใหญ่, screen reader)\n\n## 4. Edge Cases\n**OTP หมดอายุ**\n- รอเกินเวลา (เช่น 5 นาที) แล้วกรอก OTP: แจ้ง \"รหัสหมดอายุ\" และขอใหม่ได้\n- ขอ OTP ใหม่แล้วใช้รหัสเก่า: ต้องถูกปฏิเสธ\n- ทดสอบที่ขอบเวลา (ก่อนและหลังหมดอายุ 1 วินาที)\n\n**กรอกผิด 3 ครั้ง**\n- ผิดครั้งที่ 1–2: แจ้งผิดและแสดงจำนวนครั้งที่เหลือ\n- ผิดครั้งที่ 3: ล็อกชั่วคราว (ระบุเวลา) หรือบังคับขอ OTP ใหม่ตาม requirement\n- ระหว่างล็อก กรอกรหัสถูกก็ต้องเข้าไม่ได้\n- ปิดแล้วเปิดแอปใหม่ หรือ reinstall: ตัวนับต้องไม่ถูก reset\n- หลังพ้นเวลาล็อก ใช้งานได้ปกติ\n\n**เปลี่ยนเบอร์**\n- กดย้อนกลับจากหน้า OTP เพื่อแก้เบอร์: OTP ของเบอร์เดิมใช้ไม่ได้\n- เปลี่ยนเบอร์แล้วขอ OTP: ตัวนับผิดและ cooldown แยกตามเบอร์ (หรือตามที่ spec กำหนด)\n- เบอร์ที่ยังไม่ลงทะเบียน: ไปหน้าสมัครหรือแจ้ง error ตาม spec\n- เบอร์เดียว login พร้อมกัน 2 เครื่อง: ตามนโยบาย session\n\n## 5. Real Device vs Emulator\n| | Emulator/Simulator | Real Device |\n|---|---|---|\n| ใช้ทดสอบ | UI flow, validation, regression, automation ใน CI | รับ SMS จริง, auto-fill OTP, network จริง (3G/4G/Wi-Fi สลับ), push/background, performance |\n| ใช้ OTP | mock/test OTP (เช่น เบอร์ test ที่ได้รหัสคงที่) | SMS gateway จริงบน staging |\n\n**Device matrix ขั้นต่ำ:** Android 2–3 รุ่น (low/mid/high, Android 12–15 และ brand ยอดนิยม เช่น Samsung, OPPO, Xiaomi) และ iPhone 2 รุ่น (iOS เวอร์ชันล่าสุดและย้อนหลัง 1–2 เวอร์ชัน)\n\n## 6. Automation ด้วย Maestro ใน CI\n- **Flow หลัก:** `login_happy_path`, `otp_wrong_3_times`, `otp_expired`, `change_phone_number`\n- **Test data:** ใช้เบอร์ test และ OTP คงที่บน staging (ห้ามใช้บน production) เก็บใน env variable\n- **กรณี OTP หมดอายุ:** ใช้ test hook ให้ backend ลดเวลาหมดอายุ หรือ mock เวลา เพื่อไม่ต้องรอจริง\n- **CI pipeline:**\n  - ทุก PR: รัน smoke flow บน emulator (Android) / simulator (iOS)\n  - Nightly: รัน regression ทั้งชุด\n  - ก่อน release: รันบน real device cloud (เช่น BrowserStack หรือ Maestro Cloud)\n- เก็บ screenshot/video เมื่อ fail และแนบ report ใน CI\n- ถ้า flaky ให้ retry 1 ครั้ง และติดตาม flaky rate\n- **เกณฑ์ผ่าน:** smoke ผ่าน 100% จึง merge ได้\n\n## 7. UAT กับทีม Business\n- **ผู้ร่วมทดสอบ:** Business owner, CS/Support, Operations\n- **สภาพแวดล้อม:** Staging หรือ TestFlight / Internal testing บนเครื่องจริงของทีม\n- **สิ่งที่ตรวจ:**\n  - Flow ตรงกับ requirement และใช้งานง่าย\n  - ข้อความ error/แจ้งเตือนเป็นภาษาไทยที่เข้าใจได้\n  - นโยบายล็อก, เวลาหมดอายุ, ข้อความ SMS ตรงกับที่ธุรกิจต้องการ\n  - ลองเล่าสถานการณ์จริง เช่น เปลี่ยนเบอร์, ไม่ได้รับ SMS\n- **เกณฑ์ผ่าน:** ไม่มี bug ระดับ Critical/High ที่ค้าง และ Business sign-off เป็นลายลักษณ์อักษร\n\n## 8. Exit Criteria\n- Smoke และ Regression ผ่าน 100% ในเคสที่เป็น Critical/High\n- Edge case ทั้ง 3 กลุ่มผ่านทั้งบน emulator และ real device\n- Automation ใน CI เป็นสีเขียวอย่างน้อย 3 รอบติดต่อกัน\n- UAT sign-off แล้ว\n\nถ้าต้องการ ผมแปลงเป็นตาราง test case แบบละเอียด (ไฟล์ CSV/Excel) หรือเขียน Maestro flow ตัวอย่างให้ได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10776,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 2780,
+    "output_tokens_details": {
+     "thinking_tokens": 79
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10776,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2780,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10776,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10776
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0743847,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "# Test Plan: Login ด้วย OTP\n\n## 1. ขอบเขต\nFlow: กรอกเบอร์ → ขอ OTP → กรอก OTP → เข้าสู่ระบบ (Android และ iOS)\n\n## 2. Smoke Test\nทำทุก build ก่อนส่งต่อ ใช้เวลาไม่เกิน 10 นาที\n\n| # | เคส | ผลที่คาดหวัง |\n|---|---|---|\n| S1 | กรอกเบอร์ที่ถูกต้อง แล้วกดขอ OTP | ได้รับ OTP ภายใน 30 วินาที |\n| S2 | กรอก OTP ถูกต้อง | เข้าหน้า Home ได้ |\n| S3 | ปิดแอปแล้วเปิดใหม่ | session ยังอยู่ |\n| S4 | Logout แล้ว login ใหม่ | login ผ่านตามปกติ |\n\n## 3. Regression Test\nรันทุก release และทุกครั้งที่แก้ auth, SMS provider หรือ UI ฟอร์ม\n- Validate เบอร์: รูปแบบผิด, สั้นหรือยาวเกิน, ใส่ +66 หรือ 0 นำหน้า\n- ปุ่ม \"ส่งรหัสอีกครั้ง\": นับถอยหลังถูกต้อง, ส่งซ้ำได้หลังครบเวลา\n- Auto-fill OTP จาก SMS (Android) และ keyboard suggestion (iOS)\n- การกด back, การพับแอปไปพักแล้วกลับมา, หมุนหน้าจอ\n- เปลี่ยนภาษา TH/EN และข้อความ error ครบทุกภาษา\n- เครือข่ายช้า, ไม่มีเน็ต, เน็ตหลุดกลางทาง\n- Accessibility: screen reader, ขนาดตัวอักษรใหญ่\n\n## 4. Edge Case\n| เคส | ผลที่คาดหวัง |\n|---|---|\n| **OTP หมดอายุ** (รอเกินเวลาที่กำหนด เช่น 5 นาที แล้วกรอก) | แจ้ง \"รหัสหมดอายุ\" และปุ่มขอรหัสใหม่ใช้ได้ ส่วน OTP เก่าใช้ไม่ได้ |\n| **กรอกผิด 3 ครั้ง** | ครั้งที่ 1-2 แจ้งผิดและบอกจำนวนครั้งที่เหลือ ครั้งที่ 3 ล็อกตามเวลาที่กำหนด แล้วต้องขอ OTP ใหม่ และ OTP ที่ถูกต้องก็ใช้ไม่ได้ระหว่างล็อก |\n| **ขอ OTP ใหม่** | OTP ฉบับก่อนหน้าถูก invalidate และจำนวนครั้งที่กรอกผิดถูก reset ตาม spec |\n| **เปลี่ยนเบอร์** กลางทาง (กลับไปแก้เบอร์ที่หน้า OTP) | OTP เดิมใช้ไม่ได้ ส่ง OTP ใหม่ไปเบอร์ใหม่ และตัวนับกับ timer เริ่มใหม่ |\n| **ขอ OTP รัวๆ** | ติด rate limit และแจ้งข้อความที่เหมาะสม |\n| **กรอก OTP ซ้ำ** (ใช้รหัสที่ใช้ไปแล้ว) | ถูกปฏิเสธ |\n| **เบอร์ที่ยังไม่ลงทะเบียน** | ตามที่ spec กำหนด (สมัครใหม่ หรือแจ้ง error) |\n\n## 5. Real Device vs Emulator\n| | Emulator/Simulator | Real Device |\n|---|---|---|\n| ใช้ทดสอบ | functional, UI, regression ทั้งหมด, รันใน CI | SMS จริง, auto-fill OTP, ความเร็วเครือข่ายจริง, push/notification, performance |\n| ขอบเขต | Android API ต่ำสุดและล่าสุด, iOS 2 เวอร์ชันล่าสุด | อย่างน้อย 4-6 เครื่อง (Android ยี่ห้อหลักๆ เช่น Samsung, Oppo, Xiaomi และ iPhone รุ่นเก่า/ใหม่) |\n| เครือข่าย | จำลองได้ | ลองทั้ง Wi-Fi, 4G/5G และหลายค่าย (AIS, True, dtac) |\n\nหมายเหตุ: ใน CI/emulator ใช้เบอร์ทดสอบพร้อม OTP คงที่หรือ mock SMS service ส่วน real device ต้องผ่าน SMS provider จริงอย่างน้อยรอบละ 1 ครั้งก่อน release\n\n## 6. Automation: Maestro ใน CI\n**ที่ automate:** Smoke ทั้งหมด และ regression หลัก เช่น OTP ผิด, หมดอายุ, ล็อกหลังผิด 3 ครั้ง, เปลี่ยนเบอร์\n\n**แนวทาง:**\n- แยก flow เป็นไฟล์ YAML ต่อเคส ใช้ tag `smoke` / `regression`\n- ใช้ test account และ OTP ที่ backend ฝั่ง staging ตั้งค่าไว้ ห้ามพึ่ง SMS จริง\n- เคสหมดอายุ: ให้ staging ตั้งอายุ OTP สั้น (เช่น 10 วินาที) แทนการรอจริง\n- เคส real SMS ปล่อยเป็น manual\n\n**CI pipeline:**\n1. PR: build → emulator → รัน `smoke` (บล็อก merge ถ้า fail)\n2. Merge เข้า main / nightly: รัน `regression` บน Android และ iOS\n3. Release candidate: รันบน device farm (เช่น Maestro Cloud) แล้วเก็บ screenshot/video ของเคสที่ fail\n4. Flaky: retry ได้ไม่เกิน 1 ครั้ง และต้องติดตามเคสที่ไม่เสถียรแล้วแก้\n\n**Exit criteria:** smoke ผ่าน 100%, regression ผ่าน ≥ 95% และไม่มี bug severity สูงค้าง\n\n## 7. UAT กับทีม Business\n- **ใคร:** Product Owner, CS, Ops และตัวแทน business 3-5 คน\n- **สภาพแวดล้อม:** Staging พร้อม test account และเครื่องจริงของผู้ทดสอบ\n- **สถานการณ์ที่ให้ทดสอบ:**\n  1. ผู้ใช้ใหม่ login ครั้งแรก\n  2. ผู้ใช้เดิม login สำเร็จ\n  3. ไม่ได้รับ OTP แล้วขอใหม่\n  4. กรอกผิดจนถูกล็อก และข้อความเข้าใจง่าย\n  5. เปลี่ยนเบอร์ระหว่างทาง\n- **ตรวจ:** ข้อความและ wording ภาษาไทย, ความชัดเจนของ error, เวลาที่รอ OTP, ตรงกับ business rule\n- **Sign-off:** Business ลงนามรับรองเมื่อไม่มี blocker และ issue ที่เหลือมี plan แก้ชัดเจน\n\n## 8. ลำดับและความเสี่ยง\n**ลำดับ:** Smoke (ทุก build) → Regression/Automation (nightly) → Real device (RC) → UAT → Release\n\n**ความเสี่ยงหลัก:**\n- SMS provider ล่าช้าหรือส่งไม่ถึง\n- ค่า OTP expiry และ lock time ต่างกันระหว่าง staging กับ production\n- Auto-fill ทำงานต่างกันตามยี่ห้อ Android\n\nถ้าต้องการ ผมแปลงเป็นไฟล์ Markdown, ตาราง test case ละเอียด หรือตัวอย่าง Maestro flow ให้ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10780,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 2982,
+    "output_tokens_details": {
+     "thinking_tokens": 57
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10780,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2982,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10780,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10780
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0764456,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "# แผนการทดสอบ (test plan): login ด้วย OTP\n\n**ขอบเขต:** login ด้วยเบอร์โทร + OTP บนแอป iOS และ Android\n\n## 1. Smoke test\nรันทุก build ใช้เวลาไม่เกิน [X] นาที\n- เปิดแอป กรอกเบอร์ ระบบส่ง OTP\n- กรอก OTP ถูก เข้าหน้าหลักได้\n- ปิดแอปแล้วเปิดใหม่ ยังอยู่ในระบบ\n\n## 2. การทดสอบซ้ำ (regression)\nรันก่อน release และทุกครั้งที่แก้โค้ดส่วน auth\n- Validation ช่องเบอร์ (สั้น/ยาวเกิน, ตัวอักษร, รูปแบบ +66)\n- ปุ่มขอ OTP ใหม่ และ countdown\n- Login ด้วยบัญชีเดิมหลังอัปเดตแอป\n- Logout แล้ว login ใหม่ได้\n- ฟีเจอร์อื่นที่ต้อง login (โปรไฟล์ ออเดอร์) ยังใช้งานได้\n\n## 3. กรณีพิเศษ (edge case)\n| กรณี | ผลที่ต้องได้ |\n|---|---|\n| OTP หมดอายุ (เกิน [X] นาที) | แจ้งว่าหมดอายุ ขอรหัสใหม่ได้ รหัสเก่าใช้ไม่ได้ |\n| กรอกผิด 3 ครั้ง | ล็อกการกรอก แจ้งเวลารอ [X] นาที หรือให้ขอ OTP ใหม่ ตามที่ spec กำหนด |\n| กรอก OTP เก่าหลังขอรหัสใหม่ | ระบบปฏิเสธ |\n| เปลี่ยนเบอร์กลางทาง (กดย้อนกลับจากหน้า OTP) | OTP ของเบอร์เดิมใช้ไม่ได้ ส่ง OTP ใหม่ไปเบอร์ใหม่ นับจำนวนครั้งที่ผิดใหม่ |\n| กดขอ OTP รัวๆ | มี rate limit และข้อความบอกชัด |\n| เน็ตหลุดหรือแอปไปอยู่ background ตอนกรอก OTP | กลับมากรอกต่อได้ ไม่ crash |\n| หมุนจอ / SMS autofill | ค่าที่กรอกไม่หาย autofill ทำงานถูกต้อง |\n\n## 4. เครื่องจริง vs emulator\n- **Emulator/Simulator:** ใช้ทดสอบ flow หลัก, validation, UI หลายขนาดจอ และรันใน pipeline\n- **เครื่องจริง:** ใช้ทดสอบสิ่งที่ emulator จำลองไม่ได้ ได้แก่ SMS จริงและ autofill, ความช้าของเครือข่าย, ผลของ background/kill app\n- **Matrix ขั้นต่ำ:** iOS [เวอร์ชันต่ำสุด + ล่าสุด] และ Android [เวอร์ชันต่ำสุด + ล่าสุด] อย่างน้อยเครื่องละ 1 รุ่นจากแต่ละค่าย\n\n## 5. ทำเป็นอัตโนมัติ (automate) ด้วย Maestro ใน CI/CD\n- เขียน flow ของ Maestro สำหรับ smoke test และ edge case ที่ทำซ้ำได้ (OTP ผิด 3 ครั้ง, เปลี่ยนเบอร์, หมดอายุ)\n- ใช้ OTP คงที่หรือ mock ฝั่ง backend บน staging เพื่อไม่ต้องพึ่ง SMS จริง\n- **Pipeline:** smoke test รันทุก PR บน emulator, regression ชุดเต็มรัน nightly และก่อน release, ถ้า fail ให้บล็อก merge และแนบ screenshot/video ในผลรัน\n- ส่วนที่ต้องพึ่ง SMS จริง ยังทดสอบด้วยมือบนเครื่องจริง\n\n## 6. การทดสอบเพื่อการยอมรับของผู้ใช้ (UAT) กับทีม business\n- ทำบน staging ด้วยเบอร์ทดสอบที่ทีม business ได้รับ\n- ให้ทีม business ไล่ตามสถานการณ์จริง: ลูกค้าใหม่ ลูกค้าเดิม ลืมรหัส/เปลี่ยนเบอร์\n- เช็กข้อความ error และ wording บนหน้าจอว่าเข้าใจง่ายและตรงกับที่ตกลงกัน\n- **เกณฑ์ผ่าน:** ไม่มีบั๊กระดับ critical/high ค้าง และทีม business sign-off เป็นลายลักษณ์อักษร\n\n**ที่ต้องยืนยันก่อนเริ่ม:** อายุ OTP, เวลาล็อกหลังกรอกผิด 3 ครั้ง, rate limit ของการขอ OTP และรุ่นเครื่องที่ต้อง support",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16825,
+    "cache_read_input_tokens": 76716,
+    "output_tokens": 2177,
+    "output_tokens_details": {
+     "thinking_tokens": 240
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16825,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2120,
+      "cache_read_input_tokens": 43503,
+      "cache_creation_input_tokens": 6535,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6535
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.097012,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "# แผนการทดสอบ (Test Plan): login ด้วย OTP\n\n**ขอบเขต:** ฟีเจอร์ login ด้วยเบอร์โทรและ OTP บนแอป (iOS และ Android)\n\n## 1. Smoke test\nรันทุก build ที่ส่งเข้า QA ใช้เวลาไม่เกิน 10 นาที\n- เปิดแอป กรอกเบอร์ที่ถูกต้อง แล้วได้รับ OTP\n- กรอก OTP ถูก แล้วเข้าหน้า Home ได้\n- ปิดแอปแล้วเปิดใหม่ ยังอยู่ในสถานะ login\n- ถ้าข้อใดไม่ผ่าน ให้หยุดและส่ง build กลับทีม dev\n\n## 2. การทดสอบซ้ำ (Regression)\nรันก่อน release และทุกครั้งที่แตะโค้ดส่วน auth\n- Login ด้วยวิธีเดิม (ถ้ามี) และ logout ยังใช้ได้\n- Session และ token ยังทำงานถูกต้อง เช่น refresh token และ session หมดอายุ\n- กดส่ง OTP ซ้ำ (resend) และ countdown ทำงานตามที่กำหนด\n- ข้อความ error และหน้าจอที่เกี่ยวข้องไม่เปลี่ยนจากเวอร์ชันก่อน\n- ไม่กระทบฟีเจอร์ที่ต้องใช้ login เช่น โปรไฟล์ และการชำระเงิน\n\n## 3. กรณีพิเศษ (Edge case)\n| เคส | ผลที่คาดหวัง |\n|---|---|\n| OTP หมดอายุ | แจ้งว่า OTP หมดอายุ มีปุ่มขอ OTP ใหม่ และ OTP เก่าใช้ไม่ได้ |\n| กรอกผิด 3 ครั้ง | ครั้งที่ 3 ล็อกการกรอกชั่วคราว แจ้งเวลาที่ต้องรอ และ OTP เดิมใช้ไม่ได้ |\n| เปลี่ยนเบอร์ระหว่างรอ OTP | OTP ของเบอร์เดิมใช้ไม่ได้ ระบบส่ง OTP ใหม่ให้เบอร์ใหม่ |\n| ขอ OTP ซ้ำหลายครั้งติดกัน | เป็นไปตาม rate limit และใช้ได้เฉพาะ OTP ล่าสุด |\n| เบอร์ผิดรูปแบบ หรือเว้นว่าง | แสดง validation ก่อนส่ง OTP |\n| ปิดแอปหรือหมุนจอตอนกรอก OTP | แอปไม่ crash และค่าที่กรอกไม่หาย |\n| เน็ตหลุดหรือช้า | แสดง error ที่บอกว่าทำอะไรต่อ และไม่ส่งซ้ำโดยไม่ตั้งใจ |\n| Paste หรือ autofill OTP จาก SMS | กรอกอัตโนมัติได้ถูกต้อง |\n\n## 4. เครื่องจริงและ emulator\n- **Emulator/Simulator:** ใช้ในรอบ dev และ CI เพราะเร็วและรันซ้ำได้ ครอบคลุม Android และ iOS หลายเวอร์ชัน\n- **เครื่องจริง:** ใช้ก่อน release อย่างน้อย 1 รอบ ทั้ง iOS และ Android เลือกอย่างน้อย 1 รุ่นเก่า 1 รุ่นใหม่ และหน้าจอเล็ก 1 รุ่น\n- **เฉพาะเครื่องจริง:** SMS ที่เข้าจริงจากเครือข่าย, autofill OTP, การสลับแอปไปอ่าน SMS แล้วกลับมา, push และ permission, เครือข่ายไม่เสถียร\n- **สภาพแวดล้อม:** ใช้ staging และเบอร์ทดสอบ ไม่ใช้เบอร์ลูกค้าจริง\n\n## 5. Automation ด้วย Maestro ใน CI/CD pipeline\n- **Flow ที่ automate:** smoke test ทั้งหมด, OTP ผิด 3 ครั้ง, OTP หมดอายุ, เปลี่ยนเบอร์ และ resend\n- **OTP ใน test:** ใช้เบอร์ทดสอบกับ OTP ที่ตั้งไว้ล่วงหน้าบน staging หรือ mock service ไม่ต้องรอ SMS จริง\n- **ในการรัน pipeline:**\n  1. ทุก pull request: รัน smoke flow บน emulator\n  2. ทุกครั้งที่ merge เข้า main: รัน regression flow ทั้งชุด\n  3. ก่อน release: รันชุดเต็มอีกรอบบน build ที่จะปล่อย\n- **เมื่อ test fail:** pipeline ต้อง fail, เก็บ screenshot และ log ไว้ใน artifact ของ CI และแจ้งเข้าช่องทีม\n- **ข้อควรระวัง:** flow ที่ flaky ให้แก้หรือแยกออกทันที ไม่ปล่อยให้ทีมชินกับ pipeline สีแดง\n\n## 6. UAT กับทีม business\n- **ผู้ร่วมทดสอบ:** ตัวแทนจากฝ่ายที่ใช้งานจริง เช่น Operation, Customer Support และ Product\n- **รูปแบบ:** ใช้ build บน staging พร้อมสคริปต์สั้น ๆ เป็นภาษาธุรกิจ ไม่ต้องรู้เรื่องเทคนิค\n- **Scenario หลัก:** ลูกค้าใหม่เข้าสู่ระบบครั้งแรก, ลูกค้าเดิมกลับมา login, ไม่ได้รับ OTP แล้วขอใหม่, กรอกผิดจนโดนล็อก และข้อความที่ผู้ใช้เห็นอ่านเข้าใจ\n- **เกณฑ์ผ่าน:** ไม่มีบั๊กระดับ critical/high ค้าง, ทุก scenario หลักผ่าน และ business sign-off เป็นลายลักษณ์อักษร\n- **ผลลัพธ์:** รวบรวมฟีดแบ็กและบั๊กใน Jira แล้วสรุปให้ทีมตัดสินว่าจะ release หรือไม่",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17882,
+    "cache_read_input_tokens": 75699,
+    "output_tokens": 2818,
+    "output_tokens_details": {
+     "thinking_tokens": 389
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17882,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2703,
+      "cache_read_input_tokens": 43501,
+      "cache_creation_input_tokens": 6579,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6579
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1075498,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "slack-rollback": {
+  "base": {
+   "text": "🚨 **Incident update: hotfix 3.8.1 ทำให้ API latency สูง**\n\nทีมครับ/คะ แจ้งสถานะล่าสุดนะครับ\n\n**เกิดอะไรขึ้น**\n• เมื่อประมาณ 1 ชั่วโมงก่อน เรา deploy hotfix 3.8.1 ขึ้น production\n• หลัง deploy API latency พุ่งขึ้นไปที่ ~2 วินาที และ monitoring alert ดังแล้ว\n\n**สถานะตอนนี้**\n• ✅ Rollback ไป 3.8.0 เรียบร้อย\n• ✅ Latency กลับมาปกติแล้ว\n\n**กำลังทำอยู่**\n• ตรวจสอบ root cause จาก log และ stack trace\n\n**ถัดไป**\n• จะอัปเดตความคืบหน้าอีกครั้งตอน **15:00 น.**\n• ระหว่างนี้ขอให้ **งดการ deploy 3.8.1 ซ้ำ** จนกว่าจะรู้สาเหตุ\n\nถ้าใครเห็นอาการผิดปกติเพิ่มเติม หรือมีข้อมูลที่ช่วยหา root cause ได้ รบกวนตอบในเธรดนี้ได้เลยครับ 🙏\n\n---\n\nหมายเหตุ: ผมเติมบรรทัด \"งดการ deploy 3.8.1 ซ้ำ\" เพิ่มเอง ถ้าไม่ต้องการลบออกได้เลย และปรับคำลงท้าย ครับ/ค่ะ ตามที่คุณใช้ได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9763,
+    "cache_read_input_tokens": 33241,
+    "output_tokens": 593,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9763,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 593,
+      "cache_read_input_tokens": 33241,
+      "cache_creation_input_tokens": 9763,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9763
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0486593,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "🚨 **Incident: Hotfix 3.8.1 ทำให้ API latency สูง**\n\nทีมครับ hotfix 3.8.1 ที่ deploy ขึ้น production เมื่อประมาณชั่วโมงที่แล้ว ทำให้ latency ของ API ขึ้นไปที่ ~2 วินาที monitoring alert ดังแล้ว\n\n**สถานะตอนนี้**\n• rollback ไป 3.8.0 เรียบร้อย\n• latency กลับมาปกติแล้ว\n\n**กำลังทำ**\n• หา root cause จาก log และ stack trace\n\nจะอัปเดตอีกทีตอน **15:00** ครับ ถ้าใครเจออาการผิดปกติเพิ่ม แจ้งใน thread นี้ได้เลย\n\n---\n\nถ้าอยากให้เจาะจงขึ้น บอกผมได้ครับ เช่น ใส่ชื่อ service ที่โดน, ช่วงเวลาที่ได้รับผลกระทบ (เช่น 13:10-13:50) หรือ tag คนที่ดูเรื่องนี้อยู่",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10806,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 477,
+    "output_tokens_details": {
+     "thinking_tokens": 72
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10806,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 477,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10806,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10806
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.051673899999999995,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "แจ้งทีม hotfix 3.8.1 ที่ deploy ขึ้น production เมื่อชั่วโมงก่อนทำให้ latency ของ API ขึ้นไปที่ 2 วินาที monitoring alert ดังแล้ว\n\nตอนนี้ rollback ไป 3.8.0 แล้ว latency กลับมาปกติ กำลังไล่หา root cause จาก log และ stack trace จะอัปเดตอีกทีตอนบ่ายสาม\n\n(ใส่ ครับ หรือ ค่ะ ท้ายข้อความได้เลย)",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17854,
+    "cache_read_input_tokens": 75729,
+    "output_tokens": 718,
+    "output_tokens_details": {
+     "thinking_tokens": 447
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17854,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 661,
+      "cache_read_input_tokens": 43531,
+      "cache_creation_input_tokens": 6521,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6521
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0865431,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "แจ้งทีมเรื่อง production: hotfix 3.8.1 ที่ deploy ขึ้นไปเมื่อชั่วโมงก่อน ทำให้ latency ของ API ขึ้นไปที่ 2 วินาที monitoring alert เลยดัง ตอนนี้ rollback กลับไป 3.8.0 แล้ว latency กลับมาปกติ\n\nกำลังไล่หา root cause จาก log กับ stack trace จะอัปเดตอีกทีบ่ายสาม\n\n(ใส่ ครับ หรือ ค่ะ ท้ายข้อความได้เลย)",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17350,
+    "cache_read_input_tokens": 76772,
+    "output_tokens": 917,
+    "output_tokens_details": {
+     "thinking_tokens": 436
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17350,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 526,
+      "cache_read_input_tokens": 43531,
+      "cache_creation_input_tokens": 7060,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7060
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0866934,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "explain-cicd-manager": {
+  "base": {
+   "text": "CI/CD pipeline คือ \"สายพานตรวจคุณภาพ\" ของซอฟต์แวร์ ทุกครั้งที่ทีมพัฒนาแก้ไขหรือเพิ่มฟีเจอร์ ระบบจะนำโค้ดเข้าสายพานเดียวกันโดยอัตโนมัติ เพื่อให้การปล่อยของใหม่ถึงลูกค้าเร็วขึ้น สม่ำเสมอ และไม่ต้องพึ่งความจำหรือความระมัดระวังของคนใดคนหนึ่ง ด่านแรกคือ **automated test** ซึ่งเป็นชุดตรวจสอบที่รันเองทุกครั้ง เช่น ลองจำลองการสั่งซื้อ การชำระเงิน การออกใบเสนอราคา เพื่อให้เจอของพังตั้งแต่ก่อนถึงมือลูกค้า ถัดมาคือ **code review** ที่ให้เพื่อนร่วมทีมอีกคนอ่านและอนุมัติงานก่อนเสมอ เหมือนมีคนตรวจทานสัญญาก่อนส่งลูกค้า ช่วยจับข้อผิดพลาดที่เครื่องมืออัตโนมัติมองไม่เห็น และกระจายความรู้ไม่ให้ระบบขึ้นอยู่กับคนเดียว\n\nด่านสุดท้ายคือ **staging** และ **feature flag** staging คือระบบจำลองที่หน้าตาเหมือนของจริงทุกอย่าง ใช้ซ้อมก่อนขึ้นจริง จึงเจอปัญหาจากสภาพแวดล้อมที่ทดสอบในเครื่องนักพัฒนาไม่เจอ ส่วน feature flag เป็น \"สวิตช์เปิด-ปิดฟีเจอร์\" ที่ทำให้เราปล่อยโค้ดขึ้นระบบจริงไปก่อนแต่ยังไม่เปิดให้ใช้ แล้วค่อยเปิดให้ลูกค้ากลุ่มเล็กๆ ลองทีละน้อย ถ้ามีปัญหาก็ปิดสวิตช์ได้ภายในไม่กี่วินาทีโดยไม่ต้องรอแก้โค้ดหรือ deploy ใหม่ ผลคือ bug ส่วนใหญ่ถูกดักได้ก่อนถึงลูกค้า ถ้าหลุดไปก็กระทบวงจำกัดและกู้คืนเร็ว ลูกค้าจึงเจอระบบล่มหรือใช้งานไม่ได้น้อยลง ทีมขายมีเรื่องให้ต้องขอโทษหรือเคลียร์กับลูกค้าน้อยลง และมั่นใจได้มากขึ้นเวลาสัญญาเรื่องกำหนดส่งมอบฟีเจอร์ใหม่",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10785,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 1081,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10785,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1081,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10785,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10785
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0574395,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "CI/CD pipeline คือ \"สายพานตรวจคุณภาพ\" ของซอฟต์แวร์ ทุกครั้งที่ทีมแก้โค้ด ระบบจะพาโค้ดนั้นผ่านด่านตรวจอัตโนมัติก่อนถึงมือลูกค้า แทนที่จะให้คนนั่งเช็กเองทุกรอบ เป้าหมายคือส่งฟีเจอร์ใหม่ให้ลูกค้าได้เร็วขึ้นและบ่อยขึ้น โดยไม่ทำให้ของเดิมที่ใช้งานได้อยู่พัง เปรียบเทียบง่ายๆ เหมือนโรงงานที่มี QC หลายจุดก่อนสินค้าขึ้นชั้นวาง ไม่ใช่รอให้ลูกค้าซื้อไปแล้วค่อยรู้ว่าสินค้ามีตำหนิ\n\nแต่ละด่านดักปัญหาคนละแบบ **Automated test** คือชุดทดสอบที่รันเองทุกครั้ง เช็กว่าฟังก์ชันสำคัญ เช่น การสั่งซื้อ การออกใบเสนอราคา ยังทำงานปกติ ช่วยจับ bug ได้ตั้งแต่ก่อนถึงลูกค้า **Code review** คือให้เพื่อนร่วมทีมอีกคนตรวจงานก่อนรวมเข้าระบบ ช่วยจับข้อผิดพลาดที่เครื่องมือมองไม่เห็น **Staging** คือระบบจำลองที่เหมือนของจริง ใช้ซ้อมก่อนขึ้นจริง จึงพบปัญหาบนสภาพแวดล้อมจริงโดยที่ลูกค้าไม่โดนผลกระทบ ส่วน **feature flag** คือสวิตช์เปิด-ปิดฟีเจอร์ ทีมเปิดให้ลูกค้าบางกลุ่มลองก่อนได้ และถ้ามีปัญหาก็ปิดสวิตช์ได้ทันทีโดยไม่ต้อง deploy ใหม่ รวมกันแล้วช่วยให้ bug หลุดถึงลูกค้าน้อยลง และถ้าหลุดไปก็แก้ไขหรือย้อนกลับได้เร็ว ระบบจึงล่มสั้นลงหรือไม่ล่มเลย ซึ่งส่งผลดีกับงานขายโดยตรง เพราะเดโมไม่สะดุด ลูกค้าเดิมไม่หงุดหงิด และทีมขายมีฟีเจอร์ใหม่ไปเสนอได้สม่ำเสมอ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10779,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1003,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10779,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1003,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10779,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10779
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0566464,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "CI/CD pipeline คือ \"สายพานตรวจคุณภาพ\" ของซอฟต์แวร์ ทุกครั้งที่ทีมแก้โค้ดหรือเพิ่มฟีเจอร์ใหม่ งานนั้นต้องผ่านด่านตรวจเป็นลำดับก่อนถึงมือลูกค้า ด่านแรกคือ automated test ที่ให้ระบบรันการทดสอบอัตโนมัติหลายร้อยหลายพันข้อภายในไม่กี่นาที แทนการให้คนไล่ลองทีละจุด ซึ่งช้าและพลาดง่าย ด่านที่สองคือ code review ที่เพื่อนร่วมทีมอีกคนต้องช่วยอ่านงานก่อนอนุมัติ เหมือนมีคนตรวจทานสัญญาอีกชุดก่อนส่งลูกค้า ด่านที่สามคือ staging ซึ่งเป็นระบบจำลองหน้าตาเหมือนระบบจริงทุกอย่าง ทีมจึงลองใช้งานจริงได้โดยไม่กระทบลูกค้าเลย บั๊กส่วนใหญ่จึงถูกจับได้ตั้งแต่ก่อนออกสู่ผู้ใช้ ไม่ใช่รู้ตัวตอนลูกค้าโทรมาร้องเรียน\n\nด่านสุดท้ายคือ feature flag ซึ่งเป็นเหมือนสวิตช์ไฟของแต่ละฟีเจอร์ ทีมปล่อยโค้ดขึ้นระบบจริงไปก่อนได้แต่ยังไม่เปิดสวิตช์ แล้วค่อยเปิดให้ลูกค้ากลุ่มเล็ก ๆ ลองก่อน ถ้าพบปัญหาก็ปิดสวิตช์ได้ทันทีในไม่กี่วินาที โดยไม่ต้องรื้อระบบหรือรอแก้ทั้งวัน ผลที่ทีมขายได้รับโดยตรงคือระบบล่มหรือใช้ไม่ได้น้อยลง ฟีเจอร์ใหม่ออกถึงมือลูกค้าเร็วขึ้นและสม่ำเสมอ และเวลามีปัญหาก็กู้คืนได้เร็ว ทำให้มีเรื่องเสียหน้าลูกค้าหรือเสียดีลเพราะระบบมีปัญหาน้อยลง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11242,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 1161,
+    "output_tokens_details": {
+     "thinking_tokens": 241
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11242,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1161,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 11242,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 11242
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.060092,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "CI/CD pipeline คือระบบที่ทีมสร้างขึ้นเพื่อให้ทุกครั้งที่แก้หรือเพิ่มของใหม่ในระบบ งานผ่านขั้นตอนตรวจสอบเดิมทุกครั้งโดยอัตโนมัติ ไม่ต้องพึ่งความจำหรือความรอบคอบของใครคนใดคนหนึ่ง เปรียบเหมือนโรงงานที่มีจุด QC ก่อนสินค้าออกจากไลน์ ได้แก่ ชุดทดสอบอัตโนมัติ (automated test) ที่เช็กหลายร้อยจุดภายในไม่กี่นาทีว่าของเก่ายังใช้ได้ การรีวิวโค้ดที่ให้อีกคนช่วยดูก่อนปล่อย เพราะคนเขียนมักมองไม่เห็นจุดพลาดของตัวเอง และ staging ซึ่งเป็นระบบจำลองที่หน้าตาเหมือนระบบจริงทุกอย่าง ใช้ลองของใหม่ให้มั่นใจก่อน โดยลูกค้าไม่เห็นและไม่ได้รับผลกระทบ\n\nส่วน feature flag คือสวิตช์เปิด/ปิดฟีเจอร์ใหม่บนระบบจริง ทีมจึงเปิดให้ลูกค้ากลุ่มเล็กลองก่อนแล้วค่อยขยาย ถ้าพบปัญหาก็ปิดสวิตช์ได้ทันทีโดยไม่ต้องรื้อระบบ ผลที่ได้คือบั๊กส่วนใหญ่ถูกจับได้ก่อนถึงมือลูกค้า ถ้าหลุดไปก็กระทบแค่กลุ่มเล็กและแก้ไขได้เร็ว ระบบจึงล่มหรือใช้งานไม่ได้น้อยลง และทีมปล่อยฟีเจอร์ใหม่ได้บ่อยขึ้นโดยไม่ต้องเสี่ยง สำหรับฝ่ายขาย นี่หมายถึงมีของใหม่ไปเสนอลูกค้าได้ต่อเนื่อง และมีเรื่องต้องขอโทษลูกค้าเพราะระบบมีปัญหาน้อยลง",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16891,
+    "cache_read_input_tokens": 76662,
+    "output_tokens": 1052,
+    "output_tokens_details": {
+     "thinking_tokens": 125
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16891,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 869,
+      "cache_read_input_tokens": 43446,
+      "cache_creation_input_tokens": 6661,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6661
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0860184,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "email-client-api": {
+  "base": {
+   "text": "**หัวข้อ:** แจ้งยกเลิก API v1 ในวันที่ 30 พ.ย. 2569 และขอความร่วมมือ migrate ไปใช้ v2\n\nเรียน ทีม IT [ชื่อธนาคาร]\n\nทางบริษัท [ชื่อบริษัท] ขอแจ้งว่า API endpoint v1 จะถูก deprecate ตั้งแต่วันที่ **30 พฤศจิกายน 2569** จึงขอความร่วมมือให้ทีมของท่านย้ายไปใช้ API v2 ก่อนวันดังกล่าว\n\n**สิ่งที่เปลี่ยนแปลงใน v2**\n\n1. **Authentication:** เปลี่ยนมาใช้ OAuth แทนวิธีเดิมของ v1\n2. **Rate limit:** กำหนดที่ 600 request ต่อนาที\n3. **Webhook:** ส่ง payload ในรูปแบบใหม่ ท่านจึงต้องปรับส่วนที่รับและประมวลผล webhook ให้ตรงกับโครงสร้างใหม่\n\n**การเตรียมความพร้อม**\n\nเรามี sandbox สำหรับให้ทดสอบ v2 ก่อนใช้งานจริง และได้แนบ changelog ฉบับเต็มมาพร้อมอีเมลนี้ ซึ่งสรุปรายละเอียดการเปลี่ยนแปลงทั้งหมดไว้\n- Sandbox: [ลิงก์ sandbox]\n- เอกสาร API v2: [ลิงก์เอกสาร]\n\n**ขั้นตอนที่แนะนำ**\n\n1. ศึกษา changelog ที่แนบมา\n2. ปรับระบบให้ใช้ OAuth และรองรับ rate limit ใหม่\n3. ปรับส่วนรับ webhook ให้รองรับ payload รูปแบบใหม่\n4. ทดสอบบน sandbox ให้ครบถ้วน\n5. สลับมาใช้ v2 ใน production ก่อนวันที่ 30 พ.ย. 2569\n\nหากต้องการสอบถามเพิ่มเติม หรือต้องการความช่วยเหลือระหว่าง migrate ติดต่อผมได้ที่ [อีเมล/เบอร์โทร] ทีมงานของเรายินดีสนับสนุนเต็มที่\n\nขอแสดงความนับถือ\n[ชื่อ-นามสกุล]\n[ตำแหน่ง]\n[ชื่อบริษัท]\n\n**แนบ:** changelog API v2\n\n---\n\nผมใส่วงเล็บ [ ] ไว้ในจุดที่ต้องกรอกเอง ได้แก่ ชื่อธนาคาร ลิงก์ และข้อมูลติดต่อ ถ้า v1 จะหยุดทำงานจริงหลังวันที่ 30 พ.ย. หรือมีช่วง grace period ก็เพิ่มบรรทัดนั้นได้ครับ ลูกค้าธนาคารมักจะถามเรื่องนี้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10836,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 1380,
+    "output_tokens_details": {
+     "thinking_tokens": 271
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10836,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1380,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10836,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10836
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.060708,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**หัวข้อ:** แจ้งยกเลิกการรองรับ API v1 ในวันที่ 30 พ.ย. และขอให้ migrate ไป v2\n\nเรียน ทีม IT [ชื่อธนาคาร]\n\nทางเราขอแจ้งว่า API endpoint v1 จะเลิกให้บริการ (deprecate) ในวันที่ **30 พฤศจิกายน 2569** จึงขอให้ทีมของท่านย้ายไปใช้ v2 ก่อนวันดังกล่าว เพื่อไม่ให้กระทบการทำงานของระบบ\n\n**สิ่งที่เปลี่ยนแปลงใน v2**\n\n1. **Authentication:** เปลี่ยนจากรูปแบบเดิมเป็น OAuth\n2. **Rate limit:** กำหนดไว้ที่ 600 request ต่อนาที\n3. **Webhook:** payload ที่ส่งไปใช้รูปแบบใหม่ ซึ่งอาจต้องปรับส่วนที่รับและประมวลผลข้อมูลฝั่งท่าน\n\n**การทดสอบ**\nเรามี sandbox ให้ทดสอบการเชื่อมต่อกับ v2 ได้ก่อนขึ้นระบบจริง โดยเข้าใช้งานได้ที่ [ลิงก์ sandbox] ส่วนรายละเอียดการเปลี่ยนแปลงทั้งหมด ผมแนบ changelog มาในอีเมลฉบับนี้แล้ว\n\nเนื่องจากเหลือเวลาไม่มากนัก ขอแนะนำให้เริ่มทดสอบใน sandbox โดยเร็ว หากพบปัญหาหรือต้องการให้ช่วยวางแผน migration สามารถติดต่อผมได้ที่ [อีเมล/เบอร์โทร] ทีมของเรายินดีช่วยเหลือครับ\n\nขอแสดงความนับถือ\n[ชื่อ-นามสกุล]\n[ตำแหน่ง] | [ชื่อบริษัท]\n[อีเมล/เบอร์โทร]\n\n**ข้อสังเกตก่อนส่ง**\n- ผมใช้คำว่า \"เลิกให้บริการ\" ตามความหมายของ deprecate ถ้าจริง ๆ v1 ยังใช้ได้อีกช่วงหนึ่งหลังวันที่ 30 พ.ย. ควรปรับประโยคนี้ให้ตรง\n- ถ้ามี endpoint ใหม่หรือเอกสาร OAuth (เช่น วิธีขอ client credentials) ควรใส่ลิงก์เพิ่ม เพราะทีม IT ธนาคารมักต้องขออนุมัติภายในก่อนเริ่มทำ\n- อย่าลืมแนบ changelog และใส่ลิงก์ sandbox ก่อนส่ง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10836,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1522,
+    "output_tokens_details": {
+     "thinking_tokens": 473
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10836,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1522,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10836,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10836
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0621114,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "**หัวเรื่อง:** [Action Required] endpoint API v1 จะเลิกใช้วันที่ 30 พ.ย. 2569 ขอให้ migrate ไป v2\n\nเรียน ทีม IT [ชื่อธนาคาร]\n\nendpoint ของ API v1 จะเลิกใช้ (deprecated) ในวันที่ 30 พ.ย. 2569 รบกวนทีมย้ายไปใช้ v2 ก่อนวันดังกล่าวครับ\n\nสิ่งที่เปลี่ยนใน v2 มี 3 เรื่อง\n- การยืนยันตัวตน (authentication) เปลี่ยนมาใช้ OAuth\n- มี rate limit 600 request ต่อนาที\n- webhook ส่ง payload รูปแบบใหม่ ฝั่งที่รับ webhook ต้องปรับให้รองรับ\n\nทีมสามารถทดสอบการ migrate ได้ในระบบทดสอบแยกจากระบบจริง (sandbox) ที่ [ลิงก์ sandbox] ส่วนรายละเอียดของแต่ละ endpoint ดูได้ในบันทึกการเปลี่ยนแปลง (changelog) ที่แนบมาพร้อมอีเมลนี้\n\nหากติดขัดตรงไหน หรืออยากนัดคุยแผน migrate ติดต่อได้ที่ [อีเมล/เบอร์โทร] ครับ\n\nขอแสดงความนับถือ\n[ชื่อ-นามสกุล]\n[ตำแหน่ง] [บริษัท]\n\n---\nผมใส่ `[ ]` ไว้ 3 จุดที่ต้องกรอกเอง ได้แก่ชื่อธนาคาร ลิงก์ sandbox และข้อมูลติดต่อ ผมไม่ได้เขียนว่าหลัง 30 พ.ย. v1 จะเกิดอะไรขึ้น เพราะไม่มีข้อมูลตรงนี้ ถ้ามี เช่น v1 จะถูกปิดทันที ควรเพิ่มไว้ในย่อหน้าแรก",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20699,
+    "cache_read_input_tokens": 126798,
+    "output_tokens": 1826,
+    "output_tokens_details": {
+     "thinking_tokens": 924
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20699,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1622,
+      "cache_read_input_tokens": 50031,
+      "cache_creation_input_tokens": 3939,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3939
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.114155,
+   "turns": 4,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "**หัวเรื่อง:** [Action Required] แจ้งเลิกใช้ API v1 วันที่ 30 พ.ย. 2569 ขอให้ย้ายไป v2\n\nเรียน คุณ[ชื่อลูกค้า]\n\nทางบริษัทจะเลิกใช้ (deprecate) endpoint v1 ของ API ตั้งแต่วันที่ 30 พ.ย. 2569 จึงขอให้ทีมของท่านย้ายไปใช้ v2 ก่อนวันดังกล่าวครับ\n\nv2 มีการเปลี่ยนแปลงที่กระทบการเชื่อมต่อ 3 เรื่อง\n\n- การยืนยันตัวตน (authentication) เปลี่ยนเป็น OAuth\n- เพิ่ม rate limit ที่ 600 request ต่อนาที\n- webhook ส่ง payload รูปแบบใหม่ ต้องปรับส่วนที่รับและอ่านข้อมูลให้ตรงกับรูปแบบนี้\n\nทีมของท่านทดสอบได้ใน sandbox ที่ [ลิงก์ sandbox] โดยไม่กระทบระบบจริง รายละเอียดของแต่ละเรื่องอยู่ในบันทึกการเปลี่ยนแปลง (changelog) ที่แนบมากับอีเมลนี้\n\nหากต้องการปรึกษาเรื่องแผนการย้ายหรือติดปัญหาตอนทดสอบ ติดต่อผมได้ที่ [อีเมล/เบอร์โทร] ครับ\n\nขอแสดงความนับถือ\n[ชื่อ-นามสกุล]\n[ตำแหน่ง] บริษัท [ชื่อบริษัท]\n\n---\nผมเติม `[ ]` ไว้ในจุดที่ผมไม่มีข้อมูล คือชื่อผู้รับ ลิงก์ sandbox ช่องทางติดต่อ และลายเซ็น ถ้าต้องการให้บอกด้วยว่าหลัง 30 พ.ย. v1 จะหยุดทำงานจริงหรือยังใช้ได้ชั่วคราว ส่งรายละเอียดมา แล้วผมจะเพิ่มให้ เพราะทีม IT ของธนาคารมักถามเรื่องนี้ก่อนวางแผน",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22170,
+    "cache_read_input_tokens": 126494,
+    "output_tokens": 2154,
+    "output_tokens_details": {
+     "thinking_tokens": 1171
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 22170,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1892,
+      "cache_read_input_tokens": 50446,
+      "cache_creation_input_tokens": 3922,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3922
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1232371,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "retro-summary": {
+  "base": {
+   "text": "## สรุป Sprint Retrospective\n\n**ผลลัพธ์ Sprint**\n- Velocity: 34 story points (เป้าหมาย 40 ต่ำกว่าเป้า 6 points)\n- Carry-over: 2 stories\n\n**อุปสรรค (Blockers)**\n- Backend API ส่งมอบล่าช้า 3 วัน\n- E2E tests ไม่เสถียร (flaky)\n\n**สิ่งที่ทำได้ดี**\n- Pair programming\n- Code review เร็วขึ้น\n\n**Action Items**\n| สิ่งที่ต้องทำ | ผู้รับผิดชอบ |\n|---|---|\n| เพิ่ม contract test กับ backend | Bank |\n| ทำให้ Maestro tests เสถียร | Nok |\n| จำกัด WIP ไม่เกิน 3 tickets ต่อ dev | ทั้งทีม |\n\n**ภาพรวม:** Sprint นี้ไม่ถึงเป้าหลักจากการพึ่งพา backend และ test ที่ไม่เสถียร ทีมจึงวางมาตรการป้องกันทั้งสองจุด พร้อมคงแนวปฏิบัติที่ได้ผลดีอย่าง pair programming และ code review ไว้ต่อ\n\n(หมายเหตุ: โน้ตไม่ได้ระบุผู้รับผิดชอบข้อ WIP limit จึงใส่เป็น \"ทั้งทีม\" ปรับได้ตามจริง)",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10769,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 536,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10769,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 536,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10769,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10769
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.052018800000000004,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "# สรุป Sprint Retrospective\n\n**Velocity:** ทำได้ 34 story points จากเป้า 40 (ต่ำกว่าเป้า 6 points)\n\n**Blockers**\n- Backend API ส่งมอบช้าไป 3 วัน\n- E2E test ไม่เสถียร (flaky)\n\n**Carry-over:** 2 stories ยกไป sprint หน้า\n\n**สิ่งที่ไปได้ดี**\n- Pair programming\n- Code review เร็วขึ้น\n\n**Action items**\n\n| สิ่งที่ต้องทำ | Owner |\n|---|---|\n| เพิ่ม contract test กับ backend | Bank |\n| ทำให้ Maestro test เสถียรขึ้น | Nok |\n| จำกัด WIP ไม่เกิน 3 tickets ต่อ dev | ทั้งทีม |\n\n**ภาพรวม:** velocity ต่ำกว่าเป้าเพราะรอ backend และ e2e test ที่ไม่นิ่ง การเพิ่ม contract test น่าจะช่วยลดปัญหาที่ต้องรอ API ได้ ส่วนการจำกัด WIP จะช่วยให้งานปิดได้เร็วขึ้นและ carry-over น้อยลง\n\nโน้ตไม่ได้ระบุ owner ของข้อ WIP limit ผมเลยใส่ \"ทั้งทีม\" ไว้ ถ้ามีคนรับผิดชอบเฉพาะ แก้ได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10773,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 635,
+    "output_tokens_details": {
+     "thinking_tokens": 98
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10773,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 635,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10773,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10773
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0529797,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "**สรุป Sprint Retrospective**\n\n**ผลลัพธ์:** velocity 34 story point จากเป้า 40 และมี story ที่ต้องยกไปทำต่อใน sprint หน้า 2 เรื่อง\n\n**ปัญหาที่เจอ**\n- backend API ส่งมอบช้าไป 3 วัน\n- การทดสอบตั้งแต่ต้นจนจบ (e2e test) ไม่เสถียร (flaky)\n\n**ที่ทำได้ดี**\n- pair programming\n- รีวิวโค้ดเร็วขึ้น\n\n**สิ่งที่ต้องทำต่อ (action item)**\n- เพิ่ม contract test กับ backend (เจ้าของงาน: Bank)\n- ทำให้ Maestro test เสถียรขึ้น (เจ้าของงาน: Nok)\n- จำกัด WIP ไม่เกิน 3 ticket ต่อ developer",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17790,
+    "cache_read_input_tokens": 75665,
+    "output_tokens": 390,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 17790,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 333,
+      "cache_read_input_tokens": 43467,
+      "cache_creation_input_tokens": 6521,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6521
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.082951,
+   "turns": 3,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "**สรุป Sprint Retrospective**\n\n**ภาพรวม**\nVelocity ได้ 34 story point จากเป้า 40 และมี story ที่ต้อง carry-over ไป sprint หน้า 2 เรื่อง\n\n**Blocker**\n- Backend API ส่งมาช้า 3 วัน\n- e2e test ไม่เสถียร (flaky)\n\n**ที่ไปได้ดี**\n- Pair programming\n- Review โค้ดเร็วขึ้น\n\n**Action item**\n- เพิ่ม contract test กับ backend (เจ้าของงาน: Bank)\n- ทำให้ Maestro test เสถียรขึ้น (เจ้าของงาน: Nok)\n- จำกัด WIP ไว้ที่ 3 ticket ต่อ developer",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16899,
+    "cache_read_input_tokens": 76671,
+    "output_tokens": 437,
+    "output_tokens_details": {
+     "thinking_tokens": 100
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16899,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 279,
+      "cache_read_input_tokens": 43467,
+      "cache_creation_input_tokens": 6636,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6636
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0799891,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "onboarding-doc": {
+  "base": {
+   "text": "## Git Workflow ของทีม\n\nหัวข้อนี้อธิบายขั้นตอนตั้งแต่เริ่มงานจนถึงขึ้น production ขอให้ dev ใหม่ทุกคนทำตามนี้\n\n### ภาพรวม\n\n```\nfeature/JIRA-123 ──PR──▶ develop ──(auto)──▶ staging\n                            │\n                            └─ cut ──▶ release/* ──(ทุกวันพฤหัสบดี)──▶ production\n```\n\n### 1. การตั้งชื่อ Branch\n\nใช้รูปแบบ `feature/<JIRA-KEY>` โดยใช้เลข ticket ใน Jira ตามที่ได้รับมอบหมาย\n\n```bash\ngit checkout develop\ngit pull origin develop\ngit checkout -b feature/JIRA-123\n```\n\n- ทุก branch ต้องผูกกับ ticket เสมอ เพื่อให้ตามงานย้อนหลังได้\n- ถ้าต้องการต่อท้ายด้วยคำอธิบายสั้นๆ ให้ใช้ตัวพิมพ์เล็กและขีดกลาง เช่น `feature/JIRA-123-add-login`\n\n### 2. Commit Message (Conventional Commits)\n\nรูปแบบ:\n\n```\n<type>(<scope>): <คำอธิบายสั้นๆ>\n```\n\n| type | ใช้เมื่อ |\n|---|---|\n| `feat` | เพิ่มฟีเจอร์ใหม่ |\n| `fix` | แก้บั๊ก |\n| `docs` | แก้เอกสาร |\n| `style` | จัดรูปแบบโค้ดที่ไม่กระทบการทำงาน |\n| `refactor` | ปรับโครงสร้างโค้ดโดยพฤติกรรมไม่เปลี่ยน |\n| `test` | เพิ่มหรือแก้ test |\n| `chore` | งานจุกจิก เช่น อัปเดต dependency, แก้ config |\n\nตัวอย่าง:\n\n```\nfeat(auth): add login with Google\nfix(cart): correct total price when coupon applied\n```\n\n- เขียนบรรทัดแรกให้สั้น กระชับ และบอกว่า \"ทำอะไร\"\n- ถ้าเป็น breaking change ให้ใส่ `!` หลัง type เช่น `feat(api)!: remove v1 endpoints`\n\n### 3. การเปิด Pull Request\n\n- เปิด PR จาก `feature/JIRA-123` **เข้า `develop`** เท่านั้น\n- ตั้งชื่อ PR ให้มีเลข ticket เช่น `feat(auth): add login with Google [JIRA-123]`\n- อธิบายในรายละเอียด PR ว่าแก้อะไร ทำไม และทดสอบอย่างไร\n- ห้าม push ตรงเข้า `develop` หรือ `main`\n\n### 4. การ Review\n\n- ต้องมี **reviewer อย่างน้อย 2 คน approve** จึงจะ merge ได้\n- ถ้ามีการแก้โค้ดตามคอมเมนต์ ให้แจ้ง reviewer ให้กลับมาตรวจอีกรอบ\n- ผู้เขียน PR ไม่ approve งานของตัวเอง\n\n### 5. CI Checks\n\nPR จะ merge ไม่ได้จนกว่า CI จะผ่านครบทั้ง 3 ขั้นตอน:\n\n1. **Lint** ตรวจสไตล์และคุณภาพโค้ด\n2. **Unit test** ทุกเทสต์ต้องผ่าน\n3. **Build** ต้อง build สำเร็จ\n\nถ้า CI ไม่ผ่าน ให้แก้ที่ branch ของตัวเองแล้ว push ใหม่ CI จะรันซ้ำให้อัตโนมัติ\n\n### 6. Deploy ขึ้น Staging\n\nเมื่อ PR ถูก merge เข้า `develop` ระบบจะ **deploy ขึ้น staging โดยอัตโนมัติ** ไม่ต้องสั่งเอง หลัง merge ให้ลองตรวจงานของตัวเองบน staging อีกครั้ง\n\n### 7. Release ขึ้น Production\n\n- ทีม release **ทุกวันพฤหัสบดี**\n- แต่ละรอบจะตัด `release` branch จาก `develop` แล้ว deploy ขึ้น production จาก branch นั้น\n- หลัง release ต้อง merge การแก้ไขที่เกิดบน release branch กลับเข้า `develop` ด้วย เพื่อไม่ให้โค้ดสองฝั่งต่างกัน\n- งานที่ merge เข้า `develop` หลังตัด release branch ในรอบนั้น จะขึ้น production ในรอบถัดไป\n\n### Checklist ก่อนขอ Review\n\n- [ ] ชื่อ branch เป็นรูปแบบ `feature/JIRA-xxx`\n- [ ] commit message เป็นแบบ conventional commits\n- [ ] PR เปิดเข้า `develop`\n- [ ] lint, unit test และ build ผ่านในเครื่องแล้ว\n- [ ] เขียนรายละเอียด PR ครบ และระบุ reviewer 2 คน\n\nผมตีความว่า release branch ตัดจาก `develop` และชื่อ `release/*` ถ้าทีมใช้ชื่อหรือวิธีตัด branch ต่างจากนี้ (เช่น ตั้งชื่อตามวันที่ หรือมีขั้นตอน hotfix) บอกได้เลย แล้วผมจะปรับ section นี้ให้ตรง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10817,
+    "cache_read_input_tokens": 32198,
+    "output_tokens": 2183,
+    "output_tokens_details": {
+     "thinking_tokens": 168
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10817,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2183,
+      "cache_read_input_tokens": 32198,
+      "cache_creation_input_tokens": 10817,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10817
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0685829,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "## Workflow ของทีม\n\nหัวข้อนี้อธิบายขั้นตอนตั้งแต่เริ่มทำงานจนโค้ดขึ้น production ทุกคนในทีมใช้ flow เดียวกัน\n\n### ภาพรวม\n\n```\nfeature/JIRA-123 → PR เข้า develop → review + CI → merge → staging (อัตโนมัติ)\n                                                          ↓\n                          production ← release branch (ทุกวันพฤหัส)\n```\n\n### 1. ตั้งชื่อ branch\n\nให้สร้าง branch จาก `develop` และตั้งชื่อตามรูปแบบ `feature/JIRA-123` โดยใช้เลข ticket ใน Jira\n\n```bash\ngit checkout develop\ngit pull\ngit checkout -b feature/JIRA-123\n```\n\nถ้าอยากให้อ่านง่ายขึ้น จะต่อ description สั้นๆ ท้ายชื่อก็ได้ เช่น `feature/JIRA-123-login-page` แต่เลข ticket ต้องมีเสมอ\n\n### 2. เขียน commit message\n\nทีมใช้ [Conventional Commits](https://www.conventionalcommits.org/) รูปแบบคือ\n\n```\n<type>(<scope>): <description>\n```\n\ntype ที่ใช้บ่อย\n\n| type | ใช้เมื่อ |\n|---|---|\n| `feat` | เพิ่มฟีเจอร์ใหม่ |\n| `fix` | แก้บั๊ก |\n| `docs` | แก้เอกสาร |\n| `refactor` | ปรับโครงสร้างโค้ดโดยไม่เปลี่ยนพฤติกรรม |\n| `test` | เพิ่มหรือแก้ test |\n| `chore` | งานจิปาถะ เช่น อัปเดต dependency, แก้ config |\n\nตัวอย่าง\n\n```\nfeat(auth): add login with Google\nfix(cart): correct total price when coupon applied\n```\n\n### 3. เปิด Pull Request\n\n- เปิด PR เข้า `develop` เท่านั้น ห้ามเปิดเข้า `main` หรือ release branch โดยตรง\n- ใส่เลข ticket ในชื่อ PR เช่น `[JIRA-123] Add login with Google`\n- อธิบายในคำอธิบาย PR ว่าเปลี่ยนอะไร ทำไมถึงเปลี่ยน และทดสอบอย่างไร\n- ถ้างานยังไม่เสร็จ ให้เปิดเป็น Draft PR ก่อน\n\n### 4. Code Review\n\n- ทุก PR ต้องได้รับ approve จาก reviewer **2 คน** ก่อน merge\n- ถ้ามีการ push commit ใหม่หลังได้ approve แล้ว ให้แจ้ง reviewer ให้กลับมาดูอีกรอบ\n- ผู้เขียน PR ต้องตอบทุก comment ให้ครบก่อน merge\n\n### 5. CI Checks\n\nPR จะ merge ได้ต่อเมื่อ CI ผ่านครบทั้ง 3 ขั้นตอน\n\n1. **Lint** ตรวจ code style\n2. **Unit test** ทดสอบโค้ด\n3. **Build** build โปรเจกต์ให้ผ่าน\n\nถ้า CI ไม่ผ่าน ให้แก้ที่ branch ของตัวเองแล้ว push ใหม่ ระบบจะรันให้เอง ไม่ต้องเปิด PR ใหม่\n\n### 6. Deploy ขึ้น Staging\n\nเมื่อ merge เข้า `develop` แล้ว ระบบจะ deploy ขึ้น **staging** ให้อัตโนมัติ ไม่ต้องสั่งเอง หลัง deploy ให้ตรวจสอบงานของตัวเองบน staging อีกรอบ ถ้าพบปัญหาให้แจ้งในทีมทันที\n\n### 7. Release ขึ้น Production\n\n- ทีมจะ release ขึ้น production **ทุกวันพฤหัสบดี**\n- การ release ทำผ่าน **release branch** ที่แตกออกจาก `develop`\n- ถ้ามีงานด่วนที่รอถึงวันพฤหัสไม่ได้ ให้คุยกับ tech lead ก่อน\n\n### Checklist ก่อนกด merge\n\n- [ ] ชื่อ branch เป็น `feature/JIRA-xxx`\n- [ ] commit message เป็นไปตาม Conventional Commits\n- [ ] PR เปิดเข้า `develop`\n- [ ] มี approve ครบ 2 คน\n- [ ] CI ผ่านทั้ง lint, unit test และ build\n\n---\n\nส่วนที่ผมเดาเอง และอาจไม่ตรงกับที่ทีมทำจริง มี 3 ข้อ ลองตรวจดู\n\n- **ขั้นตอนหลัง release:** ตอนนี้ผมไม่ได้เขียนว่า release branch merge กลับเข้า `main` หรือ `develop` ยังไง ถ้าทีมมีขั้นตอนนี้ เช่น tag version หรือ merge back ควรเพิ่มในข้อ 7\n- **งานด่วน:** ข้อ 7 บอกให้คุยกับ tech lead ถ้าทีมมี hotfix flow ของตัวเอง ให้เปลี่ยนเป็นขั้นตอนนั้น\n- **Draft PR:** ข้อ 3 เป็นข้อที่ผมเพิ่มเอง ถ้าทีมไม่ได้ใช้ ลบทิ้งได้\n\nถ้าต้องการ ผมแปลงเป็นไฟล์ `.md` หรือใส่ใน doc ของทีมให้ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10817,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 2241,
+    "output_tokens_details": {
+     "thinking_tokens": 183
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10817,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2241,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10817,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10817
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0691828,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin": {
+   "text": "## Workflow ของทีม\n\n### 1. ตั้งชื่อ branch\n\nตั้งชื่อ branch ตาม ticket ใน Jira ในรูปแบบ `feature/JIRA-123`\n\n```bash\ngit checkout develop\ngit pull\ngit checkout -b feature/JIRA-123\n```\n\n### 2. เขียน commit message\n\nใช้ [Conventional Commits](https://www.conventionalcommits.org/) คือขึ้นต้นด้วยประเภทของงาน ตามด้วยคำอธิบายสั้น ๆ\n\n```text\nfeat: เพิ่มหน้ายืนยัน OTP\nfix: แก้ตะกร้าสินค้าไม่อัปเดตหลังลบรายการ\ndocs: อัปเดตขั้นตอนติดตั้งใน README\n```\n\nประเภทที่ใช้บ่อย ได้แก่ `feat`, `fix`, `docs`, `refactor`, `test` และ `chore`\n\n### 3. เปิด PR\n\nเปิด pull request เข้า `develop` เสมอ ใส่เลข ticket ในชื่อ PR และอธิบายใน description ว่าเปลี่ยนอะไรและทำไม เพื่อให้ reviewer เริ่มอ่านได้ทันที\n\n### 4. Review และ approve\n\nPR ต้องได้รับ approve จาก reviewer 2 คนก่อนจึงจะ merge ได้\n\n### 5. CI\n\nทุก PR ต้องผ่าน CI 3 ขั้นตอนนี้ และถ้าขั้นไหนไม่ผ่านจะ merge ไม่ได้\n\n1. lint\n2. unit test\n3. build\n\n### 6. Deploy ขึ้น staging\n\nหลัง merge เข้า `develop` ระบบจะ deploy ขึ้น staging ให้อัตโนมัติ ไม่ต้องสั่งเอง ให้ทดสอบงานของตัวเองบน staging ว่าใช้งานได้ตามที่ตั้งใจ\n\n### 7. Release ขึ้น production\n\nทีม release ขึ้น production ทุกวันพฤหัสบดี โดยตัดจาก release branch งานที่ merge เข้า `develop` แล้วแต่ไม่ทันรอบนั้นจะไปกับรอบถัดไป\n\n### สรุปลำดับ\n\n```text\nfeature/JIRA-123 → PR เข้า develop → CI ผ่าน + approve 2 คน → merge\n→ deploy ขึ้น staging อัตโนมัติ → release branch → production (ทุกวันพฤหัสบดี)\n```\n\nผมไม่ได้ใส่รายละเอียดที่คุณไม่ได้บอก เช่น ชื่อ release branch, คนที่ตัด release branch และวิธี rollback ถ้าทีมมีกติกาเรื่องเหล่านี้ เพิ่มต่อท้ายข้อ 7 ได้เลย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [
+    "cat /home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22459,
+    "cache_read_input_tokens": 176301,
+    "output_tokens": 1824,
+    "output_tokens_details": {
+     "thinking_tokens": 549
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 22459,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1476,
+      "cache_read_input_tokens": 50412,
+      "cache_creation_input_tokens": 4245,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4245
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1260227,
+   "turns": 5,
+   "returncode": 0
+  },
+  "plugin-nocards": {
+   "text": "## เวิร์กโฟลว์การทำงานของทีม\n\nทุกงานผ่านขั้นตอนเดียวกัน ตั้งแต่เปิด branch จนถึงออกเวอร์ชันขึ้นระบบจริง (production)\n\n```text\nfeature/JIRA-123 → PR เข้า develop → review + CI → merge → staging อัตโนมัติ → release branch → production (ทุกวันพฤหัสบดี)\n```\n\n### 1. ตั้งชื่อ branch\n\nตั้งชื่อตามรูปแบบ `feature/JIRA-123` โดย `JIRA-123` คือเลข ticket ของงานนั้น เพื่อให้ย้อนจาก branch ไปหา ticket ได้ทันที\n\n```bash\ngit checkout develop\ngit pull\ngit checkout -b feature/JIRA-123\n```\n\n### 2. เขียน commit message\n\nใช้รูปแบบ conventional commits คือ `ประเภท: คำอธิบายสั้น ๆ`\n\n```text\nfeat: เพิ่มหน้ากรอก OTP\nfix: แก้ retry ไม่ reset หลัง success\ndocs: อัปเดตขั้นตอนติดตั้งใน README\n```\n\nประเภทที่ใช้บ่อยมี `feat` (ฟีเจอร์ใหม่), `fix` (แก้บั๊ก), `docs` (เอกสาร), `refactor` (จัดโครงสร้างโค้ดโดยพฤติกรรมไม่เปลี่ยน), `test` (เพิ่มหรือแก้ test) และ `chore` (งานจิปาถะที่ไม่แตะโค้ดหลัก) เขียนคำอธิบายเป็นกริยาขึ้นต้น บอกว่าเปลี่ยนอะไร\n\n### 3. เปิด PR เข้า develop\n\nเมื่องานพร้อม ให้ push branch แล้วเปิด PR เข้า `develop` ใส่เลข ticket ในชื่อ PR และเขียนในคำอธิบายว่าเปลี่ยนอะไร เพราะอะไร และทดสอบอย่างไร\n\n### 4. Review และ approve\n\nPR ต้องมี reviewer 2 คน approve ก่อนจึงจะ merge ได้ ถ้าได้รับ comment ให้แก้แล้ว push เพิ่มใน branch เดิม ไม่ต้องเปิด PR ใหม่\n\n### 5. CI ต้องผ่าน\n\nทุก PR ต้องผ่าน 3 ขั้นนี้ ถ้าขั้นใดไม่ผ่านจะ merge ไม่ได้\n\n| ขั้น | ตรวจอะไร |\n|---|---|\n| lint | รูปแบบโค้ดตามกฎของทีม |\n| unit test | test ทั้งหมดผ่าน |\n| build | build โปรเจกต์สำเร็จ |\n\nถ้า CI ไม่ผ่าน ให้เปิด log ดูว่าตกขั้นไหน แก้ แล้ว push ใหม่ CI จะรันซ้ำเอง\n\n### 6. Deploy ขึ้น staging\n\nหลัง merge เข้า `develop` ระบบ deploy ขึ้น staging ให้อัตโนมัติ ไม่ต้องสั่งเอง เมื่อ deploy เสร็จให้เช็กงานของตัวเองบน staging อีกรอบ\n\n### 7. Release ขึ้น production\n\nทีมออกเวอร์ชันขึ้น production ทุกวันพฤหัสบดี โดยตัด release branch จาก `develop` แล้ว deploy จาก branch นั้น งานที่ merge เข้า `develop` หลังตัด release branch แล้วจะไปรอบพฤหัสบดีถัดไป\n\n### สรุปสิ่งที่ต้องจำ\n\n- branch ชื่อ `feature/JIRA-123`\n- commit message ใช้ conventional commits\n- เปิด PR เข้า `develop` เท่านั้น\n- ต้องมี reviewer 2 คน approve\n- CI ต้องผ่านทั้ง lint, unit test และ build\n- merge แล้ว staging อัปเดตเอง ส่วน production ออกทุกวันพฤหัสบดี\n\n---\n\nผมไม่ได้เพิ่มเรื่อง hotfix และรูปแบบชื่อ release branch เพราะยังไม่มีข้อมูล ถ้าทีมมีกติกาส่วนนี้ บอกมาได้เลย แล้วจะเติมเข้าไปให้",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21146,
+    "cache_read_input_tokens": 126879,
+    "output_tokens": 2102,
+    "output_tokens_details": {
+     "thinking_tokens": 346
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 21146,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1900,
+      "cache_read_input_tokens": 50082,
+      "cache_creation_input_tokens": 4314,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4314
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.118607,
+   "turns": 4,
+   "returncode": 0
+  }
+ }
+}

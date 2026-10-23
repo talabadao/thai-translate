@@ -39,7 +39,7 @@ import thai_native as tn  # noqa: E402
 
 TASKS = ROOT / "bench" / "tasks.json"
 ARMS = ("base", "plugin")
-KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-noglossary", "plugin-nocards", "plugin-randcards")
+KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-noglossary", "plugin-nocards", "plugin-cards", "plugin-randcards")
 # control arm: plain Claude plus one line of style instruction (does the plugin beat a simple prompt?)
 BASE_HINT = ("When you write Thai, write natural, concise Thai the way Thai tech teams write it, "
              "not translated-sounding Thai.")
@@ -82,9 +82,12 @@ def arm_env(arm, out_dir):
     env = dict(os.environ)
     if arm == "plugin-noglossary":
         env["THAI_NATIVE_DATA_DIR"] = str(noglossary_assets(out_dir))
-    if arm == "plugin-nocards":      # pull only: no cards pushed by the prompt hook
+    if arm == "plugin-nocards":      # pull only: no cards pushed by the prompt hook (default since 0.2.0)
         env["THAI_NATIVE_PROMPT_CARDS"] = "off"
+    if arm == "plugin-cards":        # push: prompt hook adds genre/register/translation cards
+        env["THAI_NATIVE_PROMPT_CARDS"] = "on"
     if arm == "plugin-randcards":    # control: same budget of random cards
+        env["THAI_NATIVE_PROMPT_CARDS"] = "on"
         env["THAI_NATIVE_CARDS_RANDOM"] = "1"
     return env
 
@@ -458,7 +461,8 @@ def term_check(task, text, rows):
 
 ARM_NAMES = {"base": "ไม่มี plugin", "base-hint": "ไม่มี plugin + คำสั่งหนึ่งบรรทัด",
              "plugin": "plugin เต็ม", "plugin-noglossary": "plugin ไม่มีคลังคำ",
-             "plugin-nocards": "plugin ไม่ดันการ์ด", "plugin-randcards": "plugin การ์ดสุ่ม"}
+             "plugin-nocards": "plugin ไม่ดันการ์ด", "plugin-cards": "plugin ดันการ์ด",
+             "plugin-randcards": "plugin การ์ดสุ่ม"}
 
 
 def cmd_terms_report(args):
@@ -544,24 +548,33 @@ def cmd_terms_report(args):
 
 
 def cmd_sheet(args):
-    """Blind sheet for human raters: answers shuffled per task; key saved separately."""
+    """Blind sheet for human raters (ESA-lite, docs/research/10 §7d): answers shuffled per task,
+    raters mark spans a Thai teammate would not write (small/large) and pick one; key saved apart."""
     out = Path(args.out)
     outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
+    arms = tuple(a for a in args.pair.split(",") if a)
+    if len(arms) != 2:
+        raise SystemExit("--pair needs two arms, e.g. plugin,base-hint")
     rnd = random.Random(args.seed)
-    key, lines = {}, ["# ให้คะแนนแบบ blind", "",
-                      "อ่านคำขอ แล้วเลือกคำตอบที่ **คนไทยในทีมเทคจะเขียนเองมากกว่า** (ไม่ต้องสนใจความยาวหรือ format)",
-                      "ใส่ 1, 2 หรือ = (พอ ๆ กัน) ในช่อง \"เลือก\" แล้วส่งไฟล์กลับ", ""]
+    key = {"pair": list(arms), "tasks": {}}
+    lines = ["# ให้คะแนนแบบ blind", "",
+             "แต่ละข้อมีคำขอหนึ่งข้อและคำตอบสองแบบ ไม่ต้องรู้ว่าแบบไหนมาจากไหน",
+             "",
+             "1. อ่านคำตอบทีละแบบ คัดลอกช่วงที่ **คนไทยในทีมเทคจะไม่เขียนแบบนี้** ลงในช่อง \"จุดที่สะดุด\" "
+             "แล้ววงเล็บว่า เล็ก (อ่านแล้วสะดุดนิดหน่อย) หรือ ใหญ่ (ต้องแก้ก่อนส่ง ผิดความหมาย ผิดระดับภาษา)",
+             "2. เลือกคำตอบที่คนไทยในทีมจะเขียนเองมากกว่า: ใส่ 1, 2 หรือ = (พอ ๆ กัน) ไม่ต้องสนใจความยาวหรือ format",
+             "3. ส่งไฟล์กลับเป็น issue หรือ PR ใน `human/<ชื่อเล่น>.md` ใช้เวลาราว 4 นาทีต่อข้อ", ""]
     for t in load_tasks():
         o = outputs.get(t["id"])
-        if not o or not all(o.get(a, {}).get("text") for a in ARMS):
+        if not o or not all(o.get(a, {}).get("text") for a in arms):
             continue
-        order = list(ARMS)
+        order = list(arms)
         rnd.shuffle(order)
-        key[t["id"]] = order
+        key["tasks"][t["id"]] = order
         lines += ["---", "", "## %s" % t["id"], "", "**คำขอ:** " + t["prompt"], ""]
         for i, arm in enumerate(order, 1):
             body = "\n".join("> " + ln if ln.strip() else ">" for ln in o[arm]["text"].splitlines())
-            lines += ["**คำตอบ %d**" % i, "", body, ""]
+            lines += ["**คำตอบ %d**" % i, "", body, "", "จุดที่สะดุดในคำตอบ %d: ____" % i, ""]
         lines += ["เลือก: ____  ·  เหตุผลสั้น ๆ: ____", ""]
     (out / "blind-sheet.md").write_text("\n".join(lines), encoding="utf-8")
     (out / "blind-key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
@@ -599,6 +612,7 @@ def main():
     sh = sub.add_parser("sheet", parents=[shared])
     sh.add_argument("--out", required=True)
     sh.add_argument("--seed", type=int, default=2569)
+    sh.add_argument("--pair", default="plugin,base", help="two arms to compare, e.g. plugin-nocards,base-hint")
     sh.set_defaults(func=cmd_sheet)
     args = p.parse_args()
     _TASKS_PATH[0] = Path(args.tasks).resolve()

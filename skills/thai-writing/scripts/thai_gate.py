@@ -37,7 +37,7 @@ ABOUT_PARTICLES_RX = re.compile(
 
 
 # verbs/nouns right before the slash form when the reply talks about the particle
-TALK_BEFORE_RX = re.compile(r"(?:ใส่|ปรับ|ใช้|เติม|เปลี่ยน|เลือก|มี|คำว่า|ลงท้าย(?:ด้วย)?|แบบ)\s*[\"“'«(]?\s*$")
+TALK_BEFORE_RX = re.compile(r"(?:ใส่|ปรับ|ใช้|เติม|เปลี่ยน|เลือก|มี|คำว่า|ลงท้าย(?:ด้วย)?|แบบ|เช่น)\s*[\"“'«(]?\s*$")
 
 
 def _thai_count(text: str) -> int:
@@ -185,7 +185,9 @@ def stop_gate(payload: dict, cfg: dict, tn) -> dict | None:
     digest = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if not _allow_block(str(payload.get("session_id") or "no-session"), digest):
         return None
+    # The retry's text is what non-interactive callers (claude -p, SDK) keep as the result, so the
+    # retry must always carry the whole answer, even when the flagged spot was only in a closing line.
     reason = ("thai-native ตรวจคำตอบล่าสุดแล้วพบจุดที่ผิดแน่ในภาษาไทย:\n%s\n"
-              "ถ้าจุดนั้นอยู่ในร่างที่ผู้ใช้จะเอาไปใช้ ส่งร่างที่แก้แล้วอีกครั้งทั้งชิ้นโดยไม่ต้องอธิบาย "
-              "ถ้าเป็นการยกตัวอย่างหรือพูดถึงคำนั้นโดยตรง ไม่ต้องแก้ ตอบสั้นๆ ว่าไม่ต้องแก้") % "\n".join(reports)
+              "ส่งคำตอบใหม่ทั้งชิ้นที่แก้จุดนี้แล้ว โดยให้ร่างหรือเนื้อหาที่ผู้ใช้ขออยู่ครบในคำตอบใหม่ "
+              "ไม่ต้องอธิบายว่าแก้อะไร ถ้าจุดนั้นเป็นการพูดถึงคำลงท้ายโดยตรง ส่งคำตอบเดิมทั้งชิ้นได้เลย") % "\n".join(reports)
     return {"decision": "block", "reason": reason}

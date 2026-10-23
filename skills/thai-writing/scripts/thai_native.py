@@ -31,7 +31,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
@@ -69,7 +69,7 @@ CONFIG_SCHEMA = {
     "file_hook": ["warn", "off"],
     "post_hook": ["off", "warn", "block-once"],
     "prompt_hook": ["auto", "always", "off"],
-    "prompt_cards": ["on", "off"],  # prompt hook also pushes retrieval cards (thai_index.py); off = terms only
+    "prompt_cards": ["off", "on"],  # prompt hook also pushes retrieval cards (thai_index.py); off = terms only
     "learn": ["off", "on"],   # thai-learn passive capture (thai_learn.py); off by default for privacy
     "stop_hook": ["auto", "off"],  # Stop gate (thai_gate.py): one retry for certain errors in the final reply
 }
@@ -86,7 +86,7 @@ DEFAULTS = {
     "file_hook": "warn",
     "post_hook": "off",
     "prompt_hook": "auto",
-    "prompt_cards": "on",
+    "prompt_cards": "off",  # A/B 0.2.0: pushed cards lost 4–11 vs terms-only (docs/DESIGN.md §7)
     "learn": "off",
     "stop_hook": "auto",
     "term_overrides": {},

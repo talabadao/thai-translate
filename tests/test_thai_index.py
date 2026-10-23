@@ -240,6 +240,10 @@ class RouterTests(unittest.TestCase):
 
 
 class PromptHookTests(Isolated):
+    def setUp(self):
+        super().setUp()
+        run_cli(["config", "set", "prompt_cards", "on"])  # default is off since the 0.2.0 A/B
+
     def test_english_only_prompts_are_silent(self):
         for p in ("Write a Python function that returns the n-th Fibonacci number iteratively.",
                   "Translate this function from JavaScript to TypeScript and add types.",
@@ -300,10 +304,13 @@ class PromptHookTests(Isolated):
         self.assertIn("thai-native glossary", out)
         self.assertNotIn("การ์ด", out)
 
-    def test_prompt_cards_off_by_env(self):
-        out = hook_prompt(TASKS["jira-bug-ticket"], "i", env={"THAI_NATIVE_PROMPT_CARDS": "off"})
+    def test_prompt_cards_default_off_and_env_on(self):
+        run_cli(["config", "unset", "prompt_cards"])
+        out = hook_prompt(TASKS["jira-bug-ticket"], "i")
         self.assertNotIn("jira.core", out)
         self.assertIn("thai-native glossary", out)
+        out = hook_prompt(TASKS["jira-bug-ticket"], "i2", env={"THAI_NATIVE_PROMPT_CARDS": "on"})
+        self.assertIn("jira.core", out)
 
     def test_random_control_arm(self):
         out = hook_prompt(TASKS["jira-bug-ticket"], "j", env={"THAI_NATIVE_CARDS_RANDOM": "1"})

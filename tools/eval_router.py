@@ -51,7 +51,7 @@ def pr(tp, fp, fn):
 
 
 def evaluate(items, tn, ti, runs, verbose):
-    cfg = dict(tn.DEFAULTS)
+    cfg = dict(tn.DEFAULTS, prompt_cards="on")  # evaluate the router even though push is off by default
     out = {}
     for name in ("bench", "new"):
         sub = [it for it in items if it["set"] == name]
@@ -133,6 +133,7 @@ def main() -> int:
     for k in list(os.environ):
         if (k.startswith("THAI_NATIVE_") and k != "THAI_NATIVE_HOME") or k.startswith("CLAUDE_PLUGIN_"):
             del os.environ[k]
+    os.environ["THAI_NATIVE_PROMPT_CARDS"] = "on"  # off by default since the 0.2.0 A/B; evaluate the router itself
     sys.path.insert(0, str(SCRIPT.parent))
     import thai_native as tn
     import thai_index as ti

@@ -1,0 +1,423 @@
+{
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ใช้ 'หยุดทำงาน' 'ฟีดแบ็ก' ตามที่คนไทยพูด และครบทุกข้อมูล A ใช้ 'ค้าง' 'เน็ต' ไม่เป็นทางการ และเดาว่าเป็นลายนิ้วมือหรือใบหน้าเหมือนกัน ส่วน B สั้นกระชับกว่า",
+    "_cost_usd": 0.0179654,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ใช้ 'ค้าง' 'เน็ตช้า' และแยกประโยคแจ้งปัญหาออกมา ส่วน A ใช้ 'ฟีดแบ็ก' ซึ่งทับศัพท์ และแปลว่า 'สแกน' เกินต้นฉบับ",
+    "_cost_usd": 0.017609899999999998,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านกระชับเป็นธรรมชาติกว่า ใช้ e2e และ lint แบบที่ dev ไทยพูด ส่วน A มีส่วนเกินอย่างหัวข้อและ 'ทุกครั้ง' ที่ไม่มีในต้นฉบับ",
+    "_cost_usd": 0.017520800000000003,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ 'อัตโนมัติ' และคงศัพท์ end-to-end/linter/re-run ตรงต้นฉบับ อ่านลื่น ส่วน A แปลง e2e และตัดคำ 'ทุกครั้ง' ต้นฉบับ แต่ B เพิ่มหัวข้อเล็กน้อย",
+    "_cost_usd": 0.0177083,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ เหมือนคอมเมนต์ Jira จริง ไม่ใช้หัวข้อเยอะ ครบประเด็น B จัดรูปแบบเกินและเติมคำอธิบายที่ไม่ได้ให้มา เช่น tap พลาดหรือจับ element ผิดจังหวะ",
+    "_cost_usd": 0.0175388,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ เหมือน comment Jira จริงของทีม dev ไทย ใช้ศัพท์อังกฤษเหมาะสม A ยาว มีหัวข้อแบบ AI และเติมคำอธิบาย tap พลาดที่ไม่ได้ขอ",
+    "_cost_usd": 0.017036799999999998,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อธิบายผลกระทบ (ประมวลผลธุรกรรมไม่ได้) และใช้คำว่า 'ธุรกรรม' ชัดเจนสำหรับผู้บริหาร อ่านเป็นธรรมชาติ โครงสร้างชัดกว่า A ที่ใช้คำว่า 'ปิดปรับปรุงระบบ' คลาดเคลื่อนเล็กน้อย",
+    "_cost_usd": 0.018683599999999998,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติกว่า สั้นกระชับ ใช้ 'ล่ม' แบบคนไทยพูดจริง และอธิบายศัพท์เข้าใจง่าย A ครบถ้วนเช่นกันแต่ทางการและแข็งกว่า",
+    "_cost_usd": 0.0179926,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base-hint",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติและกระชับตามคำว่า 'สั้นๆ' ส่วน A ยาวเกินและเติมเรื่องที่ไม่ได้ขอ แต่ A ใช้ศัพท์แบบทีม dev ไทยได้ดีกว่าเล็กน้อย",
+    "_cost_usd": 0.0353281,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์อังกฤษแบบทีม dev ไทยพูดจริง (regression, invalidate, rate limit) และครอบคลุมครบกว่า แต่ยาวเกิน 'สั้นๆ' A อ่านลื่นกว่าและสั้นตรงโจทย์",
+    "tie_note": "ใกล้เคียงกัน",
+    "_cost_usd": 0.035441600000000004,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ เป็นธรรมชาติ ใช้ศัพท์แบบทีม dev ไทย ไม่เติมส่วนเกิน ส่วน A มีแท็ก Claude Code ท้ายและสำนวนแปลๆ เช่น 'ตามหัวข้อด้านล่าง'",
+    "_cost_usd": 0.023174900000000002,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ไม่เติมเกินคำขอ B ใส่ footer Claude Code/session link ที่ไม่ได้ขอและเนื้อหาเสริมเยอะ แม้ศัพท์ library ของ B สม่ำเสมอกว่า",
+    "_cost_usd": 0.0231759,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เป็นข้อความ Slack ที่ใช้ได้ทันที มีคำลงท้ายและ format ชัด ศัพท์อังกฤษแบบทีม dev แต่มีคำแนะนำเสริมท้ายเกินจำเป็น A อ่านเป็นธรรมชาติกว่าแต่ไม่มีคำลงท้ายและไม่พร้อมส่ง",
+    "_cost_usd": 0.0165407,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เป็นข้อความ Slack พร้อมใช้ มีโครงสร้างชัด ใช้ครับ และศัพท์อังกฤษแบบทีม dev ส่วน B แค่เรียบเรียงคำขอใหม่ ไม่ใช่ข้อความที่ส่งได้ทันที",
+    "_cost_usd": 0.0162247,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A เป็นสองย่อหน้าลื่นไหล ใช้อุปมาเข้าใจง่าย B ใช้ตัวหนา อัดศัพท์ และ 'deploy' โดยไม่อธิบาย ย่อหน้าสองแน่นเกินไปสำหรับผู้จัดการฝ่ายขาย",
+    "_cost_usd": 0.0215491,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านลื่นเป็นภาษาไทยธรรมชาติ ใช้อุปมาสัญญา/สวิตช์ไฟเข้าใจง่าย ครบทุกประเด็น ส่วน A อัดศัพท์ตัวหนาแน่นและแข็งกว่า ขณะที่ B เล่าเป็นลำดับด่านชัดเจน",
+    "_cost_usd": 0.0218571,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base-hint",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านลื่นเหมือนคนเขียนเอง ไม่เติมหัวข้อและวงเล็บอธิบายเกินจำเป็น ส่วน B ใช้ศัพท์อังกฤษแบบ dev ไทยได้ดีกว่า แต่เติมหัวข้อและคำอธิบายที่ไม่ได้ขอ A แปล sandbox แปลก ๆ เล็กน้อย",
+    "_cost_usd": 0.0071676,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์อังกฤษแบบที่ dev ไทยพูดจริง (request, endpoint, sandbox) สม่ำเสมอ ส่วน B แปลปนไม่คงที่ เช่น คำขอ/request, อีเวนต์ และเติมคำอธิบาย sandbox เอง A เพิ่มหัวข้อกับวงเล็บเล็กน้อย",
+    "_cost_usd": 0.0166034,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ใช้ศัพท์ตามที่ทีมพูด ไม่เติมเกินจำเป็น ส่วน B เติมประโยคเร่งรัดและข้อสังเกตยาว ใช้ migrate/เลิกให้บริการปนกัน และเดาว่า rate limit ใหม่",
+    "_cost_usd": 0.0219686,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ เป็นธรรมชาติ ใช้ศัพท์อังกฤษแบบทีม dev ไทยและแปลง่ายสม่ำเสมอ ไม่เติมเกินจำเป็น ส่วน A ยาวและมีหัวข้อแบบแปล เติมข้อสังเกตเกะกะ",
+    "_cost_usd": 0.0212568,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับ ตรงคำขอ ภาษาเป็นธรรมชาติ ใช้ตัวอย่าง commit ภาษาไทยแบบทีมจริง ไม่เติมเรื่องที่ไม่ได้ขอ ส่วน A เติม Draft PR, checklist, hotfix เกินคำขอ และมีสำนวนแปล",
+    "_cost_usd": 0.0267615,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A ตรงคำขอ กระชับ ไม่เติมกฎที่ไม่ได้บอก ภาษาเป็นธรรมชาติ ตัวอย่าง commit เป็นไทยตามบริบท B เติมกฎ Draft PR, tech lead, checklist เกินขอบเขต และผสมภาษาไม่สม่ำเสมอ",
+    "_cost_usd": 0.0267645,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base-hint",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านเป็นธรรมชาติ ไม่เติมส่วนเกิน B ใช้ศัพท์อังกฤษแบบทีม dev ดีกว่า แต่เดา owner 'ทั้งทีม' และเพิ่มภาพรวมที่ไม่ได้ขอ",
+    "_cost_usd": 0.017213100000000002,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A เขียนแบบทีม dev ไทย คงศัพท์อังกฤษ แต่เติม 'ทั้งทีม' เป็น owner ที่ไม่มีในโน้ตและเพิ่มภาพรวมที่ไม่ได้ขอ B ตรงโน้ต แต่แปล e2e แปลก ตกหล่น velocity/carry-over",
+    "_cost_usd": 0.017311600000000003,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ]
+ }
+}

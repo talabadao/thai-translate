@@ -1,0 +1,633 @@
+{
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B สั้น เป็นกันเอง ใช้ศัพท์อังกฤษแบบทีม dev พูดจริง ไม่เติมหัวข้อทางการเกินจำเป็น A ดูเป็น template ทางการ มีคำว่า 'ครับ' และเพิ่มรายละเอียดการแก้ที่ไม่ได้บอก",
+    "_cost_usd": 0.017006700000000003,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A สั้น เป็นธรรมชาติแบบ comment ใน Jira ใช้ศัพท์อังกฤษตามทีม dev ไม่เติมรายละเอียดวิธีแก้ที่ผู้ใช้ไม่ได้บอก ส่วน B ฟอร์แมตหนัก เติมการตรวจสอบสิทธิ์เอง",
+    "_cost_usd": 0.0170592,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B กระชับ ใช้ศัพท์อังกฤษแบบที่ทีม dev พูดจริง ตรงโน้ต ส่วน A แปลหัวข้อเกินจำเป็น ใส่ 60% และหมายเหตุที่ไม่ได้ขอ ศัพท์ปนไม่สม่ำเสมอ",
+    "_cost_usd": 0.0177956,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ใช้ศัพท์อังกฤษแบบที่ dev ไทยพูดจริง ตรงโน้ต ส่วน B ยาวเกิน แปลหัวข้อซ้ำ เติมหมายเหตุที่ไม่ได้ขอ และสลับ kill/ปิดแอป ผู้ใช้ ดูเป็นภาษา AI",
+    "_cost_usd": 0.0181376,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ เหมือน comment Jira จริง ใช้ศัพท์อังกฤษแบบทีม dev ส่วน B ยาว เติมตัวอย่างและคำขอเกินที่ไม่ได้ขอ มีอีโมจิ และลงท้ายเยิ่นเย้อ",
+    "_cost_usd": 0.018123399999999998,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B สั้นกระชับเหมือน comment Jira จริง ใช้ศัพท์ dev ตรงๆ ไม่เยิ่นเย้อ ส่วน A ยาว มีอีโมจิและเติมรายละเอียดที่ไม่ได้ขอ แม้ B มีข้อความเสริมแปลกๆ เล็กน้อย",
+    "_cost_usd": 0.0184389,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "base",
+    "task": "base",
+    "overall": "base",
+    "reason": "ผู้อ่านหัวหน้าฝ่ายในบริษัทเทค B ใช้ศัพท์ที่ทีมพูดจริง (crash rate, API, partner) ส่วน A แปลเป็น 'แอปหยุดทำงานเอง' ดูแปลก และซ้ำข้อมูลใน slide 2",
+    "_cost_usd": 0.0273385,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "base",
+    "task": "base",
+    "overall": "base",
+    "reason": "ผู้อ่านเป็นหัวหน้าฝ่ายในบริษัทเทค A ใช้ศัพท์ story, crash rate, API แบบที่ทีมพูดจริง B แปลเป็น 'แอปหยุดทำงานเอง' 'พาร์ตเนอร์' เกินจำเป็น และ B เขียนซ้ำข้อมูลหน้า 2 กับ 1",
+    "_cost_usd": 0.0276155,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base",
+   "register": "base",
+   "terms": "base",
+   "task": "base",
+   "overall": "base"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ภาษาเหมือนคนไทยเขียน ไม่แต่งตัวเลขเอง ใช้ placeholder ตรงโจทย์ B ยาวกว่า มีคำแนะนำเสริมและตัวอย่างโค้ดที่ไม่ได้ขอ แต่เนื้อหาดี",
+    "reason_note": "ศัพท์ทั้งสองใช้อังกฤษแบบทีม dev ใกล้เคียงกัน",
+    "_cost_usd": 0.029946900000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B เป็นภาษาไทยแบบทีมเทคพูดจริง กระชับ ใช้ placeholder ไม่เดาตัวเลข และมี speaker notes ตรงงานเสนอหัวหน้า ส่วน A ยาวกว่าและมีข้อมูลเสริมเกินจำเป็น",
+    "_cost_usd": 0.0292224,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B เขียนเป็นอีเมลธรรมชาติ แปลศัพท์เป็น ใบรับรอง ให้ผู้บริหารเข้าใจ ใช้คำสม่ำเสมอ ส่วน A ใช้ Certificate ปนไทย โครงแบบรายงานแข็ง และมีคำเสริมเกินจำเป็น",
+    "_cost_usd": 0.0188418,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติ แปลศัพท์ certificate เป็นใบรับรองให้ผู้บริหารเข้าใจ และบอกชัดว่าแก้แล้ว B ใช้ Payment Gateway ทับศัพท์ ภาษาเป็นแบบฟอร์ม และมีส่วนเสริมที่ไม่ได้ขอ",
+    "_cost_usd": 0.018979299999999998,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "base",
+    "terms": "tie",
+    "task": "base",
+    "overall": "base",
+    "reason": "A ใช้ ค่ะ/ครับ สุภาพเหมาะกับลูกค้า ส่วน B ห้วนและไม่มีคำลงท้าย B อ่านเป็นธรรมชาติกว่าแต่เติมว่าฟีเจอร์ไม่เปลี่ยนซึ่งผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.0276644,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base",
+    "terms": "plugin-nocards",
+    "task": "base",
+    "overall": "tie",
+    "reason": "A อ่านเป็นธรรมชาติและอธิบาย privacy label ให้ลูกค้าเข้าใจ แต่เติมรายละเอียดที่ไม่มีในคำขอและไม่มีคำลงท้าย B สุภาพและตรงข้อมูล แต่ตึงเกินและใช้ศัพท์ไม่สม่ำเสมอ",
+    "_cost_usd": 0.0267414,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "base",
+   "terms": "tie",
+   "task": "base",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A สั้น กระชับ เหมือนข้อความ Slack จริง ส่วน B ยาว มี emoji และคำแนะนำเสริมที่ไม่ได้ขอ ฟังดูเป็นทางการเกินไป ทั้งสองใช้ศัพท์อังกฤษเหมาะสม",
+    "_cost_usd": 0.015935,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B สั้นกระชับเหมือนข้อความ Slack จริง ส่วน A ยาวเกินและเติมคำแนะนำที่ไม่ได้ขอ แม้ A สุภาพกว่า B ลืมลงท้ายครับ/ค่ะ",
+    "_cost_usd": 0.0155825,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "plugin-nocards",
+    "task": "base",
+    "overall": "base",
+    "reason": "B เป็นกันเองแบบพี่คุยน้อง อ่านลื่นกว่า ไม่มี nit/blocking ปนอังกฤษมากเกิน แต่มีอีโมจิและส่วนปิดท้ายเกินขอเล็กน้อย A ศัพท์ review แบบทีม dev แต่ไม่มีคำลงท้าย",
+    "_cost_usd": 0.0211552,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเหมือน dev ไทยเขียนจริง ใช้ nit/blocking ตามวัฒนธรรม review กระชับ ไม่มีส่วนเกิน A ยาว มีอิโมจิ ปิดท้ายและเสนอเพิ่มที่ไม่ได้ขอ",
+    "_cost_usd": 0.021000199999999997,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A สั้นกระชับแบบ Slack จริง ส่วน B ยาว ทางการเกิน มีหัวข้อบูลเล็ต และเติมเหตุผลกับข้อเสนอที่ไม่ได้ขอ แม้เวอร์ชันสั้นจะใช้ได้",
+    "_cost_usd": 0.0175511,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B สั้น กระชับ เหมือนพิมพ์ใน Slack จริง ส่วน A ยาว เป็นทางการเกินและมีเวอร์ชันซ้ำ กลิ่น AI แต่ B ขาดคำลงท้ายและมี 'ขอบคุณที่เข้าใจ' แปลก ๆ",
+    "_cost_usd": 0.017693100000000003,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับแบบโน้ตอัปเดตแอปจริง ('จ่ายเงินด้วยพร้อมเพย์ในแอปได้เลย') ส่วน B แปลตรงตัว ('ตอนนี้คุณสามารถ...แล้ว') ยาวและมีหมายเหตุเกะกะ ศัพท์สองแบบเท่ากัน",
+    "_cost_usd": 0.017133100000000002,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นธรรมชาติแบบโน้ตอัปเดตแอปไทย กระชับ ใช้ฟีดแบ็กตามที่คนไทยพูด A แปลตรงตัวและเยิ่นเย้อ มี 'ตอนนี้คุณสามารถ...ได้แล้ว' กับหมายเหตุยาวเกินจำเป็น",
+    "_cost_usd": 0.0173521,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นธรรมชาติ กระชับ ใช้ sprint เป็นอังกฤษแบบทีมไทย A ยาว อีโมจิเยอะ ยืดเสียง และเดาวันที่ 24 ต.ค. ผิดพลาด/สับสน ซึ่งไม่ได้ขอ",
+    "_cost_usd": 0.0171971,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติ กระชับ กันเอง ตรงคำขอ B ยืดเยื้อ ใส่ตัวเอียงตัวหนาใน LINE ใช้ไม่ได้ เดาวันที่ และเพิ่มโพลที่ไม่ได้ขอ",
+    "_cost_usd": 0.0169521,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A คงศัพท์ dev อย่าง test, emulator, config, boot แบบที่ทีมไทยพูดจริง อ่านเป็นธรรมชาติ ส่วน B ทับศัพท์เป็นเทสต์ บูต ค่าคอนฟิก ดูแข็งและไม่ตรงกับที่ dev พูด",
+    "_cost_usd": 0.015341,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "base",
+    "overall": "plugin-nocards",
+    "reason": "B ใช้ศัพท์ที่ dev ไทยพูดจริง (test, emulator, boot, config) อ่านเป็นธรรมชาติ แต่เติมหมายเหตุในวงเล็บที่ไม่ได้ขอ A แปลสะอาดตรงงานแต่ศัพท์เป็นแปลตรงๆ เช่น เทสต์ ค่าคอนฟิก",
+    "_cost_usd": 0.015543000000000001,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "tie",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติ ใช้ Figma, copy, action items แบบทีมเทคไทย และเตือนเดดไลน์ analytics ที่สำคัญ ส่วน B แปลชื่อเป็นไทยและสะกด Copy/Analytics ไม่คงที่ ทั้งยังเติมหมายเหตุเกินจำเป็น",
+    "_cost_usd": 0.017699000000000003,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ใช้ศัพท์อังกฤษแบบทีมไทยพูดจริง คงชื่อ Nok/Bank ตามโน้ต ส่วน A แปลงชื่อเป็นไทยเอง ใส่ 'ส่งให้ทีม Dev' ที่โน้ตไม่ได้ระบุ",
+    "_cost_usd": 0.017714999999999998,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A สั้นตรงคำขอ 'สั้นๆ' และไม่แต่งข้อมูลเกิน B เติม retry/timeout, ผูก user+notification, สิ่งที่ทำได้ดี, action item ที่ไม่มีในข้อมูล และโครงสร้างดูเป็นแม่แบบ AI",
+    "_cost_usd": 0.0200355,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "base",
+    "task": "base",
+    "overall": "base",
+    "reason": "A ใช้ศัพท์อังกฤษแบบที่ทีม dev ไทยพูดจริง (job, worker, dedupe) ส่วน B แปลศัพท์เกินจำเป็น เช่น 'การลองซ้ำ' 'การแจ้งเตือน' A มีโครง postmortem ครบ ใช้ได้จริงกว่า",
+    "_cost_usd": 0.019998000000000002,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B อ่านลื่นเป็นภาษาพูดไทยกว่า ใช้ 'ไฟแดง' เปรียบเทียบเข้าใจง่าย A มีเครื่องหมายคำพูดและโครงประโยคแบบแปล เช่น 'ไม่ใช่แค่... บังเอิญผ่าน' ฟังเป็น AI กว่า",
+    "_cost_usd": 0.0192053,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติ กระชับ ไม่มีศัพท์ซับซ้อน ส่วน B ใช้ตัวหนา เครื่องหมายคำพูดและตัวอย่างสาเหตุเทคนิคมากเกินสำหรับผู้จัดการสายธุรกิจ ภาษาออกแนวบทความ",
+    "_cost_usd": 0.0191623,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A อ่านเป็นธรรมชาติแบบแอปไทยจริง กระชับ เตือนไม่จ่ายซ้ำ ส่วน B เป็นทางการแข็ง ใช้ 'ขัดข้อง' 'กรุณา' และใส่ค่ะ/ครับ ซึ่งดูเหมือนแปลมากกว่า",
+    "_cost_usd": 0.0229381,
+    "plugin-nocards_was": "A"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "plugin-nocards",
+    "terms": "plugin-nocards",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "B เป็นภาษาแอปไทยสั้นกระชับ เช่น 'เช็กสถานะ' 'ไว้ทีหลัง' และจัดการความเสี่ยงจ่ายซ้ำได้ดี ส่วน A ทางการเกินและมี ค่ะ/ครับ กับตัวแปรเกะกะ",
+    "_cost_usd": 0.0226566,
+    "plugin-nocards_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-nocards",
+   "register": "plugin-nocards",
+   "terms": "plugin-nocards",
+   "task": "plugin-nocards",
+   "overall": "plugin-nocards"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "base",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "base",
+    "reason": "A เป็นภาษาประกาศทางการตรงคำขอ แต่ใส่ปี 2568 และเหตุผลที่ไม่ได้ให้ไว้ B ตรงข้อมูลกว่าแต่ใช้ 'ถ้า' 'ไม่ได้' ไม่ค่อยเป็นทางการ",
+    "_cost_usd": 0.0284682,
+    "plugin-nocards_was": "B"
+   },
+   {
+    "natural": "plugin-nocards",
+    "register": "base",
+    "terms": "tie",
+    "task": "plugin-nocards",
+    "overall": "plugin-nocards",
+    "reason": "A กระชับ ไม่ใส่ปีผิดและไม่เติมเหตุผลเลื่อนลอย ส่วน B ใช้ปี 2568 ซึ่งผ่านไปแล้ว และเติมคำโฆษณา แต่ B เป็นทางการกว่า",
+    "_cost_usd": 0.024968200000000003,
+    "plugin-nocards_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base",
+   "terms": "tie",
+   "task": "plugin-nocards",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-nocards",
+   "base"
+  ]
+ }
+}
