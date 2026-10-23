@@ -123,6 +123,24 @@ class TermPolicyTests(IsolatedConfig):
         self.assertEqual(len(tn.find_terms("ช่วยรีวิว PR หน่อย", rows)), 1)
 
 
+class TermsDomainTests(IsolatedConfig):
+    def test_domain_lists_all_terms_without_text(self):
+        code, out = run_cli(["terms", "--domain", "mobile"])
+        self.assertEqual(code, 0)
+        self.assertIn("crash", out)
+        self.assertNotIn("smoke test", out)
+        self.assertGreater(out.count("\n- "), 20)
+
+    def test_domain_filters_text_matches(self):
+        code, out = run_cli(["terms", "--domain", "qa", "รัน smoke test บน emulator"])
+        self.assertIn("smoke test", out)
+        self.assertNotIn("emulator", out)
+
+    def test_time_is_not_the_pm_term(self):
+        code, out = run_cli(["terms", "deploy at 2 PM"])
+        self.assertNotIn("- PM", out)
+
+
 class ConfigTests(IsolatedConfig):
     def test_set_and_precedence(self):
         run_cli(["config", "set", "register", "casual"])

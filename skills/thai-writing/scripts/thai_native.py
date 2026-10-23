@@ -534,11 +534,16 @@ def cmd_terms(args) -> int:
     cfg, _, _ = load_config(_cli_cfg(args))
     register = cfg["register"] if cfg["register"] in REGISTERS else "team"
     rows = load_glossary()
-    text = _read_text_input(args)
-    if not text:
-        print("usage: thai_native.py terms \"text containing terms\"", file=sys.stderr)
+    domain = getattr(args, "domain", None)
+    if domain:
+        rows = [r for r in rows if r.get("domain") == domain]
+    # --domain alone must not wait on stdin (a non-tty stdin that never closes would hang)
+    text = _read_text_input(args) if (not domain or getattr(args, "file", None) or getattr(args, "text", None)) else ""
+    if not text and not domain:
+        print("usage: thai_native.py terms \"text containing terms\"  |  terms --domain DOMAIN", file=sys.stderr)
         return 2
-    found = find_terms(text, rows)
+    # --domain without text: the whole domain (core terms first), e.g. before a mobile or QA document
+    found = find_terms(text, rows) if text else sorted(rows, key=lambda r: (r.get("tier") != "core", r["term"].lower()))
     if args.json:
         out = []
         for r in found:
@@ -1631,8 +1636,9 @@ def build_parser():
     c.add_argument("--limit", type=int, default=60)
     c.set_defaults(func=cmd_context)
 
-    t = add("terms", help="term policies for terms found in text")
+    t = add("terms", help="term policies for terms found in text, or every term of one domain")
     _add_common(t)
+    t.add_argument("--domain", choices=DOMAINS, help="only terms of this domain; without text, list them all")
     t.add_argument("--json", action="store_true")
     t.set_defaults(func=cmd_terms)
 

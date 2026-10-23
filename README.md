@@ -175,6 +175,7 @@ python3 skills/thai-writing/scripts/thai_native.py lint --register team "ระ�
 S=skills/thai-writing/scripts/thai_native.py
 python3 $S card jira.core TR09          # การ์ดตาม ID (ID เดียวกับกฎ lint)
 python3 $S search "ขอโทษลูกค้า เลื่อนส่งงาน"
+python3 $S terms --domain mobile          # ศัพท์ทั้งหมวด (code git devops qa mobile agile product ux data ai business)
 python3 $S prep --file source.md        # ศัพท์ + การ์ดแปลของต้นฉบับ ก่อนแปล
 python3 $S check-source --source source.md --target draft-th.md
 ```

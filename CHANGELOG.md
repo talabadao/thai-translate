@@ -7,7 +7,7 @@
 - **การ์ดความรู้** `assets/cards.jsonl` สร้างจาก `references/` และ `patterns.json` ด้วย `tools/build_cards.py` (CI ตรวจความสด): core 9 · register 3 · pattern 70 · lint หนึ่งใบต่อกฎ · example 26
 - **prompt hook** บอกว่าศัพท์ในข้อความเขียนแบบไหน (`prompt_hook`) และส่งการ์ด core ของ genre, register และ pattern ของงานแปลได้ถ้าเปิด `prompt_cards` (ค่าเริ่มต้น off เพราะ A/B 30 โจทย์ ดันการ์ดชนะ 4 แพ้ 11 เสมอ 15 ดู docs/DESIGN.md §7) · SessionStart หลัง compact ให้การ์ดกลับมาได้
 - **lint hook** แนบ ❌/✅ ของกฎที่เจอไม่เกิน 3 กฎ
-- คำสั่ง `card`, `search`, `examples`, `prep` · ศัพท์อังกฤษรูปผัน (plural, -ed, -ing) ตรงคลังคำ
+- คำสั่ง `card`, `search`, `examples`, `prep`, `terms --domain` · ศัพท์อังกฤษรูปผัน (plural, -ed, -ing) ตรงคลังคำ
 - **`check-source`** เทียบคำแปลกับต้นฉบับ: ตัวเลข, URL, code, placeholder, คำปฏิเสธ, modality, ศัพท์ · **`compare`** ตัดสิน keep / revert / review รายย่อหน้าระหว่างร่างแรกกับฉบับแก้ (`--merged` คืนย่อหน้าที่แย่ลง) · `thai-translate` แก้หนึ่งรอบแบบมีด่าน `thai-polish` ใช้ `compare`
 - **Stop hook** (`stop_hook`, ค่าเริ่มต้น auto) ขอคำตอบใหม่หนึ่งรอบเมื่อคำตอบสุดท้ายมีจุดผิดแน่ เช่น ครับ/ค่ะ แบบมีทับ หรือ `นะค่ะ`
 - **`thai-learn`** เรียนจากที่ผู้ใช้แก้ร่างของ AI แบบ local แล้วเสนอเป็นศัพท์หรือกฎ lint ส่วนตัว ผู้ใช้อนุมัติทีละข้อ (ปิดไว้เป็นค่าเริ่มต้น)
