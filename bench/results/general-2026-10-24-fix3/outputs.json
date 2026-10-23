@@ -1,0 +1,348 @@
+{
+ "gen-office-hr-feedback": {
+  "plugin-krap": {
+   "text": "น้องแพรวคะ พี่สรุปฟีดแบ็กจากที่คุยประเมินผลกลางปีไว้ให้ตามนี้นะคะ\n\nสิ่งที่ทำได้ดี\nลูกค้าให้คะแนนความพึงพอใจ 4.7/5 สูงสุดในทีม แปลว่าลูกค้าได้รับการดูแลที่ดีจากแพรวจริง ๆ ขอบคุณมากนะคะ ตรงนี้อยากให้รักษาไว้\n\nสิ่งที่อยากให้ปรับ\nเรื่องการปิดเคสในระบบค่ะ เดือนนี้มี 9 เคสที่ปิดเกิน 3 วัน ขณะที่มาตรฐานของทีมคือ 2 วัน อยากให้ปรับให้ปิดทันตามมาตรฐานภายในเดือนหน้า\n\nส่วนวิธีทำ พี่จะสอนใช้ตัวกรองในระบบ เพื่อให้เห็นเคสที่ใกล้ครบกำหนดได้ง่ายขึ้น ไว้พี่นัดเวลาแล้วบอกอีกทีนะคะ\n\nเรานัดคุยติดตามผลกันอีกครั้งวันที่ 30 พ.ย. ระหว่างนี้ติดอะไรทักพี่ได้เลยค่ะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14894,
+    "cache_read_input_tokens": 23608,
+    "output_tokens": 827,
+    "output_tokens_details": {
+     "thinking_tokens": 266
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14894,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 770,
+      "cache_read_input_tokens": 15711,
+      "cache_creation_input_tokens": 7080,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7080
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0704844,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "gen-academic-parents-line": {
+  "plugin-krap": {
+   "text": "ผมไม่เห็นไฟล์ตารางสอบที่แนบมา ร่างนี้เลยให้ผู้ปกครองดูตารางจากไฟล์ที่ครูส่งคู่กันในกลุ่ม ไม่ได้ระบุวิชาหรือเวลาสอบรายวัน\n\nเรียนผู้ปกครองนักเรียนชั้น ม.2/5 ทุกท่านค่ะ ครูแพร ครูประจำชั้นแจ้งเรื่องสอบกลางภาคนะคะ\n\n📌 สอบกลางภาค วันจันทร์ที่ 16 ถึงวันศุกร์ที่ 20 พ.ย. 2569 ตารางสอบตามไฟล์ที่แนบค่ะ\n\nสิ่งที่นักเรียนต้องเตรียม\n• ถึงโรงเรียนก่อน 7.45 น. ทุกวัน\n• แต่งชุดนักเรียนเต็มยศ\n• นำบัตรนักเรียนมาด้วยทุกวัน\n\nเรื่องงานวิชาวิทยาศาสตร์\nนักเรียนที่ยังค้างงานต้องส่งภายในวันศุกร์ที่ 13 พ.ย. 2569 ค่ะ หากเลยกำหนด จะไม่มีสิทธิ์สอบวิชาวิทยาศาสตร์ ขอรบกวนผู้ปกครองช่วยตรวจสอบและกำชับบุตรหลานด้วยนะคะ\n\nหากมีข้อสงสัย ทักครูแพรได้เลยค่ะ ขอบคุณมากค่ะ 🙏",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [
+    "ls -la /tmp/tn-bench-hs6lddcs /mnt/user-data/uploads 2>&1 | head -50"
+   ],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15645,
+    "cache_read_input_tokens": 46940,
+    "output_tokens": 1333,
+    "output_tokens_details": {
+     "thinking_tokens": 390
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15645,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 756,
+      "cache_read_input_tokens": 23250,
+      "cache_creation_input_tokens": 332,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 332
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0809281,
+   "turns": 6,
+   "returncode": 0
+  }
+ },
+ "gen-office-sales-report": {
+  "plugin-krap": {
+   "text": "ร่างนี้ใส่ชื่อหัวหน้าไว้เป็น [ชื่อ] ให้เติมเองนะคะ\n\n**หัวข้อ:** สรุปยอดขายเดือนกันยายน และขออนุมัติงบโปรโมชันปลายปี\n\nพี่ [ชื่อ] คะ\n\nยอดขายเดือนกันยายนอยู่ที่ 3.8 ล้านบาท ต่ำกว่าเป้า 4.5 ล้านบาทอยู่ 7 แสน (ได้ 84% ของเป้า) และลดลงจากเดือนสิงหาคมที่ได้ 4.1 ล้านบาทราว 3 แสน\n\nสาเหตุหลักมาจากห้างลูกค้ารายใหญ่ 2 ราย เลื่อนสั่งของไปเดือนตุลาคม รวมประมาณ 6 แสนบาท ถ้านับยอดส่วนนี้ ยอดเดือนกันยายนจะอยู่ที่ราว 4.4 ล้านบาท ใกล้เป้าแล้ว และออเดอร์ชุดนี้จะเข้าเป็นยอดเดือนตุลาคมแทน\n\nข่าวดีคือช่องทางออนไลน์โต 15% จากเดือนก่อน\n\nเรื่องที่อยากขออนุมัติ คือขอเพิ่มงบโปรโมชันปลายปีอีก 150,000 บาท เพื่อรักษาแรงของออนไลน์ไว้และเร่งยอดช่วงท้ายปี รบกวนพี่พิจารณาด้วยนะคะ ถ้าต้องการรายละเอียดแผนเพิ่มเติม บอกได้เลยค่ะ\n\nขอบคุณค่ะ\n[ชื่อผู้ส่ง]",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14898,
+    "cache_read_input_tokens": 23510,
+    "output_tokens": 1300,
+    "output_tokens_details": {
+     "thinking_tokens": 583
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14898,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1243,
+      "cache_read_input_tokens": 15664,
+      "cache_creation_input_tokens": 7080,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7080
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.07526150000000001,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "gen-academic-abstract": {
+  "plugin-krap": {
+   "text": "ร่างนี้ใช้เกณฑ์แปลผลค่าเฉลี่ยทั่วไป คือ 4.21–5.00 = มากที่สุด ถ้าเกณฑ์ของค่ะต่างจากนี้ให้แก้คำว่า \"มากที่สุด\" ด้วย ส่วนค่า t และ p ค่ะไม่ได้จดมา จึงยังไม่ใส่ ถ้ามีเพิ่มได้ต่อท้ายผลหลังเรียนได้เลย\n\nการวิจัยนี้มีวัตถุประสงค์เพื่อศึกษาผลของการใช้เกมกระดานต่อทักษะการคิดเชิงคำนวณของนักเรียนชั้นมัธยมศึกษาปีที่ 1 และศึกษาความพึงพอใจของนักเรียนที่มีต่อการเรียนด้วยเกมกระดาน กลุ่มตัวอย่างคือนักเรียน 35 คน จากห้องเรียน 1 ห้อง ได้มาโดยการเลือกแบบเจาะจง ผู้วิจัยจัดการเรียนรู้ด้วยเกมกระดานจำนวน 6 แผน เครื่องมือที่ใช้ ได้แก่ แบบทดสอบทักษะการคิดเชิงคำนวณ 20 ข้อ ใช้วัดก่อนและหลังเรียน และแบบสอบถามความพึงพอใจแบบมาตราส่วนประมาณค่า 5 ระดับ วิเคราะห์ข้อมูลด้วยค่าเฉลี่ย ส่วนเบี่ยงเบนมาตรฐาน และ t-test\n\nผลการวิจัยพบว่า 1) คะแนนทักษะการคิดเชิงคำนวณหลังเรียน (x̄ = 14.70, S.D. = 2.00) สูงกว่าก่อนเรียน (x̄ = 9.40, S.D. = 2.30) อย่างมีนัยสำคัญทางสถิติที่ระดับ .05 และ 2) นักเรียนมีความพึงพอใจต่อการเรียนด้วยเกมกระดานโดยรวมอยู่ในระดับมากที่สุด (x̄ = 4.32, S.D. = 0.51)\n\nคำสำคัญ: เกมกระดาน, การคิดเชิงคำนวณ, นักเรียนมัธยมศึกษาตอนต้น, ความพึงพอใจ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/academic.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20693,
+    "cache_read_input_tokens": 46961,
+    "output_tokens": 2296,
+    "output_tokens_details": {
+     "thinking_tokens": 1265
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20693,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2069,
+      "cache_read_input_tokens": 23085,
+      "cache_creation_input_tokens": 5573,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5573
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.110774,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-public-fb-promo": {
+  "plugin-krap": {
+   "text": "ตำแซ่บนัว เปิดถึง 4 ทุ่มแล้วนะคะ ตั้งแต่ 1 ธ.ค. เป็นต้นไป (จากเดิมปิด 2 ทุ่ม)\n\nเลิกงานช้าหน่อยก็ยังทันกินส้มตำค่ะ\n\nเมนูใหม่ ตำปูปลาร้าไข่เค็ม จานละ 89 บาท 🦀\nปลาร้าหอม ไข่เค็มมัน เคล้ากับปูเค็มในครกเดียว\n\n📍 ตำแซ่บนัว ใกล้ตลาดเย็น\n⏰ เปิดถึง 22.00 น. ตั้งแต่ 1 ธ.ค.\n\nไม่สะดวกมาที่ร้าน สั่งผ่าน LINE MAN ได้เลยนะคะ\n\n#ตำแซ่บนัว",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/social.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20105,
+    "cache_read_input_tokens": 46325,
+    "output_tokens": 728,
+    "output_tokens_details": {
+     "thinking_tokens": 264
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20105,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 495,
+      "cache_read_input_tokens": 22767,
+      "cache_creation_input_tokens": 5209,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5209
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.092634,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-personal-line-mom": {
+  "plugin-krap": {
+   "text": "แม่คะ เสาร์ที่ 7 พ.ย. นี้ครบ 1 ปีที่พ่อจากไป หนูอยากทำบุญที่บ้าน รบกวนแม่ช่วยนิมนต์พระวัดหน้าบ้าน 5 รูปมาฉันเพลหน่อยนะคะ\n\nหนูจะโอนค่าอาหารกับปัจจัยไปให้ 5,000 บาท ภายในวันพุธนี้ค่ะ ส่วนหนูจะกลับถึงบ้านเย็นวันศุกร์\n\nแม่ไม่ต้องทำกับข้าวเยอะนะคะ เดี๋ยวหนูสั่งร้านป้าแดงให้ แม่จะได้ไม่เหนื่อย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/personal.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20445,
+    "cache_read_input_tokens": 46407,
+    "output_tokens": 613,
+    "output_tokens_details": {
+     "thinking_tokens": 195
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20445,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 284,
+      "cache_read_input_tokens": 22795,
+      "cache_creation_input_tokens": 5547,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5547
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.09290830000000001,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-app-resume": {
+  "plugin-krap": {
+   "text": "(เรซูเม่ไม่ใส่ ครับ/ค่ะ ส่วนชื่อโรงแรมและช่วงเวลาที่ทำงานต้องเติมเอง เพราะยังไม่มีในข้อมูล)\n\n**สรุปตัวเอง**\n\nเจ้าหน้าที่ธุรการฝ่ายบุคคลประสบการณ์กว่า 4 ปี ดูแลเอกสารพนักงานใหม่ปีละราว 60 คน ทำเงินเดือนพนักงาน 180 คนทุกเดือน และย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive มีพื้นฐานงานบริการจากการเป็นพนักงานต้อนรับโรงแรม สนใจต่อยอดสู่งาน HR Generalist ที่ดูแลงานบุคคลหลายด้าน\n\n**ประสบการณ์ทำงาน**\n\n**เจ้าหน้าที่ธุรการฝ่ายบุคคล**\nบริษัท ไทยสหการค้า จำกัด | มิ.ย. 2565 – ปัจจุบัน\n- ดูแลเอกสารและขั้นตอนรับพนักงานใหม่ปีละประมาณ 60 คน\n- ทำเงินเดือนพนักงาน 180 คนทุกเดือน\n- ย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive\n- ช่วยจัดอบรมความปลอดภัยปีละ 2 ครั้ง\n\n**พนักงานต้อนรับ**\n[ชื่อโรงแรม] | [ช่วงเวลา] (รวม 1 ปี)\n- ต้อนรับและให้บริการแขกของโรงแรม\n\nบรรทัดสุดท้ายของโรงแรมผมเขียนจากชื่อตำแหน่งอย่างเดียว ถ้ามีงานที่ทำจริงเพิ่ม เช่น จำนวนแขกที่ดูแลหรือระบบที่ใช้ ใส่แทนได้เลย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/application.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20421,
+    "cache_read_input_tokens": 46872,
+    "output_tokens": 1211,
+    "output_tokens_details": {
+     "thinking_tokens": 322
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20421,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1000,
+      "cache_read_input_tokens": 23045,
+      "cache_creation_input_tokens": 5317,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5317
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0987647,
+   "turns": 4,
+   "returncode": 0
+  }
+ }
+}

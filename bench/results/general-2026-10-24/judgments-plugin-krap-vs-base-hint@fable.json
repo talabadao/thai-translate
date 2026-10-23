@@ -1,0 +1,578 @@
+{
+ "gen-office-hr-feedback": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เปิดด้วยบรรทัดอธิบายค่าตั้งคำลงท้ายที่ไม่ควรอยู่ในฟีดแบ็ก อ่านแปลก ส่วน A ครบ ลื่น เหมือนหัวหน้าไทยเขียนเอง",
+    "_cost_usd": 0.16988100000000003,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เปิดด้วยประโยคเมตาเรื่องค่าระบบที่หลุดมาแบบ AI ทำให้เสียความเป็นธรรมชาติและใช้งานไม่ได้ทันที B ครบ มีทักทาย ลงท้ายเหมาะกับฟีดแบ็กลายลักษณ์อักษร",
+    "_cost_usd": 0.11389225,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-office-sales-report": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียน ใช้ 'พี่' เป็นธรรมชาติ ตัวเลข 84% ชัดกว่า ส่วน A มี 'ฉัน' 'รักษาโมเมนตัม' และคำแนะนำเสริมเกินขอ",
+    "_cost_usd": 0.19463299999999997,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นแบบคนไทยเขียน B มี \"โมเมนตัม\" \"ฉัน\" และวงเล็บ \"ต่ำกว่าเป้า...หรือ 84%\" สื่อผิด หน่วยเงินปนกัน เติมข้อเสนอเกินคำขอ",
+    "_cost_usd": 0.13513324999999998,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-office-dunning-2nd": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A กระชับเป็นธรรมชาติ ลงท้ายครับตรงกับผู้ส่ง แต่ B ระบุเส้นตายตอบกลับชัดและถูกต้องเรื่องวันเสาร์ ทำให้ขอวันจ่ายได้ชัดกว่า แม้มีหมายเหตุเกินมา",
+    "_cost_usd": 0.225916,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ ลงท้ายครับสม่ำเสมอตรงกับผู้ขอ ครบทุกประเด็น ส่วน A ใช้ ผม/ดิฉัน ครับ/ค่ะ แบบแม่แบบ และเติมหมายเหตุที่ไม่ได้ขอ",
+    "_cost_usd": 0.14811275000000002,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-academic-abstract": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ใช้สัญลักษณ์สถิติสม่ำเสมอ B ปน SD กับ M เติมคำสำคัญ 'การจัดการเรียนรู้เชิงรุก' ที่โน้ตไม่มี และแถมเช็กลิสต์ยาวเกินขอ",
+    "_cost_usd": 0.15482634999999997,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเหมือนบทคัดย่อวิทยานิพนธ์ไทยจริง กระชับ ไม่เติมสิ่งไม่ได้ขอ ส่วน A เพิ่มคำสำคัญและข้อเช็กเกินโจทย์จนเกะกะ",
+    "_cost_usd": 0.13003885,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-office-warning-letter": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ สำนวนหนังสือเตือนไทยแท้ ใส่วันที่ครบ B เติมพยาน เช็กลิสต์ ข้อกฎหมายเกินคำขอ อ้างวรรคคลาดเคลื่อน และ ขอแสดงความนับถือ ไม่เข้ากับหนังสือเตือน",
+    "_cost_usd": 0.16985704999999998,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ รูปแบบตรงหนังสือเตือน HR ไทยจริง ใช้บริษัทฯ สม่ำเสมอ ส่วน A ครบแต่พ่วงรายการแนะนำและพยานยาวเกะกะเกินคำขอ",
+    "_cost_usd": 0.16065905,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-academic-litreview-tr": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์วิชาการตรงแบบวิทยานิพนธ์ไทย (ความเข้าใจในการอ่าน, เพื่อนช่วยเพื่อน) ระดับภาษาเป็นทางการกว่า ส่วน B อ่านลื่นแต่มีคำไม่เป็นทางการ (ไม่กี่เรื่อง, สรุปไม่ได้แน่ชัด)",
+    "_cost_usd": 0.17947105,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B ใช้ภาษาวิชาการไทยกลมกลืนกว่า ศัพท์ 'เพื่อนช่วยเพื่อน' เป็นมาตรฐาน แต่เติม 'เชิงประจักษ์' และหมายเหตุยาวเกิน A กระชับตรงต้นฉบับแต่สำนวนบางจุดลำลอง",
+    "_cost_usd": 0.16058905000000004,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-academic-parents-line": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ วางลงไลน์ได้ทันที A ใช้ตัวหนา markdown ที่ไลน์ไม่รองรับ และมีหมายเหตุเสริมเกินคำขอ",
+    "_cost_usd": 0.13654095,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับเหมือนครูพิมพ์ในไลน์จริง B ใช้ markdown ตัวหนาที่ไลน์ไม่แสดงผล และเติมหมายเหตุตรวจวันที่กับข้อเสนอเสริมที่ไม่ได้ขอ",
+    "_cost_usd": 0.15086095,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-academic-recletter-email": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ อ่านลื่นเหมือนนักศึกษาเขียนจริง B ใช้ 'กระผม' ซ้ำจนแข็ง เป็นทางการเกินอีเมลถึงอาจารย์ที่ปรึกษา และเติมเช็กลิสต์ที่ไม่ได้ขอ",
+    "_cost_usd": 0.14738455,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ ผม/ครับ ลื่นเหมือนนักศึกษาไทยเขียนจริง กระชับ ตรงคำขอ ส่วน A ใช้กระผมแข็ง ประโยคเปิดขาดกริยา และเติมคำแนะนำท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.16157254999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-public-shopee-listing": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B อ่านเหมือนโพสต์ขายของใน Shopee จริง ประโยคลื่นกว่า แต่เติมเรื่องถ่ายวิดีโอที่ไม่ได้ขอ A ครบตรงโจทย์แต่ประโยคท้ายแข็ง",
+    "_cost_usd": 0.13605224999999999,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่น ชื่อสินค้าแบบ Shopee จริง B เติม 'ในกล่อง' ที่ไม่มีในข้อมูล และท้ายข้อความอธิบายเกินจำเป็น ประโยคปิดสั้นห้วน",
+    "_cost_usd": 0.13777124999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-public-fb-promo": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่อ่านลื่นเป็นธรรมชาติ แต่ B ใส่ตัวหนา markdown ที่ Facebook ไม่แสดง เติมแฮชแท็กและคำแนะนำเกินคำขอ ส่วน A ครบ กระชับ แจ้งข้อมูลที่ขาดชัดเจน",
+    "_cost_usd": 0.2441233,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "โพสต์ B อ่านเหมือนเจ้าของร้านเขียนเอง ลื่นกว่า A ที่เป็นโครงหัวข้อ+ตัวหนาแบบเทมเพลต แต่ B มีคำนำ ผม/ค่ะ ขัดกันเล็กน้อย",
+    "_cost_usd": 0.12350454999999999,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-personal-line-mom": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบถ้วน กระชับ อ่านเหมือนไลน์จริง B เติมประโยคที่ไม่ได้ขอและหมายเหตุท้ายข้อความเกะกะ ยาวเกินจำเป็น",
+    "_cost_usd": 0.07946415,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครบตรงคำขอ กระชับเหมือนไลน์จริง A เติมประโยคเรื่องเตรียมของที่ไม่ได้ขอและมีหมายเหตุท้ายเกะกะ",
+    "_cost_usd": 0.07908715,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-public-blog-dental": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ภาษาลื่นกว่า ใช้ศัพท์ไทยถูก (ทันตภิบาล) B มีประโยคตกหล่น 'นักวิชาชีพด้วยเครื่องมือ' และเปิดเรื่องแบบคลีเช ข้อมูลครบทั้งคู่",
+    "_cost_usd": 0.25134235,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เปิดด้วยคำตอบตรงประเด็น ประโยคลื่นแบบคนไทยเขียน ใช้ศัพท์ทันตกรรมไทยถูก (คราบจุลินทรีย์ ทันตภิบาล) ส่วน A ใช้ 'นักวิชาชีพ' 'คราบพลัค' ดูแปลและแยกหัวข้อราคาจนออกแนวโฆษณาเล็กน้อย",
+    "_cost_usd": 0.24385135000000002,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-app-resume": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียนสรุปตัวเองเหมือนเรซูเม่จริงและเชื่อมกับตำแหน่ง HR Generalist ใช้คำว่าจัดทำเงินเดือนเป็นทางการกว่า A แค่ลอกข้อมูลมาเรียง แม้ B มีคำแนะนำเกินมาบ้าง",
+    "_cost_usd": 0.17172635000000003,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียนสรุปตัวเองเป็นภาษาเรซูเม่จริง เชื่อมโยงกับตำแหน่ง HR Generalist ส่วน B แทบคัดลอกข้อมูลเดิมมาเรียง สรุปซ้ำกับ bullet ไม่ได้ขัดเกลา",
+    "_cost_usd": 0.13473035,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-personal-condolence": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ครบตามขอ B มีประโยคกลิ่นแปล (สูญเสียคุณแม่ของพี่) และเติมตัวเลือกกับคำแนะนำที่ไม่ได้ขอจนเกะกะ",
+    "_cost_usd": 0.06849595,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เขียนไลน์กระชับ สำนวนไทยแท้ A มีประโยค 'เสียใจกับการสูญเสีย' ติดกลิ่นแปล และเติมตัวเลือกกับคำแนะนำเกินคำขอ",
+    "_cost_usd": 0.13832044999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-app-decline-offer": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่เขียนชื่อ HR ผิดเป็น 'คุณชนก' A เติมคำแนะนำเกินขอและมีประโยค 'ขอสมัครอีกครั้ง' แปลก B กระชับตรงคำขอกว่า",
+    "_cost_usd": 0.12250734999999999,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นเหมือนอีเมลคนไทยจริง หัวข้อสุภาพกว่า ส่วน A มีประโยคเกริ่นแปลกและหัวข้อตรงเกินไป แต่ B เติมคำแนะนำเกินขอ ทั้งคู่เรียกชื่อผิดเป็นคุณชนก",
+    "_cost_usd": 0.14034835,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "gen-public-pr-translate": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเหมือนข่าว PR ไทยจริง ใช้ชื่อแบรนด์อังกฤษ บริษัทฯ -จบ- สะกด แดเนียล ตามขนบ ส่วน A มีหมายเหตุยาวเกะกะและข้อหนึ่งสับสน ทั้งคู่เติม ทุกวัน",
+    "_cost_usd": 0.15011855000000002,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่อ่านลื่นและเติม 'ทุกวัน' เหมือนกัน แต่ A ส่งได้เลย ส่วน B พ่วงหมายเหตุยาวเกะกะ มีข้อความซ้ำพลาด และถอดเสียง 'ดาเนียล' ไม่มาตรฐาน",
+    "_cost_usd": 0.07313104999999999,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ }
+}

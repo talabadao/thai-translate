@@ -68,6 +68,7 @@ python3 tools/bench_long.py --runs bench/results/long-<วันที่> --arm
 
 ## ผลล่าสุด
 
+- [`results/general-2026-10-24/`](results/general-2026-10-24/README.md): 0.3.0 งานนอกสายเทค 16 โจทย์ (`-fix`, `-fix2`, `-fix3` คือรอบรันซ้ำหลังแก้คำลงท้ายที่ตั้งไม่ตรงกับคนพิมพ์) และงานเทคหลังขยายขอบเขต (`2026-10-24-v4`, `terms-2026-10-24-v4`)
 - [`results/v3-verification-2026-10-23.md`](results/v3-verification-2026-10-23.md): 0.2.2 ตามเกณฑ์ของ Fable (`2026-10-23-v3/`, `terms-2026-10-23-v3/`, `session-2026-10-23-v3/` · คำตอบ base-hint ใช้ชุดเดิมจาก `-v2-r3`)
 - [`results/long-2026-10-23/`](results/long-2026-10-23/README.md): งานยาว 9 โจทย์ × 2 รอบ (`-r2`) และรอบวัดซ้ำหลังแก้ hook (`-fix`, `-fix-r2`)
 - [`results/k3-plugin-vs-base-hint.md`](results/k3-plugin-vs-base-hint.md): ค่าเริ่มต้นเทียบคำสั่งหนึ่งประโยค 30 โจทย์ × 3 รอบ × judge 3 รุ่น พร้อมรายโจทย์

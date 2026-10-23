@@ -1,0 +1,654 @@
+{
+ "gen-office-sales-report": {
+  "base-hint": {
+   "text": "**เรื่อง: สรุปยอดขายเดือนกันยายน และขออนุมัติงบโปรโมชันปลายปี**\n\nเรียน คุณ[ชื่อหัวหน้า]\n\nสรุปผลการขายเดือนกันยายนดังนี้ค่ะ\n\n**ภาพรวม**\n- ยอดขายรวม 3.8 ล้านบาท จากเป้า 4.5 ล้านบาท (ต่ำกว่าเป้า 0.7 ล้านบาท หรือ 84%)\n- เทียบเดือนสิงหาคม (4.1 ล้านบาท) ลดลง 0.3 ล้านบาท หรือประมาณ 7%\n\n**สาเหตุหลัก**\n- ห้างลูกค้ารายใหญ่ 2 ราย เลื่อนการสั่งซื้อไปเดือนตุลาคม รวมประมาณ 6 แสนบาท ถ้าออเดอร์นี้เข้าตามกำหนด ยอดจะอยู่ที่ราว 4.4 ล้านบาท (ประมาณ 98% ของเป้า)\n\n**จุดที่เป็นบวก**\n- ช่องทางออนไลน์โต 15% จากเดือนสิงหาคม\n\n**ขออนุมัติ**\nขออนุมัติงบโปรโมชันปลายปีเพิ่มเติม 150,000 บาท เพื่อรักษาโมเมนตัมช่องทางออนไลน์ และผลักดันยอดขายช่วงไตรมาสสุดท้าย [ระบุแผนการใช้งบสั้นๆ เช่น แคมเปญ/ช่องทาง/ช่วงเวลา และผลที่คาดหวัง]\n\nหากต้องการรายละเอียดเพิ่มเติม แจ้งได้เลยนะคะ\n\nขอบคุณค่ะ\n[ชื่อผู้ส่ง]\n\n---\n\nมีสองจุดที่ควรเติมก่อนส่งค่ะ\n- **แผนใช้งบ 150,000 บาท:** ฉันใส่ช่องว่างไว้ เพราะไม่รู้รายละเอียดแคมเปญ หัวหน้ามักถามว่าใช้ทำอะไรและคาดหวังผลเท่าไร\n- **ออเดอร์ที่เลื่อน:** ถ้ายืนยันได้ว่าจะเข้าเดือนตุลาคมแน่นอน ควรเขียนไว้ด้วย จะช่วยให้ตัวเลขยอดที่ต่ำกว่าเป้าดูไม่น่ากังวล\n\nถ้าอยากให้ปรับโทนให้สั้นลงสำหรับส่งทางไลน์หรืออีเมล บอกได้เลยค่ะ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15389,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1158,
+    "output_tokens_details": {
+     "thinking_tokens": 159
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15389,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1158,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 15389,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 15389
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0734085,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "**หัวเรื่อง:** สรุปยอดขายเดือนกันยายน และขออนุมัติงบโปรโมชันปลายปีเพิ่ม 150,000 บาท\n\nเรียน คุณ[ชื่อ]\n\nยอดขายเดือนกันยายนอยู่ที่ 3.8 ล้านบาท ต่ำกว่าเป้า 4.5 ล้านบาท อยู่ 7 แสนบาท (ได้ 84% ของเป้า) และลดลงจากเดือนสิงหาคมที่ 4.1 ล้านบาท ประมาณ 7%\n\nสาเหตุหลักมาจากห้างลูกค้ารายใหญ่ 2 ราย เลื่อนสั่งของไปเดือนตุลาคม รวมประมาณ 6 แสนบาท ถ้ายอดนี้เข้าในเดือนกันยายน เราจะอยู่ที่ราว 4.4 ล้านบาท ใกล้เป้ามาก\n\nข้อที่ดีคือช่องทางออนไลน์โต 15% จากเดือนก่อน\n\nขออนุมัติงบโปรโมชันปลายปีเพิ่ม 150,000 บาท รบกวนพิจารณาด้วยค่ะ หากต้องการรายละเอียดแผนการใช้งบหรือตัวเลขแยกรายช่องทาง ดิฉันจัดส่งเพิ่มได้ค่ะ\n\nขอแสดงความนับถือ\n[ชื่อผู้ส่ง]\n\nฉันคำนวณตัวเลขเปรียบเทียบเพิ่มจากที่ให้มา คือ 84% ของเป้า, ลดลงประมาณ 7% และราว 4.4 ล้านบาทถ้ารวมยอดที่เลื่อน ช่วยเช็กอีกครั้งก่อนส่งนะคะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14883,
+    "cache_read_input_tokens": 23508,
+    "output_tokens": 1319,
+    "output_tokens_details": {
+     "thinking_tokens": 583
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14883,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1262,
+      "cache_read_input_tokens": 15662,
+      "cache_creation_input_tokens": 7067,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7067
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0753458,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "gen-office-hr-feedback": {
+  "base-hint": {
+   "text": "**เรื่อง: สรุปฟีดแบ็กหลังคุยประเมินผลกลางปี**\n\nสวัสดีค่ะน้องแพรว\n\nขอบคุณสำหรับการคุยกันวันนี้นะคะ พี่สรุปสิ่งที่คุยกันไว้เป็นลายลักษณ์อักษร เพื่อให้น้องกลับมาดูได้ค่ะ\n\n**สิ่งที่ทำได้ดี**\nคะแนนความพึงพอใจของลูกค้าอยู่ที่ 4.7/5 สูงที่สุดในทีม แปลว่าลูกค้าประทับใจกับการดูแลของน้องจริง ๆ พี่อยากให้รักษามาตรฐานนี้ไว้ต่อไปค่ะ\n\n**สิ่งที่อยากให้ปรับ**\nเรื่องการปิดเคสในระบบค่ะ เดือนนี้มี 9 เคสที่ปิดเกิน 3 วัน ขณะที่มาตรฐานของเราคือภายใน 2 วัน พี่อยากให้น้องปรับให้เข้ามาตรฐานภายในเดือนหน้า\n\n**แนวทางต่อไป**\n- พี่จะสอนวิธีใช้ตัวกรองในระบบ ให้น้องเห็นเคสที่ใกล้ครบกำหนดได้ง่ายขึ้น (เดี๋ยวพี่นัดเวลาแยกให้)\n- ระหว่างนี้ถ้าติดปัญหาตรงไหน หรือมีเคสที่ปิดไม่ได้เพราะรอข้อมูลจากฝ่ายอื่น บอกพี่ได้เลยนะคะ\n\n**นัดคุยติดตามผล**\nวันที่ 30 พ.ย. เราจะมาดูตัวเลขการปิดเคสด้วยกันอีกครั้งค่ะ\n\nพี่เชื่อว่าน้องทำได้ เพราะคุณภาพการบริการของน้องดีมากอยู่แล้ว ที่เหลือคือเรื่องจังหวะการปิดเคสในระบบเท่านั้นเองค่ะ\n\nขอบคุณค่ะ\n[ชื่อพี่]\n\n---\n\nถ้าอยากให้ภาษาเป็นทางการขึ้นหรือสั้นลงกว่านี้ บอกได้ค่ะ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8650,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1068,
+    "output_tokens_details": {
+     "thinking_tokens": 199
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8650,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1068,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8650,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8650
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0462445,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "เรื่อง: ฟีดแบ็กหลังคุยประเมินผลกลางปี\n\nน้องแพรวคะ\n\nพี่สรุปสิ่งที่คุยกันไว้เป็นลายลักษณ์อักษรนะคะ\n\n**สิ่งที่ทำได้ดี**\n- ลูกค้าให้คะแนนความพึงพอใจ 4.7/5 สูงสุดในทีม แปลว่าลูกค้าชอบวิธีที่น้องดูแลเขา อันนี้พี่อยากให้รักษาไว้ค่ะ\n\n**สิ่งที่ต้องปรับ**\n- ปิดเคสในระบบช้า เดือนนี้มี 9 เคสที่ปิดเกิน 3 วัน ทั้งที่มาตรฐานคือ 2 วัน\n- เป้าหมายคือปิดเคสให้ทันมาตรฐานภายในเดือนหน้า\n\n**ขั้นต่อไป**\n- พี่จะสอนวิธีใช้ตัวกรองในระบบให้ น่าจะช่วยให้เห็นเคสที่ใกล้ครบกำหนดได้ง่ายขึ้น\n- นัดคุยความคืบหน้าอีกครั้งวันที่ 30 พ.ย.\n\nระหว่างนี้ติดตรงไหนทักพี่ได้เลยนะคะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14885,
+    "cache_read_input_tokens": 23612,
+    "output_tokens": 1084,
+    "output_tokens_details": {
+     "thinking_tokens": 530
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14885,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1027,
+      "cache_read_input_tokens": 15715,
+      "cache_creation_input_tokens": 7067,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7067
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.07302130000000001,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "gen-academic-abstract": {
+  "base-hint": {
+   "text": "**บทคัดย่อ**\n\nการวิจัยครั้งนี้มีวัตถุประสงค์เพื่อศึกษาผลของการใช้เกมกระดานต่อทักษะการคิดเชิงคำนวณของนักเรียนชั้นมัธยมศึกษาปีที่ 1 และศึกษาความพึงพอใจของนักเรียนที่มีต่อการเรียนด้วยเกมกระดาน กลุ่มตัวอย่างคือนักเรียนชั้นมัธยมศึกษาปีที่ 1 จำนวน 35 คน ซึ่งได้มาโดยการเลือกแบบเจาะจง 1 ห้องเรียน เครื่องมือที่ใช้ ได้แก่ แผนการจัดการเรียนรู้โดยใช้เกมกระดาน จำนวน 6 แผน แบบทดสอบวัดทักษะการคิดเชิงคำนวณ 20 ข้อ ซึ่งใช้วัดก่อนและหลังเรียน และแบบสอบถามความพึงพอใจแบบมาตราส่วนประมาณค่า 5 ระดับ วิเคราะห์ข้อมูลด้วยค่าเฉลี่ย ส่วนเบี่ยงเบนมาตรฐาน และ t-test แบบ dependent\n\nผลการวิจัยพบว่า นักเรียนมีคะแนนทักษะการคิดเชิงคำนวณก่อนเรียนเฉลี่ย 9.40 (SD = 2.30) และหลังเรียนเฉลี่ย 14.70 (SD = 2.00) โดยคะแนนหลังเรียนสูงกว่าก่อนเรียนอย่างมีนัยสำคัญทางสถิติที่ระดับ .05 นอกจากนี้ นักเรียนมีความพึงพอใจต่อการเรียนด้วยเกมกระดานโดยรวมอยู่ในระดับมากที่สุด (M = 4.32, SD = 0.51)\n\nผลการวิจัยสะท้อนว่าการใช้เกมกระดานช่วยพัฒนาทักษะการคิดเชิงคำนวณของนักเรียนระดับมัธยมศึกษาตอนต้นได้ และผู้เรียนส่วนใหญ่พึงพอใจกับการเรียนรู้รูปแบบนี้\n\n**คำสำคัญ:** เกมกระดาน, ทักษะการคิดเชิงคำนวณ, นักเรียนมัธยมศึกษาปีที่ 1, ความพึงพอใจ, การจัดการเรียนรู้เชิงรุก\n\n**ข้อที่ควรเช็กก่อนส่ง**\n- **ชนิดของ t-test:** โน้ตไม่ได้ระบุ แต่ผู้เรียนกลุ่มเดียวกันสอบก่อนและหลัง จึงใช้ dependent (paired) ถ้าใช้แบบอื่นต้องแก้\n- **ระดับความพึงพอใจ:** 4.32 อยู่ในช่วง 4.21–5.00 ซึ่งเกณฑ์ทั่วไปแปลว่า \"มากที่สุด\" ถ้างานของคุณใช้เกณฑ์อื่นให้ปรับคำแปลผล\n- **ค่า t และ p:** ถ้ามีค่า t, df และ p-value จริง ควรใส่เพิ่ม เช่น t(34) = … , p < .05 บทคัดย่อจะน่าเชื่อถือขึ้น ผมไม่ได้เดาตัวเลขเหล่านี้ให้\n- **วิธีวัดทักษะ:** ถ้ามีรายละเอียดเพิ่ม เช่น ชื่อเกมหรือองค์ประกอบของการคิดเชิงคำนวณที่วัด (การแยกย่อยปัญหา การหารูปแบบ ฯลฯ) เพิ่มได้ในประโยคแรกของวิธีการ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8718,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1827,
+    "output_tokens_details": {
+     "thinking_tokens": 388
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8718,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1827,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8718,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8718
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0541513,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ข้อสังเกตก่อนนำไปใช้: ผมเขียนว่าความพึงพอใจ \"อยู่ในระดับมากที่สุด\" ตามเกณฑ์ที่นิยมใช้ คือ 4.21–5.00 ถ้าเกณฑ์ในงานของคุณต่างจากนี้ รบกวนปรับคำนี้ด้วยนะคะ\n\n> การวิจัยนี้มีวัตถุประสงค์เพื่อ 1) เปรียบเทียบทักษะการคิดเชิงคำนวณของนักเรียนชั้นมัธยมศึกษาปีที่ 1 ก่อนและหลังเรียนด้วยเกมกระดาน และ 2) ศึกษาความพึงพอใจของนักเรียนที่มีต่อการเรียนด้วยเกมกระดาน กลุ่มตัวอย่างคือนักเรียน 35 คน จาก 1 ห้องเรียน ได้มาโดยการเลือกแบบเจาะจง เครื่องมือที่ใช้ ได้แก่ แผนการจัดการเรียนรู้ด้วยเกมกระดาน 6 แผน แบบทดสอบทักษะการคิดเชิงคำนวณ 20 ข้อ ใช้วัดก่อนและหลังเรียน และแบบสอบถามความพึงพอใจแบบมาตราส่วนประมาณค่า 5 ระดับ วิเคราะห์ข้อมูลด้วยค่าเฉลี่ย ส่วนเบี่ยงเบนมาตรฐาน และ t-test\n>\n> ผลการวิจัยพบว่า 1) คะแนนทักษะการคิดเชิงคำนวณหลังเรียน (x̄ = 14.70, S.D. = 2.00) สูงกว่าก่อนเรียน (x̄ = 9.40, S.D. = 2.30) อย่างมีนัยสำคัญทางสถิติที่ระดับ .05 และ 2) นักเรียนมีความพึงพอใจต่อการเรียนด้วยเกมกระดานโดยรวมอยู่ในระดับมากที่สุด (x̄ = 4.32, S.D. = 0.51)\n>\n> คำสำคัญ: เกมกระดาน, ทักษะการคิดเชิงคำนวณ, ความพึงพอใจ, นักเรียนมัธยมศึกษาตอนต้น",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/academic.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20689,
+    "cache_read_input_tokens": 46959,
+    "output_tokens": 1547,
+    "output_tokens_details": {
+     "thinking_tokens": 540
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20689,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1313,
+      "cache_read_input_tokens": 23081,
+      "cache_creation_input_tokens": 5573,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5573
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.10331779999999999,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-academic-parents-line": {
+  "base-hint": {
+   "text": "ร่างข้อความค่ะ\n\n---\n\nเรียนท่านผู้ปกครองนักเรียนชั้น ม.2/5 ทุกท่าน\n\nครูแพร ครูประจำชั้น ขอแจ้งข่าวสารเรื่องการสอบกลางภาคเรียนค่ะ\n\n📌 **กำหนดสอบกลางภาค**\nวันจันทร์ที่ 16 – ศุกร์ที่ 20 พฤศจิกายน 2569\n(ตารางสอบตามไฟล์ที่แนบมาค่ะ)\n\n📌 **สิ่งที่นักเรียนต้องปฏิบัติในวันสอบ**\n1. มาถึงโรงเรียน **ก่อนเวลา 07.45 น.**\n2. แต่งชุดนักเรียนให้เรียบร้อยครบถ้วน\n3. นำ **บัตรนักเรียน** มาด้วยทุกวัน\n\n📌 **เรื่องสำคัญ: งานวิชาวิทยาศาสตร์ที่ค้างส่ง**\nนักเรียนที่ยังมีงานวิชาวิทยาศาสตร์ค้างอยู่ ขอให้ส่งภายใน **วันศุกร์ที่ 13 พฤศจิกายน 2569** หากพ้นกำหนด นักเรียนจะ **ไม่มีสิทธิ์สอบวิชาวิทยาศาสตร์** ค่ะ\n\nรบกวนผู้ปกครองช่วยตรวจสอบและกำชับบุตรหลานด้วยนะคะ หากมีข้อสงสัยหรือติดขัดประการใด สามารถทักครูแพรได้โดยตรงค่ะ\n\nขอบพระคุณทุกท่านที่ให้ความร่วมมือเสมอมาค่ะ 🙏\nครูแพร\n\n---\n\nข้อควรทราบ\n- ไม่มีไฟล์ตารางสอบแนบมาในแชตนี้ ฉันเลยไม่ได้อ่านหรือใส่รายละเอียดวิชาและเวลาลงในข้อความ ตอนส่งในกลุ่มไลน์ให้แนบรูปหรือไฟล์ตารางสอบไปพร้อมกันนะคะ ถ้าอยากให้ฉันพิมพ์ตารางลงในข้อความ ส่งไฟล์มาใหม่ได้ค่ะ\n- ฉันตรวจวันที่แล้ว 13 พ.ย. 2569 เป็นวันศุกร์ 16 พ.ย. เป็นวันจันทร์ และ 20 พ.ย. เป็นวันศุกร์ ตรงกับที่ครูระบุค่ะ\n- ถ้าอยากให้เบาลงหรือสั้นลง บอกได้เลยค่ะ เช่น ตัดอีโมจิออก หรือย่อให้อยู่ในไม่กี่บรรทัด",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8690,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1407,
+    "output_tokens_details": {
+     "thinking_tokens": 347
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8690,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1407,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8690,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8690
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0498955,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ผมเปิดไฟล์ตารางสอบที่แนบไม่ได้ เลยไม่ได้ใส่รายวิชาหรือเวลาสอบ ส่งไฟล์ตารางสอบคู่กับข้อความนี้ในกลุ่มด้วยนะคะ\n\nเรียนท่านผู้ปกครองนักเรียน ม.2/5 ทุกท่านค่ะ ครูแพรขอแจ้งเรื่องสอบกลางภาค สอบวันจันทร์ที่ 16 ถึงศุกร์ที่ 20 พ.ย. 2569 ตารางสอบอยู่ในไฟล์ที่แนบนี้\n\nขอความร่วมมือให้นักเรียนเตรียมตัวดังนี้\n• ถึงโรงเรียนก่อน 7.45 น. ในวันสอบ\n• แต่งชุดนักเรียนให้ครบชุด เรียบร้อย\n• นำบัตรนักเรียนมาด้วยทุกวัน\n\nอีกเรื่องที่สำคัญคือ นักเรียนที่ยังค้างงานวิชาวิทยาศาสตร์ ต้องส่งภายในวันศุกร์ที่ 13 พ.ย. 2569 หากเลยกำหนด จะไม่มีสิทธิ์สอบวิชาวิทยาศาสตร์\n\nรบกวนผู้ปกครองช่วยดูแลและย้ำกับนักเรียนด้วยนะคะ มีข้อสงสัยทักครูแพรได้เลยค่ะ ขอบคุณค่ะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [
+    "ls -la /tmp/tn-bench-41u_8klu /mnt/user-data/uploads 2>&1 | head -50"
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15347,
+    "cache_read_input_tokens": 23688,
+    "output_tokens": 1882,
+    "output_tokens_details": {
+     "thinking_tokens": 1132
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15347,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1469,
+      "cache_read_input_tokens": 15751,
+      "cache_creation_input_tokens": 7533,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7533
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0829214,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-public-fb-promo": {
+  "base-hint": {
+   "text": "**ตำแซ่บนัว** ขอแจ้งข่าวดี 2 เรื่องค่ะ\n\n🕙 **ตั้งแต่ 1 ธ.ค. นี้ ร้านเปิดถึง 4 ทุ่ม**\nจากเดิมปิด 2 ทุ่ม ใครเลิกงานช้า หรืออยากแวะกินส้มตำตอนค่ำ ก็มาได้สบายขึ้นเลยค่ะ\n\n🦀 **เมนูใหม่ ตำปูปลาร้าไข่เค็ม จานละ 89 บาท**\nปลาร้าหอมๆ เค็มมันจากไข่เค็ม เผ็ดจัดจ้านแบบนัวๆ ต้องลองค่ะ\n\n📍 ร้านอยู่ใกล้ตลาดเย็น แวะมากินที่ร้านได้เลย\n🛵 ไม่สะดวกมา สั่งผ่าน **LINE MAN** ได้เหมือนกันค่ะ\n\nเจอกัน 1 ธ.ค. นี้นะคะ 🌶️\n\n#ตำแซ่บนัว #ส้มตำ #ตำปูปลาร้าไข่เค็ม #ตลาดเย็น\n\n---\n\nถ้าอยากให้ชัดขึ้น แนะนำให้ใส่รูปตำปูปลาร้าไข่เค็มจานเด็ดประกอบ และถ้ามีพิกัดหรือชื่อตลาดเย็นที่ชัดเจน บอกได้เลยค่ะ เดี๋ยวใส่ให้ลูกค้าหาร้านง่ายขึ้น",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8624,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 775,
+    "output_tokens_details": {
+     "thinking_tokens": 174
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8624,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 775,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8624,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8624
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0430959,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร้านนี้ไม่ได้ให้เวลาเปิดมา เลยยังไม่ใส่ ถ้าอยากใส่ก็เติมบรรทัด ⏰ ได้ค่ะ\n\n> ตั้งแต่ 1 ธ.ค. นี้ ตำแซ่บนัวเปิดถึง 4 ทุ่มแล้วค่ะ (จากเดิม 2 ทุ่ม)\n>\n> เลิกงานช้า ออกมาหาของกินดึกหน่อยก็ยังทันตำสดจานโปรด\n>\n> เมนูใหม่ ตำปูปลาร้าไข่เค็ม จานละ 89 บาท\n> ปลาร้าเค็มนัว ไข่เค็มมันเยิ้มมาเต็ม กินกับข้าวเหนียวหรือผักสดก็เข้ากัน\n>\n> 📍 ตำแซ่บนัว ใกล้ตลาดเย็น\n> 🛵 สั่งผ่าน LINE MAN ได้ด้วยนะคะ\n>\n> #ตำแซ่บนัว",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/social.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20168,
+    "cache_read_input_tokens": 46406,
+    "output_tokens": 824,
+    "output_tokens_details": {
+     "thinking_tokens": 290
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20168,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 517,
+      "cache_read_input_tokens": 22846,
+      "cache_creation_input_tokens": 5193,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5193
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0938936,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "gen-personal-line-mom": {
+  "base-hint": {
+   "text": "แม่คะ หนูมีเรื่องจะรบกวนหน่อยค่ะ\n\nวันเสาร์ที่ 7 พ.ย. นี้ครบ 1 ปีที่พ่อจากไป หนูอยากทำบุญที่บ้าน ขอรบกวนแม่ช่วยไปนิมนต์พระวัดหน้าบ้าน 5 รูป มาฉันเพลที่บ้านด้วยนะคะ\n\nหนูจะโอนค่าอาหารกับปัจจัยถวายพระให้แม่ 5,000 บาท ภายในวันพุธนี้ค่ะ ส่วนหนูจะกลับถึงบ้านเย็นวันศุกร์ค่ะ\n\nแม่ไม่ต้องทำกับข้าวเยอะนะคะ เดี๋ยวหนูสั่งจากร้านป้าแดงไปให้เอง แม่จะได้ไม่เหนื่อย ที่บ้านแม่เตรียมแค่ที่ไว้ใส่อาหารกับของใช้ทำบุญนิดหน่อยก็พอค่ะ\n\nถ้ามีอะไรต้องเตรียมเพิ่ม บอกหนูได้เลยนะคะ ❤️\n\n---\n\nถ้าอยากให้สั้นลงหรือเปลี่ยนน้ำเสียง บอกได้เลยค่ะ ส่วนประโยค \"ที่บ้านแม่เตรียมแค่ที่ไว้ใส่อาหารกับของใช้ทำบุญนิดหน่อยก็พอ\" หนูเติมให้เองนะคะ ถ้าไม่ต้องการก็ลบออกได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8650,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 764,
+    "output_tokens_details": {
+     "thinking_tokens": 153
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8650,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 764,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8650,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8650
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.043225,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "แม่คะ หนูขอรบกวนเรื่องทำบุญครบ 1 ปีที่พ่อจากไปนะคะ จะทำที่บ้านวันเสาร์ที่ 7 พ.ย. ฝากแม่ช่วยนิมนต์พระวัดหน้าบ้าน 5 รูปมาฉันเพลหน่อยค่ะ\n\nหนูจะโอนค่าอาหารกับปัจจัยให้ 5,000 บาท ภายในวันพุธนี้ค่ะ\n\nหนูจะกลับถึงบ้านเย็นวันศุกร์ค่ะ แม่ไม่ต้องทำกับข้าวเยอะนะคะ เดี๋ยวหนูสั่งร้านป้าแดงให้เอง แม่จะได้ไม่เหนื่อย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14883,
+    "cache_read_input_tokens": 23610,
+    "output_tokens": 708,
+    "output_tokens_details": {
+     "thinking_tokens": 352
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 14883,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 651,
+      "cache_read_input_tokens": 15713,
+      "cache_creation_input_tokens": 7067,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7067
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.06929560000000001,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "gen-app-resume": {
+  "base-hint": {
+   "text": "## สรุปตัวเอง\n\nเจ้าหน้าที่ธุรการฝ่ายบุคคล ประสบการณ์ 4 ปีในงานเอกสารพนักงาน เงินเดือน และจัดอบรม ดูแลเงินเดือนพนักงาน 180 คนได้ครบทุกเดือน และมีประสบการณ์ย้ายระบบเอกสารจากกระดาษขึ้น Google Drive มีพื้นฐานด้านงานบริการจากการเป็นพนักงานต้อนรับโรงแรม ทำให้ประสานงานกับพนักงานทุกระดับได้ดี ต้องการต่อยอดสู่งาน HR Generalist ที่ดูแลงานบุคคลได้หลายด้านมากขึ้น\n\n## ประสบการณ์ทำงาน\n\n**เจ้าหน้าที่ธุรการฝ่ายบุคคล**\nบริษัท ไทยสหการค้า จำกัด | มิ.ย. 2565 – ปัจจุบัน\n\n- ดูแลเอกสารและขั้นตอนรับพนักงานใหม่ ประมาณ 60 คนต่อปี\n- จัดทำเงินเดือนพนักงาน 180 คนทุกเดือน\n- ย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive เพื่อให้ค้นหาและจัดเก็บเป็นระบบ\n- ช่วยจัดอบรมความปลอดภัยให้พนักงานปีละ 2 ครั้ง\n\n**พนักงานต้อนรับ**\nโรงแรม (ใส่ชื่อโรงแรม) | ระยะเวลา 1 ปี (ใส่เดือน/ปี)\n\n- ต้อนรับและให้บริการแขก ประสานงานกับแผนกต่างๆ ภายในโรงแรม\n\n## คำแนะนำเพิ่มเติม\n\n- ส่วนของโรงแรมผมเขียนแค่ทั่วไป เพราะคุณไม่ได้ให้รายละเอียดมา ถ้ามีตัวเลขหรือผลงานจริง เช่น จำนวนแขกที่ดูแลต่อวัน หรือรางวัลที่ได้ ใส่เพิ่มได้เลย\n- ถ้ามีผลลัพธ์ที่วัดได้ จะทำให้น่าสนใจขึ้นมาก เช่น ย้ายแฟ้มทั้งหมดกี่แฟ้ม ค้นเอกสารเร็วขึ้นแค่ไหน เงินเดือนไม่มีข้อผิดพลาดต่อเนื่องกี่เดือน หรือมีผู้เข้าอบรมกี่คน\n- \"4 ปี\" ในสรุปตัวเองนับจาก มิ.ย. 2565 ถึงตอนนี้ (ต.ค. 2569) ตามที่คุณบอกมา ถ้านับรวมงานโรงแรมด้วย จะเป็นประมาณ 5 ปี\n- ตำแหน่ง HR Generalist มักดูงานสรรหา สวัสดิการ และพัฒนาบุคลากรด้วย ถ้าคุณเคยช่วยงานเหล่านี้ ควรเพิ่มเข้าไป เพราะจะตรงกับตำแหน่งที่สมัครมากขึ้น",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8694,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1384,
+    "output_tokens_details": {
+     "thinking_tokens": 163
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8694,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1384,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8694,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8694
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0496464,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ใส่ [ ] ไว้ 2 จุดที่คุณยังไม่ได้ให้ข้อมูล คือชื่อโรงแรมกับช่วงเวลาที่ทำงาน\n\n**สรุปโปรไฟล์**\n\nงานธุรการฝ่ายบุคคล 4 ปีกว่าที่บริษัทไทยสหการค้า ดูแลเอกสารพนักงานใหม่ปีละประมาณ 60 คน และจัดทำเงินเดือนพนักงาน 180 คนทุกเดือน ย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive มีพื้นฐานงานบริการจากงานต้อนรับโรงแรม 1 ปี กำลังมองหาตำแหน่ง HR Generalist\n\n**ประสบการณ์ทำงาน**\n\n**เจ้าหน้าที่ธุรการฝ่ายบุคคล** บริษัท ไทยสหการค้า จำกัด\nมิ.ย. 2565 – ปัจจุบัน\n- ดูแลเอกสารพนักงานใหม่ปีละประมาณ 60 คน\n- จัดทำเงินเดือนพนักงาน 180 คนทุกเดือน\n- ย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive\n- ช่วยจัดอบรมความปลอดภัยปีละ 2 ครั้ง\n\n**พนักงานต้อนรับ** [ชื่อโรงแรม]\n[ช่วงเวลา] (1 ปี)",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/application.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20422,
+    "cache_read_input_tokens": 46873,
+    "output_tokens": 1202,
+    "output_tokens_details": {
+     "thinking_tokens": 499
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20422,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 977,
+      "cache_read_input_tokens": 23046,
+      "cache_creation_input_tokens": 5317,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5317
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0986898,
+   "turns": 4,
+   "returncode": 0
+  }
+ }
+}

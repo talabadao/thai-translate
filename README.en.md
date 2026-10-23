@@ -84,6 +84,7 @@ In Claude Code, a hook lints Markdown and other text files Claude just wrote (tu
 
 The bench has two task sets:
 - **30 short tasks**: Jira, tickets, slides, email, code review, Slack, LINE, translation, meeting notes, postmortem, UX copy, a formal announcement, and term-heavy tasks.
+- **16 tasks outside tech**: four each for office, academic, public content and personal life.
 - **9 long tasks**: answers around 2,500 Thai characters.
 
 Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, Haiku 5.5) compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. There are two baselines:
@@ -98,6 +99,21 @@ Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, H
 | Opus | **25** | 2 | 3 | 12–11 |
 | Haiku | **18** | 3 | 9 | 13–5 |
 | Majority of 3 judges | **25** | 0 | 5 | 13–5 |
+
+After widening the scope in 0.3.0, this set re-ran without regression: Opus 23–2, Haiku 17–4, glossary match 95%, lint 0.56.
+
+**0.3.0 also wins outside tech, by a smaller margin** ([details](bench/results/general-2026-10-24/README.md))
+
+| Judge | Wins | Losses | Ties |
+|---|---|---|---|
+| Opus | **10** | 2 | 4 |
+| Fable | **10** | 4 | 2 |
+| Haiku | **9** | 3 | 4 |
+| Majority | **10** | 1 | 5 |
+
+- **By script:** lint 0.24 vs 0.87; answers ending in a note or unasked offer: 2/16 vs 10/16.
+- **Clear wins:** office, academic and personal (a LINE message to mum about a merit-making ceremony, condolences).
+- **Still close:** social posts, product listings and press releases.
 
 0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
 - the hook's formal renderings leaked into team documents;
@@ -132,6 +148,7 @@ Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, H
 | | Plain Claude | + one-sentence hint | thai-native |
 |---|---|---|---|
 | Per short task | $0.057 | $0.054–0.083 | $0.098 |
+| Per task outside tech | – | $0.055 | $0.111 |
 | Per long task | – | $0.088 | $0.172 |
 | Per 4–6 turn session | $0.133 | $0.115 | $0.159 (+20%) |
 | Wall-clock per session | 44 s | 45 s | 47 s (+7%) |
