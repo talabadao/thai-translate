@@ -2,13 +2,13 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "thai-native",
   "displayName": "Thai Native",
-  "version": "0.2.2",
-  "description": "Natural Thai for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs and EN→TH translation — with selectable register, per-term vocabulary policy and a Thai lint.",
+  "version": "0.3.0",
+  "description": "Natural Thai for work, study and everyday life, strongest for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs, office reports, theses, social posts, articles, personal messages and EN→TH translation, with selectable register, per-term vocabulary policy and a Thai lint.",
   "author": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
   "homepage": "https://github.com/YOUR_GITHUB_USER/thai-native",
   "repository": "https://github.com/YOUR_GITHUB_USER/thai-native",
   "license": "MIT",
-  "keywords": ["thai", "thai-language", "writing", "localization", "agent-skills", "jira", "code-review", "translation"],
+  "keywords": ["thai", "thai-language", "writing", "localization", "agent-skills", "translation", "jira", "code-review", "academic-writing", "copywriting"],
   "userConfig": {
     "register": {
       "type": "string",

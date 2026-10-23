@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.3.0",
   "order": ["casual", "team", "business", "formal"],
   "registers": {
     "formal": {
@@ -77,6 +77,31 @@
     "release-notes": {"register": "business", "reference": "references/genres/docs.md", "brief": "บอกสิ่งที่ผู้ใช้ได้ ขึ้นด้วยกริยา · ไม่มีศัพท์ภายใน"},
     "ux": {"register": "business", "reference": "references/genres/ux.md", "brief": "ปุ่มขึ้นด้วยกริยา 1–3 คำ · error บอกว่าเกิดอะไรและทำอะไรต่อ · ไม่โทษผู้ใช้ · ไม่ใช้ คุณ · ไม่มีคำลงท้าย"},
     "official": {"register": "formal", "reference": "references/genres/official.md", "brief": "งานสารบรรณ: เรียน … / 3 ย่อหน้า เหตุ-ความประสงค์-สรุป / จึงเรียนมาเพื่อ… / ขอแสดงความนับถือ"},
-    "translate": {"register": "business", "reference": "references/translation.md", "brief": "ระดับตามผู้อ่านปลายทาง · วางแผนความหมายก่อนเขียน · ตรวจความครบถ้วนกับต้นฉบับ"}
+    "translate": {"register": "business", "reference": "references/translation.md", "brief": "ระดับตามผู้อ่านปลายทาง · วางแผนความหมายก่อนเขียน · ตรวจความครบถ้วนกับต้นฉบับ"},
+    "personal": {"register": "team", "reference": "references/genres/personal.md", "brief": "ถึงครอบครัว ครู ผู้ใหญ่: เขียนแบบพูด ไม่ใช่จดหมาย · เรียก พ่อ แม่ อาจารย์ · ครับ/ค่ะ · ไม่ใช้ จ้ะ จ้า กับผู้ใหญ่"},
+    "condolence": {"register": "business", "reference": "references/genres/personal.md", "brief": "ขอแสดงความเสียใจ + เสนอช่วยแบบเจาะจง · ไม่ถามสาเหตุ ไม่เร่งให้ทำใจ · เสียชีวิต ไม่ใช่ ตาย · สุคติ · ไม่มีอีโมจิ"},
+    "invitation": {"register": "business", "reference": "references/genres/personal.md", "brief": "การ์ดเชิญ: เจ้าภาพ งาน วัน เวลา สถานที่ตามที่ผู้ใช้ให้ · ขอเรียนเชิญ · กับพระใช้ นิมนต์ ถวาย ฉัน นับเป็นรูป"},
+    "speech": {"register": "business", "reference": "references/genres/personal.md", "brief": "คำกล่าวและพิธีกร: ทักผู้ฟังจากอาวุโสลงมา · ประโยคสั้นพูดได้ · เรื่องจริง 1 เรื่อง · อวยพร 1–2 ข้อ"},
+    "complaint": {"register": "business", "reference": "references/genres/personal.md", "brief": "ร้องเรียน: ข้อเท็จจริง วันที่ เลขรับเรื่อง → สิ่งที่ขอ + ภายในวันไหน · อ้างข้อบังคับ แนบหลักฐาน · ไม่ประชด ไม่ขู่"},
+    "application": {"register": "business", "reference": "references/genres/application.md", "brief": "สมัครงาน ขอบคุณหลังสัมภาษณ์ ตอบข้อเสนองาน: เรียน คุณ + ชื่อ · ผม/ดิฉัน · ผลงานที่ตรงประกาศ · ขอแสดงความนับถือ"},
+    "resume": {"register": "business", "reference": "references/genres/application.md", "brief": "เรซูเม่: สรุป 1–2 ประโยค · bullet ขึ้นด้วยกริยา ไม่มี ผม/ดิฉัน · ตัวเลขจากผู้ใช้เท่านั้น · ไม่มีคำลงท้าย"},
+    "resignation": {"register": "formal", "reference": "references/genres/application.md", "brief": "จดหมายลาออก: เรียน + ตำแหน่ง · ขอลาออก มีผลวันที่ที่ผู้ใช้ระบุ · ส่งมอบงาน · ขอบคุณ · ไม่ระบาย"},
+    "scholarship": {"register": "business", "reference": "references/genres/application.md", "brief": "เรียงความขอทุนหรือสมัครเรียน: เหตุการณ์จริง → สิ่งที่ทำมา → จะเรียนอะไร → จบแล้วทำอะไร · ไม่เปิดด้วย ตั้งแต่เด็ก"},
+    "social": {"register": "social", "reference": "references/genres/social.md", "brief": "บรรทัดแรกคือของ ราคา วันที่ · เสียงตามเพจ · คำลงท้าย 0–2 · อีโมจิ 0–3 · แฮชแท็กน้อย · ไม่มีวลีเชียร์สำเร็จรูป"},
+    "ad-copy": {"register": "social", "reference": "references/genres/social.md", "brief": "พาดหัว 1 บรรทัดเป็นประโยชน์ที่จับต้องได้ + หลักฐาน + คำชวนเดียว · ไม่มีคำลงท้าย · อ้างเท่าที่พิสูจน์ได้"},
+    "product-listing": {"register": "business", "reference": "references/genres/social.md", "brief": "ชื่อ: ยี่ห้อ รุ่น ประเภท จุดเด่น ≤120 ตัวอักษร · สเปกบรรทัดละข้อ · การส่ง รับประกัน การคืน · ไม่ยัดคำ"},
+    "article": {"register": "business", "reference": "references/genres/article.md", "brief": "พาดหัวมีกริยาและตัวเลข · ย่อหน้าแรกให้คำตอบ · ย่อหน้าละเรื่อง · ไม่เปิดด้วยยุคดิจิทัล ไม่ปิดด้วยคติ"},
+    "press-release": {"register": "business", "reference": "references/genres/article.md", "brief": "พาดหัว → ความนำ 5W1H → รายละเอียด → คำพูดผู้บริหาร → เกี่ยวกับบริษัท → ติดต่อสื่อ · ภาษาข่าว ไม่ใช่โฆษณา"},
+    "newsletter": {"register": "business", "reference": "references/genres/article.md", "brief": "หัวเรื่องบอกเรื่องเด่น · เรื่องเด่นก่อน เรื่องรองสั้นพร้อมลิงก์ · มีวิธีเลิกรับ"},
+    "academic": {"register": "formal", "reference": "references/genres/academic.md", "brief": "ภาษาเขียนทางการ ไม่มีคำลงท้าย · ผู้วิจัย/ผู้ศึกษา แทน ผม · อ้างอิงชื่อ+สกุลผู้แต่งไทย · ศัพท์ไทย (อังกฤษ) ครั้งแรก"},
+    "thesis": {"register": "formal", "reference": "references/genres/academic.md", "brief": "5 บท บทนำ→ทบทวนวรรณกรรม→วิธีดำเนินการ→ผล→อภิปรายผล+ข้อเสนอแนะ · บทผลไม่ตีความ · hedge ไม่ซ้อน"},
+    "abstract": {"register": "formal", "reference": "references/genres/academic.md", "brief": "วัตถุประสงค์ → วิธี → ผลครบทุกข้อ ≤ 1 หน้า ไม่มีอ้างอิง · สถิติทศนิยม 2 ตำแหน่ง · คำสำคัญ 3–5 คำ"},
+    "school": {"register": "business", "reference": "references/genres/academic.md", "brief": "ใบงาน: คำชี้แจง ให้นักเรียน + กริยา จำนวนข้อ เวลา คะแนน · ถึงผู้ปกครอง/อาจารย์: วันเวลา สิ่งที่ขอ กำหนด ติดต่อใคร"},
+    "business": {"register": "business", "reference": "references/genres/business.md", "brief": "งานสำนักงานนอกสายเทค: ข้อสรุปหรือคำขอก่อน · ตัวเลขมีตัวเทียบ หน่วยเงินเดียว · ใช้คำที่ฝ่ายนั้นพูด"},
+    "business-report": {"register": "business", "reference": "references/genres/business.md", "brief": "ผลเทียบเป้าและช่วงก่อนบรรทัดแรก · หน่วย: ล้านบาท ที่หัวตาราง · สาเหตุ 1–2 ข้อพร้อมตัวเลข · ไม่มีคำลงท้าย"},
+    "proposal": {"register": "business", "reference": "references/genres/business.md", "brief": "ขออะไร เท่าไร เมื่อไรก่อน · ปัญหาเป็นตัวเลข · งบแยกรายการ บอกรวม VAT หรือยัง · ผลที่วัดได้"},
+    "hr": {"register": "business", "reference": "references/genres/business.md", "brief": "ประกาศ: มีผลวันไหน ใครได้ ต้องทำอะไร · ฟีดแบ็ก: เหตุการณ์จริงพร้อมวันที่ อบอุ่นแต่ชัด · ไม่ตัดสินนิสัย"},
+    "hr-letter": {"register": "formal", "reference": "references/genres/business.md", "brief": "หนังสือเตือน/เลิกจ้าง: วันที่ เหตุการณ์ ข้อบังคับที่ฝ่าฝืน ผลถ้าทำซ้ำ · ไม่ตัดสินนิสัย ไม่ขอโทษ · ให้ HR ตรวจ"},
+    "finance": {"register": "business", "reference": "references/genres/business.md", "brief": "ใบเสนอราคา ทวงชำระ จัดซื้อ: เลขเอกสาร ยอด รวม VAT ไหม วันครบกำหนด · ทวงครั้งแรกแบบเตือนความจำ ไม่ขู่"}
   }
 }

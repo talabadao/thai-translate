@@ -322,6 +322,8 @@ def lint_stats(text, genre):
 
 GENRE_MAP = {"jira": "jira", "slides": "slides", "email": "email", "code_review": "code-review",
              "chat": "chat", "translate": "translate", "docs": "docs", "ux": "ux", "announcement": "announcement"}
+for _g in (tn.load_presets().get("genres") or {}):   # task genres that are preset keys lint as themselves
+    GENRE_MAP.setdefault(_g, _g)
 
 
 def total_tokens(usage):

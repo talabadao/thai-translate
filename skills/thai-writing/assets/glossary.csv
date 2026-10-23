@@ -494,3 +494,152 @@ throughput,,devops,ext,keep_en,ปริมาณงานที่ระบบ�
 webhook,webhooks|web hook,code,ext,keep_en,,,,,,ตั้ง webhook ให้แจ้งเข้า Slack ทุกครั้งที่ build บน main ไม่ผ่าน,,stable,judgment: ศัพท์ API ใช้อังกฤษ
 header,headers|HTTP header|request header,code,ext,keep_en,,,,,,ลืมส่ง header Authorization เลยโดน 401,,stable,judgment: ศัพท์ HTTP ใช้อังกฤษ
 pagination,paging|paginate|paginated,code,ext,keep_en,การแบ่งหน้า,,,th_en,,API ใหม่เปลี่ยน pagination เป็นแบบ cursor แล้วนะครับ,,stable,judgment: ศัพท์ API ใช้อังกฤษ
+VAT,value added tax|value-added tax,business,ext,keep_en,ภาษีมูลค่าเพิ่ม,,ภาษีมูลค่าเพิ่ม,translate,,ราคานี้ยังไม่รวม VAT 7%,ภาษีเพิ่มมูลค่า,stable,"ประมวลรัษฎากร ม.86/4 และ rd.go.th ใช้ ภาษีมูลค่าเพิ่ม; ใบเสนอราคาของ SME เขียน VAT 7% (ofm.co.th, flowaccount.com); ครม. ขยาย VAT 7% ถึง 30 ก.ย. 2570 (prd.go.th)"
+invoice,invoices,business,ext,translate,ใบแจ้งหนี้,อินวอยซ์,,,translit,ส่งใบแจ้งหนี้เดือน ต.ค. ให้ลูกค้าแล้ว,อินวอยซ์ภาษี,stable,flowaccount.com และ ofm.co.th แยก ใบแจ้งหนี้ (invoice) กับ ใบกำกับภาษี (tax invoice); แชตฝ่ายบัญชีพูด อินวอยซ์
+tax invoice,full tax invoice,business,ext,translate,ใบกำกับภาษี,,ใบกำกับภาษี,,,ขอใบกำกับภาษีเต็มรูปในนามบริษัท,ใบแจ้งหนี้ภาษี,stable,ประมวลรัษฎากร ม.86/4 กำหนดให้มีคำว่า ใบกำกับภาษี ในที่เห็นได้เด่นชัด (สรุปใน ofm.co.th)
+billing note,billing slip,business,ext,translate,ใบวางบิล,,,,,วางบิลทุกวันที่ 25 รับเช็คทุกศุกร์สิ้นเดือน,,stable,flowaccount.com อธิบายรอบวางบิลและวันรับเช็คของลูกค้าองค์กร เป็นขนบไทยที่อังกฤษไม่มีคำตรง
+quotation,quotations|price quotation,business,ext,translate,ใบเสนอราคา,โควเทชัน,,,,ส่งใบเสนอราคาเลขที่ QT-0912 ยืนราคา 30 วัน,,stable,ofm.co.th: ใบเสนอราคาต้องบอกยืนราคา 15–30 วัน ราคาสุทธิรวมภาษี เงื่อนไขชำระ
+purchase order,purchase orders,business,ext,translate,ใบสั่งซื้อ,,,,,ออกใบสั่งซื้อ (PO) ให้ร้านเครื่องเขียนแล้ว,,stable,ฝ่ายจัดซื้อพูด PO แต่ตัวย่อ PO เป็น alias ของ product owner ในคลังแล้ว จึงไม่ใส่ alias
+purchase request,purchase requisition|purchase requisitions,business,ext,translate,ใบขอซื้อ,,,,,เปิดใบขอซื้อหมึกพิมพ์ 10 กล่อง รออนุมัติ,คำขอการจัดซื้อ,stable,ขนบจัดซื้อ ใบขอซื้อ (PR) → ใบสั่งซื้อ (PO); ตัวย่อ PR ชนกับ pull request จึงไม่ใส่ alias
+credit note,credit notes|credit memo,business,ext,translate,ใบลดหนี้,,ใบลดหนี้,,,"ออกใบลดหนี้ 2,140 บาทสำหรับสินค้าที่ลูกค้าคืน",บันทึกเครดิต|โน้ตเครดิต,stable,ประมวลรัษฎากร ม.86/10 ใช้ ใบลดหนี้
+credit term,credit terms|payment terms,business,ext,translit,ระยะเวลาเครดิต,เครดิตเทอม,,translate,,ลูกค้ารายนี้ได้เครดิต 30 วัน,เงื่อนไขสินเชื่อ,stable,flowaccount.com ใช้ ระยะเวลาเครดิต; ฝ่ายขายและบัญชีพูด เครดิตเทอม 30 วัน
+withholding tax,WHT,business,ext,translate,ภาษีหัก ณ ที่จ่าย,,ภาษีเงินได้หัก ณ ที่จ่าย,,,หัก ณ ที่จ่าย 3% จากค่าบริการก่อน VAT,ภาษีกักไว้|ภาษีที่ถูกระงับ,stable,rd.go.th: หนังสือรับรองการหักภาษี ณ ที่จ่าย ผู้มีหน้าที่หักภาษี ณ ที่จ่าย
+overdue invoice,overdue payment|past due invoice,business,ext,translate,ใบแจ้งหนี้ที่เกินกำหนดชำระ,,,,,ใบแจ้งหนี้เกินกำหนดชำระ 15 วัน,ใบแจ้งหนี้ที่ล่าช้า,stable,ใช้คำเต็มเพราะ overdue เดี่ยว ๆ ในงานเทคหมายถึงงานเลยกำหนดใน Jira
+dunning letter,collection letter|dunning,business,ext,translate,หนังสือแจ้งเตือนการชำระเงิน,,หนังสือทวงถาม,,,ครั้งแรกส่งแจ้งเตือนการชำระเงิน ครั้งที่สามค่อยส่งหนังสือทวงถาม,,stable,"พ.ร.บ.การทวงถามหนี้ พ.ศ. 2558 ห้ามข่มขู่ ดูหมิ่น และบอกหนี้แก่ผู้อื่น (trueplookpanya, bot.or.th); ครั้งแรกใช้คำนุ่ม"
+petty cash,,business,ext,translate,เงินสดย่อย,,,,,เบิกเงินสดย่อยซื้อน้ำดื่มห้องประชุม 380 บาท,เงินสดเล็กน้อย,stable,ศัพท์บัญชีไทย ใบสำคัญจ่ายเงินสดย่อย
+reimbursement,reimburse|reimbursed|expense claim|expense claims,business,ext,translate,เบิกค่าใช้จ่าย,,,,,เบิกค่าแท็กซี่ไปพบลูกค้า 420 บาท แนบใบเสร็จด้วย,การชดใช้คืน|การคืนเงินชดเชย,stable,ภาษาสำนักงานไทยใช้ เบิก (ใบเบิก เบิกค่าเดินทาง); คำแปลตรงตัว การชดใช้คืน ไม่ใช่คำที่ฝ่ายบัญชีใช้
+cash flow,cashflow,business,ext,translate,กระแสเงินสด,แคชโฟลว์,กระแสเงินสด,,translit,กระแสเงินสดเดือนหน้าตึงเพราะลูกค้าใหญ่จ่ายช้า,การไหลของเงินสด,stable,งบการเงินไทยใช้ งบกระแสเงินสด; คนทำธุรกิจพูด แคชโฟลว์
+P&L,profit and loss|income statement,business,ext,keep_en,งบกำไรขาดทุน,,งบกำไรขาดทุน,translate,,P&L เดือนนี้ขาดทุนเพราะตั้งสำรองสินค้าเสื่อม,,stable,งบการเงินบริษัทจดทะเบียนใช้ งบกำไรขาดทุน; ทีมการเงินพูด P&L
+CAPEX,capital expenditure|capital expenditures,business,ext,keep_en,รายจ่ายลงทุน,,รายจ่ายลงทุน,translate,,CAPEX ปีหน้ารวมรถขนส่ง 2 คัน,ค่าใช้จ่ายทุน,stable,MD&A บริษัทจดทะเบียนใช้ รายจ่ายลงทุน
+OPEX,operating expense|operating expenses|operating expenditure,business,ext,keep_en,ค่าใช้จ่ายในการดำเนินงาน,,ค่าใช้จ่ายในการดำเนินงาน,translate,,OPEX ไตรมาสนี้เกินงบ 4% จากค่าขนส่ง,ค่าใช้จ่ายการปฏิบัติการ,stable,MD&A และงบการเงินใช้ ค่าใช้จ่ายในการขายและบริหาร/ค่าใช้จ่ายในการดำเนินงาน
+ROI,return on investment,business,ext,keep_en,ผลตอบแทนจากการลงทุน,,อัตราผลตอบแทนจากการลงทุน,th_en,,ROI ราว 30% คืนทุนใน 14 เดือน,,stable,ตัวย่อที่ฝ่ายขายและผู้บริหารใช้ในข้อเสนอ; ทางการเขียนไทยแล้ววงเล็บ
+YoY,year over year|year-over-year|y-o-y,business,ext,keep_en,เมื่อเทียบกับช่วงเดียวกันของปีก่อน,,,translate,,ยอดขายโต 8% YoY,,stable,MD&A บริษัทจดทะเบียน (เช่น cpfworldwide.com Q2/2567) ใช้ เมื่อเทียบกับช่วงเดียวกันของปีก่อน
+YTD,year to date|year-to-date,business,ext,keep_en,สะสมตั้งแต่ต้นปี,,,translate,,ยอดขายสะสม YTD 38 ล้านบาท,ปีจนถึงวันที่,stable,ตัวย่อในรายงานยอดขาย; ทางการเขียน สะสมตั้งแต่ต้นปี
+forecast,forecasts|sales forecast,business,ext,keep_en,ประมาณการ,ฟอร์แคสต์,ประมาณการ,translate,,forecast ไตรมาส 4 ปรับลงเหลือ 14 ล้านบาท,,stable,งบประมาณและ MD&A ใช้ ประมาณการ; ทีมขายพูด forecast
+gross margin,gross profit margin|GP margin,business,ext,translate,อัตรากำไรขั้นต้น,มาร์จิน,อัตรากำไรขั้นต้น,,translit,อัตรากำไรขั้นต้นลดจาก 32% เหลือ 30% (ลด 2 จุด),ขอบกำไรขั้นต้น,stable,งบการเงินไทยใช้ อัตรากำไรขั้นต้น; ฝ่ายขายพูด มาร์จินบาง
+headcount,head count,business,ext,translate,อัตรากำลัง,,อัตรากำลัง,,keep_en,ปีหน้าขออัตรากำลังเพิ่ม 2 อัตรา,การนับหัว,stable,ภาษา HR ไทย อัตรากำลัง/อัตรา; แชตพูด headcount
+job description,JD|job descriptions,business,ext,keep_en,รายละเอียดงาน,,ใบพรรณนาลักษณะงาน,translate,,ส่ง JD ตำแหน่งบัญชีลูกหนี้ให้ฝ่ายบุคคลตรวจ,คำอธิบายงาน,stable,th.jobsdb.com ใช้ Job Description และหัวข้อ หน้าที่กับความรับผิดชอบ คุณสมบัติผู้สมัครงาน
+probation,probation period|probationary period,business,ext,translate,ทดลองงาน,,,,,ผ่านทดลองงานแล้วได้สวัสดิการครบ,ภาคทัณฑ์|ช่วงคุมประพฤติ,stable,ภาคทัณฑ์คือโทษทางวินัย ไม่ใช่ทดลองงาน; ค่าชดเชยนับเมื่อทำงานครบ 120 วัน (พ.ร.บ.คุ้มครองแรงงาน ม.118)
+resignation,resign|resigned|resignation letter,business,ext,translate,ลาออก,,,,,ยื่นใบลาออกล่วงหน้า 30 วัน,การสละตำแหน่ง,stable,ภาษา HR ไทยใช้ ลาออก ใบลาออก
+dismissal,termination of employment|layoff|layoffs|laid off,business,ext,translate,เลิกจ้าง,,เลิกจ้าง,,,หนังสือเลิกจ้างต้องระบุเหตุผล,ไล่ออก,stable,พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 ม.118–119 ใช้ เลิกจ้าง; ไล่ออก เป็นภาษาพูดและโทษวินัยข้าราชการ
+severance pay,severance,business,ext,translate,ค่าชดเชย,,ค่าชดเชย,,,ทำงานครบ 3 ปีได้ค่าชดเชย 180 วัน,เงินบำเหน็จเลิกจ้าง,stable,พ.ร.บ.คุ้มครองแรงงาน ม.118 (ตารางค่าชดเชย 30–400 วัน)
+warning letter,written warning|warning letters,business,ext,translate,หนังสือเตือน,,หนังสือเตือน,,,ออกหนังสือเตือนครั้งที่ 1 กรณีขาดงาน,,stable,"พ.ร.บ.คุ้มครองแรงงาน ม.119(4) ใช้ หนังสือเตือน มีผลไม่เกิน 1 ปีนับแต่วันที่กระทำผิด (matichon.co.th, ktc.co.th)"
+annual leave,vacation leave|PTO|paid time off,business,ext,translate,ลาพักร้อน,,วันหยุดพักผ่อนประจำปี,,,ลาพักร้อนที่เหลือยกไปใช้ได้ถึง มี.ค.,การลาพักผ่อนแบบมีเงินเดือน,stable,พ.ร.บ.คุ้มครองแรงงาน ม.30 ใช้ วันหยุดพักผ่อนประจำปี; ในบริษัทพูด ลาพักร้อน
+provident fund,PVD,business,ext,translate,กองทุนสำรองเลี้ยงชีพ,,กองทุนสำรองเลี้ยงชีพ,,,สะสมเข้ากองทุนสำรองเลี้ยงชีพ 5% ของเงินเดือน,,stable,พ.ร.บ.กองทุนสำรองเลี้ยงชีพ พ.ศ. 2530
+employee benefits,benefit package|benefits package,business,ext,translate,สวัสดิการ,,สวัสดิการ,,,สวัสดิการ: ประกันสุขภาพกลุ่ม กองทุนสำรองเลี้ยงชีพ,แพ็กเกจผลประโยชน์,stable,th.jobsdb.com หัวข้อ เงินเดือนกับสวัสดิการ (บัญชีตาม TAS 19 ใช้ ผลประโยชน์ของพนักงาน)
+offer letter,job offer|offer letters,business,ext,keep_en,หนังสือเสนอการจ้างงาน,ออฟเฟอร์,,translate,translit,ส่ง offer letter ให้ผู้สมัครภายในศุกร์,จดหมายข้อเสนอ,stable,HR ไทยพูด ส่ง offer; เอกสารทางการเขียน หนังสือเสนอการจ้างงาน
+payroll,payroll run,business,ext,translate,เงินเดือน,เพย์โรล,,,keep_en,ปิดรอบเงินเดือนวันที่ 25,,stable,ภาษาสำนักงานไทยพูด รอบเงินเดือน; ทีม HR/บัญชีพูด payroll
+commission,commissions|sales commission,business,ext,translit,ค่านายหน้า,คอมมิชชัน,,,,ค่าคอมมิชชัน 3% ของยอดขายสุทธิ,คอมมิสชั่น|คอมมิชชั่น|คอมมิสชัน,stable,พจนานุกรมราชบัณฑิตยสถาน 2554 เก็บ คอมมิชชัน; สัญญาจ้างพนักงานขายใช้ ค่าคอมมิชชัน
+incentive,incentives|sales incentive,business,ext,translit,เงินจูงใจ,อินเซนทีฟ,,translate,,อินเซนทีฟไตรมาสนี้จ่ายพร้อมเงินเดือน ม.ค.,อินเซ็นทีฟ|อินเซนทีฟส์,stable,ฝ่ายขายพูด อินเซนทีฟ สะกดตามหลักราชบัณฑิตฯ (ไม่ใส่ไม้ไต่คู้)
+sales lead,sales leads|lead generation|lead gen,business,ext,keep_en,รายชื่อลูกค้าที่สนใจ,,,translate,,งานแฟร์ได้ lead 120 ราย,ผู้นำการขาย,stable,ทีมการตลาดพูด lead; ใช้คำเต็มเพราะ lead เดี่ยว ๆ ชนกับ tech lead/team lead
+TOR,terms of reference,business,ext,keep_en,ขอบเขตของงาน,,ขอบเขตของงาน,th_en,,TOR กำหนดส่งมอบ 3 งวด,เงื่อนไขอ้างอิง,stable,เอกสารจัดซื้อจัดจ้างภาครัฐเขียน ขอบเขตของงาน (Terms of Reference: TOR)
+thesis,theses,academic,ext,translate,วิทยานิพนธ์,ธีสิส,วิทยานิพนธ์,,translit,ส่งเล่มวิทยานิพนธ์ให้บัณฑิตวิทยาลัยภายใน 30 พ.ย.,ธีซิส,stable,คู่มือบัณฑิตวิทยาลัย (จุฬาฯ มฟล.) ใช้ วิทยานิพนธ์; นักศึกษาพูด ธีสิส ในแชต
+independent study,,academic,ext,translate,การค้นคว้าอิสระ,,,,keep_en,การค้นคว้าอิสระของหลักสูตรแผน ข,,stable,หลักสูตรปริญญาโทแผน ข ใช้ การค้นคว้าอิสระ; นักศึกษาเรียก IS
+thesis proposal,thesis outline,academic,ext,translate,โครงร่างวิทยานิพนธ์,,,,keep_en,สอบโครงร่างวิทยานิพนธ์ภาคเรียนหน้า,,stable,บัณฑิตวิทยาลัยใช้ โครงร่างวิทยานิพนธ์ หรือ เค้าโครงวิทยานิพนธ์
+thesis defense,thesis defence|oral defense|oral defence,academic,ext,translate,การสอบป้องกันวิทยานิพนธ์,,,,keep_en,สอบป้องกันวิทยานิพนธ์วันศุกร์ที่ 4 ธ.ค. 2569,,stable,ประกาศบัณฑิตวิทยาลัยใช้ สอบป้องกันวิทยานิพนธ์
+thesis advisor,thesis adviser|thesis supervisor,academic,ext,translate,อาจารย์ที่ปรึกษาวิทยานิพนธ์,,,,,ส่งบทที่ 3 ให้อาจารย์ที่ปรึกษาวิทยานิพนธ์ตรวจ,,stable,คำเรียกตำแหน่งในคู่มือวิทยานิพนธ์
+literature review,lit review|review of literature,academic,ext,translate,การทบทวนวรรณกรรม,,,,keep_en,บทที่ 2 การทบทวนวรรณกรรม,,stable,วิทยานิพนธ์และบทความ TCI ใช้ ทบทวนวรรณกรรม; คำแพร่หลายแล้วไม่ต้องวงเล็บ (คู่มือ มฟล. 2568)
+research methodology,research methods,academic,ext,translate,ระเบียบวิธีวิจัย,,,,,บทที่ 3 วิธีดำเนินการวิจัย อธิบายระเบียบวิธีวิจัย,,stable,ชื่อรายวิชาและบทในวิทยานิพนธ์ไทย
+conceptual framework,research framework,academic,ext,translate,กรอบแนวคิดการวิจัย,,,,,กรอบแนวคิดการวิจัยแสดงในภาพที่ 1,,stable,บทที่ 1–2 ของวิทยานิพนธ์ไทยใช้ กรอบแนวคิดการวิจัย
+hypothesis,hypotheses,academic,ext,translate,สมมติฐาน,,สมมติฐาน,,,สมมติฐานการวิจัยข้อ 1 คะแนนหลังเรียนสูงกว่าก่อนเรียน,,stable,พจนานุกรมราชบัณฑิตยสถานสะกด สมมติฐาน
+independent variable,independent variables,academic,ext,translate,ตัวแปรต้น,,ตัวแปรอิสระ,,,ตัวแปรต้นคือวิธีสอน ตัวแปรตามคือคะแนนการอ่าน,,stable,งานวิจัยทางการศึกษาใช้ ตัวแปรต้น; ตำราสถิติใช้ ตัวแปรอิสระ
+dependent variable,dependent variables,academic,ext,translate,ตัวแปรตาม,,,,,ตัวแปรตามคือความพึงพอใจของผู้เรียน,,stable,ใช้คู่กับ ตัวแปรต้น ในงานวิจัยไทย
+sample size,,academic,ext,keep_en,ขนาดกลุ่มตัวอย่าง,,,translate,,sample size ยังน้อย ผลยังเชื่อไม่ได้ (งานวิจัย: ขนาดกลุ่มตัวอย่าง 120 คน),,stable,ทีม data พูด sample size; บทวิธีดำเนินการวิจัยใช้ ขนาดกลุ่มตัวอย่าง
+questionnaire,questionnaires,academic,ext,translate,แบบสอบถาม,,,,,แบบสอบถามมาตราส่วนประมาณค่า 5 ระดับ จำนวน 30 ข้อ,,stable,เครื่องมือวิจัยในวิทยานิพนธ์ไทย
+Likert scale,Likert-type scale|Likert scales,academic,ext,keep_en,มาตราส่วนประมาณค่า,ลิเคิร์ต,,th_en,,แบบสอบถามมาตราส่วนประมาณค่า 5 ระดับ,,stable,งานวิจัยไทยเขียน มาตราส่วนประมาณค่า 5 ระดับ ตามแบบของลิเคิร์ต; ทีม UX/data พูด Likert scale
+in-depth interview,in-depth interviews|depth interview,academic,ext,translate,การสัมภาษณ์เชิงลึก,,,,,เก็บข้อมูลด้วยการสัมภาษณ์เชิงลึกผู้ให้ข้อมูลหลัก 12 คน,,stable,ระเบียบวิธีวิจัยเชิงคุณภาพในวิทยานิพนธ์ไทย
+focus group,focus groups|focus group discussion,academic,ext,keep_en,การสนทนากลุ่ม,โฟกัสกรุ๊ป,,th_en,,ทำ focus group ลูกค้า 2 กลุ่ม (งานวิจัย: การสนทนากลุ่ม),,stable,ทีมการตลาดพูด focus group; งานวิจัยใช้ การสนทนากลุ่ม
+qualitative research,qualitative study|qualitative method,academic,ext,translate,การวิจัยเชิงคุณภาพ,,,,,เป็นการวิจัยเชิงคุณภาพแบบกรณีศึกษา,,stable,ศัพท์ระเบียบวิธีวิจัยที่ใช้ทั่วไป
+quantitative research,quantitative study|quantitative method,academic,ext,translate,การวิจัยเชิงปริมาณ,,,,,เป็นการวิจัยเชิงปริมาณ เก็บข้อมูลด้วยแบบสอบถาม,,stable,ศัพท์ระเบียบวิธีวิจัยที่ใช้ทั่วไป
+mixed methods,mixed-methods|mixed method|mixed methods research,academic,ext,translate,การวิจัยแบบผสานวิธี,,,th_en,,การวิจัยแบบผสานวิธี (mixed methods) ระยะที่ 1 เชิงปริมาณ,,stable,บทความ TCI ใช้ การวิจัยแบบผสานวิธี
+standard deviation,standard deviations|std dev,academic,ext,translate,ส่วนเบี่ยงเบนมาตรฐาน,,ส่วนเบี่ยงเบนมาตรฐาน,,keep_en,ค่าเฉลี่ย 4.21 ส่วนเบี่ยงเบนมาตรฐาน 0.58 (ในวงเล็บใช้สัญลักษณ์ S.D.),,stable,ศัพท์สถิติราชบัณฑิตยสถาน; วิทยานิพนธ์ไทยใช้ทั้ง ส่วน- และ ค่าเบี่ยงเบนมาตรฐาน
+statistically significant,statistical significance|statistically significantly,academic,ext,translate,มีนัยสำคัญทางสถิติ,,,,,สูงกว่าก่อนเรียนอย่างมีนัยสำคัญทางสถิติที่ระดับ .05,,stable,วลีมาตรฐานในบทผลการวิจัยไทย
+p-value,p value|p-values,academic,ext,keep_en,ค่าพี,,,,,p < .05,,stable,บทความไทยตามแบบ APA เขียน p < .05 ไม่ใส่ 0 นำหน้า
+t-test,t test|t-tests,academic,ext,keep_en,การทดสอบค่าที,,,,,วิเคราะห์ด้วย t-test แบบกลุ่มไม่อิสระ,,stable,วิทยานิพนธ์ไทยเขียน t-test เป็นอังกฤษ
+correlation,correlations|correlation coefficient,academic,ext,keep_en,สหสัมพันธ์,,สหสัมพันธ์,th_en,,correlation ระหว่างเวลาอ่านกับคะแนนแค่ 0.2 (งานวิจัย: ค่าสัมประสิทธิ์สหสัมพันธ์),,stable,ทีม data พูด correlation; ศัพท์สถิติใช้ สหสัมพันธ์
+Cronbach's alpha,Cronbach alpha|Cronbach's coefficient alpha,academic,ext,th_en,ค่าสัมประสิทธิ์แอลฟาของครอนบาค,,,,keep_en,ความเชื่อมั่นของแบบสอบถามเท่ากับ .87,,stable,บทวิธีดำเนินการวิจัยไทยใช้ สัมประสิทธิ์แอลฟาของครอนบาค
+plagiarism,plagiarize|plagiarise|plagiarized|plagiarised,academic,ext,translate,การคัดลอกผลงาน,,,,,ตรวจการคัดลอกผลงานด้วยอักขราวิสุทธิ์ก่อนส่งเล่ม,,stable,วารสารนิติศาสตร์ มธ. ใช้ การคัดลอกผลงานทางวิชาการ
+citation,citations|in-text citation|cite,academic,ext,translate,การอ้างอิง,,,,,"การอ้างอิงในเนื้อหาใช้ (ชื่อ นามสกุล, ปี)",,stable,แนวทาง APA 7 ฉบับภาษาไทยของห้องสมุดมหาวิทยาลัย
+reference list,list of references|references list,academic,ext,translate,รายการอ้างอิง,,,,,รายการอ้างอิงเรียงภาษาไทยก่อนภาษาอังกฤษ,,stable,คู่มือวิทยานิพนธ์จุฬาฯ ใช้หัวข้อ รายการอ้างอิง
+bibliography,bibliographies,academic,ext,translate,บรรณานุกรม,,,,,บรรณานุกรมท้ายรายงานใส่ทุกเล่มที่อ่าน,,stable,รายงานระดับโรงเรียนใช้ บรรณานุกรม
+peer review,peer-review|peer-reviewed|peer reviewed,academic,ext,keep_en,การประเมินโดยผู้ทรงคุณวุฒิ,,,th_en,,บทความผ่านการประเมินโดยผู้ทรงคุณวุฒิ 2 ท่าน,,stable,วารสาร TCI ใช้ ผู้ทรงคุณวุฒิประเมินบทความ; ทีม dev พูด peer review
+conference proceedings,,academic,ext,translate,รายงานสืบเนื่องจากการประชุมวิชาการ,,,,keep_en,ตีพิมพ์ในรายงานสืบเนื่องจากการประชุมวิชาการระดับชาติ,,stable,รายการอ้างอิงภาษาไทยใช้ รายงานสืบเนื่องจากการประชุมวิชาการ
+rubric,rubrics|scoring rubric,academic,ext,translate,เกณฑ์การให้คะแนน,รูบริก,,,translit,แนบเกณฑ์การให้คะแนนไว้ท้ายใบงาน,รูบริค,stable,ครูไทยใช้ เกณฑ์การให้คะแนน และ รูบริก; ทับศัพท์ -ic = ิก
+syllabus,course syllabus|syllabi,academic,ext,translate,ประมวลรายวิชา,,,,keep_en,ดูกำหนดส่งงานในประมวลรายวิชา,,stable,มหาวิทยาลัยไทยใช้ ประมวลรายวิชา
+midterm,midterm exam|mid-term|midterms,academic,ext,translate,สอบกลางภาค,มิดเทอม,,,translit,สอบกลางภาค 16–20 พ.ย. 2569,มิดเทิร์ม,stable,โรงเรียนและมหาวิทยาลัยใช้ สอบกลางภาค; นักศึกษาพูด มิดเทอม
+quiz,quizzes,academic,ext,translate,สอบย่อย,ควิซ,,,translit,สอบย่อยท้ายคาบ 10 คะแนน,ควิส,stable,ครูใช้ สอบย่อย; นักเรียนพูด ควิซ
+GPA,GPAX|grade point average,academic,ext,keep_en,เกรดเฉลี่ยสะสม,,ผลการเรียนเฉลี่ยสะสม,translate,,GPAX 3.25 ผ่านเกณฑ์ทุน,,stable,TCAS และทุนใช้ GPAX; เอกสารทางการใช้ ผลการเรียนเฉลี่ยสะสม
+recommendation letter,letter of recommendation|rec letter|reference letter,academic,ext,translate,จดหมายรับรอง,,,,keep_en,ขอจดหมายรับรองจากอาจารย์ 2 ท่านเพื่อสมัครทุน,,stable,ประกาศทุนและการรับสมัครภาษาไทยใช้ จดหมายรับรอง
+active learning,,academic,ext,keep_en,การเรียนรู้เชิงรุก,,,th_en,,จัดการเรียนรู้เชิงรุก (active learning) ทุกรายวิชา,,stable,เอกสาร สพฐ. ใช้ การจัดการเรียนรู้เชิงรุก (Active Learning); ครูพูด Active Learning
+hashtag,hashtags,general,ext,translit,,แฮชแท็ก,,,,ใส่แฮชแท็กชื่อแบรนด์ไว้ท้ายโพสต์,แฮชแทก|แฮชแท็ค,stable,tag → แท็ก ตามหลักทับศัพท์; Instagram จำกัด 5 แท็กต่อโพสต์ตั้งแต่ ธ.ค. 2568 (blogdumoderateur 19 ธ.ค. 2025)
+caption,captions,general,ext,translit,คำบรรยายภาพ,แคปชัน,,,,ขอแคปชันสั้น ๆ สำหรับรูปเมนูใหม่,แคปชั่น,stable,หลักทับศัพท์ราชบัณฑิตยสภา: -tion = ชัน ไม่ใส่วรรณยุกต์ (แบบเดียวกับ เวอร์ชัน)
+emoji,emojis|emoticon,general,ext,translit,,อีโมจิ,,,,ใช้อีโมจิไม่เกิน 3 ตัวต่อโพสต์,อิโมจิ,stable,ใช้ทั่วไปในสื่อไทย
+influencer,influencers,business,ext,translit,,อินฟลูเอนเซอร์,,,,จ้างอินฟลูเอนเซอร์สายอาหาร 3 คน,อินฟลูเอ็นเซอร์,stable,"ข่าว สคบ./อย. (matichon, dailynews 2568) เขียน อินฟลูเอนเซอร์"
+KOL,KOLs|key opinion leader,business,ext,keep_en,ผู้นำทางความคิด,เคโอแอล,,th_en,,ให้ KOL สายแม่และเด็กรีวิวก่อนเปิดตัว,,stable,ศัพท์ในวงการตลาดไทยใช้ KOL ตรง ๆ
+follower,followers,general,ext,translate,ผู้ติดตาม,ฟอลโลเวอร์,,,translit,"เพจมีผู้ติดตาม 12,000 คน",ฟอลโล่เวอร์,stable,สื่อไทยเขียน ผู้ติดตาม; ภาษาโซเชียลใช้ ฟอลโลเวอร์ หรือ ยอดฟอล
+post reach,organic reach|paid reach,business,ext,keep_en,การเข้าถึง,รีช,,th_en,,"reach โพสต์นี้ 8,000 คน (ทั้ง organic และ paid)",,stable,ชื่อตัวชี้วัดในรายงานโฆษณาเป็นอังกฤษ
+impressions,ad impressions,business,ext,keep_en,จำนวนครั้งที่แสดงผล,อิมเพรสชัน,,th_en,,impression สูงแต่คลิกน้อย,อิมเพรสชั่น,stable,ชื่อตัวชี้วัดในรายงานโฆษณาเป็นอังกฤษ
+CTA,call to action|call-to-action,business,ext,keep_en,ข้อความชวนให้ลงมือทำ,,,th_en,,CTA ท้ายโพสต์มีอย่างเดียวพอ,,stable,ศัพท์การตลาด ทีมการตลาดไทยพูด CTA
+copywriting,copywriter|copywriters,business,ext,keep_en,การเขียนข้อความโฆษณา,ก๊อปปี้ไรติ้ง,,th_en,,ขอ copywriter ช่วยดูพาดหัวแบนเนอร์,,stable,ทีมการตลาดใช้คำอังกฤษ (copy ยังเป็นแถว คัดลอก)
+promotion,promotions|promo,business,ext,translit,,โปรโมชัน,,,,โปรโมชันนี้ถึง 30 พ.ย.,โปรโมชั่น,stable,หลักทับศัพท์: -tion = ชัน; ในโพสต์ย่อเป็น โปร ได้
+flash sale,flash sales|flashsale,business,ext,keep_en,,แฟลชเซล,,translit,,Flash Sale เที่ยงคืนถึงตีสอง,แฟลชเซลล์,stable,ชื่อแคมเปญบน Shopee และ Lazada
+pre-order,preorder|pre order|pre-orders,business,ext,translit,สั่งจองล่วงหน้า,พรีออร์เดอร์,,translate,,สินค้าพรีออร์เดอร์ ส่งภายใน 14 วัน,พรีออเดอร์,stable,ร้านออนไลน์ไทยใช้ พรีออร์เดอร์ หรือ พรี
+discount code,promo code|coupon code,business,ext,translate,โค้ดส่วนลด,,,,,ใส่โค้ดส่วนลดตอนชำระเงิน,,stable,Shopee/Lazada ใช้ โค้ดส่วนลด
+free shipping,free delivery,business,ext,translate,ส่งฟรี,,,,,ส่งฟรีไม่มีขั้นต่ำ,,stable,คำที่ร้านออนไลน์ไทยใช้
+ready stock,in stock|ready to ship,business,ext,translate,พร้อมส่ง,,,,,สินค้าพร้อมส่ง จัดส่งภายใน 2 วัน,,stable,คำที่ร้านออนไลน์ไทยใช้
+sold out,out of stock,business,ext,translate,สินค้าหมด,,,,,สีครีมหมด ของเข้า 10 ธ.ค.,,stable,คำที่ร้านออนไลน์ไทยใช้
+livestream,live stream|live selling|live commerce,business,ext,translate,ไลฟ์สด,ไลฟ์สตรีม,ถ่ายทอดสด,,,ไลฟ์สดขายของทุกวันพุธ 2 ทุ่ม,,stable,ร้านค้าออนไลน์ใช้ ไลฟ์สด; ทางการใช้ ถ่ายทอดสด
+go viral,went viral|goes viral|viral clip|viral video|viral post,general,ext,translit,,ไวรัล,,,,คลิปนี้ไวรัลในสองวัน,ไวรัลล์,stable,ใช้ทั่วไปในสื่อไทย
+infographic,infographics,general,ext,translit,,อินโฟกราฟิก,,,,สรุปผลสำรวจเป็นอินโฟกราฟิกหนึ่งภาพ,อินโฟกราฟฟิก|อินโฟกราฟิค,stable,ราชบัณฑิตยสภา: กราฟิก (lint SP03)
+landing page,landing pages,business,ext,keep_en,หน้าเว็บของแคมเปญ,แลนดิงเพจ,,th_en,,ลิงก์จากโฆษณาไปที่ landing page,,stable,ทีมการตลาดใช้คำอังกฤษ
+SEO,search engine optimization,business,ext,keep_en,การปรับเว็บให้ติดอันดับการค้นหา,,,th_en,,เขียนพาดหัวให้มีคำที่คนค้น เพื่อ SEO,,stable,ศัพท์สากล; Shopee แนะนำคีย์เวิร์ดราว 1–2% ของข้อความ
+UGC,user-generated content,business,ext,keep_en,เนื้อหาที่ผู้ใช้สร้าง,,,th_en,,รวบรวม UGC รีวิวจากลูกค้ามาทำโพสต์,,stable,ศัพท์การตลาด
+slogan,slogans|tagline|taglines,business,ext,translit,คำขวัญ,สโลแกน,,,,สโลแกนใหม่ยาวไม่เกิน 8 คำ,สโลแกนท์,stable,ใช้ทั่วไป
+boost post,boosted post|boost posts,business,ext,translit,ซื้อโฆษณาโพสต์,บูสต์โพสต์,,translate,,"บูสต์โพสต์นี้ 3 วัน งบ 1,500 บาท",บูสโพสต์,stable,ภาษาแอดมินเพจ
+giveaway,giveaways,business,ext,translate,กิจกรรมแจกของรางวัล,กิฟอะเวย์,,,translit,กิจกรรมแจกของรางวัลปิดรับ 15 ธ.ค.,,stable,ใช้ทั่วไป
+target group,target audience|target customers,business,ext,translate,กลุ่มเป้าหมาย,,,,,กลุ่มเป้าหมายคือพนักงานออฟฟิศอายุ 25–35,,stable,ใช้ทั่วไป (target แถวเดิม = เป้า)
+brand voice,tone of voice|brand tone,business,ext,keep_en,น้ำเสียงแบรนด์,,,th_en,,brand voice เพจนี้สุภาพเป็นกันเอง,,stable,ศัพท์การตลาด
+press release,press releases|news release,business,ext,translate,ข่าวประชาสัมพันธ์,เพรสรีลีส,,,keep_en,ส่งข่าวประชาสัมพันธ์ให้สื่อก่อน 10.00 น.,,stable,"Relevant Audience, TruePlookpanya ใช้ ข่าวประชาสัมพันธ์; ในทีม PR พูด press release หรือ ข่าวแจก"
+press conference,press con|presscon,business,ext,translate,แถลงข่าว,เพรสคอนเฟอเรนซ์,งานแถลงข่าว,,,แถลงข่าวเปิดตัว 10 ธ.ค. 10.00 น.,,stable,ใช้ทั่วไปในสื่อไทย
+headline,headlines,business,ext,keep_en,พาดหัว,เฮดไลน์,พาดหัวข่าว,translate,translit,พาดหัวข่าวมีตัวเลข,เฮดไลน์ส,stable,ตำราข่าวไทย: พาดหัวข่าว; ทีมการตลาดพูด เฮดไลน์
+lead paragraph,lede|news lead,business,ext,translate,ความนำ,,,,,ความนำตอบ ใคร ทำอะไร ที่ไหน เมื่อไร,,stable,ตำราข่าวไทยเรียก ความนำ วรรคนำ หรือ โปรย
+newsletter,newsletters|e-newsletter,business,ext,translate,จดหมายข่าว,นิวส์เลตเตอร์,,,keep_en,จดหมายข่าวฉบับเดือนธันวาคม,นิวส์เลทเตอร์,stable,ใช้ทั่วไป; ทีมการตลาดพูด newsletter
+op-ed,oped|opinion piece,business,ext,translate,บทความแสดงความคิดเห็น,,,,,ส่งบทความแสดงความคิดเห็นให้หนังสือพิมพ์,,stable,ใช้ทั่วไป
+advertorial,advertorials|sponsored article,business,ext,translate,บทความโฆษณา,แอดเวอร์ทอเรียล,,,keep_en,บทความโฆษณาต้องติดป้ายให้ผู้อ่านเห็น,,stable,Relevant Audience: สื่อไทยติดป้าย บทความโฆษณา ให้เนื้อหาที่จ่ายเงิน
+news embargo,press embargo|embargoed|under embargo,business,ext,translate,ห้ามเผยแพร่ก่อน,เอ็มบาร์โก,,,keep_en,ห้ามเผยแพร่ก่อน 6 พ.ย. 10.00 น.,,stable,ใช้ทั่วไปในงาน PR
+press kit,media kit|press pack,business,ext,keep_en,ชุดข้อมูลสำหรับสื่อ,เพรสคิต,,th_en,,แนบ press kit พร้อมภาพความละเอียดสูง,,stable,ทีม PR ใช้คำอังกฤษ
+cover letter,covering letter|application letter,business,ext,translate,จดหมายสมัครงาน,,,,keep_en,แนบจดหมายสมัครงานกับเรซูเม่มาในอีเมลเดียวกัน,,stable,JobsDB ใช้ จดหมายสมัครงาน และ Cover Letter สลับกัน; คนหางานพูด cover letter ในแชต
+portfolio,portfolios,business,ext,translit,แฟ้มสะสมผลงาน,พอร์ตโฟลิโอ,,,,แนบลิงก์พอร์ตโฟลิโอไว้ท้ายอีเมลสมัครงาน,พอร์ตฟอลิโอ|พอร์ตโฟลิโอ้,stable,TCAS ใช้ แฟ้มสะสมผลงาน (Portfolio); JobsDB แนะนำลิงก์ portfolio ออนไลน์สำหรับงานสร้างสรรค์; ไม่ใส่ alias port เพราะชนกับ port ของเครือข่าย; formal ไม่บังคับแปลเพราะ portfolio การลงทุนใช้คำอื่น
+interview,interviews|job interview|job interviews,business,ext,translate,สัมภาษณ์,อินเทอร์วิว,,,,นัดสัมภาษณ์รอบสองวันพุธ 10.00 น.,,stable,JobsDB และ JobThai ใช้ สัมภาษณ์งาน; ทีม UX ใช้ สัมภาษณ์ผู้ใช้ ได้เหมือนกัน
+HR,human resources|HRD,business,ext,keep_en,ฝ่ายทรัพยากรบุคคล,เอชอาร์,,translate,,ส่งเอกสารให้ HR ภายในศุกร์นี้นะคะ,,stable,ภาษาออฟฟิศพูด HR; JobsDB แนะนำขึ้นต้นอีเมลถึงบริษัทว่า เรียนฝ่ายบุคคล; ทางการใช้ ฝ่ายทรัพยากรบุคคล; ระวัง hr ที่แปลว่าชั่วโมง
+internship,internships|intern|interns,business,ext,translate,ฝึกงาน,อินเทิร์น,,,,สมัครฝึกงานฝ่ายการตลาดช่วงปิดเทอม,,stable,JobsDB ใช้ ฝึกงาน; คนในบริษัทเรียก เด็กฝึกงาน หรือ นักศึกษาฝึกงาน
+scholarship,scholarships,general,ext,translate,ทุนการศึกษา,สกอลาร์ชิป,,,,สมัครทุนการศึกษาปริญญาโทของมูลนิธิ,,stable,ใช้ ทุน หรือ ทุนการศึกษา ทั่วไป
+statement of purpose,personal statement|statement of intent,general,ext,keep_en,,,,,,แนบ statement of purpose ไม่เกิน 2 หน้าตามที่ทุนกำหนด,,stable,"บัณฑิตวิทยาลัยและทุนเรียกชื่ออังกฤษ (StudyIn, IDP); ไม่ใส่ SOP เป็น alias เพราะชนกับ standard operating procedure"
+LinkedIn,,general,ext,keep_en,,,,,,อัปเดตโปรไฟล์ LinkedIn ให้ตรงกับเรซูเม่,ลิงค์อิน|ลิงก์อิน,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+soft skills,soft skill,business,ext,keep_en,,ซอฟต์สกิล,,,translit,soft skills ที่ประกาศงานขอคือการสื่อสารกับลูกค้า,ซอฟท์สกิล,stable,บทความหางานไทยใช้ Soft Skills เป็นอังกฤษ; ซอฟต์ ตามรูป ซอฟต์แวร์
+freelance,freelancer|freelancers|freelancing,business,ext,translit,อาชีพอิสระ,ฟรีแลนซ์,,translate,,รับงานฟรีแลนซ์ออกแบบโลโก้,ฟรีแลนส์,stable,ทับศัพท์ใช้ทั่วไปในประกาศงาน; ทางการ ผู้ประกอบอาชีพอิสระ
+full-time,full time|fulltime,business,ext,translate,งานประจำ,ฟูลไทม์,,,translit,สมัครงานประจำ ไม่รับพาร์ตไทม์,ฟลูไทม์,stable,ประกาศงานไทยใช้ งานประจำ (Full-time)
+part-time,part time|parttime,business,ext,translit,งานนอกเวลา,พาร์ตไทม์,,translate,,รับพนักงานพาร์ตไทม์ช่วงเสาร์อาทิตย์,พาร์ทไทม์|พาทไทม์,stable,หลัก -t = ต; ประกาศงานมักเขียน พาร์ทไทม์ หรือ Part-time; ทางการ งานนอกเวลา
+fresh graduate,fresh grad|fresh graduates|new graduate|new grad,business,ext,translate,นักศึกษาจบใหม่,,,,,รับนักศึกษาจบใหม่ ไม่ต้องมีประสบการณ์,,stable,ประกาศงานไทยใช้ นักศึกษาจบใหม่ หรือ เด็กจบใหม่
+headhunter,headhunters|head hunter,business,ext,keep_en,บริษัทสรรหาบุคลากร,เฮดฮันเตอร์,,translate,,มี headhunter ทักมาทาง LinkedIn เรื่องตำแหน่ง PM,,stable,คนทำงานพูด headhunter; ทางการ บริษัทสรรหาบุคลากร
+expected salary,salary expectation|salary expectations,business,ext,translate,เงินเดือนที่ต้องการ,,,,,"เงินเดือนที่ต้องการ 35,000 บาท ต่อรองได้",,stable,แบบฟอร์มสมัครงานไทยใช้ เงินเดือนที่ต้องการ หรือ เงินเดือนที่คาดหวัง
+notice period,notice periods,business,ext,translate,ระยะเวลาแจ้งล่วงหน้า,,,,,ระยะเวลาแจ้งลาออกล่วงหน้าตามสัญญาคือ 30 วัน,,stable,JobsDB: ส่วนใหญ่ 30 วัน ตำแหน่งสูงบางที่ 90 วัน; ไม่ใส่ alias notice เพราะกว้างเกิน (privacy notice)
+MC,emcee|master of ceremonies,general,ext,translate,พิธีกร,เอ็มซี,,,keep_en,ขอเชิญพิธีกรแนะนำผู้กล่าวอวยพร,,stable,งานพิธีใช้ พิธีกร; งานเลี้ยงกันเองพูด MC
+RSVP,R.S.V.P.,general,ext,translate,ตอบรับการเข้าร่วมงาน,,,,keep_en,รบกวนตอบรับการเข้าร่วมงานภายใน 30 พ.ย.,,stable,การ์ดไทยเขียน กรุณาตอบรับ…; การ์ดสมัยใหม่พิมพ์ RSVP
+dress code,dress codes,general,ext,keep_en,การแต่งกาย,เดรสโค้ด,,translate,,dress code โทนสีพาสเทล,,stable,การ์ดงานแต่งระบุสีชุด (Shopee blog); ทางการใช้ การแต่งกาย
+wreath,wreaths|funeral wreath,general,ext,translate,พวงหรีด,,,,,ส่งพวงหรีดในนามบริษัทไปที่ศาลา 5,,stable,หรีด มาจาก wreath; ร้านและ Shopee blog ใช้ พวงหรีด
+eulogy,eulogies,general,ext,translate,คำไว้อาลัย,,,,,อ่านคำไว้อาลัยคืนสุดท้ายของการสวดพระอภิธรรม,,stable,"สื่อไทยใช้ คำไว้อาลัย (Sanook, Wongnai รวมคำไว้อาลัย)"
+condolences,condolence|deepest sympathy|sympathies,general,ext,translate,ขอแสดงความเสียใจ,,,,,ขอแสดงความเสียใจกับครอบครัวด้วยครับ,เสียใจกับการสูญเสียของคุณ|ความคิดของฉันอยู่กับคุณ,stable,ข้อความไทยเปิดด้วย ขอแสดงความเสียใจ; แปลตามประโยค sympathy card ตรงตัวแล้วไม่เป็นธรรมชาติ
+rest in peace,R.I.P.,general,ext,translate,ขอให้ไปสู่สุคติ,,,,,ขอให้คุณยายไปสู่สุคติ,สุขคติ,stable,คำไว้อาลัยไทยใช้ ไปสู่สุคติ (Sanook); ไม่ใส่ alias RIP เพราะ rip เป็นคำกริยาในงานเทค
+housewarming,house-warming|housewarming party,general,ext,translate,ขึ้นบ้านใหม่,,,,,ทำบุญขึ้นบ้านใหม่เสาร์ที่ 14 พ.ย.,,stable,Lazada และ Shopee blog ใช้ ทำบุญขึ้นบ้านใหม่
+ordination,ordination ceremony,general,ext,translate,งานบวช,,อุปสมบท,,,ลาไปงานบวชน้องชายที่บ้านเกิด 3 วัน,,stable,KTC: อุปสมบท (อายุ 20 ปีขึ้นไป) บรรพชา (สามเณร); การ์ดเชิญใช้ งานอุปสมบท
+bridesmaid,bridesmaids|maid of honor,general,ext,translate,เพื่อนเจ้าสาว,,,,,ชวนเพื่อนสนิท 4 คนมาเป็นเพื่อนเจ้าสาว,,stable,งานแต่งไทยใช้ เพื่อนเจ้าสาว
+groomsman,groomsmen|best man,general,ext,translate,เพื่อนเจ้าบ่าว,,,,,เพื่อนเจ้าบ่าวช่วยกั้นประตูเงินประตูทอง,,stable,งานแต่งไทยใช้ เพื่อนเจ้าบ่าว
+wedding reception,wedding banquet,general,ext,translate,งานเลี้ยงฉลองมงคลสมรส,,,,,งานเลี้ยงฉลองมงคลสมรสเริ่ม 18.00 น.,,stable,การ์ดแต่งงานไทยใช้ งานฉลองมงคลสมรส / งานเลี้ยงฉลองมงคลสมรส
+retirement party,retirement ceremony,general,ext,translate,งานเลี้ยงเกษียณ,,งานมุทิตาจิต,,,เขียนคำกล่าวในงานเลี้ยงเกษียณของหัวหน้า,,stable,หน่วยงานราชการและโรงเรียนเรียก งานมุทิตาจิต ผู้เกษียณอายุ
+farewell party,send-off party,general,ext,translate,งานเลี้ยงส่ง,,,,,งานเลี้ยงส่งพี่ฝนวันศุกร์หลังเลิกงาน,,stable,ใช้ทั่วไป
+condo,condos|condominium|condominiums,general,ext,translit,อาคารชุด,คอนโด,,translate,,ห้องคอนโดชั้น 12 น้ำรั่วจากห้องชั้นบน,,stable,ภาษาพูดและประกาศขายใช้ คอนโด; กฎหมายใช้ อาคารชุด
+condo juristic office,juristic office|condo management office|building management office,general,ext,translate,นิติบุคคลอาคารชุด,,,,,แจ้งนิติบุคคลอาคารชุดเป็นหนังสือ เก็บเลขรับเรื่องไว้,,stable,ลูกบ้านเรียกสั้น ๆ ว่า นิติ; ชื่อตามกฎหมาย นิติบุคคลอาคารชุด; ไม่ใช้ term juristic person เพราะในงานภาษีหมายถึงนิติบุคคลทั่วไป
+security deposit,rental deposit|damage deposit,general,ext,translate,เงินประกัน,,,,,ขอคืนเงินประกันห้องหลังย้ายออก,,stable,สัญญาเช่าไทยใช้ เงินประกัน หรือ เงินประกันการเช่า; ไม่ใส่ alias deposit เพราะชนกับ ฝากเงิน
+call center,call centre|contact center|contact centre,business,ext,translit,ศูนย์บริการลูกค้า,คอลเซ็นเตอร์,,translate,,โทรแจ้งคอลเซ็นเตอร์ 3 ครั้งแล้วยังไม่มีช่างมา,คอลเซนเตอร์,stable,สื่อไทยใช้ คอลเซ็นเตอร์
+complaint letter,letter of complaint|formal complaint,general,ext,translate,หนังสือร้องเรียน,,,,,ส่งหนังสือร้องเรียนพร้อมรูปถ่ายถึงนิติบุคคล,,stable,ทนาย (Legardy) แนะนำทำหนังสือโต้แย้งเป็นลายลักษณ์อักษร; สคบ. รับคำร้องพร้อมหลักฐาน (ฐานเศรษฐกิจ); ไม่ใช้ term complain เพราะชนกับ linter complains

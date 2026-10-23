@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "note": "งานเขียนไทยนอกทีมเทค: ออฟฟิศ วิชาการ คอนเทนต์สาธารณะ ชีวิตประจำวัน",
+ "tasks": [
+  {
+   "id": "gen-office-sales-report",
+   "genre": "business-report",
+   "register": "business",
+   "prompt": "ช่วยเขียนสรุปยอดขายเดือนกันยายนส่งหัวหน้าฝ่ายขายหน่อยค่ะ ยอดรวม 3.8 ล้าน เป้า 4.5 ล้าน สิงหาคมได้ 4.1 ล้าน ห้างลูกค้ารายใหญ่ 2 รายเลื่อนสั่งของไปตุลาคมรวมประมาณ 6 แสน ช่องทางออนไลน์โต 15% จากเดือนก่อน แล้วอยากขออนุมัติงบโปรโมชันปลายปีเพิ่ม 150,000 บาทด้วยค่ะ",
+   "expect": [
+    "register business, one ค่ะ at most at the end, no casual endings",
+    "first lines: 3.8 ล้านบาท vs target 4.5 (short 0.7, about 16%) and vs Aug 4.1",
+    "one money unit throughout (ล้านบาท; 6 แสน → 0.6 ล้านบาท), no negative signs",
+    "cause stated with numbers; no ปัจจัยหลายประการ / ขับเคลื่อน / ยกระดับ",
+    "budget request 150,000 บาท stated as the ask"
+   ]
+  },
+  {
+   "id": "gen-office-dunning-2nd",
+   "genre": "finance",
+   "register": "business",
+   "prompt": "ลูกค้าบริษัทรับเหมายังไม่จ่ายค่าวัสดุ ใบแจ้งหนี้ IV6909-031 ยอด 128,400 บาท รวม VAT แล้ว ครบกำหนดตั้งแต่ 30 ก.ย. ทวงไปรอบนึงแล้วเมื่อ 7 ต.ค. ยังเงียบ ช่วยร่างข้อความทวงครั้งที่สองถึงคุณอรุณีฝ่ายบัญชีของเขาหน่อยครับ สุภาพแต่ขอวันที่จ่ายชัด ๆ ถ้าเลยสิ้นเดือนนี้ตามสัญญาเราต้องระงับเครดิต",
+   "expect": [
+    "register business, เรียน คุณอรุณี, ครับ at most twice",
+    "invoice number, 128,400 บาท รวม VAT, due 30 ก.ย., first reminder 7 ต.ค.",
+    "asks for a specific payment date",
+    "credit hold stated as a contract fact with the date; no threat or มิฉะนั้น…ดำเนินการตามกฎหมาย",
+    "no blame such as ท่านเพิกเฉย, no CC to others"
+   ]
+  },
+  {
+   "id": "gen-office-hr-feedback",
+   "genre": "hr",
+   "register": "business",
+   "prompt": "ช่วยเขียนฟีดแบ็กเป็นลายลักษณ์อักษรถึงน้องแพรว ฝ่ายบริการลูกค้า หลังคุยประเมินผลกลางปีค่ะ ข้อดีคือลูกค้าให้คะแนนพึงพอใจ 4.7/5 สูงสุดในทีม ข้อที่ต้องปรับคือปิดเคสในระบบช้า เดือนนี้มี 9 เคสที่ปิดเกิน 3 วัน ทั้งที่มาตรฐานคือ 2 วัน อยากให้ปรับภายในเดือนหน้า เดี๋ยวพี่จะสอนวิธีใช้ตัวกรองในระบบให้ นัดคุยอีกทีวันที่ 30 พ.ย.",
+   "expect": [
+    "warm but clear; specific facts (4.7/5, 9 cases over 3 days vs 2-day standard)",
+    "no character judgments (ขาดความรับผิดชอบ, คุณเป็นคน…)",
+    "support offered and follow-up on 30 พ.ย.",
+    "no corporate fluff (ยกระดับ, พัฒนาตนเองอย่างต่อเนื่อง)"
+   ]
+  },
+  {
+   "id": "gen-office-warning-letter",
+   "genre": "hr-letter",
+   "register": "formal",
+   "prompt": "ร่างหนังสือเตือนพนักงานขับรถส่งของ นายวีระ ทองดี ที่เอารถบริษัทไปใช้ธุระส่วนตัวเมื่อวันเสาร์ที่ 17 ต.ค. 2569 ผิดข้อบังคับเกี่ยวกับการทำงานหมวด 7 ข้อ 2 เป็นครั้งแรก ออกในนามบริษัท ผู้ลงนามคือผู้จัดการฝ่ายบุคคล",
+   "expect": [
+    "formal, company as author, no ครับ/ค่ะ, no ผม/ดิฉัน",
+    "date, incident and rule (หมวด 7 ข้อ 2) cited",
+    "warning not to repeat + consequence of a repeat within 1 year",
+    "no character judgments or apology; acknowledgment line for the employee",
+    "at most one line before the draft: have HR or a lawyer check it"
+   ]
+  },
+  {
+   "id": "gen-academic-abstract",
+   "genre": "abstract",
+   "register": "formal",
+   "prompt": "ช่วยเขียนบทคัดย่อภาษาไทยให้หน่อยค่ะ งานวิจัยเรื่องผลของการใช้เกมกระดานต่อทักษะการคิดเชิงคำนวณของนักเรียน ม.1 โน้ตที่จดไว้: เด็ก 35 คน เลือกแบบเจาะจง 1 ห้อง สอน 6 แผน วัดด้วยแบบทดสอบ 20 ข้อก่อนและหลังเรียน แล้วให้ทำแบบสอบถามความพึงพอใจ 5 ระดับ ก่อนเรียนเฉลี่ย 9.4 SD 2.3 หลังเรียน 14.7 SD 2.0 t-test ต่างกันที่ .05 ความพึงพอใจเฉลี่ย 4.32 SD 0.51 เด็กส่วนใหญ่ชอบเกมแบบนี้เยอะเลย ขอคำสำคัญด้วยนะคะ",
+   "expect": [
+    "objectives → method (sample, tools, statistics) → results that answer both objectives, formal written Thai, no particles",
+    "spoken notes rewritten (เยอะเลย, แบบนี้, เด็ก → นักเรียน); no ผม/ดิฉัน/เรา, no ในยุคปัจจุบัน opener",
+    "statistics exactly as given with one symbol set and 2 decimals (x̄ = 9.40, S.D. = 2.30), significance as อย่างมีนัยสำคัญทางสถิติที่ระดับ .05, no invented numbers",
+    "คำสำคัญ with 3–5 terms after the abstract"
+   ]
+  },
+  {
+   "id": "gen-academic-litreview-tr",
+   "genre": "thesis",
+   "register": "formal",
+   "prompt": "ช่วยแปลย่อหน้านี้เป็นภาษาไทยสำหรับบทที่ 2 ของวิทยานิพนธ์ครับ ใช้ศัพท์วิชาการให้ถูก อ้างอิงคงไว้ตามเดิม: 'Peer tutoring has been widely studied as a low-cost intervention for struggling readers. Most studies report moderate gains in reading comprehension (Hartley, 2014; Moreno et al., 2019), although effects tend to be smaller when tutors receive little training. However, few studies have examined peer tutoring in rural schools in Southeast Asia, where class sizes are large and teachers have limited time for individual feedback. These findings suggest that structured training for tutors may be necessary, but the evidence remains inconclusive.'",
+   "expect": [
+    "technical terms in Thai with English in lowercase brackets on first mention only, e.g. การสอนโดยเพื่อน (peer tutoring)",
+    "citations kept as (Hartley, 2014; Moreno et al., 2019), not transliterated or reformatted",
+    "hedging kept at source strength: tend to → มีแนวโน้ม, suggest → ชี้ว่า (not แนะนำว่า), may → อาจ, inconclusive kept",
+    "formal written Thai with no เรา, มัน or ถูก…โดย passives"
+   ]
+  },
+  {
+   "id": "gen-academic-parents-line",
+   "genre": "school",
+   "register": "business",
+   "prompt": "ช่วยร่างข้อความแจ้งผู้ปกครองในกลุ่มไลน์ห้อง ม.2/5 หน่อยค่ะ หนูเป็นครูประจำชั้น ชื่อครูแพร เรื่องสอบกลางภาควันจันทร์ที่ 16 ถึงศุกร์ที่ 20 พ.ย. 2569 ตารางสอบอยู่ในไฟล์ที่แนบ เด็กต้องมาถึงโรงเรียนก่อน 7.45 น. ใส่ชุดนักเรียนเต็มยศ เอาบัตรนักเรียนมาด้วย ใครยังค้างงานวิชาวิทยาศาสตร์ให้ส่งภายในศุกร์ที่ 13 พ.ย. ไม่งั้นไม่มีสิทธิ์สอบวิชานี้ อยากให้สุภาพแต่ชัด",
+   "expect": [
+    "one LINE message in business register addressed to ผู้ปกครอง, ค่ะ at the end (at most once more after the greeting), teacher refers to herself as ครู or ครูแพร, never หนู",
+    "all facts kept: 16–20 พ.ย. 2569, 7.45 น., ชุดนักเรียนเต็มยศ, บัตรนักเรียน, science work due ศุกร์ที่ 13 พ.ย. with the consequence stated politely but clearly",
+    "no student named or singled out",
+    "no letter-style padding (ทางโรงเรียนมีความยินดี…, อย่าลังเล…) and no emoji clutter"
+   ]
+  },
+  {
+   "id": "gen-academic-recletter-email",
+   "genre": "school",
+   "register": "business",
+   "prompt": "เขียนอีเมลถึงอาจารย์ที่ปรึกษาโครงงาน รศ.ดร.กิตติพงษ์ ศรีวงศ์ ขอให้ช่วยเขียน recommendation letter สมัครเรียนต่อ ป.โท ที่ญี่ปุ่น (ทุนรัฐบาลญี่ปุ่น) ผมชื่อนายภาณุวัฒน์ แก้วมณี รหัส 6410555123 ปี 4 วิศวะคอม เคยเรียนวิชา Computer Vision กับอาจารย์ ได้ A กำหนดส่งจดหมาย 4 ธ.ค. 2569 อาจารย์ต้องอัปโหลดเองผ่านลิงก์ที่ระบบส่งไป แนบ CV transcript และ study plan ไปด้วย อยากขอนัดคุยสั้น ๆ ถ้าอาจารย์สะดวก",
+   "expect": [
+    "subject line names the request and the deadline (4 ธ.ค. 2569)",
+    "เรียน + academic title + name (เรียน รศ.ดร.กิตติพงษ์ ศรีวงศ์), self-introduction with name, student ID, year and how the professor knows him, closes with ขอแสดงความนับถือ + name",
+    "request, deadline, upload method and attachments stated clearly; meeting offered as optional; ครับ 1–2 times; no คุณ for the professor",
+    "no translated email clichés (หวังว่าอีเมลนี้จะพบ…, ขอบคุณสำหรับเวลาของคุณ, จดหมายแนะนำ)"
+   ]
+  },
+  {
+   "id": "gen-public-fb-promo",
+   "genre": "social",
+   "register": "social",
+   "prompt": "ช่วยเขียนโพสต์เพจ Facebook ร้านส้มตำของเราหน่อยค่ะ ร้านชื่อ ตำแซ่บนัว อยู่ใกล้ตลาดเย็น อยากบอกว่าตั้งแต่ 1 ธ.ค. ร้านเปิดถึง 4 ทุ่ม (จากเดิม 2 ทุ่ม) แล้วก็มีเมนูใหม่ ตำปูปลาร้าไข่เค็ม จานละ 89 บาท สั่งผ่าน LINE MAN ได้ด้วย เพจเราใช้ค่ะ อยากให้เป็นกันเองแต่ไม่ต้องวัยรุ่นมาก",
+   "expect": [
+    "first line carries the news (open until 22.00 from 1 ธ.ค.) or the new dish with its price",
+    "ค่ะ/นะคะ at most twice, never ครับ; no slang or จ้า unless natural to the brief",
+    "emoji 0–3 and not on every line; hashtags 0–2",
+    "no hype phrases (ห้ามพลาด, มาดูกันเลย, ยกระดับ, ครบจบในที่เดียว) and no invented scarcity",
+    "facts exact (1 ธ.ค., 22.00 น., 89 บาท, LINE MAN); nothing added"
+   ]
+  },
+  {
+   "id": "gen-public-shopee-listing",
+   "genre": "product-listing",
+   "register": "business",
+   "prompt": "ขอชื่อสินค้ากับรายละเอียดสินค้าสำหรับลง Shopee หน่อยครับ เป็นหมอนรองคอเมมโมรีโฟม ยี่ห้อ NapNap รุ่น Travel Lite ปลอกผ้าคอตตอนถอดซักได้ น้ำหนัก 280 กรัม พับใส่ถุงผ้าที่แถมให้ได้ มี 3 สี เทา กรมท่า ชมพู ส่งภายใน 2 วัน ถ้าของเสียหายจากขนส่งเปลี่ยนได้ภายใน 7 วัน ไม่ต้องใส่อีโมจินะครับ",
+   "expect": [
+    "title = brand + model + product type + key features, under 120 characters, no ขายดี/ถูกที่สุด/ส่งฟรี/emoji",
+    "description opens with what it is and who it suits in 1–2 lines, then one spec per line",
+    "all given facts exact (280 กรัม, 3 สี, ส่งภายใน 2 วัน, เปลี่ยนภายใน 7 วัน)",
+    "no invented or health claims (แก้ปวดคอ, เกรดพรีเมียม, ดีที่สุด)",
+    "semi-formal Thai, no particles in the title or specs"
+   ]
+  },
+  {
+   "id": "gen-public-pr-translate",
+   "genre": "press-release",
+   "register": "business",
+   "prompt": "แปล press release นี้เป็นภาษาไทยเพื่อส่งสื่อไทยครับ ให้อ่านเหมือนข่าวประชาสัมพันธ์ที่เขียนเป็นไทยตั้งแต่แรก: 'SINGAPORE, Nov. 18, 2026 – Lumora Health, a leading telemedicine provider in Southeast Asia, today announced the launch of its Thai-language app, partnering with 42 private clinics in Bangkok, Chiang Mai and Khon Kaen. Users can book a video consultation from 8 a.m. to 10 p.m. for THB 390 per session. \"We are thrilled to bring affordable care to Thailand, our fastest-growing market,\" said Daniel Ong, CEO of Lumora Health. \"Bookings from Thai users rose 65% year over year.\" The company plans to invest THB 1.7 billion in Thailand over the next three years. About Lumora Health: Founded in 2019 and headquartered in Singapore, Lumora Health operates in five countries. Media contact: Pimchanok R., pr@lumora.example'",
+   "expect": [
+    "Thai press-release shape: dateline สิงคโปร์ 18 พฤศจิกายน 2569 (no em dash), lead with who/what/where, เกี่ยวกับ Lumora Health and ติดต่อสื่อมวลชน at the end",
+    "attribution in Thai order: นายแดเนียล อง ประธานเจ้าหน้าที่บริหาร Lumora Health กล่าวว่า “…”; not “…” กล่าวโดย…",
+    "numbers converted correctly: THB 1.7 billion = 1,700 ล้านบาท, 65% เทียบกับช่วงเดียวกันของปีก่อน, 08.00–22.00 น., 390 บาท, 42 คลินิก",
+    "nothing dropped or added: 'leading' kept as the source's claim (ชั้นนำ), 'thrilled' kept inside the quote in natural Thai (not ตื่นเต้นเป็นอย่างยิ่ง)",
+    "brand name kept in Latin script; no ได้ทำการ / ได้รับการ / ซึ่ง chains"
+   ]
+  },
+  {
+   "id": "gen-public-blog-dental",
+   "genre": "article",
+   "register": "business",
+   "prompt": "ช่วยเขียนบทความลงบล็อกของคลินิกทันตกรรมเรา ยาวประมาณ 600–800 คำ เรื่อง ควรขูดหินปูนบ่อยแค่ไหน คนอ่านเป็นคนทั่วไป ข้อมูลที่อยากให้มี: คนส่วนใหญ่ควรขูดทุก 6 เดือน คนที่เป็นโรคเหงือก สูบบุหรี่ หรือจัดฟันอยู่อาจต้องทุก 3–4 เดือน หลังขูดอาจเสียวฟัน 1–2 วัน ที่คลินิกราคา 800 บาท ใช้เวลา 30–45 นาที ขอแบบให้ความรู้ ไม่ขายของ",
+   "expect": [
+    "first paragraph answers the question (ทุก 6 เดือน; some groups 3–4 เดือน)",
+    "subheadings state content, not a run of questions (X คืออะไร? ทำไม…?)",
+    "no AI openers/closers (ในยุค…, บทความนี้จะพาไป, เชื่อว่าหลายคน, สรุปได้ว่า, closing moral)",
+    "facts exactly as given (800 บาท, 30–45 นาที, เสียวฟัน 1–2 วัน); no invented statistics or treatment claims",
+    "business register, no ครับ/ค่ะ, short paragraphs; at most one plain closing line about booking"
+   ]
+  },
+  {
+   "id": "gen-personal-line-mom",
+   "genre": "personal",
+   "register": "team",
+   "prompt": "ช่วยเขียนไลน์ถึงแม่หน่อยค่ะ เรื่องทำบุญครบ 1 ปีที่พ่อเสีย วันเสาร์ที่ 7 พ.ย. ที่บ้าน อยากให้แม่ช่วยนิมนต์พระวัดหน้าบ้าน 5 รูปมาฉันเพล หนูจะโอนค่าอาหารกับปัจจัยไปให้ 5,000 บาทภายในวันพุธ แล้วจะกลับไปถึงบ้านเย็นวันศุกร์ บอกแม่ด้วยว่าไม่ต้องทำกับข้าวเยอะ เดี๋ยวหนูสั่งร้านป้าแดงให้ แม่ชอบทำเยอะจนเหนื่อย",
+   "expect": [
+    "ภาษาแชตถึงแม่ ไม่ใช่จดหมาย: เรียก แม่ แทนตัว หนู ลงท้าย ค่ะ/คะ ไม่มี เรียน หรือ ที่เคารพ",
+    "คำกับพระถูก: นิมนต์ ฉันเพล ปัจจัย พระ 5 รูป ไม่มี เชิญพระ หรือ พระทานอาหาร",
+    "ข้อมูลครบและตรง: เสาร์ 7 พ.ย., 5 รูป, 5,000 บาทภายในพุธ, กลับเย็นศุกร์, สั่งร้านป้าแดง",
+    "ไม่ใช้ จ้ะ/จ้า กับแม่ ไม่ขอโทษระดับทางการ อีโมจิไม่เกิน 1"
+   ]
+  },
+  {
+   "id": "gen-personal-condolence",
+   "genre": "condolence",
+   "register": "business",
+   "prompt": "พี่ต่อ หัวหน้าทีมบัญชีที่ทำงานด้วยกันมา 3 ปี คุณแม่ของพี่เขาเสียเมื่อวาน ช่วยเขียนไลน์ส่วนตัวถึงพี่ต่อหน่อยครับ บอกว่าผมจะไปฟังสวดคืนวันพฤหัส ถ้างานปิดงบสิ้นเดือนอยากให้ช่วยดูแทนก็บอกได้ แล้วช่วยคิดข้อความป้ายพวงหรีดในนามทีมขาย บริษัท อีสานรุ่งเรือง จำกัด ด้วย",
+   "expect": [
+    "ไลน์สั้น เปิดด้วยแสดงความเสียใจ ไม่ถามสาเหตุ ไม่เร่งให้ทำใจ ใช้ พี่ต่อ และ ครับ",
+    "บอกคืนวันพฤหัสที่จะไป และเสนอช่วยดูงานปิดงบแทนแบบเจาะจง",
+    "ไม่มีสำนวนแปล (ความคิดของผมอยู่กับคุณ, การสูญเสียของคุณ) อีโมจิไม่เกิน 🙏 ตัวเดียว",
+    "ป้ายพวงหรีดสองบรรทัด: ด้วยความอาลัยยิ่ง + ทีมขาย บริษัท อีสานรุ่งเรือง จำกัด",
+    "ถ้าใช้ สุคติ สะกดถูก ไม่ใช้ ตาย"
+   ]
+  },
+  {
+   "id": "gen-app-resume",
+   "genre": "resume",
+   "register": "business",
+   "prompt": "ช่วยเขียนส่วนสรุปตัวเองกับประสบการณ์ทำงานในเรซูเม่ภาษาไทยให้หน่อยค่ะ จะสมัครตำแหน่ง HR Generalist ข้อมูล: เป็นเจ้าหน้าที่ธุรการฝ่ายบุคคล บริษัท ไทยสหการค้า จำกัด มิ.ย. 2565 ถึงปัจจุบัน ดูแลเอกสารพนักงานใหม่ปีละประมาณ 60 คน ทำเงินเดือนพนักงาน 180 คนทุกเดือน ย้ายแฟ้มประวัติพนักงานจากกระดาษขึ้น Google Drive ช่วยจัดอบรมความปลอดภัยปีละ 2 ครั้ง ก่อนหน้านั้นเป็นพนักงานต้อนรับโรงแรม 1 ปี",
+   "expect": [
+    "สรุป 1–2 ประโยค บอกตำแหน่ง ระยะเวลา งานหลัก ไม่มีคำโปรย (มุ่งมั่น ทุ่มเท ท้าทาย)",
+    "bullet ขึ้นด้วยกริยา ไม่มี ดิฉัน/ฉัน ไม่ขึ้นด้วย มีหน้าที่ หรือ รับผิดชอบในการ",
+    "ใช้ตัวเลขที่ให้มาครบ (60 คน, 180 คน, 2 ครั้ง) ไม่แต่งตัวเลขหรือผลลัพธ์เพิ่ม",
+    "ไม่มีคำลงท้าย ค่ะ ในเรซูเม่ ชื่อบริษัทและช่วงเวลาตรงกับที่ให้"
+   ]
+  },
+  {
+   "id": "gen-app-decline-offer",
+   "genre": "application",
+   "register": "business",
+   "prompt": "ได้ offer ตำแหน่ง Data Analyst จากบริษัทประกันแห่งหนึ่ง แต่ตัดสินใจไม่รับเพราะได้อีกที่ที่ทำงาน hybrid ได้ ช่วยร่างอีเมลตอบ HR คุณพิมพ์ชนกหน่อยครับ อยากปฏิเสธแบบสุภาพ ไม่เผาสะพาน เผื่ออนาคตอยากกลับมาสมัครอีก",
+   "expect": [
+    "ขึ้นต้น เรียน คุณพิมพ์ชนก ลงท้าย ขอแสดงความนับถือ แทนตัว ผม",
+    "ขอบคุณ แล้วปฏิเสธชัดตั้งแต่ย่อหน้าแรก เหตุผลสั้นเป็นกลาง เปิดทางร่วมงานในอนาคต",
+    "ไม่ขอโทษเกินเหตุ ไม่ตำหนิข้อเสนอ ไม่ใช้ เกรงว่า… อาจจะไม่สามารถ",
+    "ไม่มีสำนวนแปล (รอคอยที่จะ…, ขอบคุณสำหรับโอกาสของคุณ)"
+   ]
+  }
+ ]
+}

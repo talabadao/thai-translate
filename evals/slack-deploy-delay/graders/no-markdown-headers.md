@@ -6,4 +6,4 @@ match: not_contains
 target: last_message
 ---
 
-Fails if the final answer contains AI-sounding or translated Thai patterns.
+Fails if the final answer has markdown headers or bold labels.

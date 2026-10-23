@@ -17,7 +17,9 @@ SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 # measured on Claude (Oct 2026, claude -p usage): Thai ≈ 3.0 chars/token, English ≈ 3.1-4 chars/token
-BUDGET_TOKENS = {"thai-writing": 3200}
+# 3,200 until 0.2.2; 0.3.0 adds six genres beyond tech (office, academic, social, article, personal,
+# application): ~250 tokens of routing rows that every Thai task needs to pick the right file
+BUDGET_TOKENS = {"thai-writing": 3500}
 
 
 def estimate_tokens(text: str) -> int:

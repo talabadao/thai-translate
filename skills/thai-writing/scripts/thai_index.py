@@ -408,7 +408,7 @@ _STOP_FORMS = {"called", "calling", "waiting", "waited", "limited", "detailed", 
                "downs", "downed", "downing", "mains", "contented", "dues", "holding", "nets", "netted",
                "cased", "issued", "featured", "sited", "dated", "timed", "boarded", "founded"}
 # 2-letter acronyms that are also everyday words: match only in capitals (BE = back-end, not "be")
-_CASED = {"be", "ma", "po", "pm", "am", "it", "us", "do", "so", "no", "go", "as", "at", "or", "in",
+_CASED = {"hr", "be", "ma", "po", "pm", "am", "it", "us", "do", "so", "no", "go", "as", "at", "or", "in",
           "on", "up", "if", "is", "to", "of", "me", "we", "he", "an", "my", "by", "ot", "ac"}
 _VOWELS = set("aeiou")
 
@@ -616,7 +616,7 @@ ROUTES = [
                         r"(?-i:\bAC\b)|bug report|\bepic\b"),
     ("code-review", "channel", r"review comment|รีวิวโค้ด|ตอบรีวิว|คอมเมนต์รีวิว|\bPR description|"
                                r"(?:review|รีวิว)\s*(?:PR|pull request)|commit message|คอมมิต\s*message"),
-    ("chat", "channel", r"\bslack\b|\bline\b(?!\s*(?:\d|of|by|break|number|chart))|ไลน์|\bms teams\b|"
+    ("chat", "channel", r"\bslack\b|\bline\b(?!\s*(?:\d|of|by|break|number|chart|oa\s*(?:broadcast|บรอดแคสต์)))|(?<!ออน)ไลน์|\bms teams\b|"
                         r"(?-i:\bTeams\b)|\bdiscord\b|แชต(?!บอต)|แชท(?!บอท)|\bchat\b"),
     ("email", "channel", r"อีเมล|อีเมล์|\be-?mails?\b|ส่งเมล|ตอบเมล|เมลถึง|เมลหา"),
     ("slides", "channel", r"สไลด์|\bslides?\b|\bdeck\b|พรีเซนต์|พรีเซ้นต์|พรีเซนเทชัน|\bpresentation\b|"
@@ -631,6 +631,19 @@ ROUTES = [
                   r"placeholder|\btooltip"),
     ("official", "doc", r"หนังสือราชการ|หนังสือทางการ|หนังสือถึง(?:หน่วยงาน|กรม|กระทรวง|สำนักงาน)|บันทึกข้อความ|"
                         r"บันทึกขออนุมัติ|จดหมายทางการ|หนังสือเชิญ|หนังสือรับรอง"),
+    ("business", "doc", r"รายงาน(?:ผล(?:การ)?(?:ดำเนินงาน|ประกอบการ|ขาย)|ยอดขาย|การขาย|ประจำ(?:เดือน|ไตรมาส|ปี))|สรุปยอดขาย|ยอดขาย(?:ประจำ|ราย)(?:เดือน|ไตรมาส|ปี)|\bsales report|\b(?:monthly|quarterly) (?:sales |business |financial )?(?:report|results)\b|ข้อเสนอโครงการ(?!วิจัย)|เสนอโครงการ(?!วิจัย)|ขออนุมัติ(?:งบ|จัดซื้อ|ซื้อ|จ้าง)|ของบประมาณ|ขอเพิ่มงบ|\bbudget (?:request|proposal)|\bbusiness case"),
+    ("business", "doc", r"หนังสือเตือน|ใบเตือน|เลิกจ้าง|(?<![A-Za-z])JD(?![A-Za-z])|job description|ประกาศรับสมัคร|รับสมัครพนักงาน|ประเมินผล(?:งาน|การปฏิบัติงาน|กลางปี|ประจำปี|ปลายปี)|performance review|\bappraisal|(?:ฟีดแบ็ก|ฟีดแบค|feedback)(?:เป็นลายลักษณ์อักษร)?\s*(?:ถึง|ให้)\s*(?:พนักงาน|ลูกน้อง|น้อง)|ต้อนรับพนักงานใหม่|\bwelcome letter|\boffer letter|หนังสือเสนอ(?:การ)?จ้าง|ประกาศ(?=\s*(?:จาก)?\s*(?:ฝ่าย)?\s*(?:HR|บุคคล|ทรัพยากรบุคคล|สวัสดิการ|วันหยุด(?:ประจำปี|ตามประเพณี)|โบนัส|(?:ปรับ|ขึ้น)เงินเดือน))"),
+    ("business", "doc", r"ใบเสนอราคา|\bquotation|ใบแจ้งหนี้|\binvoice|ใบกำกับภาษี|ใบวางบิล|วางบิล|ใบลดหนี้|\bcredit note|ทวง(?:เงิน(?!ประกัน)|หนี้|ชำระ|ถาม)|ค้างชำระ|เกินกำหนดชำระ|\bdunning|\bcollection letter|ใบขอซื้อ|ใบสั่งซื้อ|purchase (?:order|request|requisition)|(?:เปิด|ออก|ขอ)\s*PO(?![A-Za-z])|ฝ่ายจัดซื้อ|ซัพพลายเออร์|เบิกค่าใช้จ่าย|ใบเบิก|\breimburse"),
+    ("academic", "doc", r"วิทยานิพนธ์|ธีสิส|\bthesis\b|\bdissertation\b|ดุษฎีนิพนธ์|สารนิพนธ์|ปริญญานิพนธ์|การค้นคว้าอิสระ|บทคัดย่อ|(?:paper|thesis|research|journal|conference)\s+abstract|งานวิจัย(?!ผู้ใช้|ตลาด)|รายงานวิจัย|บทความ(?:วิจัย|วิชาการ)|research paper|term paper|ทบทวนวรรณกรรม|literature review|ระเบียบวิธีวิจัย|วิธีดำเนินการวิจัย|อภิปรายผล|(?:โครงร่าง|เค้าโครง)(?:งาน)?(?:วิจัย|วิทยานิพนธ์)|บรรณานุกรม|รายการอ้างอิง|(?-i:\bAPA\b)|ภาษาวิชาการ|รายงาน(?:วิชา|ส่ง(?:อาจารย์|ครู)|การศึกษาค้นคว้า|ค้นคว้า|เชิงวิชาการ|ฝึกงาน|ฝึกประสบการณ์)|ทำรายงานส่ง|โครงงาน"),
+    ("academic", "doc", r"ใบงาน|ใบความรู้|ใบกิจกรรม|แผน(?:การสอน|การจัดการเรียนรู้)|คำชี้แจง(?:ใบงาน|การบ้าน|งาน)|(?:สั่ง|ตรวจ)การบ้าน|(?:ถึง|แจ้ง|เรียน|กลุ่ม(?:ไลน์|\s*line)?)\s*(?:ท่าน)?ผู้ปกครอง|ผู้ปกครองนักเรียน|ประชุมผู้ปกครอง|ครูประจำชั้น|(?:ถึง|แจ้ง|ประกาศ)\s*นักเรียน|นักเรียน(?:ชั้น|ห้อง|ม\.|ป\.)|ออกข้อสอบ|ข้อสอบ(?:ปรนัย|อัตนัย)|เกณฑ์การให้คะแนน|\brubrics?\b|รูบริก|(?:ถึง|หา|จาก)\s*อาจารย์|อาจารย์ที่ปรึกษา|letter of recommendation|recommendation letter"),
+    ("social", "channel", r"(?:โพสต์|แคปชัน|แคปชั่น|\bcaptions?\b)\s*(?:ลง|ใน|บน|สำหรับ|ของ)?\s*(?:เพจ|facebook|\bfb\b|เฟซ|instagram|\big\b|ไอจี|tiktok|ติ๊กต็อก|ติ๊กต๊อก|twitter|ทวิต|linkedin)|(?:facebook|\bfb\b|instagram|\big\b|tiktok|linkedin)\s*(?:posts?|captions?)\b|(?:เพจ|page)\s*(?:facebook|\bfb\b|เฟซ)|เพจ(?:ร้าน|แบรนด์|ขาย)|แอดมินเพจ|แคปชัน|แคปชั่น|(?:line\s*oa|ไลน์\s*oa|line@|ไลน์แอด|line\s*official(?:\s*account)?)\s*(?:broadcast|บรอดแคสต์)|บรอดแคสต์|ข้อความโฆษณา|คำโฆษณา|\bad\s*copy\b|copywriting|ก๊อปปี้โฆษณา|สโลแกน|\bslogan|\btagline|คำโปรย|(?:โพสต์|ข้อความ)\s*(?:ขายของ|ขาย(?:สินค้า|คอร์ส)|โปรโมชัน|โปรโมชั่น|โปรโมต|โปรโมท|โฆษณา)|(?:ลง|ขาย)(?:ของ|สินค้า)?\s*(?:ใน|บน)?\s*(?:shopee|lazada|ช้อปปี้|ลาซาด้า|tiktok\s*shop)|(?:เขียน|ตั้ง|คิด)\s*(?:ชื่อ|รายละเอียด|คำอธิบาย|คำบรรยาย)สินค้า|product\s+(?:listing|title)s?"),
+    ("article", "doc", r"ข่าวประชาสัมพันธ์|ข่าวแจก|ข่าว\s*(?:pr|พีอาร์)\b|press\s*release|เพรส\s*รีลีส|เอกสารข่าว|(?:เขียน|ร่าง|เรียบเรียง)\s*บทความ(?!\s*(?:วิจัย|วิชาการ|ทางวิชาการ|ปริทัศน์|ลงวารสาร|ตีพิมพ์|ส่งวารสาร))|บทความ\s*(?:ลง|บน|สำหรับ)\s*(?:บล็อก|เว็บ|เพจ|medium|blog)|บทความแสดงความ(?:คิดเห็น|เห็น)|\bop-?ed\b|บทความโฆษณา|advertorial|(?:เขียน|ลง|โพสต์)\s*บล็อก|บล็อก\s*(?:โพสต์|post)|\bblog\b|จดหมายข่าว|newsletter|นิวส์เลตเตอร์|นิวส์เลทเตอร์"),
+    ("personal", "channel", r"(?:(?:เขียน|ร่าง|ส่ง|พิมพ์)\s*)?(?:(?:ไลน์|\bline\b|ข้อความ|แชต|แชท|ทัก)\s*)?(?:ถึง|หา|ไปหา|ให้|บอก)\s*(?:คุณ)?(?:พ่อ(?!ค้า|ครัว|มด|บ้าน)|แม่(?!ค้า|บ้าน|ข่าย|แบบ|พิมพ์|น้ำ|ทัพ|มด|ไม้|เหล็ก)|ปู่|ย่า(?!น)|ตายาย|ยาย|ลุง|ป้า(?!ย)|น้า(?!ที่)|อาม่า|อากง|ญาติ|ครอบครัว|แฟน(?!เพจ|คลับ|\s*(?:เพจ|คลับ))|เพื่อนสนิท|หลวงพ่อ|หลวงพี่|พระอาจารย์)"),
+    ("personal", "doc", r"อวยพร|ยินดีด้วย|แสดงความยินดี|รับปริญญา|คลอดลูก|ลูกคลอด|ขึ้นบ้านใหม่|งานบวช|อุปสมบท|บรรพชา|ทำบุญ|งานแต่ง|มงคลสมรส|การ์ด(?:เชิญ|งาน|แต่ง)|นิมนต์|ถวาย(?:สังฆทาน|ภัตตาหาร|ปัจจัย)|งานเลี้ยงเกษียณ|เกษียณอายุ|งานเลี้ยงส่ง|พิธีกร|คำกล่าว(?!อ้าง|หา)|กล่าว(?:อวยพร|ต้อนรับ|เปิดงาน|ขอบคุณแขก)|สปีชงาน"),
+    ("personal", "doc", r"แสดงความเสียใจ|ไว้อาลัย|พวงหรีด|งานศพ|สวด(?:พระ)?อภิธรรม|ฌาปนกิจ|เสียชีวิต|ถึงแก่กรรม|\bcondolences?\b|\bsympathy (?:card|message|note)"),
+    ("personal", "doc", r"(?:จดหมาย|หนังสือ|อีเมล|ข้อความ)?ร้องเรียน(?:ไป(?:ที่|ยัง)|ถึง)?\s*(?:นิติ|เจ้าของ(?:ห้อง|หอ|บ้าน|คอนโด)|ผู้ให้เช่า|คอนโด|หอพัก|ร้าน|บริษัท|ธนาคาร|ขนส่ง|สคบ|ค่าย(?:มือถือ|เน็ต))|(?:แจ้ง|ถึง)\s*นิติ(?!บุคคล(?!อาคารชุด|หมู่บ้าน)|ศาสตร์|กรรม|ธรรม|กร)|นิติบุคคล(?:อาคารชุด|หมู่บ้าน)|คืนเงินประกัน|เงินประกัน(?:ห้อง|หอ|การเช่า)|เจ้าของห้องเช่า|เจ้าของหอ"),
+    ("application", "channel", r"(?:(?:อีเมล|เมล|จดหมาย|ข้อความ|ไลน์)\s*)?(?:(?<!รับ)สมัคร(?:งาน|ตำแหน่ง|ฝึกงาน)|\bcover letter|\bapplication letter|\bjob application|เรซูเม่?|หลัง(?:ไป)?สัมภาษณ์|ขอบคุณ(?:ที่)?(?:หลัง)?(?:ให้)?(?:โอกาส)?(?:เข้า)?(?:ไป)?สัมภาษณ์|ตามผล(?:การ)?สัมภาษณ์|ข้อเสนองาน|(?:ตอบรับ|ปฏิเสธ|ไม่รับ|รับ)\s*(?:job\s*)?offer(?!\s*letter)|ต่อรองเงินเดือน|(?:จดหมาย|ใบ|อีเมล|หนังสือ)(?:ขอ)?ลาออก|(?:ขอ|ยื่น|แจ้ง)ลาออก|ลาออกจาก(?:งาน|บริษัท|ตำแหน่ง)|ขอ(?:จดหมาย|หนังสือ)(?:รับรอง|แนะนำ)(?:ตัว)?\s*(?:จาก)?\s*(?:หัวหน้า|นายจ้าง|ผู้จัดการ|บริษัทเก่า|ที่ทำงานเก่า))"),
+    ("application", "doc", r"statement of purpose|personal statement|เรียงความ(?:ขอทุน|สมัคร(?:ทุน|เรียน))|(?:สมัคร|ขอ)ทุน(?!วิจัย)"),
 ]
 _ROUTE_RX = [(g, kind, re.compile(rx, _FLAGS)) for g, kind, rx in ROUTES]
 
@@ -640,7 +653,7 @@ _ROUTE_RX = [(g, kind, re.compile(rx, _FLAGS)) for g, kind, rx in ROUTES]
 _JIRA_DESC = re.compile(r"description|คำอธิบาย|bug ticket|ticket\s*ใหม่|(?:เปิด|สร้าง)\s*ticket|user stor|"
                         r"acceptance criteria|(?-i:\bAC\b)|steps to reproduce|ขั้นตอนการทำซ้ำ|\bepic\b|bug report", _FLAGS)
 _JIRA_COMMENT = re.compile(r"comment|คอมเมนต์|คอมเม้นต์|อัปเดตสถานะ", _FLAGS)
-INJECT_GENRES = {"translate", "slides", "docs", "ux", "official", "jira", "email"}
+INJECT_GENRES = {"translate", "slides", "docs", "ux", "official", "jira", "email", "business", "academic", "article", "social", "application", "personal"}
 
 # register signals. Acts (apologise, refuse, delay) count anywhere, including the source text;
 # readers (senior, external) need a cue that the text is addressed to them (ถึง…, ให้…, to…)
@@ -658,7 +671,11 @@ REGISTER_LABELS = {"reg.senior": "ผู้อ่านอาวุโสหร�
                    "reg.bad-news": "ข้อความขอโทษ ปฏิเสธ หรือแจ้งเลื่อน"}
 GENRE_LABELS = {"translate": "งานแปล EN→TH", "jira": "Jira ticket (description)", "slides": "สไลด์",
                 "docs": "เอกสาร", "email": "อีเมลถึงลูกค้าหรือผู้บริหาร", "ux": "ข้อความในแอป (UX)",
-                "official": "หนังสือทางการหรือบันทึกขออนุมัติ", "chat": "ข้อความแชต", "code-review": "PR หรือรีวิวโค้ด"}
+                "official": "หนังสือทางการหรือบันทึกขออนุมัติ", "chat": "ข้อความแชต", "code-review": "PR หรือรีวิวโค้ด",
+                "business": "รายงาน ข้อเสนอ เอกสาร HR หรือการเงิน",
+                "academic": "งานวิชาการหรือเอกสารการสอน",
+                "article": "บทความหรือข่าวประชาสัมพันธ์", "social": "โพสต์โซเชียล โฆษณา หรือหน้าสินค้า",
+                "application": "สมัครงาน เรซูเม่ หรือจดหมายลาออก", "personal": "ข้อความส่วนตัว การ์ดเชิญ หรือคำกล่าว"}
 
 # quoted or fenced text = material to work on (a source to translate, notes to turn into a ticket)
 _QUOTED = re.compile(
@@ -704,7 +721,8 @@ def _find_genres(instruction: str) -> list:
     for g, kind, rx in _ROUTE_RX:
         m = rx.search(instruction)
         if m:
-            hits.append((g, kind, m.start()))
+            # position, then the longer match: at one spot "ไลน์ถึงแม่" (personal) is more specific than "ไลน์" (chat)
+            hits.append((g, kind, (m.start(), -(m.end() - m.start()))))
     return hits
 
 

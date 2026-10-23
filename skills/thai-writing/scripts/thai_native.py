@@ -32,7 +32,7 @@ import tempfile
 import time
 from pathlib import Path
 
-VERSION = "0.2.2"
+VERSION = "0.3.0"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
@@ -101,7 +101,7 @@ GLOSSARY_FIELDS = [
 ]
 GLOSSARY_REQUIRED = ["term", "domain", "policy"]
 DOMAINS = ["code", "git", "devops", "qa", "mobile", "agile", "product", "ux", "data", "ai",
-           "business", "general"]
+           "business", "general", "academic"]
 STATUSES = ["stable", "trending", "dated"]
 TIERS = ["core", "ext"]
 

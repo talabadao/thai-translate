@@ -56,7 +56,7 @@ def main() -> int:
     terms = core_terms()
     table = term_table(terms)
     title = "# การเขียนภาษาไทย (thai-native)"
-    intro = ("กฎสำหรับ AI เวลาเขียนภาษาไทยให้ทีมเทคไทย ฉบับเต็มพร้อม script ตรวจภาษาและคลังคำอยู่ที่ "
+    intro = ("กฎสำหรับ AI เวลาเขียนภาษาไทย ทั้งงาน การเรียน และชีวิตประจำวัน (เด่นที่งานทีมเทค) ฉบับเต็มพร้อม script ตรวจภาษาและคลังคำอยู่ที่ "
              "https://github.com/YOUR_GITHUB_USER/thai-native")
     body = "\n\n".join([rules, table])
 

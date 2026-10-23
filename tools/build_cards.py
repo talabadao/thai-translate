@@ -47,7 +47,7 @@ KIND_ORDER = {k: i for i, k in enumerate(["core", "register", "pattern", "lint",
 FIELD_ORDER = ["id", "kind", "title", "genre", "task", "register", "act", "particle", "trigger_en", "trigger_kw",
                "scope", "priority", "text", "good", "bad", "fix", "src_en", "lint", "category", "severity",
                "tokens", "src"]
-GENRE_FILES = ["jira", "code-review", "chat", "email", "slides", "docs", "ux", "official"]
+GENRE_FILES = ["jira", "code-review", "chat", "email", "slides", "docs", "ux", "official", "business", "academic", "article", "social", "application", "personal"]
 
 
 class BuildError(Exception):
