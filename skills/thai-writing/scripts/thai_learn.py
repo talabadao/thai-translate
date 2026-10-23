@@ -207,12 +207,16 @@ def prune(now: float | None = None) -> None:
 
 
 def learning_state() -> tuple:
-    """(enabled, source). Only the user's own layers count: a project file cannot enable capture."""
+    """(enabled, source). Only the user's own config file can turn capture on: not a project file,
+    and not env (a repo's .claude/settings.json can set env vars). A project may still turn it off."""
     cfg, sources, _ = tn.load_config()
     src = sources.get("learn", "default")
-    if src == "project":
-        return False, src
-    return cfg.get("learn") == "on", src
+    user_on = tn._load_json(tn.user_config_path()).get("learn") == "on"
+    if not user_on:
+        return False, ("user" if src == "user" else src)
+    if cfg.get("learn") == "off":
+        return False, src  # a project (or CLI) opted out
+    return True, "user"
 
 
 # --------------------------------------------------------------------------- capture
@@ -889,7 +893,10 @@ def status_info() -> dict:
     decisions = load_decisions()
     local = tn._load_json(tn.local_patterns_path()) if tn.local_patterns_path().is_file() else {}
     return {"enabled": enabled, "learn": cfg.get("learn", "off"), "source": source,
-            "project_setting_ignored": source == "project",
+            "project_setting_ignored": source in ("project", "env") and not enabled
+            and tn._load_json(tn.user_config_path()).get("learn") != "on",
+            "project_turned_off": source == "project" and not enabled
+            and tn._load_json(tn.user_config_path()).get("learn") == "on",
             "data_dir": str(data_root()), "snapshots": len(snaps), "pending_scan": pending,
             "pairs": len(pairs), "edited_pairs": sum(1 for p in pairs if p["draft"] != p["final"]),
             "days": len({_day(p.get("ts") or 0) for p in pairs}),
@@ -1028,7 +1035,9 @@ def cmd_status(args) -> int:
     state = "เปิด" if info["enabled"] else "ปิด"
     hint = "" if info["enabled"] else " (เปิดด้วย: thai_native.py config set learn on)"
     if info["project_setting_ignored"]:
-        hint = " (ค่า learn ในไฟล์ project ไม่มีผล ต้องเปิดเองใน config ของผู้ใช้)"
+        hint = " (ค่า learn จากไฟล์ project หรือ env เปิดแทนไม่ได้ ต้องเปิดเองใน config ของผู้ใช้)"
+    elif info.get("project_turned_off"):
+        hint = " (ไฟล์ .thai-native/config.json ของ project นี้ปิดไว้)"
     print("thai-learn · เก็บจากไฟล์ที่ Claude เขียนอัตโนมัติ: %s%s" % (state, hint))
     print("ที่เก็บ: %s (อยู่ในเครื่องนี้เท่านั้น · %d KB · snapshot เก็บ %d วัน คู่เก็บ %d วัน)" % (
         info["data_dir"], info["bytes"] // 1024, SNAPSHOT_TTL_DAYS, PAIR_TTL_DAYS))

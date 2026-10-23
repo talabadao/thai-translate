@@ -31,7 +31,7 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 /plugin install thai-native@thai-native
 ```
 
-Install asks for four defaults (register, your particle, term policy, lint after writing files). Change them later with `/thai-native:thai-config`.
+Lint, hooks and the glossary need `python3` (3.8+, standard library only); without it the skill still works and the hooks stay silent. Install asks for four defaults (register, your particle, term policy, lint after writing files). Change them later with `/thai-native:thai-config`.
 
 **claude.ai / Cowork**: Customize → Plugins → Add marketplace with this repo's URL, or upload `thai-writing.zip` from [Releases](../../releases) under Customize → Skills.
 
@@ -90,7 +90,7 @@ In Claude Code, a hook lints Markdown and other text files Claude just wrote (tu
 | | Plain Claude | + one-sentence hint | thai-native |
 |---|---|---|---|
 | Task terms written as the glossary says | 87% | 88% | **93%** |
-| Lint errors+warnings per 1,000 Thai chars | 1.40 | 1.04 | **0.50** |
+| Lint errors+warnings per 1,000 Thai chars | 1.40 | 1.14 | **0.69** |
 | Skill fired without being asked | – | – | 29/30 |
 | Cost per task (single-shot) | $0.057 | $0.083 | $0.092 |
 

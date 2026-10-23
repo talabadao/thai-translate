@@ -135,7 +135,10 @@ class StopHookCliTests(GateBase):
         self.assertEqual((code, out.strip()), (0, ""))
 
     def test_cli_config_off(self):
-        tn.main(["config", "set", "stop_hook", "off"])
+        import io
+        from contextlib import redirect_stdout
+        with redirect_stdout(io.StringIO()):
+            tn.main(["config", "set", "stop_hook", "off"])
         code, out = self.run_hook({"session_id": "off", "last_assistant_message": SLASH})
         self.assertEqual((code, out.strip()), (0, ""))
 
@@ -147,6 +150,39 @@ class StopHookCliTests(GateBase):
             self.assertEqual(tn.main(["hook", "stop"]), 0)
         finally:
             sys.stdin = old
+
+
+class GateReviewCases(GateBase):
+    """Cases from the 0.2.0 review: drafts for someone else, quotes, explanations, state failures."""
+    def test_other_persons_particle_is_not_gated(self):
+        self.cfg["particle"] = "ka"
+        text = ("ร่างข้อความให้คุณสมชายส่งในกลุ่มทีม\n\nสวัสดีครับทุกคน วันนี้ผมขอแจ้งว่าเลื่อน deploy "
+                "ไปพรุ่งนี้สิบโมงนะครับ เจอบั๊กหน้า checkout ที่ต้องแก้ก่อน ขอบคุณครับ")
+        self.assertIsNone(self.gate(text))
+
+    def test_explanations_and_quotes_are_not_gated(self):
+        cases = [
+            "คำว่า นะค่ะ เป็นการสะกดที่ผิดที่เจอบ่อยมากในแชตงาน ที่ถูกคือ นะคะ ส่วนประโยคบอกเล่าใช้ ค่ะ ตามปกติ",
+            "- คำถามใช้ คะ (ไม่ใช่ สะดวกไหมค่ะ) ส่วนประโยคบอกเล่าใช้ ค่ะ เช่น รับทราบค่ะ ขอบคุณมากค่ะ ทุกคน",
+            "> ขอบคุณนะค่ะ สะดวกไหมค่ะ\nข้อความข้างบนคือที่ลูกค้าส่งมา ตอบกลับได้แบบนี้ครับ รับทราบครับ เดี๋ยวทีมดูให้",
+            'ลูกค้าเขียนมาว่า "ขอบคุณนะค่ะ ได้รับของแล้ว" ตอบกลับสั้น ๆ ว่ายินดีครับ ถ้ามีอะไรทักแอดมินได้ตลอดเลยครับ',
+        ]
+        for text in cases:
+            self.assertIsNone(self.gate(text, session="q%d" % len(text)), text)
+
+    def test_unsaved_state_never_blocks(self):
+        bad = Path(self.tmp.name) / "a-file"
+        bad.write_text("x", encoding="utf-8")
+        os.environ["CLAUDE_PLUGIN_DATA"] = str(bad)  # a file, so the state folder cannot be created
+        self.assertIsNone(self.gate(SLASH, session="nostate"))
+
+    def test_state_survives_many_sessions(self):
+        for i in range(30):
+            self.gate(SLASH + " %d" % i, session="many-%d" % i)
+        files = list((Path(self.tmp.name) / "thai-native-stop-gate").glob("*.json"))
+        self.assertEqual(len(files), 30)
+        for f in files:
+            json.loads(f.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

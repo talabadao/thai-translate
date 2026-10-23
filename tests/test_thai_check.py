@@ -268,6 +268,17 @@ class TermTests(Isolated):
         self.assertFalse(self.rules("Use the sandbox for testing.", "ตอนทดสอบให้ใช้ sandbox"))
 
 
+class DateSwapTests(Isolated):
+    """0.2.0 review: day and month swapped must not match crosswise."""
+    def test_check_source_flags_swapped_date(self):
+        self.assertIn(("AC01", "warn"), self.rules("The release is on March 5.", "ปล่อยวันที่ 3 พ.ค."))
+        self.assertNotIn("AC01", [r for r, _ in self.rules("The release is on March 5.", "ปล่อยวันที่ 5 มี.ค.")])
+
+    def test_compare_reverts_swapped_date(self):
+        r = tc.compare_texts("วันที่ 5 มี.ค. ปล่อยแอป", "วันที่ 3 พ.ค. ปล่อยแอป", self.cfg, "team", glossary=ROWS)
+        self.assertEqual([p["verdict"] for p in r["paragraphs"]], ["revert"])
+
+
 class CompareTests(Isolated):
     DRAFT = ("ระบบถูกพัฒนาโดยทีมงานของเรา และเราจะทำการ deploy ขึ้น production คืนนี้\n\n"
              "ทีม QA ทดสอบบน Android 14 ครบแล้ว ผลผ่านทุกเคส\n\n"

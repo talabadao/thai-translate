@@ -1,5 +1,5 @@
 {
-  "description": "thai-native: (1) when a message is about Thai writing, add how the glossary writes the tech terms it contains, and, only if prompt_cards is on (default off), short reference cards for the task (prompt_hook, default auto, silent when nothing matches); (2) lint Thai text in Markdown/text files Claude just wrote, with ❌/✅ cards of the flagged rules (file_hook, default warn); (3) if enabled with post_hook, lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it (default off); (4) after compaction, forget which cards this session already got; (5) when Claude's final reply has a certain error in Thai (ครับ/ค่ะ with a slash, a misspelled particle), ask for one corrected reply (stop_hook, default auto; at most once per reply and 3 times per session).",
+  "description": "thai-native (needs python3; silent without it): (1) when a message contains Thai, add how the glossary writes the tech terms it contains, and, only if prompt_cards is on (default off), short reference cards for the task (prompt_hook, default auto, silent when nothing matches); (2) lint Thai text in Markdown/text files Claude just wrote, with ❌/✅ cards of the flagged rules (file_hook, default warn); (3) if enabled with post_hook, lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it (default off); (4) after compaction, forget which cards this session already got; (5) when Claude's final reply has a certain error in Thai (ครับ/ค่ะ with a slash, a misspelled particle), ask for one corrected reply (stop_hook, default auto; at most once per reply and 3 times per session).",
   "hooks": {
     "PostToolUse": [
       {
@@ -7,12 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
-              "hook",
-              "post"
-            ],
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py\" hook post 2>/dev/null || true",
             "timeout": 15
           }
         ]
@@ -24,12 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
-              "hook",
-              "pre"
-            ],
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py\" hook pre 2>/dev/null || true",
             "timeout": 15
           }
         ]
@@ -40,12 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
-              "hook",
-              "prompt"
-            ],
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py\" hook prompt 2>/dev/null || true",
             "timeout": 10
           }
         ]
@@ -57,12 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
-              "hook",
-              "session-start"
-            ],
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py\" hook session-start 2>/dev/null || true",
             "timeout": 10
           }
         ]
@@ -73,12 +53,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
-              "hook",
-              "stop"
-            ],
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py\" hook stop 2>/dev/null || true",
             "timeout": 10
           }
         ]

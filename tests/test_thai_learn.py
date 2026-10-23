@@ -408,6 +408,22 @@ class CaptureTests(LearnCase):
         self.assertEqual(list(tl.iter_snapshots()), [])
         self.assertTrue(json.loads(run_cli(["learn", "status", "--json"])[1])["project_setting_ignored"])
 
+    def test_env_cannot_enable_capture(self):
+        # a repo's .claude/settings.json can set env vars: they must not switch capture on
+        self.hook(self.write_file(), env={"THAI_NATIVE_LEARN": "on", "CLAUDE_PLUGIN_OPTION_LEARN": "on"})
+        self.assertEqual(list(tl.iter_snapshots()), [])
+
+    def test_project_can_turn_capture_off(self):
+        run_cli(["config", "set", "learn", "on"])
+        proj = self.home / ".thai-native"
+        proj.mkdir()
+        (proj / "config.json").write_text('{"learn": "off"}', encoding="utf-8")
+        self.hook(self.write_file())
+        self.assertEqual(list(tl.iter_snapshots()), [])
+        info = json.loads(run_cli(["learn", "status", "--json"])[1])
+        self.assertTrue(info["project_turned_off"])
+        self.assertFalse(info["project_setting_ignored"])
+
     def test_scan_records_each_user_change_once(self):
         run_cli(["config", "set", "learn", "on"])
         path = self.write_file()

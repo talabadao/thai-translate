@@ -5,8 +5,8 @@ file lint hook (PostToolUse) never sees them. This gate runs on the Stop hook an
 once, with a short reason, only for errors that are wrong in every context:
 
 - ครับ/ค่ะ written with a slash (the draft cannot be pasted as is)
-- a particle that contradicts the configured one (RG01), misspelled particles (RG03-RG05),
-  impossible tone marks (SP04), and any other rule listed in GATE_RULES
+- misspelled particles (RG03-RG05), impossible tone marks (SP04), and any other rule in GATE_RULES
+  (never on quote or table lines, quoted spans, or lines that discuss particles or spelling)
 
 Style warnings are never gated: a false positive here costs the user a second reply.
 Silent (prints nothing) when the reply has little Thai, when the stop is already a retry
@@ -22,7 +22,10 @@ import tempfile
 import time
 from pathlib import Path
 
-GATE_RULES = ("RG01", "RG03", "RG04", "RG05", "SP04")  # RG17 (slash) has its own check below
+# RG01 (particle ≠ config) stays in lint only: a draft written for someone else may rightly use the
+# other particle. RG17 (slash) has its own check below.
+GATE_RULES = ("RG03", "RG04", "RG05", "SP04")
+MAX_TEXT_CHARS = 30000
 MIN_THAI_CHARS = 40
 MAX_BLOCKS_PER_SESSION = 3
 STATE_MAX_AGE = 7 * 24 * 3600
@@ -34,6 +37,26 @@ SLASH_RX = re.compile(r"(?:ครับ\s*/\s*(?:ค่ะ|คะ)|(?:ค่ะ|
 ABOUT_PARTICLES_RX = re.compile(
     r"คำลงท้าย|ลงท้าย|particle|persona|ตั้งค่า|เลือก|แบบมีทับ|ใส่\s*(?:ครับ|ค่ะ)|ใช้\s*(?:ครับ|ค่ะ)|"
     r"หรือ\s*(?:ครับ|ค่ะ)|(?:ครับ|ค่ะ)\s*หรือ", re.I)
+
+
+# a line that discusses spelling or particles ("คำว่า นะค่ะ สะกดผิด", "(ไม่ใช่ สะดวกไหมค่ะ)")
+DISCUSS_RX = re.compile(r"คำว่า|สะกด|ที่ถูก|ไม่ใช่|ผิดรูป|คำลงท้าย|ลงท้าย|particle", re.I)
+QUOTED_RX = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|«[^»\n]*»|'[^'\n]{2,}'")
+
+
+def gate_view(masked: str) -> str:
+    """Blank (keeping offsets) what the gate must not judge: quote and table lines, lines that
+    discuss particles or spelling, and quoted spans (someone else's words)."""
+    def blank(m):
+        return re.sub(r"[^\n]", " ", m.group(0))
+    out = []
+    for line in masked.split("\n"):
+        stripped = line.lstrip()
+        if stripped.startswith(">") or stripped.startswith("|") or DISCUSS_RX.search(line):
+            out.append(" " * len(line))
+        else:
+            out.append(QUOTED_RX.sub(blank, line))
+    return "\n".join(out)
 
 
 # verbs/nouns right before the slash form when the reply talks about the particle
@@ -112,35 +135,45 @@ def slash_findings(text: str, masked: str) -> list:
     return out
 
 
-def _state_path() -> Path:
+def _state_dir() -> Path:
     data_dir = os.environ.get("CLAUDE_PLUGIN_DATA") or ""
     if "${" in data_dir:
         data_dir = ""
-    return Path(data_dir or tempfile.gettempdir()) / "thai-native-stop-gate.json"
+    return Path(data_dir or tempfile.gettempdir()) / "thai-native-stop-gate"
 
 
 def _allow_block(session_id: str, digest: str) -> bool:
-    """Block at most once per reply and MAX_BLOCKS_PER_SESSION times per session."""
-    path = _state_path()
+    """Block at most once per reply and MAX_BLOCKS_PER_SESSION times per session.
+    One small file per session, replaced atomically; if the state cannot be saved, do not block
+    (an unsaved block could repeat forever)."""
+    folder = _state_dir()
     now = time.time()
+    path = folder / (hashlib.sha1(session_id.encode("utf-8", "replace")).hexdigest()[:20] + ".json")
     try:
-        state = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        if not isinstance(state, dict):
-            state = {}
+        entry = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        if not isinstance(entry, dict):
+            entry = {}
     except Exception:
-        state = {}
-    state = {k: v for k, v in state.items()
-             if isinstance(v, dict) and now - float(v.get("ts", 0)) < STATE_MAX_AGE}
-    entry = state.get(session_id) or {"n": 0, "seen": [], "ts": now}
-    if digest in entry.get("seen", []) or int(entry.get("n", 0)) >= MAX_BLOCKS_PER_SESSION:
-        return False
-    entry["n"] = int(entry.get("n", 0)) + 1
-    entry["seen"] = (entry.get("seen", []) + [digest])[-20:]
-    entry["ts"] = now
-    state[session_id] = entry
+        entry = {}
+    seen = entry.get("seen") if isinstance(entry.get("seen"), list) else []
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(state), encoding="utf-8")
+        n = int(entry.get("n", 0))
+    except (TypeError, ValueError):
+        n = 0
+    if digest in seen or n >= MAX_BLOCKS_PER_SESSION:
+        return False
+    entry = {"n": n + 1, "seen": (seen + [digest])[-20:], "ts": now}
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = folder / (".%s.%d.tmp" % (path.stem, os.getpid()))
+        tmp.write_text(json.dumps(entry), encoding="utf-8")
+        os.replace(str(tmp), str(path))
+    except Exception:
+        return False
+    try:  # prune sessions older than STATE_MAX_AGE
+        for old in folder.glob("*.json"):
+            if now - old.stat().st_mtime > STATE_MAX_AGE:
+                old.unlink()
     except Exception:
         pass
     return True
@@ -151,14 +184,15 @@ def gate_findings(text: str, cfg: dict, tn) -> list:
     masked = tn.mask_non_prose(text)
     if _thai_count(masked) < MIN_THAI_CHARS:
         return []
+    view = gate_view(masked)
     reports = []
-    for line_no, excerpt in slash_findings(text, masked):
+    for line_no, excerpt in slash_findings(text, view):
         reports.append("- บรรทัด %d «%s»: ครับ/ค่ะ แบบมีทับ เอาไปวางใช้ไม่ได้ → ใช้คำเดียวตามที่ผู้ใช้ใช้ "
                        "ถ้ายังไม่รู้ ให้ตัดคำลงท้ายออกแล้วสุภาพด้วยคำอื่น (รบกวน…หน่อย, ขอบคุณมาก)"
                        % (line_no, excerpt))
     try:
         register = tn._effective_register(cfg, "")
-        findings, _ = tn.lint_text(text, cfg, register, "")
+        findings, _ = tn.lint_text(view, cfg, register, "")
     except Exception:
         findings = []
     seen = set()
@@ -166,7 +200,9 @@ def gate_findings(text: str, cfg: dict, tn) -> list:
         if f.rule not in GATE_RULES or f.severity != "error" or (f.rule, f.line) in seen:
             continue
         seen.add((f.rule, f.line))
-        reports.append("- บรรทัด %d «%s»: %s%s" % (f.line, f.excerpt, f.message, (" → " + f.fix) if f.fix else ""))
+        lines = text.split("\n")
+        excerpt = lines[f.line - 1].strip()[:60] if 0 < f.line <= len(lines) else f.excerpt
+        reports.append("- บรรทัด %d «%s»: %s%s" % (f.line, excerpt, f.message, (" → " + f.fix) if f.fix else ""))
     return reports[:MAX_REPORTS]
 
 
@@ -176,7 +212,7 @@ def stop_gate(payload: dict, cfg: dict, tn) -> dict | None:
         return None
     if payload.get("stop_hook_active"):
         return None
-    text = last_assistant_text(payload)
+    text = last_assistant_text(payload)[:MAX_TEXT_CHARS]
     if not text or _thai_count(text) < MIN_THAI_CHARS:
         return None
     reports = gate_findings(text, cfg, tn)

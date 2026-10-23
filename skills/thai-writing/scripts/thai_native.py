@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 VERSION = "0.2.0"
@@ -1271,6 +1272,8 @@ def cmd_hook(args) -> int:
     event = args.event
     if event == "post" and cfg.get("learn") == "on":
         _learn_capture(payload)  # thai-learn snapshot; silent, never fails, independent of file_hook
+    elif event == "post":
+        _learn_prune_if_stale()  # learn turned off: old copies still expire after 30 days
     if event == "stop":  # certain errors (ครับ/ค่ะ with a slash, misspelled particles) in the final reply
         try:
             if str(SCRIPT_DIR) not in sys.path:
@@ -1364,6 +1367,25 @@ def _learn_capture(payload: dict) -> None:
         from contextlib import redirect_stdout
         with redirect_stdout(io.StringIO()):
             _learn_module().capture_from_hook(payload)
+    except Exception:
+        pass
+
+
+def _learn_prune_if_stale() -> None:
+    """Prune thai-learn data that outlived its TTL while capture is off. Cheap when there is none
+    (one stat); at most once a day otherwise. Never raises or prints."""
+    try:
+        base = _clean_path_arg(os.environ.get("CLAUDE_PLUGIN_DATA"))
+        root = (Path(base).expanduser() if base else user_config_dir()) / "learn"
+        if not root.is_dir():
+            return
+        stamp = root / ".last-prune"
+        if stamp.is_file() and time.time() - stamp.stat().st_mtime < 86400:
+            return
+        from contextlib import redirect_stdout
+        with redirect_stdout(io.StringIO()):
+            _learn_module().prune()
+        stamp.write_text("", encoding="utf-8")
     except Exception:
         pass
 
@@ -1699,6 +1721,11 @@ def main(argv=None) -> int:
         return args.func(args)
     except BrokenPipeError:
         return 0
+    except (OSError, UnicodeDecodeError) as exc:
+        if is_context or args.cmd == "hook":
+            return 0
+        print("thai-native: %s" % exc, file=sys.stderr)  # e.g. --file that does not exist
+        return 2
     except Exception as exc:
         if is_context or args.cmd == "hook":
             if is_context:

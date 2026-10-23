@@ -294,7 +294,8 @@ def extract_numbers(text: str) -> list:
             name = m.group(0).rstrip(".") if rx is _EN_MONTH_RX else m.group(0)
             num = _MONTH_NUM.get(name) or _MONTH_NUM.get(name.rstrip("."))
             if num:
-                out.append(Num(m.group(0), {"m%d" % num, str(num)}, m.start()))
+                # month key only: with the bare number too, "March 5" ↔ "3 พ.ค." would match crosswise
+                out.append(Num(m.group(0), {"m%d" % num}, m.start()))
     out.sort(key=lambda n: n.pos)
     return out
 

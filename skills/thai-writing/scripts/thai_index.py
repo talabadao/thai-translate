@@ -530,7 +530,9 @@ class TermMatcher(object):
         self.last = {f.split(" ")[-1] for f in self.forms}
 
     def finditer(self, text: str):
-        spans = [(m.start(1), m.end(1)) for m in self.rx.finditer(text)]
+        # "2 PM" / "9AM" are times, not the PM (product/project manager) term
+        spans = [(m.start(1), m.end(1)) for m in self.rx.finditer(text)
+                 if not (m.group(1).upper() in ("PM", "AM") and re.search(r"\d[ \t]?$", text[max(0, m.start(1) - 2):m.start(1)]))]
         if self.forms:
             words = []
             for m in _WORD.finditer(text):
