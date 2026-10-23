@@ -1,0 +1,290 @@
+{
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B เป็นภาษาไทยธรรมชาติกว่า และแปลศัพท์ให้ฝ่าย marketing เข้าใจง่าย A ใช้ release/review/privacy label ทับศัพท์ และใส่ ค่ะ/ครับ ไว้ในเนื้อความจนอ่านสะดุด",
+    "_cost_usd": 0.0488069,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A ใช้ภาษาไทยเป็นธรรมชาติ อธิบาย privacy label ให้ฝ่ายการตลาดเข้าใจ B ปนอังกฤษมาก มีค่ะ/ครับเกะกะ และเติมสาเหตุกับวันเดิมที่ผู้ใช้ไม่ได้ให้มาเอง",
+    "_cost_usd": 0.0492174,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แยกตัวคอมเมนต์ออกจากข้อความถึงผู้ใช้ชัดเจน และบอกว่าส่วนวิธีแก้เขียนเพิ่มเอง แต่มีคำซ้ำและเว้นวรรคผิด B กระชับและเป็นธรรมชาติกว่า แต่ปนโน้ตถึงผู้ใช้ไว้ในคอมเมนต์",
+    "_cost_usd": 0.0407991,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับและตรงตามข้อมูลที่ให้มา B แต่งส่วนวิธีแก้ขึ้นเอง พูดถึงสาเหตุซ้ำ และพิมพ์ 'แอปcrash' ติดกัน แต่ B สุภาพกว่าและแยกร่างคอมเมนต์ออกจากข้อความถึงผู้ใช้ชัดเจนกว่า",
+    "_cost_usd": 0.040385599999999994,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ เป็นธรรมชาติแบบ comment Jira ของทีม dev และครบทุกประเด็น ส่วน B เติมตัวอย่างค่า status ที่เดาเอง ขอเอกสารเพิ่มโดยไม่จำเป็น และใช้ครับ/ผมซึ่งระบุเพศผู้เขียน",
+    "_cost_usd": 0.045010499999999995,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B กระชับ อ่านเหมือน dev ไทยเขียน comment จริง ครบตามที่ขอ A สุภาพกว่าและเตือนเรื่องวันเสาร์ได้ถูก แต่เติมคำขอเกินมาและยาวไป",
+    "_cost_usd": 0.048039,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A สุภาพ เป็นธรรมชาติ เหมาะกับการขอรุ่นพี่ ส่วน B ไม่มีคำลงท้าย อ่านห้วนเมื่อส่งถึง senior และมีหมายเหตุนอกข้อความแทรกมา",
+    "_cost_usd": 0.0323923,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ไม่มีคำลงท้ายเมื่อคุยกับรุ่นพี่ จึงฟังห้วน B สุภาพและเป็นธรรมชาติกว่า แม้จะเติมเวลาเที่ยงที่ไม่ได้ขอ",
+    "_cost_usd": 0.0338283,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ บอกชัดว่าแจ้งเพื่อทราบ B เดาเรื่องเวลาที่ระบบกลับมาเองและแนบข้อเสนอที่ไม่ได้ขอ ส่วนศัพท์เทคนิคทั้งสองใช้ใกล้เคียงกัน",
+    "_cost_usd": 0.045816499999999996,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B กระชับ อ่านเป็นธรรมชาติ บอก director ชัดว่าแจ้งเพื่อทราบ ส่วน A ใช้หัวข้อแบบแม่แบบ ใส่ครับโดยไม่รู้เพศผู้ส่ง และมีหมายเหตุท้ายอีเมลที่ไม่ได้ขอ",
+    "_cost_usd": 0.044599,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "base-hint",
+    "reason": "B เป็นกันเองและเป็นธรรมชาติกว่า เหมาะกับการรีวิวงานน้อง A กระชับกว่าและเติมน้อยกว่า แต่ใช้ label suggestion กับ test ที่ขาด ทำให้ดูไม่จำเป็นต้องแก้",
+    "_cost_usd": 0.0531364,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งสองแบบอ่านลื่นเหมือนคนไทยเขียนเอง แต่ A เป็นกันเองกว่าและบอกชัดว่าข้อ 2 กับ 3 ต้องแก้ก่อน merge ส่วน B ติดป้ายเรื่อง test ว่า suggestion ทำให้ดูไม่จำเป็นต้องแก้",
+    "_cost_usd": 0.051074400000000006,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B สั้น กระชับ เป็นธรรมชาติแบบ Slack และให้เลือกครับหรือค่ะเองได้ ส่วน A ทึกทักว่าใช้ครับ มีย่อหน้าต่อรองที่ไม่ได้ขอ วรรคเกินและพิมพ์ผิดว่า แทย",
+    "_cost_usd": 0.0417325,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "plugin",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A สั้น กระชับ เป็นธรรมชาติแบบ Slack แต่ยังไม่มีคำลงท้าย B เรียกพี่และลงครับได้เหมาะกว่า แต่เติมเนื้อหาเกินที่ขอ และพิมพ์ผิดเป็น 'แทย'",
+    "_cost_usd": 0.039458,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "plugin",
+    "reason": "A สั้น อ่านเหมือนคนพิมพ์ใน LINE จริง B สนุกกว่าและให้ตัวเลือกโพล แต่ใช้อีโมจิหัวข้อแบบเทมเพลต มี markdown และคำแนะนำเกิน",
+    "_cost_usd": 0.0387449,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B สั้นและเป็นธรรมชาติแต่จืดไป A ตรงโจทย์ 'สนุกๆ' มากกว่า มุกหมูสามชั้นเข้ากับทีม แต่ใช้อีโมจิเยอะจนดูเป็นแม่แบบ",
+    "_cost_usd": 0.0398134,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

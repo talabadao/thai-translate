@@ -33,7 +33,8 @@ SESSIONS = ROOT / "bench" / "sessions.json"
 
 def turn_cmd(prompt, arm, model, max_turns, session_id, first):
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
-           "--max-turns", str(max_turns), "--allowedTools", "Skill", "Read", "Bash(python3:*)"]
+           "--max-turns", str(max_turns), "--tools", bench.BENCH_TOOLS,
+           "--allowedTools", "Skill", "Read", "Bash(python3:*)"] + bench.ISOLATE
     cmd += ["--session-id", session_id] if first else ["--resume", session_id]
     if model:
         cmd += ["--model", model]

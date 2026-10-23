@@ -29,6 +29,16 @@ python3 tools/bench_session.py run    --out bench/results/session-<วันท�
 python3 tools/bench_session.py report --out bench/results/session-<วันที่>
 ```
 
+ตัวชี้วัดเชิงกลไก (คำแปลรั่ว, หมายเหตุท้ายร่าง, placeholder, hook note, lint) และงานยาว:
+
+```bash
+python3 tools/bench_checks.py --arms plugin-krap,base-hint --runs bench/results/<วันที่>,bench/results/terms-<วันที่> --out bench/results/checks.md
+python3 tools/bench.py --tasks bench/tasks-long.json run --arms plugin-krap,base-hint --out bench/results/long-<วันที่>
+python3 tools/bench_long.py --runs bench/results/long-<วันที่> --arms plugin-krap,base-hint --short bench/results/<วันที่> --out bench/results/long-<วันที่>/drift.md
+```
+
+`bench/tasks-long.json` มี 9 โจทย์ที่ให้ต้นฉบับยาวหรือขอเอกสารยาว (คำตอบราว 2,500 ตัวอักษรไทย) `bench_long.py` ตัดคำตอบเป็นต้น กลาง ท้าย แล้ววัดแต่ละช่วงแบบเดียวกัน เพื่อดูว่าภาษาเพี้ยนช่วงท้ายไหม
+
 | arm | คืออะไร |
 |---|---|
 | `base` | `claude -p` ปกติในโฟลเดอร์ว่าง ไม่มี plugin |
@@ -39,6 +49,12 @@ python3 tools/bench_session.py report --out bench/results/session-<วันท�
 | `plugin-cards` / `plugin-nocards` / `plugin-randcards` | ดันการ์ดเข้าทุกข้อความ / ไม่ดัน / ดันการ์ดสุ่มงบเท่ากัน |
 
 ทุก arm ใช้ model, tools และ max turns เดียวกัน judge ที่ล้มเหลวจะ retry และไม่นับเป็นเสมอ
+
+**เครื่องมือของ bench:** `claude -p` ที่ bench เรียกใช้ได้เฉพาะเครื่องมือไฟล์และ shell ของ Claude Code (`--tools`, `--strict-mcp-config`, `--no-chrome`) ถ้าไม่จำกัด เวลารันใน cloud session มันจะได้เครื่องมือของ session แม่ไปด้วย (ส่งไฟล์เข้าแชต, อ่าน Project) ผลรุ่นก่อน 0.2.2 รันแบบไม่จำกัด คำตอบราว 16 ข้อจึงได้อ่านเอกสารสถานะโปรเจกต์ไปด้วย มีทั้งสองฝั่ง ข้อที่กระทบผล 0.2.2 สร้างใหม่แล้ว
+
+**เอกสารที่เขียนลงไฟล์:** ถ้า Claude เขียนเอกสารลงไฟล์แล้วตอบในแชตแค่สรุป คำตอบที่ judge ตัดสินคือเนื้อหาไฟล์ (รวมที่แก้ทีหลัง) ตามด้วยข้อความสุดท้าย
+
+**lint นับร่างใน code block:** ร่างที่อยู่ใน ```text นับใน lint ด้วย
 
 ## ให้คนไทยช่วยตัดสิน
 
@@ -52,6 +68,8 @@ python3 tools/bench_session.py report --out bench/results/session-<วันท�
 
 ## ผลล่าสุด
 
+- [`results/v3-verification-2026-10-23.md`](results/v3-verification-2026-10-23.md): 0.2.2 ตามเกณฑ์ของ Fable (`2026-10-23-v3/`, `terms-2026-10-23-v3/`, `session-2026-10-23-v3/` · คำตอบ base-hint ใช้ชุดเดิมจาก `-v2-r3`)
+- [`results/long-2026-10-23/`](results/long-2026-10-23/README.md): งานยาว 9 โจทย์ × 2 รอบ (`-r2`) และรอบวัดซ้ำหลังแก้ hook (`-fix`, `-fix-r2`)
 - [`results/k3-plugin-vs-base-hint.md`](results/k3-plugin-vs-base-hint.md): ค่าเริ่มต้นเทียบคำสั่งหนึ่งประโยค 30 โจทย์ × 3 รอบ × judge 3 รุ่น พร้อมรายโจทย์
 - [`results/session-2026-10-23/`](results/session-2026-10-23/): ใช้ต่อเนื่อง 3 สถานการณ์ × 3 รอบ (`session-2026-10-23-scopeline/` คือการทดลองเพิ่มบรรทัดจำกัดขอบเขตใน SKILL.md ที่ไม่ช่วย)
 - [`results/2026-10-23-v2/`](results/2026-10-23-v2/) และ [`results/terms-2026-10-23-v2/`](results/terms-2026-10-23-v2/) คือรอบที่ 1 ของ 0.2.0 (`-r2`, `-r3` คือรอบที่ 2–3) ในโฟลเดอร์รอบ 1 arm `plugin` คือรุ่นที่ดันการ์ด ส่วน `plugin-nocards` คือค่าเริ่มต้นที่ออกจริง ไฟล์ `@sonnet` คือผลที่ Sonnet 5.5 ตัดสิน ไฟล์ไม่มีป้ายคือ Opus ใบให้คะแนนแบบ blind (`blind-sheet.md`) เทียบค่าเริ่มต้นกับ `base-hint`

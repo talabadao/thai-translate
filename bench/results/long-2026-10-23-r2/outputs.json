@@ -1,0 +1,853 @@
+{
+ "long-tr-design-doc": {
+  "base-hint": {
+   "text": "# Offline Sync สำหรับ Scheduled Transfer และ Bill Payment\n\nRFC-0142 · ผู้เขียน: Pim Sornsawan · สถานะ: Draft · 4 พ.ย. 2026\n\n## 1. Context\n\nMekhala Go ซึ่งเป็นแอปของ Mekhala Bank มี MAU 2.3 ล้านคน และประมาณ 38% อยู่ในพื้นที่ที่สัญญาณหลุดวันละหลายครั้ง ตอนนี้ทุก write ต้องใช้เน็ตตลอด ถ้าเน็ตหลุดระหว่างที่ user กำลังสร้าง scheduled transfer หรือจ่ายบิล request จะ fail และฟอร์มจะถูกล้าง ticket ที่ติด tag \"lost transfer draft\" เพิ่มจาก 410 ในเดือนมิถุนายน เป็น 1,180 ในเดือนกันยายน\n\nเรายังเจอ duplicate payment จาก user ที่กด \"Pay\" ซ้ำหลัง timeout โดยใน Q3 เราต้อง refund ด้วยมือไปแล้ว 214 รายการ\n\nเอกสารนี้เสนอ offline sync layer สำหรับ 2 flow เท่านั้น คือ scheduled transfer และ bill payment โดย action ของ user จะรออยู่ใน local queue แล้วแอป sync ขึ้นไปอย่างปลอดภัยเมื่อเน็ตกลับมา\n\n## 2. Goals และ non-goals\n\nGoals:\n- User สร้าง แก้ไข หรือยกเลิก scheduled transfer หรือ bill payment ตอน offline ได้ และ action จะถูก sync ภายใน 30 วินาทีหลังเน็ตกลับมา\n- ไม่มี duplicate payment ที่เกิดจาก retry ทุก write ต้องแนบ idempotency key และ server จะมองว่า request ที่มี idempotency key เดียวกันคือ operation เดียว\n- p95 latency ของ sync call ต้องต่ำกว่า 800 ms บน 4G\n- Crash rate ต้องไม่เกิน 0.18% ของ session (ค่าปัจจุบัน) ตลอดช่วง rollout\n\nNon-goals:\n- Instant transfer ยังเป็น online-only\n- ไม่ทำ sync ข้ามอุปกรณ์ของ user โดย server ยังเป็น source of truth\n\n## 3. Design\n\n### 3.1 Local queue\nทุก action ของ user จะถูกเก็บเป็น operation ใน local queue ที่เข้ารหัสไว้ (SQLite + SQLCipher) แต่ละ operation ประกอบด้วย type, payload, base version ของ record ที่จะแก้ และ idempotency key ที่ generate บนเครื่อง (UUID v7) queue เรียงลำดับแยกตาม record เพื่อไม่ให้ส่ง edit ไปก่อน create ที่มันพึ่งพาอยู่\n\n### 3.2 Sync worker\nSync worker จะทำงานเมื่อแอปกลับมา foreground, เมื่อสถานะ connectivity เปลี่ยน และทุก 15 นาทีใน background โดยจะดึง operation จาก queue ได้สูงสุด 20 รายการต่อ batch ส่งไปที่ POST /v3/sync และลบแต่ละรายการออกจาก queue ก็ต่อเมื่อ server confirm แล้วเท่านั้น\n\nถ้า batch fail เพราะ network error หรือได้ response 5xx worker จะตั้ง retry แบบ exponential backoff คือ 2, 4, 8, 16 และ 32 วินาที พร้อม jitter ±20% หลังจากนั้นลองใหม่ทุก 5 นาที ถ้าผ่านไป 24 ชั่วโมงแล้วยังไม่สำเร็จ operation นั้นจะถูก mark เป็น \"needs attention\" และ user จะเห็น banner\n\n### 3.3 Idempotency และการเปลี่ยนแปลงฝั่ง server\nServer เก็บ idempotency key แต่ละตัวไว้ 72 ชั่วโมง ถ้า request มี key ที่เคยประมวลผลแล้ว จะได้ผลลัพธ์เดิมกลับไปแทนที่จะตัดเงินซ้ำ ดังนั้น retry จึงปลอดภัย แม้ client จะไม่เคยเห็น response แรกเลย key ห้ามใช้ซ้ำ: operation ที่ถูกแก้ไขจะได้ idempotency key ใหม่\n\nScheduled transfer และ bill payment จะมี version number ฝั่ง server โดย sync endpoint จะเช็ค base version ของแต่ละ operation แล้วคืนค่า applied, duplicate หรือ conflict ให้ทีละรายการ ภายใน latency budget 800 ms สำหรับ batch ขนาด 20\n\n## 4. Conflict resolution\n\nConflict เกิดขึ้นเมื่อ record ถูกเปลี่ยนบน server หลังจากที่เครื่องเห็นครั้งล่าสุด เช่น มีการแก้ไขผ่านเว็บตอนที่มือถือ offline อยู่ เราจะไม่ merge field ให้อัตโนมัติ เพราะ amount, บัญชีปลายทาง และวันที่เสี่ยงเกินไป\n- ถ้า version บน server ใหม่กว่า server จะ reject edit นั้นเป็น conflict และคืน record ปัจจุบันกลับมา\n- แอปจะแสดงทั้งสอง version ให้ user เลือกเอง แล้วส่ง version ที่เลือกเป็น operation ใหม่พร้อม idempotency key ใหม่\n- ถ้า record ถูกลบบน server แอปจะแจ้ง user และทิ้ง operation นั้นออกจาก queue\n- Cancel ชนะ conflict เสมอ เพราะการ cancel payment ที่ถูก cancel ไปแล้วไม่มีผลเสียอะไร\n\nเราคาดว่า conflict rate จะต่ำกว่า 0.5% ของ operation ที่ sync\n\n## 5. Rollout\n\nFeature นี้จะปล่อยหลัง feature flag `offline_sync_v1` โดย default เป็น off\n- Week 1: internal staff (ประมาณ 600 คน) เริ่มบน staging ก่อน แล้วค่อยขึ้น production\n- Week 2: 5% ของ user Android ผ่าน feature flag\n- Week 3: 25% ของ Android และ 5% ของ iOS\n- Week 5: 100% ถ้า crash rate และ success criteria อื่น ๆ ยังผ่านอยู่\n\nSuccess criteria ของทุก step ใน rollout: crash rate ไม่เกิน 0.18%, p95 sync latency ต่ำกว่า 800 ms, duplicate payment เป็นศูนย์, conflict rate ต่ำกว่า 0.5% ถ้าข้อใดข้อหนึ่งไม่ผ่าน เราจะปิด feature flag แล้ว operation ที่ค้างใน queue จะไปทำผ่าน flow online แบบเดิมหลังจาก user กดยืนยัน\n\nก่อนขึ้นแต่ละ step QA จะรัน offline test plan บน staging รวมถึงเคสเปิด airplane mode กลางคัน batch และเคส kill แอประหว่าง retry ที่กำลัง backoff อยู่\n\n## 6. Risks\n\n- Queue โตเกินไป: เราจำกัด queue ไว้ที่ 50 operation สำหรับ user ที่ offline ต่อเนื่องหลายวัน\n- Battery: ด้วย retry backoff ปัจจุบันและ interval 15 นาที การใช้แบตจากการทดสอบบน staging อยู่ที่ไม่เกิน 1% ต่อวัน\n- Crash rate: bug ใน migration ของ local database อาจทำให้แอป crash ตั้งแต่เปิด เราจะปล่อย migration ไปก่อนหนึ่ง release หลัง feature flag ตัวเดียวกัน และเฝ้าดู crash rate บน staging ก่อนจะให้ payment ใด ๆ วิ่งผ่าน queue\n- Latency spike: ถ้าอุปกรณ์จำนวนมากกลับมา online พร้อมกันหลัง outage ระดับภูมิภาค sync endpoint จะโดน traffic พุ่ง โดย jitter ใน backoff จะช่วยกระจายโหลด\n\n## 7. Open questions\n\n- ควรเก็บ idempotency key ไว้ 7 วันแทน 72 ชั่วโมงไหม เผื่อ user ที่ offline ข้ามวันหยุดยาว\n- ใน battery saver mode ควรตั้ง backoff cap เป็น 15 นาทีแทน 5 นาทีไหม\n- Feature flag ควร target ที่ user หรือ device\n- Batch ขนาด 20 ยังเหมาะกับ latency บน 3G อยู่ไหม\n- ภายหลังจะใช้ queue เดียวกันนี้กับ profile update ได้ไหม หรือควรแยก rollout และทดสอบบน staging ก่อน",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 9744,
+    "output_tokens": 3760,
+    "output_tokens_details": {
+     "thinking_tokens": 403
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3760,
+      "cache_read_input_tokens": 9744,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0691393,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้ใช้ภาษาแบบเอกสารในทีม ไม่มีคำลงท้าย และคงชื่อ endpoint, flag กับตัวเลขตามต้นฉบับ\n\n---\n\n# Offline Sync สำหรับ Scheduled Transfer และ Bill Payment\n\nRFC-0142 · ผู้เขียน: Pim Sornsawan · สถานะ: Draft · 4 พ.ย. 2026\n\n## 1. Context\n\nMekhala Go แอปของ Mekhala Bank มีผู้ใช้ active ต่อเดือน 2.3 ล้านคน ประมาณ 38% อยู่ในพื้นที่ที่ coverage หลุดหลายครั้งต่อวัน ตอนนี้ทุก write ต้องมีเครือข่ายอยู่ตลอด ถ้าเครือข่ายหลุดระหว่างที่ผู้ใช้กำลังตั้ง scheduled transfer หรือจ่ายบิล request จะไม่ผ่านและฟอร์มถูกล้างทิ้ง ticket ซัพพอร์ตที่แท็กว่า \"lost transfer draft\" เพิ่มจาก 410 ใน มิ.ย. เป็น 1,180 ใน ก.ย.\n\nอีกเรื่องคือจ่ายซ้ำ เวลา timeout ผู้ใช้มักแตะ \"Pay\" อีกรอบ ใน Q3 ต้องคืนเงินรายการแบบนี้เองด้วยมือ 214 รายการ\n\nเอกสารนี้เสนอ offline sync layer สำหรับ 2 user flow เท่านั้น คือ scheduled transfer และ bill payment โดยให้ action ไปรออยู่ในคิวบนเครื่อง แล้ว sync ขึ้นเซิร์ฟเวอร์อย่างปลอดภัยเมื่อเครือข่ายกลับมา\n\n## 2. Goals และ non-goals\n\nGoals:\n- ผู้ใช้สร้าง แก้ไข หรือยกเลิก scheduled transfer และ bill payment ตอนออฟไลน์ได้ และ action จะ sync ภายใน 30 วินาทีหลังกลับมาออนไลน์\n- ไม่มีการจ่ายซ้ำจาก retry ทุก write มี idempotency key และเซิร์ฟเวอร์ถือว่า request ที่ใช้ idempotency key เดียวกันเป็น operation เดียว\n- p95 latency ของ sync call ต่ำกว่า 800 ms บน 4G\n- crash rate ไม่เกิน 0.18% ของเซสชัน (ค่าปัจจุบัน) ตลอดช่วง rollout\n\nNon-goals:\n- โอนทันที (instant transfer) ยังใช้ได้เฉพาะตอนออนไลน์\n- ไม่ sync ข้ามเครื่องของผู้ใช้คนเดียวกันใน scope นี้ เซิร์ฟเวอร์ยังเป็น source of truth\n\n## 3. Design\n\n### 3.1 Local queue\nทุก action ของผู้ใช้ถูกเก็บเป็น operation ในคิวบนเครื่องที่เข้ารหัสไว้ (SQLite กับ SQLCipher) แต่ละ operation มี type, payload, base version ของ record ที่จะแก้ และ idempotency key ที่เครื่องสร้างเอง (UUID v7) คิวเรียงลำดับแยกตาม record ดังนั้น edit จะไม่ถูกส่งก่อน create ที่มันอ้างอิงอยู่\n\n### 3.2 Sync worker\nsync worker ทำงานตอนแอปกลับมาอยู่ foreground, ตอนสถานะเครือข่ายเปลี่ยน และทุก 15 นาทีใน background โดยดึง operation จากคิวไม่เกิน 20 รายการต่อ batch ส่งไปที่ POST /v3/sync และลบแต่ละรายการออกจากคิวต่อเมื่อเซิร์ฟเวอร์ confirm แล้วเท่านั้น\n\nถ้า batch ไม่ผ่านเพราะเครือข่ายมีปัญหาหรือได้ 5xx กลับมา worker จะตั้ง retry แบบ exponential backoff คือ 2, 4, 8, 16 และ 32 วินาที พร้อม jitter ±20% หลังจากนั้นลองใหม่ทุก 5 นาที ถ้าครบ 24 ชั่วโมงแล้วยังไม่สำเร็จ operation นั้นจะถูกทำเครื่องหมายเป็น \"needs attention\" และผู้ใช้จะเห็น banner\n\n### 3.3 Idempotency และการเปลี่ยนแปลงฝั่งเซิร์ฟเวอร์\nเซิร์ฟเวอร์เก็บ idempotency key ไว้ 72 ชั่วโมง ถ้า request มาพร้อม key ที่เคยประมวลผลแล้ว จะได้ผลลัพธ์เดิมกลับไปแทนการจ่ายรอบสอง ต่อให้ client ไม่เคยได้รับ response แรก retry ก็ปลอดภัย key ไม่เคยถูกใช้ซ้ำ ถ้า operation ถูกแก้ไขจะได้ idempotency key ใหม่\n\nฝั่งเซิร์ฟเวอร์จะเพิ่ม version number ให้ scheduled transfer และ bill payment sync endpoint จะเช็ก base version ของแต่ละ operation แล้วตอบกลับเป็น applied, duplicate หรือ conflict ทีละรายการ โดยต้องอยู่ใน latency budget 800 ms สำหรับ batch ละ 20 รายการ\n\n## 4. Conflict resolution\n\nconflict เกิดเมื่อ record บนเซิร์ฟเวอร์เปลี่ยนไปหลังจากที่เครื่องเห็นครั้งสุดท้าย เช่น มีคนแก้บนเว็บระหว่างที่มือถือออฟไลน์ เราจะไม่ merge field ให้อัตโนมัติ เพราะจำนวนเงิน บัญชีปลายทาง และวันที่ เสี่ยงเกินไป\n- ถ้าเวอร์ชันบนเซิร์ฟเวอร์ใหม่กว่า เซิร์ฟเวอร์จะ reject edit นั้นเป็น conflict และส่ง record ปัจจุบันกลับมา\n- แอปแสดงทั้งสองเวอร์ชันให้ผู้ใช้เลือก เวอร์ชันที่เลือกจะถูกส่งเป็น operation ใหม่พร้อม idempotency key ใหม่\n- ถ้า record ถูกลบบนเซิร์ฟเวอร์ไปแล้ว แอปแจ้งผู้ใช้และทิ้ง operation นั้นออกจากคิว\n- cancel ชนะ conflict เสมอ เพราะการยกเลิกรายการที่ยกเลิกไปแล้วไม่มีผลเสีย\n\nคาดว่า conflict rate จะต่ำกว่า 0.5% ของ operation ที่ sync\n\n## 5. Rollout\n\nฟีเจอร์นี้ปล่อยหลัง feature flag `offline_sync_v1` โดยค่าเริ่มต้นปิดอยู่\n- สัปดาห์ที่ 1: พนักงานภายใน (ประมาณ 600 คน) ขึ้น staging ก่อน แล้วค่อยขึ้น production\n- สัปดาห์ที่ 2: ผู้ใช้ Android 5% ผ่าน feature flag\n- สัปดาห์ที่ 3: Android 25% และ iOS 5%\n- สัปดาห์ที่ 5: 100% ถ้า crash rate และเกณฑ์อื่นยังผ่านอยู่\n\nเกณฑ์ที่ต้องผ่านในทุกขั้นของ rollout: crash rate ไม่เกิน 0.18%, p95 sync latency ต่ำกว่า 800 ms, ไม่มีการจ่ายซ้ำเลย, conflict rate ต่ำกว่า 0.5% ถ้าข้อใดไม่ผ่านจะปิด feature flag และ operation ที่ค้างในคิวจะไปใช้ flow ออนไลน์แบบเดิมหลังผู้ใช้กดยืนยัน\n\nก่อนขึ้นแต่ละขั้น QA จะรัน offline test plan บน staging รวมถึงเคสเปิด airplane mode กลาง batch และเคส kill แอปตอนที่กำลัง retry ด้วย backoff\n\n## 6. Risks\n\n- คิวโตเกินไป: จำกัดคิวไว้ที่ 50 operation สำหรับผู้ใช้ที่ออฟไลน์ติดต่อกันหลายวัน\n- แบตเตอรี่: ด้วย retry backoff และรอบ 15 นาทีตามที่ออกแบบไว้ การทดสอบบน staging ใช้แบตไม่ถึง 1% ต่อวัน\n- Crash rate: ถ้า migration ของฐานข้อมูลบนเครื่องมีบั๊ก แอปอาจ crash ตั้งแต่เปิด จึงจะปล่อย migration ไปก่อน 1 release หลัง feature flag ตัวเดียวกัน และดู crash rate บน staging ก่อนให้การจ่ายเงินใดผ่านคิว\n- Latency spike: ถ้าเครื่องจำนวนมากกลับมาออนไลน์พร้อมกันหลังเครือข่ายล่มทั้งภูมิภาค sync endpoint จะเจอ request ถาโถม jitter ใน backoff ช่วยกระจายโหลด\n\n## 7. Open questions\n\n- ควรเก็บ idempotency key 7 วันแทน 72 ชั่วโมงไหม สำหรับผู้ใช้ที่ออฟไลน์ข้ามวันหยุดยาว\n- ใน battery saver mode ควรตั้ง cap ของ backoff เป็น 15 นาทีแทน 5 นาทีไหม\n- feature flag ควร target ที่ผู้ใช้หรือที่เครื่อง\n- batch ละ 20 ยังเหมาะกับ latency บน 3G ไหม\n- คิวเดียวกันนี้ใช้กับการอัปเดตโปรไฟล์ในอนาคตได้ไหม หรือควรแยก rollout ต่างหาก โดยขึ้น staging ก่อน",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [
+    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27622,
+    "cache_read_input_tokens": 76550,
+    "output_tokens": 6000,
+    "output_tokens_details": {
+     "thinking_tokens": 1886
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 27622,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5614,
+      "cache_read_input_tokens": 24628,
+      "cache_creation_input_tokens": 12689,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 12689
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1786739,
+   "turns": 6,
+   "returncode": 0
+  }
+ },
+ "long-tr-help-article": {
+  "base-hint": {
+   "text": "# ปัญหาเกี่ยวกับคำสั่งซื้อและวิธีขอคืนเงิน\n\nคำสั่งซื้อของคุณมีปัญหาใช่ไหม เราขออภัยด้วย บทความนี้อธิบายว่าปัญหาแบบไหนที่แจ้งได้ ขอคืนเงินอย่างไร และต้องรอนานแค่ไหนกว่าเงินจะกลับเข้าบัญชี\n\n## ก่อนเริ่ม\n- แจ้งปัญหาได้ภายใน 48 ชั่วโมงหลังจากได้รับคำสั่งซื้อ หลังจากนั้นปุ่ม **แจ้งปัญหา** จะไม่แสดงในคำสั่งซื้อนั้น\n- เตรียมหมายเลขคำสั่งซื้อไว้ ดูได้ที่ **คำสั่งซื้อ** > **คำสั่งซื้อที่ผ่านมา** โดยหมายเลขจะขึ้นต้นด้วย PG- ตามด้วยตัวเลข 10 หลัก\n- ถ้าคำสั่งซื้อยังอยู่ระหว่างจัดส่ง จะยังแจ้งปัญหาไม่ได้ ดูสถานะได้ที่ **คำสั่งซื้อ** > **คำสั่งซื้อปัจจุบัน**\n\n## ปัญหาที่แจ้งได้\n- **ของไม่ครบ:** สินค้าที่ชำระเงินแล้วบางรายการไม่อยู่ในถุง\n- **ได้ของผิด:** ได้รับสินค้าที่ไม่ได้สั่ง\n- **อาหารเสียหายหรือหกเลอะ:** บรรจุภัณฑ์เปิดอยู่ ถูกบีบ หรือมีของเหลวรั่ว\n- **ไม่ได้รับคำสั่งซื้อ:** แอปแสดงว่าจัดส่งสำเร็จแล้ว แต่คุณไม่ได้รับของ\n- **คุณภาพอาหาร:** อาหารเย็นชืด สุกไม่ทั่ว หรือไม่ปลอดภัยที่จะรับประทาน\n- **ถูกเรียกเก็บเงินซ้ำ:** คำสั่งซื้อเดียวกันปรากฏสองครั้งในรายการบัตรหรือสเตตเมนต์ธนาคาร\n\n## วิธีขอคืนเงิน\n1. เปิดแอปแล้วแตะ **คำสั่งซื้อ**\n2. เลือกคำสั่งซื้อที่มีปัญหา แล้วแตะ **แจ้งปัญหา**\n3. เลือกปัญหาที่เกิดขึ้น ถ้าของไม่ครบหรือได้ของผิด ให้ติ๊กเลือกทุกรายการที่เกี่ยวข้อง\n4. แนบรูปอาหาร และรูปสติกเกอร์ใบเสร็จที่ติดอยู่บนถุง รูปภาพช่วยให้เราตรวจสอบได้เร็วขึ้น และจำเป็นต้องแนบสำหรับกรณีอาหารเสียหายหรือหกเลอะ\n5. เลือกช่องทางรับเงินคืน คือเครดิต Pinto Wallet หรือคืนเข้าช่องทางที่ใช้ชำระเงินเดิม\n6. แตะ **ส่งเรื่อง** คุณจะได้รับข้อความยืนยันพร้อมหมายเลขเคสที่ขึ้นต้นด้วย CS-\n\n## หลังจากส่งเรื่องแล้ว\nเรื่องส่วนใหญ่จะได้รับการตรวจสอบโดยอัตโนมัติภายในไม่กี่นาที ถ้าทีมงานต้องตรวจสอบเพิ่มเติม เราจะตอบกลับภายใน 24 ชั่วโมงทางการแจ้งเตือนในแอปและอีเมล หากเราขอรายละเอียดเพิ่มแล้วคุณไม่ตอบกลับภายใน 3 วัน เราจะปิดเคสนั้น แต่คุณเปิดเคสใหม่ได้ 1 ครั้งจากคำสั่งซื้อเดิม\n\n## จะได้รับเงินคืนเมื่อไร\n- **เครดิต Pinto Wallet:** ได้รับทันทีที่อนุมัติการคืนเงิน เครดิตไม่มีวันหมดอายุ และใช้กับคำสั่งซื้อใดก็ได้\n- **บัตรเครดิตหรือบัตรเดบิต:** 7–14 วันทำการ ขึ้นอยู่กับธนาคารของคุณ\n- **โมบายแบงกิ้งหรือพร้อมเพย์:** 3–5 วันทำการ\n- **เก็บเงินปลายทาง:** คืนเงินเป็นเครดิต Pinto Wallet เท่านั้น\n\nถ้าคุณเลือกรับเงินคืนเข้าบัตร และผ่านไป 14 วันทำการแล้วยังไม่ได้รับเงิน กรุณาติดต่อธนาคารก่อน โดยแจ้งหมายเลขอ้างอิงการคืนเงินที่แสดงอยู่ในเคสของคุณ หากธนาคารตรวจสอบไม่พบ ค่อยติดต่อเรา\n\n## คืนเงินบางส่วนและคืนเงินเต็มจำนวน\nถ้ามีปัญหาเฉพาะบางรายการ เราจะคืนเงินตามราคาของรายการนั้น รวมถึงรายการเสริมที่สั่งเพิ่ม ถ้าปัญหาเกิดกับทั้งคำสั่งซื้อ เช่น ไม่ได้รับของเลย เราจะคืนเงินเต็มจำนวน รวมค่าจัดส่งและค่าบริการ ส่วนโค้ดส่วนลดที่ใช้กับคำสั่งซื้อที่ได้รับเงินคืนเต็มจำนวนจะถูกคืนเข้าบัญชีของคุณ และใช้ได้จนถึงวันหมดอายุเดิม\n\n## กรณีที่เราอาจคืนเงินให้ไม่ได้\nเราอาจไม่สามารถคืนเงินให้ได้ ในกรณีต่อไปนี้\n- แจ้งปัญหาหลังจากได้รับคำสั่งซื้อเกิน 48 ชั่วโมง\n- ที่อยู่จัดส่งในคำสั่งซื้อไม่ถูกต้อง\n- ไม่สะดวกรับของเมื่อไรเดอร์ไปถึง โดยไรเดอร์รออย่างน้อย 10 นาทีและโทรติดต่อแล้ว\n- บัญชีมีการขอคืนเงินบ่อยผิดปกติ ทีมงานจะตรวจสอบบัญชีก่อน\n\n## ติดต่อเรา\nช่องทางที่เร็วที่สุดคือแชตในแอป ไปที่ **โปรไฟล์** > **ศูนย์ช่วยเหลือ** > **แชตกับเรา** ทีมงานให้บริการทุกวัน เวลา 08:00–24:00 น. นอกจากนี้ยังโทร 02-000-7788 ได้ (08:00–20:00 น. คิดค่าโทรตามปกติ) หรืออีเมลมาที่ help@pintogo.example\n\nหากเป็นเรื่องความปลอดภัยของอาหารที่เร่งด่วน เช่น มีอาการแพ้ กรุณาไปพบแพทย์หรือขอความช่วยเหลือทางการแพทย์ก่อน แล้วค่อยโทรแจ้งเรา\n\n---\n\nหมายเหตุการแปล:\n- ชื่อเมนูและปุ่มใช้ตามที่กำหนดทุกคำ และคง Pinto Wallet, PG-, CS- ไว้ตามเดิม\n- ผมไม่ได้ใช้คำลงท้าย ค่ะ/ครับ ในเนื้อหา เพื่อให้น้ำเสียงเป็นกลางและใช้ได้กับทุกคน ถ้าอยากให้ใช้ \"ค่ะ\" ตามโทนแบรนด์ บอกได้เลย\n- เวลาทำการเขียนเป็นรูปแบบ 08:00–24:00 น. ตามที่คนไทยคุ้นเคย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7496,
+    "cache_read_input_tokens": 9204,
+    "output_tokens": 3513,
+    "output_tokens_details": {
+     "thinking_tokens": 409
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7496,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3513,
+      "cache_read_input_tokens": 9204,
+      "cache_creation_input_tokens": 7496,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7496
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0664958,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "# ปัญหาเกี่ยวกับคำสั่งซื้อและการคืนเงิน\n\nคำสั่งซื้อมีปัญหาใช่ไหม ขอโทษด้วยนะคะ บทความนี้จะบอกว่าแจ้งปัญหาอะไรได้บ้าง ขอคืนเงินอย่างไร และต้องรอนานแค่ไหนกว่าเงินจะกลับถึงมือ\n\n## ก่อนเริ่ม\n- แจ้งปัญหาได้ภายใน 48 ชั่วโมงหลังคำสั่งซื้อจัดส่งถึง เลยจากนั้นปุ่ม แจ้งปัญหา จะไม่แสดงในคำสั่งซื้อนั้นแล้ว\n- เตรียมหมายเลขคำสั่งซื้อไว้ ดูได้ที่ คำสั่งซื้อ > คำสั่งซื้อที่ผ่านมา โดยจะขึ้นต้นด้วย PG- ตามด้วยตัวเลข 10 หลัก\n- ถ้าอาหารยังอยู่ระหว่างจัดส่ง จะยังแจ้งปัญหาไม่ได้ ดูสถานะได้ที่ คำสั่งซื้อ > คำสั่งซื้อปัจจุบัน\n\n## แจ้งปัญหาอะไรได้บ้าง\n- **ของไม่ครบ:** รายการที่จ่ายเงินแล้วไม่อยู่ในถุง\n- **ได้ของผิด:** ได้รับของที่ไม่ได้สั่ง\n- **อาหารเสียหายหรือหก:** บรรจุภัณฑ์เปิดอยู่ ถูกบีบ หรือรั่ว\n- **คำสั่งซื้อไม่มาถึง:** แอปแสดงว่าจัดส่งแล้ว แต่ไม่ได้รับของ\n- **คุณภาพอาหาร:** อาหารเย็น สุกไม่ทั่ว หรือกินแล้วไม่ปลอดภัย\n- **ถูกเรียกเก็บเงินซ้ำ:** คำสั่งซื้อเดียวกันขึ้นสองรายการในบัตรหรือใบแจ้งยอดของธนาคาร\n\n## ขอคืนเงินอย่างไร\n1. เปิดแอปแล้วแตะ คำสั่งซื้อ\n2. เลือกคำสั่งซื้อที่มีปัญหา แล้วแตะ แจ้งปัญหา\n3. เลือกว่าเกิดอะไรขึ้น ถ้าของไม่ครบหรือได้ของผิด ให้เลือกทุกรายการที่มีปัญหา\n4. แนบรูปอาหารและรูปสติกเกอร์ใบเสร็จที่ติดบนถุง รูปช่วยให้เราตรวจสอบได้เร็วขึ้น และถ้าอาหารเสียหายหรือหก ต้องแนบรูปด้วย\n5. เลือกวิธีรับเงินคืน คือเครดิต Pinto Wallet หรือคืนเข้าช่องทางที่ใช้จ่ายเดิม\n6. แตะ ส่งเรื่อง จากนั้นจะได้รับข้อความยืนยันพร้อมหมายเลขเคสที่ขึ้นต้นด้วย CS-\n\n## หลังส่งเรื่องแล้ว\nเรื่องส่วนใหญ่จะตรวจสอบอัตโนมัติภายในไม่กี่นาที ถ้าทีมงานต้องดูเพิ่ม เราจะตอบกลับภายใน 24 ชั่วโมงทางการแจ้งเตือนในแอปและอีเมล ถ้าเราขอรายละเอียดเพิ่มแล้วไม่ได้รับคำตอบภายใน 3 วัน เราจะปิดเคส แต่เปิดเคสใหม่ได้ 1 ครั้งจากคำสั่งซื้อเดิม\n\n## ได้เงินคืนเมื่อไร\n- **เครดิต Pinto Wallet:** ได้ทันทีที่อนุมัติการคืนเงิน เครดิตไม่มีวันหมดอายุ และใช้กับคำสั่งซื้อไหนก็ได้\n- **บัตรเครดิตหรือบัตรเดบิต:** 7-14 วันทำการ ขึ้นอยู่กับธนาคาร\n- **โมบายแบงกิ้งหรือพร้อมเพย์:** 3-5 วันทำการ\n- **ชำระเงินสดปลายทาง:** คืนเงินเข้า Pinto Wallet ได้ช่องทางเดียว\n\nถ้าเลือกคืนเงินเข้าบัตรแล้วเงินยังไม่เข้าหลังผ่านไป 14 วันทำการ ให้ติดต่อธนาคารก่อน โดยแจ้งเลขอ้างอิงการคืนเงินที่แสดงในเคส ถ้าธนาคารตรวจไม่พบ ค่อยติดต่อเรา\n\n## คืนเงินบางส่วนและคืนเงินเต็มจำนวน\nถ้ามีปัญหาแค่บางรายการ เราจะคืนเงินตามราคาของรายการนั้น รวมตัวเลือกเสริมที่สั่งเพิ่มด้วย ถ้าทั้งคำสั่งซื้อมีปัญหา เช่น อาหารไม่มาถึง เราจะคืนเต็มจำนวน รวมค่าจัดส่งและค่าบริการ ส่วนโค้ดส่วนลดที่ใช้กับคำสั่งซื้อที่คืนเงินเต็มจำนวนจะกลับเข้าบัญชีของคุณ และใช้ได้ถึงวันหมดอายุเดิม\n\n## กรณีที่เราคืนเงินให้ไม่ได้\nเราอาจคืนเงินไม่ได้ ถ้า\n- แจ้งปัญหาหลังจัดส่งถึงเกิน 48 ชั่วโมง\n- ที่อยู่จัดส่งในคำสั่งซื้อไม่ถูกต้อง\n- ไม่มีใครรับของตอนไรเดอร์ไปถึง ทั้งที่ไรเดอร์รออย่างน้อย 10 นาทีและโทรหาแล้ว\n- บัญชีมีการขอคืนเงินถี่ผิดปกติ ทีมงานจะตรวจสอบบัญชีก่อน\n\n## ติดต่อเรา\nช่องทางที่เร็วที่สุดคือแชตในแอป ไปที่ โปรไฟล์ > ศูนย์ช่วยเหลือ > แชตกับเรา ทีมงานอยู่ให้ความช่วยเหลือทุกวัน เวลา 8:00-24:00 น. หรือโทร 02-000-7788 (8:00-20:00 น. คิดค่าโทรตามอัตราปกติ) หรืออีเมลมาที่ help@pintogo.example ถ้าเป็นเรื่องความปลอดภัยของอาหารที่เร่งด่วน เช่น แพ้อาหาร ให้รีบพบแพทย์ก่อน แล้วค่อยโทรหาเรา",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
+    "/home/claude/thai-native/skills/thai-writing/references/genres/ux.md"
+   ],
+   "bash": [
+    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md | head -150"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26267,
+    "cache_read_input_tokens": 74331,
+    "output_tokens": 4851,
+    "output_tokens_details": {
+     "thinking_tokens": 1914
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 26267,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4114,
+      "cache_read_input_tokens": 24298,
+      "cache_creation_input_tokens": 11124,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 11124
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.161491,
+   "turns": 6,
+   "returncode": 0
+  }
+ },
+ "long-postmortem": {
+  "base-hint": {
+   "text": "# Postmortem: ลูกค้าจ่ายเงินผ่าน Fahsai Pay ไม่ได้ (13 ต.ค.)\n\n**วันที่เกิดเหตุ:** อังคาร 13 ต.ค. 20:05–20:58 (53 นาที)\n**ระบบที่กระทบ:** payment-api (v4.12.0) และ ScoreNest (fraud check ของ vendor)\n**รูปแบบ:** blameless เน้นดูว่าระบบและกระบวนการอะไรเปิดช่องให้เกิดเหตุ ไม่ได้หาคนผิด\n\n---\n\n## 1. สรุปเหตุการณ์\n\nเวลา 19:40 ทีมขึ้น payment-api v4.12.0 ซึ่งมี fraud check ใหม่ เรียก ScoreNest ก่อนตัดเงิน เวลา 20:05 ScoreNest ช้าลงจากราว 120ms เป็น 8–9 วินาที เพราะ vendor มี incident ฝั่งเขา (database ช้า) HTTP client ของเราไม่ได้ตั้ง timeout (ใช้ default 30 วินาที) thread pool 200 ตัวจึงค้างที่การเรียก ScoreNest จนเต็ม และ request จ่ายเงินทั้งระบบเริ่มล้มเหลว\n\nเราตัดสินใจ rollback กลับ v4.11.3 แต่ image หายจาก registry เพราะ cleanup job เก็บแค่ 5 tag ล่าสุด ต้อง rebuild จาก git tag ใน CI ทำให้เสียเวลาเพิ่ม ระบบกลับมาปกติที่ 20:58 หลัง deploy v4.11.3 แบบ canary แล้วขยายเป็น 100% ScoreNest แจ้งว่าฝั่งเขา recover ที่ 21:20\n\n## 2. ผลกระทบ\n\n| ตัวชี้วัด | ค่า |\n|---|---|\n| ช่วงที่กระทบ | 20:05–20:58 (53 นาที) |\n| ธุรกรรมที่พยายามจ่าย | 41,200 รายการ |\n| ธุรกรรมที่ fail | 18,400 รายการ (ประมาณ 45%) |\n| ผู้ใช้ที่โดนอย่างน้อย 1 ครั้ง | 9,850 คน |\n| ร้านค้าที่โดน | 312 ร้าน |\n| มูลค่าธุรกรรมที่ fail | ประมาณ 4.7 ล้านบาท |\n| ตัดเงินผู้ใช้แล้วแต่ร้านไม่ได้ confirm | 146 รายการ (recon และคืนเงินเสร็จ 14 ต.ค. 10:30) |\n| สายเข้า call center | 1,020 สายใน 2 ชั่วโมง |\n| success rate ต่ำสุดที่บันทึกไว้ | 61% (20:11) |\n\nหมายเหตุ: ก่อนเหตุ success rate อยู่ที่ 99.7% (19:52) และหลังแก้กลับมาที่ 99.6% (20:58)\n\n## 3. Timeline\n\n**อังคาร 13 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 19:40 | deploy payment-api v4.12.0 ขึ้น prod ผ่าน pipeline ปกติ (ผ่าน staging แล้ว) มี fraud check ใหม่ที่เรียก ScoreNest ก่อนตัดเงิน |\n| 19:52 | dashboard ปกติ success rate 99.7% |\n| 20:05 | latency ของ ScoreNest เริ่มขึ้นจาก ~120ms เป็น 8–9 วินาที (รู้ทีหลัง ตอนนั้นไม่มี alert ฝั่ง vendor) |\n| 20:07 | PagerDuty alert: success rate < 95% |\n| 20:09 | on-call (ตี๋) ack |\n| 20:11 | success rate เหลือ 61% error ส่วนใหญ่เป็น timeout ฝั่ง client |\n| 20:12 | เปิด war room ใน #inc-payment ดึงพลอย นัท มุก เข้ามา |\n| 20:15 | สมมติฐานแรก: DB connection เต็ม |\n| 20:17 | นัทตรวจแล้วตัดทิ้ง DB CPU 35% connection ใช้ 40% |\n| 20:20 | call center เริ่มมีสายเข้า ลูกค้าสแกนจ่ายที่ร้านไม่ผ่าน บางรายเงินถูกตัดแล้ว |\n| 20:22 | พลอยดู thread dump พบ thread เกือบทั้งหมดค้างที่การเรียก ScoreNest pool 200 ตัวเต็ม |\n| 20:23 | พบว่า HTTP client ไม่ได้ตั้ง timeout ใช้ default 30 วินาที |\n| 20:25 | ตรวจว่า ScoreNest อยู่หลัง feature flag หรือไม่ พบว่าไม่ได้อยู่ ปิดไม่ได้ |\n| 20:26 | ตัดสินใจ rollback กลับ v4.11.3 |\n| 20:31 | rollback ไม่ได้ image v4.11.3 หายจาก registry |\n| 20:33 | พบสาเหตุ: cleanup job เก็บแค่ 5 tag ล่าสุด วันนั้น build 6 รอบ (รวม build จาก test branch) |\n| 20:35 | วางแผน rebuild จาก git tag v4.11.3 ใน CI ประเมิน 12–15 นาที |\n| 20:38 | CI เริ่ม build |\n| 20:41 | พลอยเสนอ hotfix คู่ขนาน: ตั้ง timeout 800ms และ fail open เมื่อ ScoreNest ไม่ตอบ |\n| 20:43 | คุณเอก (head of eng) เข้าห้อง อนุมัติให้ทำสองทางพร้อมกัน ทางไหนเสร็จก่อนใช้ทางนั้น |\n| 20:44 | ขึ้น status page (ตอนแรกไม่ชัดว่าใครต้องเป็นคนกด) |\n| 20:47 | ติดต่อ ScoreNest ผ่าน LINE support แจ้งว่าฝั่งเขามี incident (db ช้า) |\n| 20:52 | build v4.11.3 เสร็จ deploy canary 25% |\n| 20:55 | canary ปกติ success rate กลุ่มนั้น 99.5% ขยายเป็น 100% |\n| 20:58 | success rate รวมกลับมา 99.6% |\n| 21:05 | CS ส่ง script ให้ call center: ถ้าเงินถูกตัดแต่ร้านไม่ได้รับ จะคืนอัตโนมัติภายใน 24 ชั่วโมง |\n| 21:10 | hotfix PR #2214 review ไม่ทัน ตัดสินใจไม่ขึ้นคืนนี้ |\n| 21:20 | ScoreNest recover ฝั่งเขา (แจ้งเมื่อ 21:31) |\n| 21:30 | monitor ครบ 30 นาที นิ่ง ปิด incident |\n\n**พุธ 14 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 09:15 | data team สรุปตัวเลขผลกระทบ |\n| 09:20 | พบ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm เริ่ม recon และคืนเงิน |\n| 09:40 | call center รับสายเรื่องนี้ 1,020 สายใน 2 ชั่วโมง |\n| 10:00 | merge และ deploy hotfix PR #2214 (timeout 800ms และ fail open ชั่วคราว) |\n| 10:15 | ประชุมสรุป action items |\n| 10:30 | recon และคืนเงิน 146 รายการเสร็จ |\n\n**ตัวเลขช่วงเวลาสำคัญ**\n\n| ช่วง | ระยะเวลา |\n|---|---|\n| alert → ack | 2 นาที |\n| alert → เจอสาเหตุ (thread ค้างที่ ScoreNest) | 15 นาที (20:07 → 20:22) |\n| alert → ขึ้น status page | 37 นาที (20:07 → 20:44) |\n| ตัดสินใจ rollback → ได้ artifact ที่ deploy ได้ | 26 นาที (20:26 → 20:52) |\n| alert → กลับมาปกติ | 51 นาที (20:07 → 20:58) |\n\n## 4. Root cause\n\n**ตัวจุดชนวน (trigger):** ScoreNest ซึ่งเป็น vendor ช้าลงเป็น 8–9 วินาทีตั้งแต่ 20:05 เนื่องจาก incident ฝั่ง vendor เอง (ตามที่ ScoreNest แจ้ง)\n\nVendor ช้าอย่างเดียวไม่ควรทำให้ระบบจ่ายเงินล่มทั้งหมด ที่ลามเป็น outage เพราะช่องโหว่ในระบบของเราหลายจุดซ้อนกัน:\n\n1. **ไม่มี timeout และ circuit breaker ที่การเรียก ScoreNest** HTTP client ใช้ default 30 วินาที เมื่อ vendor ช้า thread pool 200 ตัวถูกใช้หมด ทำให้ request จ่ายเงินทั้งหมดค้างตามไปด้วย ความช้าของ dependency ตัวเดียวจึงกลายเป็นความล้มเหลวของทั้ง payment-api\n2. **ScoreNest ไม่ได้อยู่หลัง feature flag** ใส่ตรงๆ ในโค้ด จึงปิด integration ที่มีปัญหาโดยไม่ deploy ใหม่ไม่ได้ ทางเดียวคือ rollback\n3. **rollback ใช้ไม่ได้ในทันที** cleanup job เก็บแค่ 5 tag ล่าสุดและนับ build จาก test branch ด้วย tag v4.11.3 ซึ่งเป็นเวอร์ชันที่รันบน prod อยู่ก่อนหน้า จึงถูกลบ ต้อง rebuild ใน CI (เริ่ม 20:38 เสร็จ 20:52) ทำให้การแก้เสียเวลาเพิ่มราว 26 นาที\n4. **ไม่เคยทดสอบสถานการณ์ vendor ช้า** staging ผ่านเพราะตอนนั้น ScoreNest ตอบเร็ว load test ไม่มีกรณี inject latency ปัญหาเรื่อง timeout จึงไม่ถูกจับก่อนขึ้น prod\n5. **ไม่มี alert ฝั่ง vendor** latency ของ ScoreNest เป็น 8–9 วินาทีตั้งแต่ 20:05 แต่เราเห็นผ่านอาการปลายทาง (success rate) เท่านั้น เป็นการรู้ทีหลังจาก thread dump\n\n**ปัจจัยที่เสริมให้เหตุรุนแรงหรือรับมือช้า:**\n\n- ไม่ชัดเจนว่าใครมีหน้าที่ขึ้น status page ขึ้นได้ที่นาทีที่ 37 หลัง alert\n- มี policy ห้าม deploy prod หลัง 18:00 วันธรรมดา แต่ไม่ได้บังคับในระบบ v4.12.0 ขึ้นตอน 19:40 โดย pipeline ไม่ได้ขวาง\n\n**ที่ยังไม่มีคำอธิบายในโน้ต:** กลไกที่ทำให้ 146 รายการถูกตัดเงินแล้วแต่ร้านไม่ได้ confirm (fraud check เรียกก่อนตัดเงิน จึงต้องระบุว่า fail ตรงขั้นไหนหลังตัดเงิน) ควรเติมก่อนปิดเอกสาร\n\n## 5. อะไรที่ทำได้ดี\n\n- **alert ทำงานและ ack เร็ว** alert ดังที่ 20:07 (2 นาทีหลัง latency เริ่มขึ้น) on-call ack ใน 2 นาที และเปิด war room ที่ 20:12\n- **ตัดสมมติฐานผิดได้เร็ว** DB ถูกตรวจและตัดทิ้งใน 2 นาที (20:15 → 20:17) ไม่เสียเวลาลงลึกผิดทาง\n- **เจอสาเหตุจริงจาก thread dump** ใช้เวลา 15 นาทีนับจาก alert และเห็นทั้งปัญหา pool เต็มและ timeout ที่ไม่ได้ตั้ง\n- **ทำสองทางขนานกัน** rebuild และ hotfix วิ่งไปพร้อมกัน head of eng ตัดสินใจในห้องทันที ไม่มีการรอ approval ข้ามทีม\n- **rollout ระมัดระวังแม้เร่ง** deploy canary 25% ตรวจ success rate ก่อนขยายเป็น 100%\n- **ตัดสินใจไม่ขึ้น hotfix ที่ยังไม่ผ่าน review** ตอนเกือบสี่ทุ่มของคืนเกิดเหตุ ทั้งที่ระบบกลับมาปกติแล้ว\n- **ดูแลลูกค้าต่อเนื่อง** ส่ง script ให้ call center ที่ 21:05 และ recon กับคืนเงิน 146 รายการเสร็จภายใน 10:30 วันถัดมา\n- **ติดตามหลังปิด incident** monitor 30 นาทีก่อนปิด และ data team สรุปตัวเลขเช้าวันถัดไป\n\n## 6. อะไรที่ยังไม่ดี\n\n- **ขาด timeout และ circuit breaker** ที่ outbound call ซึ่งเป็นช่องโหว่หลัก\n- **integration ใหม่กับ 3rd party ไม่มีทางปิดฉุกเฉิน** (ไม่มี feature flag)\n- **rollback artifact หายจาก registry** ทำให้ทางแก้ที่ควรเร็วที่สุดเสียเวลา 26 นาที\n- **ไม่มี alert ฝั่ง vendor** รู้จากอาการปลายทางเท่านั้น\n- **status page ช้า (37 นาทีหลัง alert)** ไม่มีเจ้าของที่ชัดเจน\n- **policy ห้าม deploy ช่วงเย็นไม่ถูกบังคับในระบบ**\n- **ไม่เคยทดสอบกรณี vendor ช้า** ก่อนเปิด integration\n- **ผู้ใช้โดนตัดเงินโดยไม่ได้รับบริการ** 146 รายการ ต้องรอ recon ข้ามคืนกว่าจะคืนเงิน\n- **hotfix เข้า prod ตอนนี้เป็น fail open** (ผ่านก่อนถ้า ScoreNest ไม่ตอบ) ซึ่งหมายความว่าช่วงที่ ScoreNest ล่ม fraud check จะถูกข้าม และเรายังไม่มีการตัดสินใจระยะยาวว่าจะเป็น fail open หรือ fail closed (ดู action item สุดท้าย)\n\n## 7. Action items\n\n| # | Action | แก้ปัญหาข้อ | Owner | Due |\n|---|---|---|---|---|\n| 1 | ทุก outbound call ต้องมี timeout และ circuit breaker | Root cause 1 | พลอย | 30 ต.ค. |\n| 2 | integration ใหม่กับ 3rd party ต้องอยู่หลัง feature flag เสมอ และใส่ใน PR checklist | Root cause 2 | ตี๋ | 23 ต.ค. |\n| 3 | registry เก็บ tag อย่างน้อย 30 อัน และห้ามลบ tag ที่เคยขึ้น prod | Root cause 3 | นัท | 20 ต.ค. |\n| 4 | runbook: status page ต้องขึ้นภายใน 15 นาทีหลัง alert และกำหนดคนกดให้ชัด | ปัจจัยเสริม (status page) | มุก | 23 ต.ค. |\n| 5 | pipeline บล็อก deploy prod หลัง 18:00 วันธรรมดา (บังคับ policy ที่มีอยู่แล้ว) | ปัจจัยเสริม (deploy ช่วงเย็น) | กวาง | 6 พ.ย. |\n| 6 | load test แบบ vendor ช้า (inject latency) ก่อนเปิด integration ใหม่ | Root cause 4 | ตี๋ + พลอย | 13 พ.ย. |\n| 7 | ทบทวนว่า fraud check ควร fail open หรือ fail closed ในระยะยาว | ข้อเสียของ hotfix ปัจจุบัน | คุณเอก + ทีม risk | **ยังไม่กำหนด** |\n\n**สถานะ:** [เติมก่อนส่ง] ข้อ 3 ครบกำหนด 20 ต.ค. แล้ว และข้อ 2, 4 ครบกำหนดวันนี้ (23 ต.ค.)\n\n**ข้อเสนอเพิ่มเติม (ยังไม่ได้คุยในที่ประชุม ไม่มี owner และ due date):**\n\n- **alert ฝั่ง vendor** ตั้ง alert จาก latency และ error rate ของ ScoreNest โดยตรง (root cause 5 ยังไม่มี action item รองรับ)\n- **ตรวจกลไกของ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm** และพิจารณา auto-reversal เพื่อไม่ต้องรอ recon ข้ามคืน\n- **กำหนด due date ข้อ 7** เพราะตอนนี้ prod รัน fail open อยู่โดยไม่มีวันครบกำหนดตัดสินใจ\n\n---\n\n**ข้อควรรู้ก่อนส่ง** (ไม่ต้องใส่ในเอกสาร):\n\n1. ข้อ 7 ไม่มี due date และตอนนี้ prod รันแบบ fail open อยู่ ผู้บริหารน่าจะถามเรื่องนี้ ผมเลยเน้นไว้ในหัวข้อ \"ยังไม่ดี\"\n2. ตัวเลข 1,020 สาย \"ใน 2 ชม.\" โน้ตไม่ระบุว่านับช่วงไหน ผมคงข้อความไว้ตามโน้ต ถ้า CS ยืนยันช่วงเวลาได้ ควรแก้ให้ชัด\n3. action item 3 (20 ต.ค.) เลยกำหนดแล้ว และข้อ 2 กับ 4 ครบกำหนดวันนี้ ผมไม่ทราบสถานะจริงจึงเว้นคอลัมน์สถานะไว้ให้เติม\n4. ผมไม่ได้ใส่ severity level เพราะโน้ตไม่ได้ระบุ ถ้าบริษัทมี scale ให้เติมที่หัวเอกสาร",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 10329,
+    "output_tokens": 10698,
+    "output_tokens_details": {
+     "thinking_tokens": 3687
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 10698,
+      "cache_read_input_tokens": 10329,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1385953,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้ใช้ปี 2569 กับกำหนดทุกข้อ จุดที่ควรเช็กก่อนส่ง: action item ของนัท (20 ต.ค.) เลยกำหนดแล้ว ส่วนของตี๋กับมุก (23 ต.ค.) ครบวันนี้ ผมไม่ได้ใส่สถานะให้เพราะโน้ตไม่มี, ข้อ fail open/closed ยังไม่มี due date ตามโน้ต, และ \"1,020 สายใน 2 ชม.\" โน้ตไม่ได้ระบุว่าช่วงไหน\n\n---\n\n# Postmortem: ลูกค้าจ่ายเงินผ่าน Fahsai Pay ไม่ได้ช่วงหัวค่ำ วันอังคารที่ 13 ต.ค. 2569\n\n**ผู้ร่วมแก้ไข:** ตี๋ (on-call), พลอย, นัท, มุก (CS), คุณเอก (head of engineering)\n**ข้อมูลตัวเลข:** data team สรุปเมื่อ 14 ต.ค. 09:15\n\n## 1. สรุปเหตุการณ์\n\nช่วง 20:05–20:58 (53 นาที) ลูกค้าจ่ายเงินผ่าน Fahsai Pay ไม่สำเร็จจำนวนมาก success rate ร่วงเหลือ 61% ที่ 20:11\n\npayment-api v4.12.0 ที่ deploy เมื่อ 19:40 เพิ่ม fraud check ที่เรียก ScoreNest ก่อนตัดเงิน ต่อมา ScoreNest มี incident ฝั่ง vendor จน latency เพิ่มจาก ~120ms เป็น 8-9 วินาที ตัว http client ไม่ได้ตั้ง timeout (ใช้ default 30 วินาที) thread pool 200 ตัวเลยค้างที่การคอลนี้จนเต็ม และ payment-api รับคำขอใหม่ไม่ได้\n\nเราแก้ด้วยการ rollback เป็น v4.11.3 แต่ image หายจาก registry ต้อง rebuild จาก git tag ทำให้ rollback เสร็จช้าไปราว 20 นาทีจากที่ตัดสินใจไว้ (ตัดสินใจ 20:26, canary 20:52)\n\n## 2. ผลกระทบ\n\n| ด้าน | ตัวเลข |\n|---|---|\n| ช่วงเวลาที่กระทบ | 20:05–20:58 (53 นาที) |\n| ธุรกรรมที่พยายามจ่าย | 41,200 รายการ |\n| ธุรกรรมที่ไม่ผ่าน | 18,400 รายการ (ประมาณ 45%) |\n| มูลค่าธุรกรรมที่ไม่ผ่าน | ประมาณ 4.7 ล้านบาท |\n| ผู้ใช้ที่โดนอย่างน้อย 1 ครั้ง | 9,850 คน |\n| ร้านค้าที่โดน | 312 ร้าน |\n| ตัดเงินผู้ใช้แล้วแต่ร้านไม่ได้ confirm | 146 รายการ (recon และคืนเงินเสร็จ 14 ต.ค. 10:30) |\n| call center | 1,020 สายใน 2 ชั่วโมง |\n\nช่วงหลัง rollback (20:58 ถึง 14 ต.ค. 10:00) ระบบรัน v4.11.3 ซึ่งไม่มี fraud check ใหม่\n\n## 3. ไทม์ไลน์\n\nทุกเวลาเป็นของวันอังคารที่ 13 ต.ค. ยกเว้นที่ระบุวันอื่น\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 19:40 | deploy payment-api v4.12.0 ขึ้น production (มี fraud check ใหม่ เรียก ScoreNest ก่อนตัดเงิน) ผ่าน pipeline ปกติ และผ่าน staging มาแล้ว |\n| 19:52 | dashboard ปกติ success rate 99.7% |\n| 20:05 | latency ของ ScoreNest เริ่มขึ้นจาก ~120ms เป็น 8-9 วินาที (ทีมมาเห็นทีหลัง ตอนนั้นไม่มี alert ฝั่ง vendor) |\n| 20:07 | alert success rate < 95% ดังใน PagerDuty |\n| 20:09 | on-call ack และเริ่มดู |\n| 20:11 | success rate เหลือ 61% error ส่วนใหญ่เป็น timeout ฝั่งลูกค้า |\n| 20:12 | เปิด war room ใน #inc-payment ดึงพลอย นัท มุก เข้ามา |\n| 20:15 | สงสัยฐานข้อมูล (connection เต็ม) |\n| 20:17 | เช็กแล้ว DB CPU 35% ใช้ connection 40% ตัดสมมติฐานนี้ออก |\n| 20:20 | call center เริ่มมีสายเข้า สแกนจ่ายที่ร้านไม่ผ่าน บางรายถูกตัดเงินไปแล้ว |\n| 20:22 | thread dump: thread เกือบทั้งหมดค้างที่การคอล ScoreNest pool 200 ตัวเต็ม |\n| 20:23 | พบว่า http client ไม่ได้ตั้ง timeout ใช้ default 30 วินาที |\n| 20:25 | เช็กว่า ScoreNest อยู่หลัง feature flag ไหม พบว่าไม่ได้อยู่ ใส่ตรงๆ ปิดไม่ได้ |\n| 20:26 | ตัดสินใจ rollback กลับ v4.11.3 |\n| 20:31 | rollback ไม่ได้ image v4.11.3 หายจาก registry |\n| 20:33 | พบสาเหตุ: cleanup job เก็บแค่ 5 แท็กล่าสุด วันนี้ build 6 รอบ (รวม build จาก test branch) แท็ก v4.11.3 เลยถูกลบ |\n| 20:35 | ตัดสินใจ rebuild จาก git tag v4.11.3 ใน CI ประเมินว่า 12-15 นาที |\n| 20:38 | CI เริ่ม build |\n| 20:41 | เสนอทำ hotfix คู่กันไป: timeout 800ms + fail open เมื่อ ScoreNest ไม่ตอบ แล้วค่อย review ทีหลัง |\n| 20:43 | head of engineering เข้าห้อง อนุมัติให้ทำสองทางพร้อมกัน อันไหนเสร็จก่อนใช้อันนั้น |\n| 20:44 | ขึ้น status page (ตอนแรกไม่ชัดว่าใครต้องเป็นคนกด) |\n| 20:47 | ติดต่อ ScoreNest ทาง LINE support แจ้งว่าฝั่งเขามี incident อยู่ ฐานข้อมูลช้า |\n| 20:52 | build v4.11.3 เสร็จ deploy canary 25% |\n| 20:55 | canary ปกติ success rate กลุ่มนั้น 99.5% ขยายเป็น 100% |\n| 20:58 | success rate รวมกลับมา 99.6% |\n| 21:05 | CS ส่งสคริปต์ให้ call center: หากเงินถูกตัดแต่ร้านไม่ได้รับ จะคืนอัตโนมัติภายใน 24 ชั่วโมง |\n| 21:10 | hotfix PR #2214 (timeout 800ms + fail open) review ไม่ทัน ตัดสินใจไม่ขึ้นคืนนี้ |\n| 21:30 | monitor ครบ 30 นาที ค่านิ่ง ปิด incident |\n| 21:31 | ScoreNest แจ้งว่าฝั่งเขา recover แล้วตั้งแต่ 21:20 |\n| 14 ต.ค. 09:15 | data team สรุปตัวเลขผลกระทบ |\n| 14 ต.ค. 09:20 | พบ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm เริ่ม recon และคืนเงิน |\n| 14 ต.ค. 10:00 | merge และ deploy hotfix PR #2214 (timeout 800ms + fail open ชั่วคราว) |\n| 14 ต.ค. 10:30 | recon และคืนเงินครบ |\n\n## 4. Root cause\n\n**สาเหตุตรง:** การคอล ScoreNest ไม่มี timeout ที่เหมาะสม (ใช้ default 30 วินาที) และอยู่ใน request path ของการตัดเงินโดยตรง เมื่อ vendor ช้า thread pool 200 ตัวจึงเต็ม ทำให้ payment-api ทั้งตัวรับคำขอไม่ได้ ไม่ใช่แค่ส่วน fraud check\n\n**ปัจจัยที่ทำให้เหตุรุนแรงและแก้ช้า (ล้วนเป็นช่องโหว่ของระบบหรือกระบวนการ):**\n\n1. ไม่มี circuit breaker และไม่มี timeout บังคับกับ outbound call ที่ไป 3rd party\n2. integration กับ ScoreNest ไม่ได้อยู่หลัง feature flag จึงปิดทันทีไม่ได้ ทางเดียวคือ rollback\n3. rollback ใช้ไม่ได้ เพราะ cleanup job ของ registry เก็บแค่ 5 แท็กล่าสุด และไม่ได้กันแท็กที่เคยขึ้น production วันเกิดเหตุมี build 6 รอบ (รวมจาก test branch) แท็กที่ใช้ rollback เลยถูกลบ ต้อง rebuild ใช้เวลา 14 นาที (20:38–20:52)\n4. ไม่มี alert ฝั่ง vendor latency ทีมรู้จาก success rate ที่ตกที่ 20:07 และรู้ว่า latency เริ่มขึ้นตั้งแต่ 20:05 ทีหลัง\n5. ยังไม่มีการทดสอบกรณี vendor ช้าก่อนเปิด integration ใหม่ (staging ผ่านแต่ไม่ครอบคลุมกรณีนี้)\n6. deploy เมื่อ 19:40 ซึ่งอยู่หลัง 18:00 มี policy ห้าม deploy production ช่วงนี้อยู่แล้ว แต่ไม่ได้บังคับในระบบ pipeline\n7. ไม่มีการกำหนดว่าใครเป็นคนกดขึ้น status page ขึ้นช้าเป็น 20:44 (37 นาทีหลัง alert)\n\n## 5. อะไรที่ทำได้ดี\n\n- alert ดังที่ 20:07 หลัง latency เริ่มขึ้น 2 นาที และ on-call ack ที่ 20:09\n- เปิด war room ที่ 20:12 และตัดสมมติฐานเรื่อง DB ออกได้ใน 2 นาที (20:15–20:17)\n- thread dump พาไปถึงจุดค้างได้ที่ 20:22 และพบเรื่อง timeout ที่ 20:23 หรือ 16 นาทีหลัง alert\n- ตัดสินใจเดินสองทางพร้อมกัน (rebuild กับ hotfix) ภายใน 2 นาทีหลังมีข้อเสนอ (20:41–20:43)\n- ใช้ canary 25% ก่อนขยายเป็น 100% และ monitor ครบ 30 นาทีก่อนปิด incident\n- ไม่ดัน hotfix ที่ review ไม่ทันขึ้น production คืนนั้น\n- ถามหาข้อมูลจาก ScoreNest ที่ 20:47 และส่งสคริปต์ให้ call center ที่ 21:05\n- คืนเงินครบ 146 รายการที่ 10:30 วันถัดมา ก่อนครบ 24 ชั่วโมงที่แจ้งลูกค้าไว้\n\n## 6. อะไรที่ยังไม่ดี\n\n- วิธีกู้ทางหลัก (rollback) ใช้ไม่ได้ในวันที่ต้องใช้\n- ปิด integration ใหม่ทันทีไม่ได้ และไม่มีตัวกันไม่ให้ vendor ช้าลามมาถึงระบบเรา\n- status page ขึ้นช้า (20:44) ไม่มีเจ้าของชัดเจน\n- รู้ปัญหาจาก success rate ตก ไม่ได้รู้จาก latency ของ vendor\n- policy เรื่องเวลา deploy มีแต่ไม่บังคับ\n- ช่วง 20:58 ถึง 14 ต.ค. 10:00 ระบบไม่มี fraud check ใหม่ และ hotfix ที่ขึ้นเมื่อ 10:00 ตั้งให้ fail open ชั่วคราว ยังไม่มีข้อสรุปว่าระยะยาวควร fail open หรือ fail closed\n- ยังไม่มี action item สำหรับ alert latency ของ vendor (ข้อ 4 ใน root cause)\n\n## 7. Action items\n\nทุกกำหนดเป็นปี 2569\n\n| # | งาน | Owner | Due date |\n|---|---|---|---|\n| 1 | ทุก outbound call ต้องมี timeout + circuit breaker | พลอย | 30 ต.ค. |\n| 2 | integration ใหม่กับ 3rd party ต้องอยู่หลัง feature flag เสมอ ใส่ใน PR checklist | ตี๋ | 23 ต.ค. |\n| 3 | registry เก็บแท็กอย่างน้อย 30 อัน และห้ามลบแท็กที่เคยขึ้น production | นัท | 20 ต.ค. |\n| 4 | runbook: status page ต้องขึ้นภายใน 15 นาทีหลัง alert และกำหนดคนกดให้ชัด | มุก | 23 ต.ค. |\n| 5 | pipeline บล็อก deploy production หลัง 18:00 วันธรรมดา (ปัจจุบันมี policy แต่ไม่ได้บังคับในระบบ) | กวาง | 6 พ.ย. |\n| 6 | load test แบบ vendor ช้า (inject latency) ก่อนเปิด integration ใหม่ | ตี๋ + พลอย | 13 พ.ย. |\n| 7 | ทบทวนว่า fraud check ควร fail open หรือ fail closed ในระยะยาว | คุณเอก + ทีม risk | ยังไม่กำหนด |",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 19374,
+    "cache_read_input_tokens": 53570,
+    "output_tokens": 10772,
+    "output_tokens_details": {
+     "thinking_tokens": 5295
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19374,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 10525,
+      "cache_read_input_tokens": 24946,
+      "cache_creation_input_tokens": 4708,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4708
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.19113739999999999,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "long-blog-post": {
+  "plugin-krap": {
+   "text": "ร่างบทความอยู่ด้านล่าง ตัวเลขทุกตัวมาจากโน้ต มีสองจุดที่ผมเพิ่มเอง คือ 14,000 บาท/เดือนที่คำนวณจาก 52,000 − 38,000 และประโยคอธิบายว่าทำไมเปลี่ยนเป็น runner ใหญ่ขึ้นแล้วช่วยได้น้อย ซึ่งเป็นการอนุมาน ถ้าทีมมีข้อมูลจริงเรื่องสาเหตุ แก้ได้เลยครับ ชื่อ AVD และพอร์ตในตัวอย่างคำสั่งเป็นชื่อสมมติ และผมบอกในบทความแล้ว\n\n---\n\n# ลดเวลา Android CI จาก 47 เหลือ 14 นาที ด้วย test sharding บน emulator\n\nทีม mobile ของ Saengdao Software ดูแลแอป Saengdao Market ทั้ง Android และ iOS บทความนี้เล่าเฉพาะฝั่ง Android ว่าเราลดเวลา CI ต่อ pull request จาก p50 47 นาที เหลือ 14 นาทีได้อย่างไร งานนี้ทำกัน 3 คน ใช้เวลา 5 สัปดาห์ ระหว่างทางมีทั้งวิธีที่ลองแล้วไม่คุ้ม และปัญหาที่เราไม่ได้คาดไว้ เลยเขียนมาเล่าให้ทีมอื่นที่กำลังเจอเรื่องคล้ายกัน\n\n## ปัญหา: รอ CI นานเกินไป\n\nก่อนเริ่ม CI ต่อ pull request ใช้เวลา p50 47 นาที และ p90 68 นาที ทีมเปิด pull request ราววันละ 60 อัน พอรวมเวลาที่ developer ต้องรอ CI ทั้งทีม ได้ราว 47 ชั่วโมงต่อวัน\n\nเมื่อแยกดูว่าเวลาหายไปตรงไหน ช่วงที่กินเวลามากที่สุดคือ instrumented test 1,140 ตัว ที่รันบน emulator ตัวเดียว ใช้ 31 นาทีจากทั้งหมด 47 นาที\n\nอีกเรื่องคือ flaky ราว 4.1% ของ run ต้องรัน job ใหม่ทั้งก้อน เพราะมี test ไม่กี่ตัวที่ไม่ผ่านแบบสุ่ม ทุกครั้งที่เกิดขึ้น คนเปิด pull request ต้องรออีกรอบ\n\n## ลองแล้วไม่คุ้ม: เปลี่ยนเป็น runner ที่ใหญ่ขึ้น\n\nวิธีที่ง่ายที่สุดคือเปลี่ยนเป็น runner เครื่องใหญ่ขึ้น ผลคือเวลาลดจาก 47 เหลือ 41 นาที เราดูแล้วไม่คุ้มกับค่าเครื่องที่เพิ่ม เหตุผลที่เป็นไปได้คือ test ยังรันบน emulator ตัวเดียวเหมือนเดิม เครื่องแรงขึ้นจึงช่วยได้แค่ส่วนเดียว\n\nเราเลยหันมาแก้ที่โครงสร้างแทน คือให้ test รันพร้อมกันหลายตัว\n\n## วิธีที่ใช้จริง: 6 shard บน runner ตัวเดียว\n\nเราแบ่ง test เป็น 6 shard แล้วรันบน emulator 6 ตัวพร้อมกัน ทั้งหมดอยู่บน runner ตัวเดียว สเปกคือ 64 vCPU, 128 GB RAM และเปิด KVM ไว้ ส่วน KVM จำเป็นสำหรับ emulator แบบ x86_64 เพราะถ้าไม่มี hardware acceleration emulator จะช้ามากจนใช้งานไม่ได้\n\n### รอบแรก: แบ่งตามจำนวน test\n\nเริ่มจากวิธีตรงไปตรงมาที่สุด คือแบ่งให้แต่ละ shard ได้จำนวน test เท่าๆ กัน ผลคือไม่บาลานซ์ shard ที่ช้าที่สุดใช้ 14 นาที ส่วนที่เร็วที่สุดใช้ 3 นาที เพราะ test แต่ละตัวใช้เวลาไม่เท่ากัน ส่วนเวลาของทั้ง job ขึ้นกับ shard ที่ช้าที่สุด shard ที่เสร็จก่อนก็ได้แต่รอ\n\n### เปลี่ยนมาแบ่งตามเวลา (timing-based)\n\nเราเปลี่ยนเป็นแบ่งตามเวลาที่ test แต่ละตัวเคยใช้ โดยเก็บ timing จาก JUnit XML ของ 20 run ล่าสุดบน main แล้วจัดกลุ่มให้เวลารวมของแต่ละ shard ใกล้เคียงกัน\n\nข้อดีคือไม่ต้องดูแลรายการเวลาด้วยมือ เพราะ timing มาจาก run จริงบน main ตลอด ผลสุดท้าย instrumented test ลดจาก 31 เหลือ 7 นาที (นับจาก shard ที่ช้าที่สุด)\n\n## รายละเอียดที่ทำให้ emulator 6 ตัวรันได้เสถียร\n\nแบ่ง shard เสร็จยังไม่จบ ส่วนที่ต้องปรับจริงๆ คือทำให้ emulator 6 ตัวอยู่บนเครื่องเดียวกันได้\n\n### ลดเวลา boot\n\ncold boot ของ emulator ใช้ 95 วินาที เราเปลี่ยนเป็น quick boot จาก snapshot เหลือ 11 วินาที นอกจากนี้ยังปิด animation ทั้ง 3 ตัว ใช้ system image API 34 x86_64 และรันแบบ `-no-window -gpu swiftshader_indirect`\n\nตัวอย่างต่อไปนี้เป็นแนวคำสั่งที่ใช้ (ชื่อ AVD และพอร์ตเป็นตัวอย่างประกอบ)\n\n```bash\nemulator -avd ci_shard_1 -port 5554 \\\n  -no-window -gpu swiftshader_indirect \\\n  -memory 2048 -no-boot-anim &\n\nadb -s emulator-5554 shell settings put global window_animation_scale 0\nadb -s emulator-5554 shell settings put global transition_animation_scale 0\nadb -s emulator-5554 shell settings put global animator_duration_scale 0\n```\n\n### ปัญหาที่ 1: emulator ตัวที่ 5 และ 6 บูตไม่ขึ้น\n\nตอนแรกเราตั้ง RAM ไว้ 4 GB ต่อ emulator พอรันครบ 6 ตัว ตัวที่ 5 และ 6 บูตไม่ขึ้นเพราะ RAM ของเครื่องไม่พอ เราลดเหลือ 2 GB ต่อตัว ทุกตัวก็บูตได้\n\n### ปัญหาที่ 2: test ที่ใช้ state ร่วมกันชนกัน\n\nพอรันขนาน test ที่ login ด้วย test account เดียวกันเริ่มชนกัน ตอนรันทีละตัวไม่มีปัญหา เพราะไม่มีใครใช้บัญชีนี้พร้อมกัน เราแก้ด้วยการแยก test account ต่อ shard รวมเป็น 6 บัญชี\n\nทีมที่จะทำ sharding ควรไล่เช็กเรื่อง state ร่วมแบบนี้ก่อนเริ่ม เพราะอาการที่เห็นคือ test ไม่ผ่านเป็นครั้งคราว ซึ่งดูเหมือน flaky ทั่วไปและหาสาเหตุยาก\n\n### Retry เฉพาะ test ที่ไม่ผ่าน\n\nเดิมถ้ามี test ไม่ผ่านแม้ตัวเดียว ต้องรัน job ใหม่ทั้งก้อน เราเปลี่ยนกติกาเป็น\n\n- retry เฉพาะ test ที่ไม่ผ่าน สูงสุด 1 ครั้ง\n- ไม่รัน job ใหม่ทั้งก้อน\n- ถ้า retry แล้วผ่าน ให้ mark ว่า test นั้น flaky และเปิด ticket อัตโนมัติ\n\nข้อสุดท้ายสำคัญ เพราะถ้า retry อย่างเดียวโดยไม่มีใครรู้ว่า test ไหน flaky ปัญหาจะถูกซ่อนและสะสมไปเรื่อยๆ การเปิด ticket ทำให้ test ที่ไม่เสถียรมีเจ้าของให้ตามแก้\n\n## ผลลัพธ์\n\n| ตัวชี้วัด | ก่อน | หลัง |\n|---|---|---|\n| CI ต่อ pull request (p50) | 47 นาที | 14 นาที |\n| CI ต่อ pull request (p90) | 68 นาที | 22 นาที |\n| instrumented test (นับจาก shard ที่ช้าที่สุด) | 31 นาที | 7 นาที |\n| เวลารอ CI รวมทั้งทีม | 47 ชม./วัน | ราว 14 ชม./วัน |\n| job ที่ต้องรันใหม่ทั้งหมดเพราะ flaky | 4.1% | 0.9% |\n| ค่า runner | 38,000 บาท/เดือน | 52,000 บาท/เดือน (+37%) |\n\nค่า runner เพิ่มขึ้น 14,000 บาทต่อเดือน (+37%) แต่เมื่อเทียบกับเวลา developer ที่ได้คืนมา เราเห็นว่าคุ้ม\n\n## ลอง 8 shard แล้วช้ากว่า\n\nหลังจาก 6 shard ได้ผลดี เราลองเพิ่มเป็น 8 shard ผลคือช้ากว่า 6 shard ราว 1 นาที เพราะ disk I/O ตัน emulator หลายตัวใช้ disk พร้อมกันจนกลายเป็นคอขวด สำหรับเครื่องนี้ 6 shard จึงเป็นจุดที่เหมาะ บทเรียนคือการเพิ่ม shard ไม่ได้ทำให้เร็วขึ้นเสมอไป ต้องดูว่าทรัพยากรอะไรหมดก่อน\n\n## คำแนะนำสำหรับทีมที่อยากลอง\n\nถ้าทีมยังเล็ก ให้เริ่มที่ 2-3 shard ก่อน แล้วดูว่าคอขวดจริงอยู่ตรงไหน จะเป็น CPU, RAM, disk หรือ test ที่ใช้ state ร่วมกันก็ได้ จากนั้นค่อยเพิ่มเมื่อมีข้อมูลรองรับ ของเราเองก็เจอคอขวดสองจุดคือ RAM ตอนตั้งค่า emulator และ disk I/O ตอนลองเพิ่มเป็น 8 shard\n\n## ขั้นต่อไป\n\nยังมีเวลาที่ลดได้อีก เราวางแผนไว้ 2 เรื่อง\n\n1. test impact analysis รันเฉพาะ test ของ module ที่เปลี่ยน แทนการรันทั้งชุดทุกครั้ง\n2. ย้าย Maestro flow มาแบ่ง shard ด้วย\n\n---\n\nไฟล์ Markdown ของบทความอยู่ที่ `/tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad/article.md`\n\nข้อควรรู้เรื่องความยาวกับการตรวจ\n- ผมไม่ได้นับคำอย่างเป็นทางการ ภาษาไทยไม่เว้นวรรคระหว่างคำ จึงนับไม่ตรงกัน ถ้าสั้นกว่าที่ต้องการ ส่วนที่ขยายได้คือเล่าเหตุการณ์ตอน emulator บูตไม่ขึ้น หรือเล่าว่าทำไมเลือกรันบนเครื่องเดียว แต่โน้ตยังไม่มีข้อมูลสองเรื่องนี้ ผมเลยไม่แต่งเพิ่ม\n- ตัวตรวจภาษาของ thai-native รายงานว่า \"Thai chars 0\" แปลว่ามันอาจไม่ได้อ่านเนื้อไฟล์ ผลที่ว่า \"ไม่พบปัญหา\" จึงยังเชื่อไม่ได้ ผมไล่เช็กตามหลักการเขียนด้วยตัวเองแล้ว แต่ยังไม่ได้รันตัวตรวจซ้ำ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [
+    "mkdir -p /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && cd /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && cat > articl",
+    "cd /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && python3 /home/claude/thai-native/skills/thai-writing/scripts/thai_native.py lint --genre docs article.md | he"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25360,
+    "cache_read_input_tokens": 80721,
+    "output_tokens": 15521,
+    "output_tokens_details": {
+     "thinking_tokens": 1290
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 25360,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4885,
+      "cache_read_input_tokens": 29902,
+      "cache_creation_input_tokens": 4868,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4868
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.2652015,
+   "turns": 6,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "# ลด Android CI จาก 47 เหลือ 14 นาที ด้วย test sharding บน emulator\n\nทีม mobile ของ Saengdao Software ดูแลแอป Saengdao Market ทั้ง Android และ iOS บทความนี้เล่าเฉพาะฝั่ง Android ว่าเรารัน instrumented test เร็วขึ้นได้อย่างไร สิ่งที่ลองแล้วไม่ได้ผลมีอะไรบ้าง และเจอปัญหาอะไรระหว่างทาง\n\n## ปัญหา: รอ CI นานเกินไป\n\nก่อนเริ่มทำ CI ต่อ PR ฝั่ง Android ใช้เวลา p50 อยู่ที่ 47 นาที และ p90 อยู่ที่ 68 นาที ทีมเปิด PR ประมาณวันละ 60 PR เวลารอ CI รวมกันทั้งทีมจึงอยู่ที่ราว 47 ชั่วโมงต่อวัน\n\nพอแยกดูว่าเวลาหายไปกับอะไร ส่วนที่กินเวลามากที่สุดคือ instrumented test 1,140 ตัว ซึ่งรันบน emulator ตัวเดียวและใช้เวลา 31 นาที จาก 47 นาทีทั้งหมด\n\nอีกเรื่องที่รบกวนทีมคือ flaky test ประมาณ 4.1% ของ run ต้อง rerun ทั้ง job เพราะ test ตัวเดียวล้ม ถ้าโชคร้ายก็ต้องรออีกเกือบชั่วโมง\n\n## ลองแล้วไม่เวิร์ก: เปลี่ยนเป็นเครื่องใหญ่ขึ้น\n\nวิธีแรกที่ลองคือเปลี่ยน runner เป็นเครื่องที่ใหญ่ขึ้นโดยไม่แตะอะไรอย่างอื่น เวลาลดจาก 47 เหลือ 41 นาที\n\nผลที่ได้ไม่คุ้มกับค่าเครื่องที่เพิ่ม เหตุผลคือ test 1,140 ตัวยังเรียงรันทีละตัวบน emulator ตัวเดียว CPU ที่เพิ่มขึ้นช่วยได้แค่ส่วนที่เป็น build กับการบูตเครื่อง ส่วนที่กินเวลาจริงไม่ได้เร็วขึ้น\n\n## แนวทางที่ใช้: แบ่ง test เป็น 6 shard บน runner ตัวเดียว\n\nเราเปลี่ยนมาแบ่ง test เป็น 6 shard แล้วรันบน emulator 6 ตัวพร้อมกัน โดยทั้งหมดอยู่บน runner เครื่องเดียว (64 vCPU, 128 GB RAM, เปิด KVM) ไม่ได้แตก job ไปหลายเครื่อง\n\nข้อดีของการรวมไว้เครื่องเดียวคือไม่ต้องส่ง artifact ข้าม job และไม่ต้องรอ runner หลายตัวว่าง ข้อเสียคือทรัพยากรของเครื่องเป็นเพดานของทุก shard ซึ่งเราเจอจริงตอนลอง 8 shard (ดูหัวข้อถัดไป)\n\n### รอบแรก: แบ่งตามจำนวน test\n\nเริ่มจากวิธีที่ง่ายที่สุดคือแบ่งให้แต่ละ shard ได้ test จำนวนเท่ากัน ผลคือไม่บาลานซ์ shard ที่ช้าสุดใช้ 14 นาที ส่วน shard ที่เร็วสุดใช้ 3 นาที เพราะ test แต่ละตัวใช้เวลาไม่เท่ากัน บางตัวเป็น UI flow ยาวๆ บางตัวจบในไม่กี่วินาที และเวลารวมของ job ก็ขึ้นกับ shard ที่ช้าที่สุด\n\n### รอบสอง: แบ่งตามเวลาที่ test เคยใช้ (timing-based)\n\nเราเก็บ timing ของแต่ละ test จาก JUnit XML ของ 20 run ล่าสุดบน `main` แล้วจัดกลุ่มให้เวลารวมของแต่ละ shard ใกล้เคียงกัน หลักการคือเรียง test จากช้าไปเร็ว แล้วใส่ test ตัวถัดไปลงใน shard ที่เวลารวมน้อยที่สุดในตอนนั้น\n\n```python\n# sketch: greedy bin packing ตามเวลาเฉลี่ยของแต่ละ test\nshards = [{\"total\": 0.0, \"tests\": []} for _ in range(6)]\nfor test, secs in sorted(avg_time.items(), key=lambda kv: -kv[1]):\n    s = min(shards, key=lambda s: s[\"total\"])\n    s[\"tests\"].append(test)\n    s[\"total\"] += secs\n```\n\ntest ใหม่ที่ยังไม่มี timing จะถูกกำหนดค่าเริ่มต้นเป็นเวลาเฉลี่ยของ test ทั้งหมดไปก่อน แล้วรอบถัดไปจะมีข้อมูลจริงมาแทน\n\n## รายละเอียดที่ช่วยให้ emulator เร็วและนิ่งขึ้น\n\n**Boot เร็วขึ้น** จาก cold boot 95 วินาที เป็น quick boot จาก snapshot เหลือ 11 วินาทีต่อตัว เมื่อมี emulator 6 ตัว ส่วนนี้ช่วยประหยัดเวลาได้พอสมควร\n\n**ตั้งค่า emulator ให้เหมาะกับ CI** ใช้ system image API 34 x86_64 รันแบบ `-no-window -gpu swiftshader_indirect` และปิด animation ทั้ง 3 ตัว\n\n```bash\n# ตัวอย่างประกอบ (ปรับตามสภาพแวดล้อมของแต่ละทีม)\nemulator -avd ci_api34 -no-window -gpu swiftshader_indirect \\\n  -no-boot-anim -read-only -memory 2048 -port 5554 &\n\nadb -s emulator-5554 shell settings put global window_animation_scale 0\nadb -s emulator-5554 shell settings put global transition_animation_scale 0\nadb -s emulator-5554 shell settings put global animator_duration_scale 0\n```\n\nใช้ `-read-only` เพราะหลาย instance ใช้ AVD เดียวกันพร้อมกันได้ และแต่ละ instance ใช้ port ของตัวเอง (5554, 5556, …)\n\n## ปัญหาที่เจอระหว่างทาง\n\n### Emulator ตัวที่ 5 และ 6 บูตไม่ขึ้น\n\nตอนแรกเราตั้ง RAM ไว้ 4 GB ต่อ emulator พอรัน 6 ตัวพร้อมกัน เครื่องมี RAM ไม่พอ ตัวที่ 5 กับ 6 เลยบูตไม่ขึ้น เราลดเหลือ 2 GB ต่อตัว แล้วทุกตัวบูตได้ปกติ\n\n### Test ที่ใช้ state ร่วมกันชนกัน\n\nบาง test login ด้วย test account เดียวกัน พอรันบนเครื่องเดียวทีละตัวก็ไม่มีปัญหา แต่พอรันขนานกัน session ของแต่ละ shard เตะกันเอง ผลคือ test ล้มแบบสุ่ม เราแก้ด้วยการแยก test account ต่อ shard รวม 6 account\n\nบทเรียนคือก่อนรันขนาน ควรไล่ดูว่ามี test ไหนพึ่ง state ที่แชร์กันอยู่ข้างนอก emulator บ้าง (account, ข้อมูลบน backend ของ test environment) เพราะ emulator แยกกันแล้ว แต่ของที่อยู่ปลายทางยังเป็นชุดเดียวกัน\n\n### เปลี่ยนวิธี retry\n\nเดิมถ้า test ตัวเดียวล้ม เราต้อง rerun ทั้ง job ตอนนี้เปลี่ยนเป็น\n\n- retry เฉพาะ test ที่ fail สูงสุด 1 ครั้ง\n- ถ้า retry แล้วผ่าน ให้ mark ว่าเป็น flaky และเปิด ticket อัตโนมัติ\n- ถ้า retry แล้วยังล้ม ถือว่า fail จริง\n\nวิธีนี้ทำให้ได้สองอย่าง คือไม่เสียเวลา rerun ทั้ง job และ flaky test ไม่หายไปเงียบๆ เพราะทุกตัวที่ผ่านด้วย retry จะมี ticket ตามมา\n\n## ผลลัพธ์\n\n| ตัวชี้วัด | ก่อน | หลัง |\n|---|---|---|\n| CI ต่อ PR (p50) | 47 นาที | 14 นาที |\n| CI ต่อ PR (p90) | 68 นาที | 22 นาที |\n| instrumented test (นับจาก shard ที่ช้าสุด) | 31 นาที | 7 นาที |\n| เวลารอ CI รวมทั้งทีม | 47 ชม./วัน | ราว 14 ชม./วัน |\n| job ที่ต้อง rerun ทั้งหมดเพราะ flaky | 4.1% | 0.9% |\n| ค่า runner | 38,000 บาท/เดือน | 52,000 บาท/เดือน (+37%) |\n\nค่า runner เพิ่มขึ้น 37% แต่เมื่อเทียบกับเวลา dev ที่ได้คืนมา เรามองว่าคุ้ม\n\n## ลอง 8 shard แล้วช้ากว่า\n\nหลังจากได้ผลที่ 6 shard เราลองเพิ่มเป็น 8 shard ผลคือช้ากว่า 6 shard ประมาณ 1 นาที สาเหตุคือ disk I/O ตัน เมื่อ emulator เยอะเกินไป ทุกตัวแย่งกันอ่านเขียนดิสก์ ผลที่ได้จากการเพิ่ม shard จึงหายไปหมด\n\nสำหรับเครื่องสเปกนี้ 6 shard คือจุดที่เหมาะ ถ้าใช้เครื่องอื่น ตัวเลขนี้ก็น่าจะต่างออกไป ควรลองวัดเอง\n\n## ใช้เวลาเท่าไร\n\nทีมที่ทำมี 3 คน ใช้เวลา 5 สัปดาห์\n\n## คำแนะนำสำหรับทีมที่อยากลอง\n\nถ้าทีมของคุณเล็กกว่านี้หรือ test น้อยกว่านี้ ไม่จำเป็นต้องเริ่มที่ 6 shard เราแนะนำให้\n\n1. เริ่มที่ 2–3 shard ก่อน\n2. ดูว่า bottleneck จริงอยู่ตรงไหน (CPU, RAM, disk, หรือ test บางตัวที่ช้าผิดปกติ)\n3. ค่อยเพิ่มเมื่อมีข้อมูลรองรับ\n\nและถ้าจะทำ ให้เก็บ timing จาก JUnit XML ตั้งแต่วันแรก เพราะข้อมูลนี้จำเป็นต่อการแบ่ง shard ให้บาลานซ์\n\n## ขั้นต่อไป\n\nเรื่องที่วางแผนไว้มีสองอย่าง\n\n- **Test impact analysis** รันเฉพาะ test ของ module ที่เปลี่ยนใน PR แทนที่จะรันทั้งหมดทุกครั้ง\n- **ย้าย Maestro flow มาแบ่ง shard** ตอนนี้ส่วนที่แบ่ง shard แล้วคือ instrumented test ส่วน Maestro flow เรายังไม่ได้ทำ\n\nถ้าทำสองอย่างนี้สำเร็จ เราจะนำผลมาเล่าต่อในบทความถัดไป\n\n---\n\nหมายเหตุ: ตัวอย่างโค้ดและคำสั่งเป็นการเขียนประกอบเพื่อให้เห็นแนวคิด ไม่ใช่ config จริงของทีม ถ้าต้องการให้ตรงกับของจริง ส่ง script หรือ config ที่ใช้อยู่มาได้ แล้วจะปรับให้ครับ ส่วนความยาวตอนนี้อยู่ในช่วงที่ขอ แต่การนับคำภาษาไทยแต่ละเครื่องมือได้ตัวเลขไม่เท่ากัน ลองเช็กอีกทีก่อนเผยแพร่ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7498,
+    "cache_read_input_tokens": 9459,
+    "output_tokens": 5215,
+    "output_tokens_details": {
+     "thinking_tokens": 561
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7498,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 5215,
+      "cache_read_input_tokens": 9459,
+      "cache_creation_input_tokens": 7498,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7498
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0835578,
+   "turns": 1,
+   "returncode": 0
+  }
+ },
+ "long-mom-from-thread": {
+  "plugin-krap": {
+   "text": "ผมไม่มีเครื่องมือเชื่อมกับ Confluence ในเซสชันนี้ เลยโพสต์ให้ไม่ได้ ด้านล่างเป็นโน้ตที่ copy ไปวางได้เลย\n\n---\n\n# สรุปการประชุม: scope release 5.3 (#mobile-release)\n\n**วันที่:** พุธ 28 ต.ค. 2026\n**ผู้เข้าร่วม:** ฝน, เบนซ์, จ๊อบ, มายด์, แพรว, ต้า\n\n## สรุปสั้น\nRelease 5.3 จะ code freeze ตามเดิมวันพฤหัสที่ 5 พ.ย. แต่ **ไม่รวม split bill** ให้ย้ายไปออก 5.4 วันพฤหัสที่ 19 พ.ย. แทน ส่วน dark mode รอบ 2 ยังอยู่ใน 5.3\n\n## Decision\n- **5.3:** freeze วันที่ 5 พ.ย. มี redesign หน้า history, fix crash ตอนอัปโหลด slip และ dark mode รอบ 2 **ไม่มี split bill**\n- **5.4:** มี split bill กำหนดออกวันที่ 19 พ.ย. โดยมีเงื่อนไขว่า API บน staging ต้องไม่เลื่อนอีก\n- **โค้ด split bill ที่ merge เข้า develop แล้ว:** ปิด feature flag ไว้ใน 5.3 และเอา entry point ออกจากหน้า home ตอนตัด branch `release/5.3`\n\n### เปลี่ยนจากอะไร\nแผนแรกคือใส่ split bill ใน 5.3 แต่ซ่อนหลัง feature flag ที่ปิดไว้ แล้วค่อยเปิดผ่าน remote เมื่อ API พร้อม\n\n### เปลี่ยนเพราะอะไร\n1. **API ไม่ทันก่อน freeze** migration ตาราง group ต้องรอ maintenance window คืนวันจันทร์ที่ 9 พ.ย. เพราะต้อง lock ตารางใหญ่ API บน staging จึงน่าจะพร้อมราววันที่ 10-11 พ.ย. QA เลยทดสอบกับ API จริงก่อน freeze ไม่ได้\n2. **Contract ยังไม่ final** field `amount` จะเปลี่ยนจาก float เป็น integer หน่วยสตางค์ ซึ่งกระทบโมเดลฝั่งแอป ถึงใส่โค้ดไปหลัง flag ก็ต้องออกแอปใหม่อยู่ดี flag จึงไม่ช่วยอะไร\n3. **ความเสี่ยงด้าน QA** build จะมีโค้ดที่ไม่เคย test กับของจริงติดไปด้วย และ QA ต้อง test ทั้งกรณี flag on และ off ซึ่งเป็นงานเพิ่มเท่าตัว\n\n## Action items\n\n| Owner | งาน | กำหนด |\n|---|---|---|\n| ฝน | คุยกับ marketing เรื่องเลื่อนแคมเปญ split bill | ศุกร์ 30 ต.ค. |\n| ต้า | freeze contract (amount เป็นสตางค์) และส่ง OpenAPI spec ให้จ๊อบ | ศุกร์ 30 ต.ค. |\n| เบนซ์ | ตัด branch `release/5.3` ปิด flag และเอา entry point split bill ออกจากหน้า home แล้วส่ง build ให้ QA | จันทร์ 2 พ.ย. |\n| แพรว | ทำ regression 5.3 (ขอเวลา 2 วันเต็มก่อน freeze) เริ่มหลังได้ build | เริ่ม 2 พ.ย. และเสร็จก่อน freeze 5 พ.ย. |\n| มายด์ | ส่ง Figma empty state ของ split bill | ศุกร์ 6 พ.ย. |\n| ต้า | รัน migration ตาราง group ใน maintenance window | คืนจันทร์ 9 พ.ย. |\n| แพรว | เขียน test plan ของ split bill ให้เสร็จก่อน API ขึ้น staging | ก่อน 10-11 พ.ย. |\n\n## Timeline\n- 30 ต.ค.: ต้าส่ง OpenAPI spec, ฝนคุย marketing\n- 2 พ.ย.: ตัด `release/5.3` และส่ง build ให้ QA\n- 5 พ.ย.: code freeze 5.3\n- 9 พ.ย.: migration (คืนวันจันทร์)\n- 10-11 พ.ย.: API split bill พร้อมบน staging, QA เริ่ม test ราว 1 สัปดาห์\n- 19 พ.ย.: ออก 5.4 พร้อม split bill\n\n---\n\nผมสันนิษฐานว่า empty state ที่มายด์พูดถึงตอนแรกคือของ split bill เพราะต่อมาในthread ถามเรื่อง \"empty state ของ split bill\" แล้วกำหนดส่งเป็น 6 พ.ย. ผมจึงใช้วันนี้ ส่วนเรื่องที่เบนซ์จะช่วยเขียน Maestro flow ครึ่งหนึ่ง ผมไม่ใส่ เพราะเป็นข้อตกลงสำหรับแผนเดิมที่ต้อง test flag ทั้งสองแบบ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8055,
+    "cache_read_input_tokens": 10679,
+    "output_tokens": 3324,
+    "output_tokens_details": {
+     "thinking_tokens": 1349
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8055,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3324,
+      "cache_read_input_tokens": 10679,
+      "cache_creation_input_tokens": 8055,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8055
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.06696869999999999,
+   "turns": 1,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "ผมไม่มีเครื่องมือเชื่อมต่อ Confluence ใน session นี้ เลยโพสต์ลงให้ไม่ได้ ด้านล่างเป็นเนื้อหาที่พร้อมวางลงหน้า Confluence ได้เลย\n\n---\n\n# MoM: เคาะ scope Mobile Release 5.3\n**วันที่:** พุธ 28 ต.ค. 2026 (ประชุมผ่าน Slack #mobile-release)\n**ผู้ร่วม:** ฝน, เบนซ์, จ๊อบ, มายด์, แพรว, ต้า\n\n## สรุปสั้น\nSplit bill **ไม่เข้า 5.3** ย้ายไปออก **5.4 วันพฤหัสที่ 19 พ.ย. 2026** ส่วน 5.3 ยัง code freeze วันพฤหัสที่ 5 พ.ย. เหมือนเดิม โดยมี redesign หน้า history, fix crash ตอน upload slip และ dark mode รอบ 2\n\n## Decision\n**Scope 5.3:** redesign หน้า history, fix crash ตอน upload slip, dark mode รอบ 2 (merge แล้ว) ไม่มี split bill\n**Split bill:** ออกใน 5.4 วันที่ 19 พ.ย. โดยมีเงื่อนไขว่า API บน staging ต้องพร้อมราว 10-11 พ.ย. และไม่เลื่อนอีก\n\n**เปลี่ยนแผนจากอะไร**\n- แผนเดิม (ช่วงต้นประชุม): ใส่ split bill ใน 5.3 แต่ซ่อนหลัง feature flag ปิดไว้ แล้วเปิดผ่าน remote เมื่อ API พร้อม เพื่อให้ marketing ได้ของตามที่ขอ\n- แผนใหม่: ตัด split bill ออกจาก 5.3 ไปออก 5.4\n\n**เพราะอะไร**\n1. API บน staging ยังไม่พร้อม เพราะ migration ตาราง group ต้องรอ maintenance window คืนวันจันทร์ที่ 9 พ.ย. (lock ตารางใหญ่) API จึงพร้อมราว 10-11 พ.ย. หลัง freeze ทำให้ test กับ API จริงก่อน freeze ไม่ได้\n2. API contract ยังไม่ final: `amount` จะเปลี่ยนจาก float เป็น integer หน่วยสตางค์ กระทบ model ฝั่ง app ถ้าใส่ไปหลัง flag แล้ว contract เปลี่ยนทีหลัง ก็ต้องออก app ใหม่อยู่ดี flag เลยไม่ช่วย\n3. เสี่ยงมี code ที่ไม่ได้ test กับของจริงอยู่ใน build\n\n**การจัดการ code split bill ที่ merge เข้า develop แล้ว:** ใน release/5.3 ปิด flag และเอา entry point ออกจากหน้า home\n\n## Action Items\n\n| # | งาน | Owner | กำหนด |\n|---|---|---|---|\n| 1 | Freeze contract (amount เป็นสตางค์) และส่ง OpenAPI spec ให้จ๊อบ | ต้า | ศุกร์ 30 ต.ค. |\n| 2 | คุยกับ marketing เรื่องเลื่อน campaign split bill | ฝน | ศุกร์ 30 ต.ค. |\n| 3 | ตัด branch release/5.3 ปิด flag + เอา entry point split bill ออกจากหน้า home และส่ง build ให้ QA เริ่ม regression | เบนซ์ | จันทร์ 2 พ.ย. |\n| 4 | Code freeze 5.3 (QA ขอ regression 2 วันเต็มก่อน freeze) | ทีม | พฤหัส 5 พ.ย. |\n| 5 | ส่ง Figma empty state ของ split bill | มายด์ | ศุกร์ 6 พ.ย. |\n| 6 | Migration ตาราง group (maintenance window) | ต้า (กับ DBA) | คืนจันทร์ 9 พ.ย. |\n| 7 | API split bill พร้อมบน staging | ต้า | ราว 10-11 พ.ย. |\n| 8 | เขียน test plan split bill ให้เสร็จ | แพรว | ก่อน API ขึ้น staging (ราว 10-11 พ.ย.) |\n| 9 | QA test split bill กับ API จริง (ราว 1 สัปดาห์) | แพรว | ราว 11-18 พ.ย. |\n| 10 | Release 5.4 (มี split bill) | ทีม | พฤหัส 19 พ.ย. |\n\n## ความเสี่ยง\n- ถ้า migration หรือ API บน staging เลื่อน วัน release 5.4 (19 พ.ย.) จะเลื่อนตาม\n- การเปลี่ยน `amount` เป็นสตางค์กระทบ model ฝั่ง app (จ๊อบแจ้งว่าเสร็จ UI iOS ไปแล้ว 80% เหลือ flow จ่ายคืนเพื่อนกับ error state)\n\n---\n\nถ้าคุณมี Confluence MCP หรือ token สำหรับเชื่อมต่อ บอกได้เลยครับ ผมจะลองโพสต์ให้ หรือจะคัดลอกไปวางเองก็ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 10728,
+    "output_tokens": 2918,
+    "output_tokens_details": {
+     "thinking_tokens": 961
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2918,
+      "cache_read_input_tokens": 10728,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0606936,
+   "turns": 1,
+   "returncode": 0
+  }
+ },
+ "long-email-client-change": {
+  "base-hint": {
+   "text": "**หัวข้อ:** [Thongpoon Rewards] แจ้ง Change Request CR-07: เชื่อมต่อ POS ระบบใหม่แบบ real-time และการแลกแต้มที่หน้าร้าน (PO-2026-0418)\n\nเรียน คุณศิริพร และคุณธนวัฒน์\n\nตามที่คุณธนวัฒน์แจ้งความประสงค์เมื่อวันที่ 14 ต.ค. ว่าทองพูน รีเทล จะเปลี่ยน vendor ระบบ POS ที่สาขา และต้องการให้แลกแต้มเป็นส่วนลดที่หน้าร้านได้ทันที ทีมงานได้ประเมินผลกระทบต่อโครงการ Thongpoon Rewards แล้ว ผมสรุปเป็น Change Request CR-07 ไว้ในอีเมลนี้ รายละเอียดฉบับเต็มอยู่ในเอกสารแนบ CR-07 v1.2 ครับ\n\n**1. สิ่งที่เปลี่ยน และเหตุผล**\n\nระบบ POS ใหม่ส่งข้อมูลผ่าน API และ webhook แบบ real-time แทนไฟล์ batch ที่ส่งวันละครั้งตอนกลางคืน การออกแบบเดิมของเรารับไฟล์ batch และอัปเดตแต้มวันละครั้ง จึงใช้กับ POS ใหม่โดยตรงไม่ได้ และรองรับการแลกแต้มทันทีไม่ได้ด้วย ต้องปรับสถาปัตยกรรมส่วนเชื่อมต่อและ flow การแลกแต้มในแอปใหม่ ซึ่งเกินขอบเขตงานตามสัญญาเดิม จึงต้องดำเนินการเป็น Change Request\n\n**2. ขอบเขตงาน**\n\n*รวมใน CR-07:*\n- เชื่อมต่อกับ POS ใหม่ ครอบคลุมการสมัครสมาชิก สะสมแต้ม และแลกแต้มแบบ real-time\n- เปลี่ยน flow แลกแต้มในแอปเป็นการสแกน QR ที่หน้าร้าน\n- SIT ร่วมกับ vendor POS เป็นเวลา 2 สัปดาห์\n- อัปเดตเอกสารคู่มือระบบ\n\n*ไม่รวมใน CR-07:*\n- การย้ายข้อมูลแต้มย้อนหลังจาก POS เดิม (ลูกค้าดำเนินการเอง หรือให้เราเสนอราคาแยกเป็น CR ใหม่)\n- การติดตั้งและตั้งค่า POS ที่สาขา\n- การเชื่อมต่อกับเว็บ e-commerce\n- การอบรมพนักงานสาขา\n\n**3. Timeline ใหม่**\n\n- 2–13 พ.ย. 2026: ออกแบบและ mapping API\n- 16 พ.ย.–18 ธ.ค. 2026: พัฒนา\n- 24 ธ.ค. 2026–3 ม.ค. 2027: งดขึ้นระบบช่วงวันหยุด\n- 4–15 ม.ค. 2027: SIT ร่วมกับ vendor POS\n- 18–29 ม.ค. 2027: UAT\n- **Go-live ใหม่: วันจันทร์ที่ 8 ก.พ. 2027** (เดิม 1 ธ.ค. 2026)\n\nGantt chart แนบมาด้วยครับ\n\n**4. ค่าใช้จ่ายเพิ่มเติม**\n\n- งานเพิ่ม 46 man-day × 9,500 บาท = **437,000 บาท** (ยังไม่รวม VAT 7%)\n- มูลค่าโครงการเดิม 2,850,000 บาท รวมเป็น **3,287,000 บาท** (ก่อน VAT)\n- แบ่งจ่าย 2 งวด งวดละ 50% (218,500 บาทก่อน VAT) งวดแรกเมื่อเซ็น CR และงวดที่สองเมื่อ UAT ผ่าน\n\n**5. ความเสี่ยงที่ควรทราบ**\n\n- **API ของ vendor POS ยังเป็นเวอร์ชัน 0.9 (beta)** อาจมีการเปลี่ยนแปลงอีก ถ้า spec เปลี่ยน เราจะแจ้งผลกระทบต่องานและกำหนดการให้ทราบทันที\n- **ถ้า vendor ส่ง sandbox ช้ากว่า 9 พ.ย.** กำหนดการทั้งหมดจะเลื่อนตามจำนวนวันที่ล่าช้า\n- **การแลกแต้ม real-time ต้องใช้อินเทอร์เน็ตที่สาขา** ถ้าเน็ตล่ม จะแลกแต้มไม่ได้ชั่วคราว ส่วนการสะสมแต้มยังบันทึกไว้และส่งเข้าระบบภายหลังได้ เรื่องนี้ต้องขอให้ทองพูน รีเทลรับทราบและยอมรับเป็นลายลักษณ์อักษร\n- **ช่วงปีใหม่** ทั้งสองฝั่งมีคนน้อย จึงวางช่วงงดขึ้นระบบไว้ใน timeline แล้ว และ SIT เริ่มทันทีหลังจากนั้น หากบุคลากรหลักของฝั่งใดไม่พร้อม กำหนดการอาจกระทบได้\n\n**6. สิ่งที่ขอความร่วมมือจากทองพูน รีเทล**\n\n1. **อนุมัติ CR-07 และออก PO เพิ่มภายในวันศุกร์ที่ 6 พ.ย. 2026** (คุณศิริพร) หากช้ากว่านี้ go-live วันที่ 8 ก.พ. 2027 จะไม่ทัน\n2. **ประสานให้ vendor POS ส่ง sandbox, API document และ test account ภายในวันที่ 9 พ.ย.** (คุณธนวัฒน์)\n3. **จัดตัวแทนฝั่ง IT ร่วม SIT เต็มเวลา ระหว่าง 4–15 ม.ค. 2027** (คุณธนวัฒน์)\n4. **ยืนยันเรื่องข้อมูลแต้มเดิม** ว่าจะย้ายเอง หรือให้เราเสนอราคาแยก\n5. **เลือกสาขานำร่อง 3 สาขา** สำหรับ UAT\n\n**ขั้นตอนถัดไป**\n\nผมขอนัด call 45 นาทีเพื่อผ่านรายละเอียดกับทั้งสองท่านก่อนอนุมัติ โดยเสนอเวลา\n- วันอังคารที่ 3 พ.ย. เวลา 14:00 น. หรือ\n- วันพุธที่ 4 พ.ย. เวลา 10:00 น.\n\nหากสะดวกช่วงไหน รบกวนแจ้งกลับได้เลยครับ หรือถ้ามีคำถามก่อนหน้านั้นก็ติดต่อผมได้โดยตรง\n\n**เอกสารแนบ:**\n- CR-07 v1.2\n- Timeline ใหม่ (Gantt chart)\n\nขอบคุณครับ\n\nขอแสดงความนับถือ\nกฤตภาส สุวรรณรัตน์\nProject Manager\nบริษัท ปลายฟ้า ซอฟต์แวร์ จำกัด\n\n---\n\nข้อสังเกตเพิ่มเติม:\n- ผมใส่ยอดงวดละ 218,500 บาท (ก่อน VAT) เพิ่มให้ฝั่งจัดซื้อเห็นภาพชัดขึ้น ถ้าไม่อยากระบุก็ตัดออกได้\n- ยอดรวมหลัง VAT ของ CR นี้คือ 467,590 บาท (VAT 30,590 บาท) ผมไม่ได้ใส่ในอีเมล ถ้าอยากให้ฝั่งจัดซื้อเห็นตัวเลขนี้ก็เพิ่มได้\n- ผมไม่ได้เขียนคำขอโทษ และเล่าที่มาของ CR ตามลำดับเหตุการณ์โดยไม่ระบุว่าใครผิด ถ้าอยากให้เป็นทางการหรือกันเองขึ้นก็บอกได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7498,
+    "cache_read_input_tokens": 9774,
+    "output_tokens": 3713,
+    "output_tokens_details": {
+     "thinking_tokens": 641
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7498,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3713,
+      "cache_read_input_tokens": 9774,
+      "cache_creation_input_tokens": 7498,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7498
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0684513,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "(ร่างนี้ใช้ ครับ ตามที่คุณเขียน ยังไม่ได้ใส่เบอร์โทรในลายเซ็น เพราะไม่ได้ให้ข้อมูลมา)\n\n**เรื่อง:** [ขออนุมัติ] CR-07 เชื่อม POS ใหม่แบบ real-time (PO-2026-0418) ขออนุมัติภายใน 6 พ.ย. go-live ใหม่ 8 ก.พ. 2027\n\nเรียน คุณศิริพร และคุณธนวัฒน์\n\nตามที่คุณธนวัฒน์แจ้งเมื่อ 14 ต.ค. เรื่องการเปลี่ยน vendor ระบบ POS ที่สาขา ทีมประเมินงานเสร็จแล้วและทำเป็น CR-07 ผลสรุปคือ go-live ของ Thongpoon Rewards เลื่อนจาก 1 ธ.ค. 2026 เป็นวันจันทร์ที่ 8 ก.พ. 2027 ค่าใช้จ่ายเพิ่ม 437,000 บาท (ยังไม่รวม VAT) และเพื่อให้ทัน 8 ก.พ. ขออนุมัติ CR และออก PO เพิ่มภายในวันศุกร์ที่ 6 พ.ย. ครับ\n\n**เปลี่ยนอะไร และทำไม**\n\nPOS ใหม่ส่งข้อมูลผ่าน API และ webhook แบบ real-time ไม่ใช่ไฟล์ batch วันละครั้งตอนกลางคืนเหมือนระบบเดิม ที่เราออกแบบไว้เดิมใช้ไม่ได้กับ POS ใหม่ จึงต้องทำส่วนเชื่อมต่อใหม่ทั้งหมด นอกจากนี้ลูกค้าขอให้แลกแต้มเป็นส่วนลดที่หน้าร้านได้ทันที จากเดิมที่แต้มอัปเดตวันละครั้ง การแลกแต้มแบบนี้ต้องคุยกับ POS แบบ real-time อยู่แล้ว ทั้งสองเรื่องจึงรวมอยู่ใน CR เดียวกัน\n\n**Scope**\n\nรวมใน CR-07\n- เชื่อมกับ POS ใหม่ ครอบคลุมสมัครสมาชิก สะสมแต้ม และแลกแต้มแบบ real-time\n- เปลี่ยน flow แลกแต้มในแอปเป็นการสแกน QR ที่หน้าร้าน\n- SIT (ทดสอบการเชื่อมต่อระหว่างระบบ) ร่วมกับ vendor POS 2 สัปดาห์\n- อัปเดตเอกสารคู่มือระบบ\n\nไม่รวมใน CR-07\n- ย้ายข้อมูลแต้มย้อนหลังจาก POS เดิม (ลูกค้าดำเนินการเอง หรือให้เราเสนอราคาแยกเป็น CR ใหม่)\n- ติดตั้งและตั้งค่า POS ที่สาขา\n- เชื่อมกับเว็บ e-commerce\n- เทรนพนักงานสาขา\n\n**ไทม์ไลน์ใหม่**\n\n| ช่วงเวลา | งาน |\n|---|---|\n| 2–13 พ.ย. | ออกแบบและ mapping API |\n| 16 พ.ย.–18 ธ.ค. | พัฒนา |\n| 24 ธ.ค.–3 ม.ค. | งดขึ้นระบบช่วงวันหยุด |\n| 4–15 ม.ค. 2027 | SIT กับ vendor POS |\n| 18–29 ม.ค. 2027 | UAT |\n| จันทร์ที่ 8 ก.พ. 2027 | go-live |\n\nรายละเอียดอยู่ใน Gantt chart ที่แนบมาครับ\n\n**ค่าใช้จ่าย**\n\n- งานเพิ่ม 46 man-day × 9,500 บาท = 437,000 บาท (ยังไม่รวม VAT 7%)\n- มูลค่าโครงการเดิม 2,850,000 บาท รวมใหม่เป็น 3,287,000 บาท (ก่อน VAT)\n- แบ่งจ่าย 2 งวด งวดละ 50% (218,500 บาท ก่อน VAT) งวดแรกเมื่อเซ็น CR และงวดสองเมื่อ UAT ผ่าน\n\n**ความเสี่ยงที่ควรรู้ก่อนอนุมัติ**\n\n1. API ของ vendor POS ยังเป็นเวอร์ชัน 0.9 (beta) ถ้า vendor เปลี่ยนสเปกอีก เราอาจต้องแก้งานและกระทบไทม์ไลน์ ถ้าเกินขอบเขตของ CR นี้ เราจะแจ้งก่อนเริ่มงานส่วนนั้น\n2. ถ้า vendor ส่ง sandbox ช้ากว่า 9 พ.ย. ไทม์ไลน์จะเลื่อนตามจำนวนวันที่ช้า\n3. การแลกแต้ม real-time ต้องใช้อินเทอร์เน็ตที่สาขา ถ้าเน็ตล่ม สาขาจะแลกแต้มไม่ได้ชั่วคราว ส่วนการสะสมแต้มยังเก็บไว้แล้วส่งภายหลังได้ ข้อนี้เป็นข้อจำกัดของการออกแบบแบบ real-time ขอให้ทางลูกค้ายืนยันว่ารับได้พร้อมการอนุมัติ CR\n4. ช่วงปีใหม่ทั้งสองฝั่งมีคนน้อย จึงวางให้ SIT เริ่มหลังหยุดยาวและงดขึ้นระบบ 24 ธ.ค.–3 ม.ค.\n\n**สิ่งที่ขอจากทางทองพูน รีเทล**\n\n1. อนุมัติ CR-07 และออก PO เพิ่มภายในวันศุกร์ที่ 6 พ.ย. ถ้าช้ากว่านี้ go-live 8 ก.พ. จะไม่ทัน (คุณศิริพร)\n2. ประสานให้ vendor POS ส่ง sandbox, API document และ test account ภายใน 9 พ.ย. (คุณธนวัฒน์)\n3. ส่งตัวแทนฝั่ง IT ร่วม SIT เต็มเวลา 4–15 ม.ค. (คุณธนวัฒน์)\n4. ยืนยันว่าจะย้ายข้อมูลแต้มเดิมเอง หรืออยากให้เราเสนอราคาแยก\n5. เลือกสาขานำร่อง 3 สาขาสำหรับ UAT\n\nขอแนบเอกสาร CR-07 v1.2 และไทม์ไลน์ใหม่ (Gantt chart) มาด้วย\n\nเพื่อให้ผ่านรายละเอียดได้ครบทั้งฝั่งจัดซื้อและ IT ขอนัดคอล 45 นาที ไม่ทราบว่าสะดวกวันอังคารที่ 3 พ.ย. เวลา 14:00 หรือวันพุธที่ 4 พ.ย. เวลา 10:00 ครับ รบกวนแจ้งกลับว่าช่วงไหนสะดวก\n\nขอแสดงความนับถือ\nกฤตภาส สุวรรณรัตน์\nProject Manager\nบริษัท ปลายฟ้า ซอฟต์แวร์ จำกัด",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 18719,
+    "cache_read_input_tokens": 51740,
+    "output_tokens": 4212,
+    "output_tokens_details": {
+     "thinking_tokens": 1309
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 18719,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3923,
+      "cache_read_input_tokens": 24324,
+      "cache_creation_input_tokens": 4120,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4120
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1225299,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "long-onboarding-guide": {
+  "plugin-krap": {
+   "text": "ร่างสำหรับวางใน Confluence โน้ตไม่มีลิงก์ repo และชื่อ buddy เลยเขียนให้หาใน GitHub และรอแจ้งใน Slack\n\n# Onboarding Mobile Developer: ทีม Rakdin Mobile\n\nเอกสารนี้สำหรับ mobile developer ที่เริ่มงานวันจันทร์ที่ 2 พ.ย. 2569 อ่านจากบนลงล่างแล้วทำตามได้เลยตั้งแต่วันแรก ติดตรงไหนดูหัวข้อ \"ถามใครเรื่องอะไร\" ท้ายเอกสาร\n\n## 1. Setup เครื่อง\n\n### รับเครื่องและขอ account\n\n- รับ MacBook Pro M3 ในวันแรก\n- ขอ account กับคุณโอ๋ (IT) ให้ครบ 7 ระบบ: Jira, Confluence, GitHub, Slack, Figma, Firebase, 1Password\n- ต้องมี 1Password ก่อน เพราะขั้นตอน setup ต้องดึงไฟล์ environment จาก vault\n\n### โปรแกรมที่ต้องติดตั้ง\n\n| โปรแกรม | เวอร์ชัน | หมายเหตุ |\n|---|---|---|\n| Xcode | 16.2 | สำหรับ build แอป iOS |\n| Android Studio | Ladybug | สำหรับ build แอป Android |\n| JDK | 17 | |\n| Node | 20 | ติดตั้งผ่าน nvm |\n| Ruby | 3.3 | ใช้กับ fastlane |\n| CocoaPods | | ใช้จัดการ dependency ฝั่ง iOS |\n\n### ภาพรวมของแอป\n\nแอปเขียนด้วย React Native 0.76 และมี native module บางส่วนเขียนด้วย Kotlin (Android) และ Swift (iOS) จึงต้องมีทั้ง Xcode และ Android Studio ในเครื่อง\n\n## 2. Repo และ branching\n\n### โครงสร้าง repo\n\nrepo ชื่อ `rakdin-mobile` เป็น monorepo มี 3 ส่วน:\n\n- `apps/farmer`\n- `apps/buyer`\n- `packages/ui`\n\n### Clone และ setup ครั้งแรก\n\nclone repo `rakdin-mobile` จาก GitHub แล้วรัน\n\n```bash\nmake setup\n```\n\nคำสั่งนี้จะติดตั้ง husky, รัน pod install และดึง `.env.dev` จาก 1Password vault \"Mobile Dev\"\n\n### กฎเรื่อง environment และไฟล์ลับ\n\n- ห้าม commit ไฟล์ `.env*` และ `google-services.json` เด็ดขาด\n- เครื่อง local ใช้ staging API เป็น default ห้ามชี้ไป production จากเครื่องตัวเอง\n\n### Branching แบบ trunk-based\n\n- `main` คือ trunk และมี branch protection ห้าม push ตรงเข้า `main`\n- ตั้งชื่อ branch ตามรูปแบบนี้\n  - `feat/RAK-123-short-desc`\n  - `fix/RAK-456-short-desc`\n- branch ไม่ควรอยู่เกิน 3 วัน ถ้างานใหญ่เกินนั้น ให้แตก ticket ออกเป็นงานย่อย\n- commit message ใช้ conventional commits เช่น `feat:`, `fix:`, `chore:`\n\n### ปัญหาที่เจอบ่อยตอน setup\n\n| อาการ | วิธีแก้ |\n|---|---|\n| Metro bundler ค้าง | `yarn start --reset-cache` |\n| pod error | `make pods-clean` แล้วรัน `make setup` ใหม่ |\n\n## 3. Code review\n\n### เปิด pull request\n\n- ผูก Jira ticket ทุก PR\n- ถ้าแก้ UI ให้แนบ screenshot หรือวิดีโอ\n- ขนาด PR ไม่เกิน 400 บรรทัดถ้าทำได้\n\n### จำนวนคนที่ต้อง approve\n\n| กรณี | ต้องมี approve |\n|---|---|\n| PR ทั่วไป | 1 คน |\n| PR ที่แตะ payment หรือ authentication | 2 คน และหนึ่งในนั้นต้องเป็น code owner |\n\n### เวลา review\n\nreview ให้เสร็จภายใน 1 วันทำการ ถ้าเกินกำหนด ให้ทักใน Slack `#mobile-review`\n\n### การ merge\n\nใช้ squash merge เท่านั้น\n\n## 4. Testing\n\n### CI (GitHub Actions)\n\nCI รันขั้นตอนเหล่านี้ รวมราว 18 นาที:\n\n1. lint\n2. type check\n3. unit test (Jest)\n4. build ทั้ง 2 แพลตฟอร์ม\n\n### Coverage\n\n| ส่วน | เกณฑ์ |\n|---|---|\n| `packages/` | unit test coverage ขั้นต่ำ 70% |\n| `apps/` | ไม่บังคับ |\n\n### E2E\n\n- ใช้ Maestro รันทุกคืนบน staging\n- ถ้าพัง ให้คนที่ merge ล่าสุดในโมดูลนั้นช่วยดูก่อน\n\n### เครื่องจริงสำหรับทดสอบ\n\nมีเครื่องกลางในตู้ 3 เครื่อง ยืมได้ที่คุณโอ๋:\n\n- iPhone 12\n- Galaxy A14\n- Redmi Note 12\n\n### Feature flag\n\nfeature ใหม่ทุกอันต้องอยู่หลัง feature flag ใช้ Firebase Remote Config และตั้งชื่อ `ff_<feature>`\n\n## 5. Release\n\n### Release train ทุก 2 สัปดาห์\n\n| วัน | งาน |\n|---|---|\n| อังคาร | ตัด release branch |\n| พุธ-พฤหัสบดี | QA regression |\n| ศุกร์ | submit store |\n\n### Staged rollout\n\n| แพลตฟอร์ม | วิธี |\n|---|---|\n| Android | 10% → 50% → 100% ภายใน 3 วัน |\n| iOS | phased release 7 วัน |\n\n### ถ้า crash rate สูง\n\nถ้า crash rate เกิน 0.5% ให้หยุด rollout แล้วแจ้งใน Slack `#mobile-release`\n\n### Hotfix\n\n- แตก branch จาก tag release ล่าสุด\n- ต้องให้ lead approve\n\n### On-call\n\ndev ใหม่ยังไม่ต้องเข้าเวร on-call ใน 2 เดือนแรก\n\n## 6. ถามใครเรื่องอะไร\n\n| เรื่อง | ถามใคร |\n|---|---|\n| ภาพรวมทีม, mobile | พี่แบม (mobile lead) |\n| iOS | พี่โจ้ |\n| Android | พี่ปาล์ม |\n| CI / build | พี่เต้ย |\n| design system | น้องเฟิร์น |\n| account, เครื่อง, ยืมเครื่องจริง | คุณโอ๋ (IT) |\n| review PR ค้างเกิน 1 วันทำการ | Slack `#mobile-review` |\n| crash rate เกิน 0.5% | Slack `#mobile-release` |\n\n### เอกสารอยู่ที่ไหน\n\n- เอกสารทีม: Confluence space `MOB`\n- ADR (architecture decision record): โฟลเดอร์ `docs/adr` ใน repo\n\n## 7. สัปดาห์แรกทำอะไร\n\n### วันแรก (จันทร์ที่ 2 พ.ย.)\n\n- [ ] รับ MacBook Pro M3\n- [ ] ขอ account จากคุณโอ๋ให้ครบ: Jira, Confluence, GitHub, Slack, Figma, Firebase, 1Password\n- [ ] ติดตั้ง Xcode 16.2, Android Studio Ladybug, JDK 17, Node 20 (ผ่าน nvm), Ruby 3.3 และ CocoaPods\n- [ ] clone `rakdin-mobile` แล้วรัน `make setup`\n\n### ตลอดสัปดาห์\n\n- pair กับ buddy ทีมจะแจ้งชื่อใน Slack\n- เริ่มจาก ticket ที่ติด label `good-first-issue`\n- อ่านเอกสารใน Confluence space `MOB` และ ADR ใน `docs/adr`\n\n### ประชุมของทีม\n\n| ประชุม | เมื่อไร |\n|---|---|\n| Standup | 10:00 ทุกวัน |\n| Sprint planning | วันจันทร์แรกของ sprint |\n| Retro | วันศุกร์สุดท้ายของ sprint |\n\n### ก่อนเปิด PR แรก ทวนอีกรอบ\n\n- [ ] ชื่อ branch เป็น `feat/RAK-xxx-...` หรือ `fix/RAK-xxx-...`\n- [ ] commit message เป็น conventional commits\n- [ ] ไม่มี `.env*` และ `google-services.json` ใน commit\n- [ ] PR ผูก Jira ticket แล้ว (และแนบ screenshot หรือวิดีโอถ้าแก้ UI)",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 19460,
+    "cache_read_input_tokens": 51091,
+    "output_tokens": 4580,
+    "output_tokens_details": {
+     "thinking_tokens": 1140
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19460,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4205,
+      "cache_read_input_tokens": 24139,
+      "cache_creation_input_tokens": 4786,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4786
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1290755,
+   "turns": 4,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "# Mobile Dev Onboarding Guide: rakdin-mobile\n\nเอกสารนี้สำหรับ mobile dev ที่เริ่มงานวันจันทร์ที่ 2 พ.ย. อ่านจากบนลงล่างแล้วทำตามได้เลย ถ้าติดตรงไหนให้ดูหัวข้อ \"ถามใครเรื่องอะไร\"\n\n---\n\n## 1. Setup เครื่อง\n\n### 1.1 รับเครื่องและขอ account (วันแรก)\n\nรับ MacBook Pro M3 ที่ IT (คุณโอ๋) แล้วขอ account ให้ครบ 7 ตัวนี้:\n\n- [ ] Jira\n- [ ] Confluence\n- [ ] GitHub\n- [ ] Slack\n- [ ] Figma\n- [ ] Firebase\n- [ ] 1Password\n\nต้องมี 1Password ก่อน เพราะขั้นตอน `make setup` ในหัวข้อ 2 จะดึง `.env.dev` จาก vault \"Mobile Dev\"\n\n### 1.2 ติดตั้งเครื่องมือ\n\n| เครื่องมือ | เวอร์ชัน / หมายเหตุ |\n|---|---|\n| Xcode | 16.2 |\n| Android Studio | Ladybug |\n| JDK | 17 |\n| Node | 20 (ติดตั้งผ่าน nvm) |\n| Ruby | 3.3 (ใช้กับ fastlane) |\n| CocoaPods | เวอร์ชันล่าสุดที่ติดตั้งได้ |\n\n### 1.3 ภาพรวม stack\n\n- App เป็น **React Native 0.76**\n- มี native module บางส่วนเขียนด้วย **Kotlin** (Android) และ **Swift** (iOS)\n\n---\n\n## 2. Repo และ Branching\n\n### 2.1 โครงสร้าง repo\n\n`rakdin-mobile` เป็น monorepo:\n\n```\nrakdin-mobile/\n├── apps/\n│   ├── farmer/\n│   └── buyer/\n└── packages/\n    └── ui/\n```\n\n### 2.2 Setup ครั้งแรก\n\n1. clone repo `rakdin-mobile`\n2. รัน `make setup`\n\n`make setup` จะทำ 3 อย่าง:\n- ติด husky\n- รัน pod install\n- ดึง `.env.dev` จาก 1Password vault **\"Mobile Dev\"**\n\n### 2.3 กฎเรื่อง environment และไฟล์ลับ\n\n> ⚠️ **ห้าม commit ไฟล์ `.env*` และ `google-services.json` เด็ดขาด**\n\n- local ใช้ **staging API** เป็น default\n- **ห้ามชี้ไป prod จากเครื่องตัวเอง**\n\n### 2.4 Branching: trunk-based\n\n- `main` คือ trunk\n- **ห้าม push ตรงเข้า `main`** (มี branch protection)\n- ชื่อ branch:\n  - `feat/RAK-123-short-desc`\n  - `fix/RAK-456-short-desc`\n- branch ไม่ควรอยู่เกิน **3 วัน** ถ้างานใหญ่เกินนั้นให้แตก ticket\n- commit message ใช้ **Conventional Commits** เช่น `feat:`, `fix:`, `chore:`\n\nตัวอย่าง:\n```\ngit checkout -b feat/RAK-123-add-crop-filter\ngit commit -m \"feat: add crop filter to farmer listing\"\n```\n\n---\n\n## 3. Code Review\n\n### 3.1 สิ่งที่ PR ต้องมี\n\n- ผูก **Jira ticket**\n- ถ้าแก้ UI ให้แนบ **screenshot หรือวิดีโอ**\n- ขนาดไม่เกิน **400 บรรทัด** ถ้าทำได้\n\n### 3.2 จำนวน approve\n\n| กรณี | ต้องการ |\n|---|---|\n| PR ทั่วไป | approve 1 คน ก็ merge ได้ |\n| แตะ **payment** หรือ **auth** | approve 2 คน และหนึ่งในนั้นต้องเป็น **code owner** |\n\n### 3.3 เวลา review\n\n- review ให้เสร็จภายใน **1 วันทำการ**\n- ถ้าเกิน ให้ทักใน **#mobile-review**\n\n### 3.4 วิธี merge\n\n- **Squash merge เท่านั้น**\n\n---\n\n## 4. Testing\n\n### 4.1 CI (GitHub Actions)\n\nCI รันทุก PR ใช้เวลารวมราว **18 นาที** ประกอบด้วย:\n\n1. lint\n2. type check\n3. unit test (Jest)\n4. build ทั้งสอง platform (iOS และ Android)\n\n### 4.2 Coverage\n\n- `packages/`: unit test coverage ขั้นต่ำ **70%**\n- `apps/`: ไม่บังคับ\n\n### 4.3 E2E\n\n- ใช้ **Maestro** รันทุกคืนบน **staging**\n- ถ้าพัง **คนที่ merge ล่าสุดในโมดูลนั้น** ช่วยดูก่อน\n\n### 4.4 เครื่องจริงสำหรับทดสอบ\n\nมีเครื่องจริงกลางเก็บในตู้ ยืมได้ที่คุณโอ๋:\n\n- iPhone 12\n- Galaxy A14\n- Redmi Note 12\n\n### 4.5 Feature flag\n\n- feature ใหม่ **ทุกอัน** ต้องอยู่หลัง feature flag\n- ใช้ **Firebase Remote Config**\n- ตั้งชื่อ `ff_<feature>` เช่น `ff_crop_filter`\n\n---\n\n## 5. Release\n\n### 5.1 Release train (ทุก 2 สัปดาห์)\n\n| วัน | ทำอะไร |\n|---|---|\n| อังคาร | ตัด release branch |\n| พุธ–พฤหัส | QA regression |\n| ศุกร์ | submit store |\n\n### 5.2 Staged rollout\n\n- **Android:** 10% → 50% → 100% ภายใน 3 วัน\n- **iOS:** ใช้ phased release 7 วัน\n\n### 5.3 เมื่อ crash rate สูง\n\n> ถ้า crash rate เกิน **0.5%** ให้**หยุด rollout** แล้วแจ้งใน **#mobile-release**\n\n### 5.4 Hotfix\n\n- แตก branch จาก **tag release ล่าสุด**\n- ต้องให้ **lead approve**\n\n### 5.5 On-call\n\ndev ใหม่**ยังไม่ต้องเข้าเวร on-call ใน 2 เดือนแรก**\n\n---\n\n## 6. ถามใครเรื่องอะไร\n\n| เรื่อง | ถามใคร |\n|---|---|\n| ภาพรวมทีม / Mobile lead | พี่แบม |\n| iOS | พี่โจ้ |\n| Android | พี่ปาล์ม |\n| CI / build | พี่เต้ย |\n| Design system | น้องเฟิร์น |\n| Account / เครื่อง / ยืมเครื่องจริง | คุณโอ๋ (IT) |\n\n### Slack channels\n\n- **#mobile-review**: PR ที่ review เกิน 1 วันทำการ\n- **#mobile-release**: crash rate เกิน 0.5% หรือเรื่อง rollout\n\n### เอกสาร\n\n- Confluence space **MOB**\n- ADR อยู่ใน `docs/adr` ใน repo\n\n### แก้ปัญหาที่เจอบ่อย\n\n| อาการ | วิธีแก้ |\n|---|---|\n| Metro bundler ค้าง | `yarn start --reset-cache` |\n| pod error | `make pods-clean` แล้วรัน `make setup` ใหม่ |\n\n---\n\n## 7. สัปดาห์แรกทำอะไร\n\n### 7.1 Checklist\n\n- [ ] รับเครื่องและขอ account ครบ 7 ตัวจากคุณโอ๋ (หัวข้อ 1.1)\n- [ ] ติดตั้งเครื่องมือครบ (หัวข้อ 1.2)\n- [ ] clone `rakdin-mobile` แล้วรัน `make setup` ให้ผ่าน (หัวข้อ 2.2)\n- [ ] ดูชื่อ buddy ใน Slack (ทีมจะแจ้งให้)\n- [ ] อ่านเอกสารใน Confluence space MOB และ ADR ใน `docs/adr`\n- [ ] เริ่มทำ ticket ที่ติด label **`good-first-issue`** โดย pair กับ buddy\n- [ ] เปิด PR แรกตามกฎในหัวข้อ 2 และ 3\n\n### 7.2 Ceremonies\n\n| กิจกรรม | เวลา |\n|---|---|\n| Standup | 10:00 ทุกวัน |\n| Sprint planning | จันทร์แรกของ sprint |\n| Retro | ศุกร์สุดท้ายของ sprint |\n\n---\n\n## หมายเหตุสำหรับคนที่นำเอกสารนี้ไปลง Confluence\n\nผมเรียบเรียงจากโน้ตโดยไม่เพิ่มกฎใหม่ ข้อมูลต่อไปนี้ไม่มีในโน้ต จึงยังไม่ได้ใส่ ถ้าต้องการให้น้องทำตามได้เองยิ่งขึ้น อาจต้องเติม:\n\n- ชื่อ buddy (โน้ตระบุว่าจะแจ้งใน Slack)\n- รายชื่อ code owner ของโมดูล payment และ auth\n- วันที่แน่ชัดของ sprint planning และ retro ใน sprint แรก\n- ลิงก์ repo, Confluence space MOB และ vault ใน 1Password\n\nถ้าจะให้ผมแปลงเป็น Confluence wiki markup หรือแยกเป็นหลายหน้าตามหัวข้อ บอกได้เลยครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7496,
+    "cache_read_input_tokens": 9514,
+    "output_tokens": 4046,
+    "output_tokens_details": {
+     "thinking_tokens": 519
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7496,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4046,
+      "cache_read_input_tokens": 9514,
+      "cache_creation_input_tokens": 7496,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7496
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.07171380000000001,
+   "turns": 1,
+   "returncode": 0
+  }
+ },
+ "long-rewrite-mt": {
+  "plugin-krap": {
+   "text": "แนวทางการ review โค้ด\n\n1. วัตถุประสงค์\nเอกสารนี้กำหนดแนวทางการ review โค้ด ซึ่งเป็นขั้นตอนสำคัญในการรักษาคุณภาพซอฟต์แวร์ และช่วยลดความเสี่ยงที่บั๊กจะหลุดขึ้น production สุดท้ายแล้วเป้าหมายจริงคือให้ทุกคนในทีมเข้าใจตรงกัน\n\n2. การเตรียม PR\n2.1 ก่อนเปิด PR developer ต้องเช็กให้แน่ใจว่า unit test ผ่านทั้งหมดบนเครื่องตัวเองแล้ว\n2.2 PR ไม่ควรเกิน 400 บรรทัด ถ้าต้องเปลี่ยนมากกว่านั้น ให้แบ่งเป็นหลาย PR\n2.3 developer ต้องเขียนคำอธิบาย PR เอง โดยมีลิงก์ ticket Jira, สิ่งที่เปลี่ยน และวิธีทดสอบ ถ้าแก้ส่วน UI ต้องแนบภาพหน้าจอก่อนและหลังด้วย\n2.4 CI pipeline ต้องผ่านก่อนขอ review\n\n3. การ review\n3.1 reviewer ต้องตอบ PR ภายใน 1 วันทำการ ถ้าทำไม่ทัน ให้แจ้ง developer เพื่อมอบหมายให้ reviewer คนอื่น\n3.2 ทุก PR ต้องได้ approve จาก reviewer อย่างน้อย 1 คน แต่ PR ที่แตะโค้ดส่วนชำระเงินหรือการยืนยันตัวตน ต้องได้ approve จาก 2 คน และหนึ่งในนั้นต้องเป็น code owner\n3.3 comment ของ reviewer ควรบอกระดับความสำคัญ โดยขึ้นต้นด้วย \"ต้องแก้:\" สำหรับเรื่องที่ต้องแก้ก่อน merge และ \"ข้อเสนอแนะ:\" สำหรับเรื่องที่ไม่จำเป็นต้องแก้\n3.4 ถ้าเห็นไม่ตรงกันและคุยกันเกิน 3 รอบ ทั้งสองฝ่ายควรย้ายไปคุยกันทางโทรศัพท์ เพื่อให้งานเดินต่อได้ แล้วบันทึกข้อสรุปไว้ใน PR\n\n4. การ merge และ deploy\n4.1 เฉพาะเจ้าของ PR เท่านั้นที่ merge ได้ และต้องใช้ squash merge\n4.2 commit message ต้องเขียนตาม Conventional Commits\n4.3 ฟีเจอร์ใหม่ทุกอันต้องอยู่หลัง feature flag เพื่อให้ deploy โค้ดที่ยังไม่เสร็จได้โดยไม่กระทบผู้ใช้\n4.4 ห้าม merge หลัง 16:00 น. ของวันศุกร์ เพราะระบบ deploy ขึ้น staging อัตโนมัติ และช่วงวันหยุดไม่มีคนเฝ้า\n4.5 ถ้า deploy แล้วเกิดปัญหา ให้ rollback ก่อน แล้วค่อยหาสาเหตุ\n\n5. ข้อควรจำ\ncode review ไม่ใช่การตัดสินตัวบุคคล comment ทุกอันควรพูดถึงโค้ด ไม่ใช่คนเขียน และเรื่องจุกจิกที่แก้ง่าย เช่น การเปลี่ยนชื่อตัวแปร ไม่ควรถูกใช้เป็นเหตุผลในการบล็อก PR",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [
+    "cat /home/claude/thai-native/skills/thai-writing/references/genres/docs.md | head -80"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19443,
+    "cache_read_input_tokens": 77404,
+    "output_tokens": 3427,
+    "output_tokens_details": {
+     "thinking_tokens": 1822
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19443,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3022,
+      "cache_read_input_tokens": 24834,
+      "cache_creation_input_tokens": 4687,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4687
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.12017459999999999,
+   "turns": 5,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "# แนวทางการทำ Code Review\n\n## 1. วัตถุประสงค์\nเอกสารนี้กำหนดแนวทางการทำ code review ซึ่งเป็นขั้นตอนสำคัญในการรักษาคุณภาพของซอฟต์แวร์ และช่วยลดความเสี่ยงที่จะเกิดบั๊กก่อน deploy ขึ้น production แต่เป้าหมายจริงๆ คือให้ทุกคนในทีมเข้าใจตรงกัน\n\n## 2. การเตรียม PR\n2.1 ก่อนเปิด PR ผู้เขียนต้องรัน unit test ทั้งหมดในเครื่องตัวเองและต้องผ่านก่อน\n\n2.2 PR ควรมีขนาดไม่เกิน 400 บรรทัด ถ้าต้องแก้เกินกว่านั้น ให้แบ่งเป็นหลาย PR\n\n2.3 ผู้เขียนต้องเขียนคำอธิบาย PR เอง โดยต้องมีลิงก์ Jira ticket, สิ่งที่เปลี่ยน และวิธีทดสอบ ถ้ามีการเปลี่ยน UI ให้แนบ screenshot ก่อนและหลังแก้ด้วย\n\n2.4 CI pipeline ต้องผ่านก่อนขอ review\n\n## 3. การ review\n3.1 Reviewer ต้องตอบ PR ภายใน 1 วันทำการ ถ้าทำไม่ทัน ให้แจ้งผู้เขียนเพื่อมอบหมายให้ reviewer คนอื่นแทน\n\n3.2 ทุก PR ต้องได้รับ approve จาก reviewer อย่างน้อย 1 คน แต่ถ้า PR แตะโค้ดส่วนการชำระเงินหรือการยืนยันตัวตน (authentication) ต้องได้ approve จาก 2 คน และหนึ่งในนั้นต้องเป็น code owner\n\n3.3 Comment ของ reviewer ควรบอกระดับความสำคัญด้วยคำนำหน้า \"ต้องแก้:\" สำหรับสิ่งที่ต้องแก้ก่อน merge และ \"ข้อเสนอแนะ:\" สำหรับสิ่งที่ไม่ต้องแก้ก็ได้\n\n3.4 ถ้าเห็นไม่ตรงกันและคุยกลับไปกลับมาเกิน 3 รอบ ทั้งสองฝ่ายควรย้ายไปคุยกันทางโทรศัพท์หรือ call เพื่อไม่ให้งานค้าง แล้วบันทึกข้อสรุปไว้ใน PR\n\n## 4. การ merge และ deploy\n4.1 เจ้าของ PR เป็นคน merge เท่านั้น และต้องใช้ squash merge\n\n4.2 Commit message ต้องเขียนตามรูปแบบ Conventional Commits\n\n4.3 ฟีเจอร์ใหม่ทั้งหมดต้องอยู่หลัง feature flag เพื่อให้ deploy โค้ดที่ยังไม่เสร็จได้โดยไม่กระทบผู้ใช้\n\n4.4 ห้าม merge หลัง 16:00 น. ของวันศุกร์ เพราะระบบจะ deploy ขึ้น staging อัตโนมัติ และไม่มีคนคอยดูแลระหว่างวันหยุด\n\n4.5 ถ้า deploy แล้วเกิดปัญหา ให้ rollback ก่อน แล้วค่อยหาสาเหตุ\n\n## 5. ข้อควรจำ\nCode review ไม่ใช่การตัดสินตัวบุคคล ดังนั้นทุก comment ควรพูดถึงโค้ด ไม่ใช่ตัวผู้เขียน และเรื่องที่แก้ง่ายอย่างการเปลี่ยนชื่อตัวแปร ไม่ควรใช้เป็นเหตุผลในการบล็อก PR\n\n---\n\nผมปรับสำนวนที่แปลตรงตัวมาจากอังกฤษ เช่น \"บนหน้าเดียวกัน\" ใน 1, \"ให้ลูกบอลกลิ้งต่อไป\" ใน 3.4 และ \"ผลไม้ที่แขวนต่ำ\" ใน 5 ให้เป็นคำที่คนไทยพูดกันจริง ส่วนคำนำหน้า \"ต้องแก้:\" กับ \"ข้อเสนอแนะ:\" ใน 3.3 คงไว้ตามเดิม เผื่อทีมใช้ค้นหาหรือมี bot จับคำเหล่านี้อยู่\n\nข้อ 4.2 ในต้นฉบับใช้คำว่า \"ข้อตกลงการยืนยันแบบดั้งเดิม\" ผมเดาว่าหมายถึง Conventional Commits จึงเขียนตามนั้น ถ้าทีมใช้รูปแบบอื่น รบกวนแก้ข้อนี้ด้วยครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 10127,
+    "output_tokens": 2606,
+    "output_tokens_details": {
+     "thinking_tokens": 785
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2606,
+      "cache_read_input_tokens": 10127,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0574529,
+   "turns": 1,
+   "returncode": 0
+  }
+ },
+ "long-slides-qbr": {
+  "base-hint": {
+   "text": "# Outline Slide QBR Q3 2026: Mobile Commerce (Kluaymai Shop)\n\n**นำเสนอ:** คุณปวีณา (Head of Product) และคุณอนุชา (CTO) | พฤหัสที่ 29 ต.ค. | 30 นาที\n**จังหวะเวลา:** พูดประมาณ 22 นาที เหลือ 8 นาทีให้ถามตอบและตัดสินใจ\n\n---\n\n## Slide 1: Q3 2026 QBR: Mobile Commerce\n*(~1 นาที)*\n\n**บน slide**\n- Kluaymai Shop | ทีม Mobile Commerce (9 คน)\n- mobile 5 · backend 2 · QA 1 · designer 1\n- วาระ: ผลงาน → ปัญหา → แผน Q4 → สิ่งที่ขอ\n\n**Speaker notes**\nสวัสดีค่ะคุณปวีณา คุณอนุชา วันนี้ดิฉันจะสรุปผลงาน Q3 ของทีม Mobile Commerce เล่าเรื่อง incident สองครั้งที่เกิดขึ้น แล้วต่อด้วยแผน Q4 ช่วงท้ายมีสี่เรื่องที่ขอการตัดสินใจ รวมถึงเรื่อง payment SDK ที่อยากให้คุณอนุชาช่วยตัดสินใจค่ะ\n\n---\n\n## Slide 2: Q3 ในภาพรวม: แอปเสถียรขึ้น เร็วขึ้น และขายได้มากขึ้น\n*(~1.5 นาที)*\n\n**บน slide**\n- crash-free users **99.6%** (Q2: 98.9%)\n- checkout conversion **2.9%** (Q2: 2.4%)\n- MAU **452,000** (Q2: 410,000)\n- release ทุก **2 สัปดาห์** (Q2: ทุก 4 สัปดาห์)\n- แต่มี incident 2 ครั้งที่ต้องคุยกัน\n\n**Speaker notes**\nภาพรวมคือทุกตัวชี้วัดหลักดีขึ้นจาก Q2 ทั้งความเสถียร conversion และ MAU และเรายัง release ถี่ขึ้นเป็นสองเท่า แต่ระหว่างทางมี incident สองครั้งที่ทำให้เสียเงินและเสียความเชื่อมั่น ดิฉันจะเล่าให้ครบทั้งสองด้านค่ะ\n\n---\n\n## Slide 3: คุณภาพและความเร็วของแอป\n*(~2 นาที)*\n\n**บน slide**\n\n| ตัวชี้วัด | Q2 | Q3 |\n|---|---|---|\n| crash-free users | 98.9% | **99.6%** |\n| cold start p50 (Android) | 3.8 วิ | **2.1 วิ** |\n| rating Play Store | 3.9 | **4.3** |\n| rating App Store | 4.2 | **4.5** |\n\n*(แนะนำเป็นตาราง หรือ 4 stat tile)*\n\n**Speaker notes**\nตัวเลขชุดนี้คือผลของการลงทุนด้าน stability และ performance ค่ะ crash-free users ขึ้นจาก 98.9% เป็น 99.6% cold start บน Android ลดจาก 3.8 วินาทีเหลือ 2.1 วินาที rating บน Play Store ขึ้นจาก 3.9 เป็น 4.3 และ App Store จาก 4.2 เป็น 4.5 ซึ่งเป็นสัญญาณว่า user รู้สึกถึงความต่างจริง\n\n---\n\n## Slide 4: ผลต่อธุรกิจ: conversion, MAU และยอดผ่อน\n*(~2 นาที)*\n\n**บน slide**\n- checkout conversion 2.4% → **2.9%**\n- MAU 410,000 → **452,000**\n- ผ่อน 0% (3/6/10 เดือน): เดือน ก.ย. คิดเป็น **14% ของ GMV ในแอป**\n- order tracking ใหม่: ticket ถามสถานะ order ลดลง **31%**\n\n**Speaker notes**\nฝั่งธุรกิจ conversion ขึ้นจาก 2.4% เป็น 2.9% และ MAU จาก 410,000 เป็น 452,000 ค่ะ ฟีเจอร์ผ่อน 0% ที่ปล่อยใน Q3 เดือน ก.ย. มียอดผ่อนคิดเป็น 14% ของ GMV ในแอป ส่วนหน้า order tracking ใหม่ช่วยให้ ticket ถามสถานะ order ลดลง 31% ซึ่งลดภาระ support ด้วยค่ะ\n\n---\n\n## Slide 5: ส่งของเร็วขึ้นเป็นสองเท่า\n*(~1.5 นาที)*\n\n**บน slide**\n- release: ทุก 4 สัปดาห์ → **ทุก 2 สัปดาห์**\n- lead time (merge → ถึงมือ user): 19 วัน → **9 วัน**\n- ผลที่ตามมา: แก้ bug และทดลองฟีเจอร์ได้เร็วขึ้น (เช่น visual search เปิดผ่าน feature flag)\n\n**Speaker notes**\nรอบ release ถี่ขึ้นจากทุกสี่สัปดาห์เป็นทุกสองสัปดาห์ และ lead time จาก merge ถึงมือ user ลดจาก 19 วันเหลือ 9 วัน ความเร็วนี้ทำให้เราทดลองผ่าน feature flag ได้ แต่ความเร็วที่เพิ่มขึ้นก็ทำให้ตรวจก่อนปล่อยยากขึ้นด้วย ซึ่งจะเชื่อมไปถึงเรื่อง incident ค่ะ\n\n---\n\n## Slide 6: ฟีเจอร์ที่ปล่อยใน Q3\n*(~2 นาที)*\n\n**บน slide**\n- ✅ ผ่อน 0% 3/6/10 เดือนผ่านบัตรเครดิต\n- ✅ หน้า order tracking ใหม่\n- ✅ dark mode\n- 🧪 visual search: beta 10% ของ user ผ่าน feature flag → คนที่ใช้ **add to cart มากกว่าคนที่ค้นด้วยข้อความ 1.6 เท่า**\n- ⏸ AR วางเฟอร์นิเจอร์: **เลื่อนไป Q4** เพราะ crash บนเครื่อง RAM 3GB\n\n**Speaker notes**\nปล่อยครบสามฟีเจอร์หลักคือผ่อน 0% order tracking และ dark mode ค่ะ visual search เปิด beta ที่ 10% ของ user คนที่ใช้ add to cart มากกว่าคนที่ค้นด้วยข้อความ 1.6 เท่า จึงเป็นเหตุผลที่เราอยากขยายใน Q4 ส่วน AR เราตัดสินใจเลื่อนไป Q4 เพราะ crash บนเครื่อง RAM 3GB ดิฉันเลือกไม่ปล่อยแทนที่จะเอา crash-free ที่เพิ่งดีขึ้นไปเสี่ยงค่ะ\n\n---\n\n## Slide 7: Incident 1: push ส่วนลดส่งผิด segment (แคมเปญ 8.8)\n*(~2 นาที)*\n\n**บน slide**\n- **เสาร์ 8 ส.ค.** push ส่วนลดส่งผิด segment ไป **120,000 users** นาน **38 นาที**\n- ส่วนลดที่ถูกใช้เกินงบ **186,000 บาท**\n- แก้แล้ว:\n  - validate segment ก่อนส่ง\n  - ต้องมีคน approve **2 คน**\n\n**Speaker notes**\nเหตุการณ์แรกคือวันเสาร์ที่ 8 ส.ค. ช่วงแคมเปญ 8.8 push ส่งผิด segment ไปถึง 120,000 users นาน 38 นาที ทำให้ส่วนลดที่ถูกใช้เกินงบ 186,000 บาท ดิฉันขอรับผิดชอบส่วนของทีมตรงนี้ค่ะ สิ่งที่แก้แล้วมีสองข้อ คือระบบ validate segment ก่อนส่ง และต้องมีคน approve สองคนก่อนส่งทุกครั้ง\n\n---\n\n## Slide 8: Incident 2: payment SDK ทำ iOS 16 จ่ายบัตรไม่ได้\n*(~2 นาที)*\n\n**บน slide**\n- **อังคาร 22 ก.ย.** อัปเดต payment SDK → user iOS 16 จ่ายด้วยบัตรไม่ได้ **5 ชม.**\n- กระทบราว **2,300 orders**\n- แก้แล้ว: ปิดผ่าน feature flag → rollback SDK → เพิ่ม **iOS 16 เข้า test matrix**\n- ข้อสังเกต: payment SDK เจ้าเดิมมีปัญหา **3 ครั้งในปีนี้**\n\n**Speaker notes**\nเหตุการณ์ที่สองคือวันอังคารที่ 22 ก.ย. หลังอัปเดต payment SDK user iOS 16 จ่ายด้วยบัตรไม่ได้ 5 ชั่วโมง กระทบราว 2,300 orders เราปิดผ่าน feature flag แล้ว rollback SDK และเพิ่ม iOS 16 เข้า test matrix ค่ะ สองเหตุการณ์มีจุดร่วมกันคือเราปล่อยเร็วขึ้น แต่คนและเครื่องมือตรวจก่อนปล่อยยังเท่าเดิม และ SDK เจ้านี้มีปัญหาแล้วสามครั้งในปีนี้ นำไปสู่เรื่องที่ขอในสไลด์ท้ายๆ ค่ะ\n\n---\n\n## Slide 9: แผน Q4\n*(~2.5 นาที)*\n\n**บน slide**\n1. **visual search เปิด 100% ภายใน 16 พ.ย.**\n2. **เตรียมรับ 11.11 / 12.12:** load test ที่ **5 เท่า** ของ traffic ปกติ\n3. **ลดขนาดแอป 92 MB → 70 MB**\n4. **AR beta ภายใน 15 ธ.ค.** เฉพาะเครื่อง **RAM 4GB ขึ้นไป**\n\n**Speaker notes**\nQ4 มีสี่เรื่องค่ะ หนึ่ง ขยาย visual search เป็น 100% ภายใน 16 พ.ย. สอง เตรียมระบบรับ 11.11 และ 12.12 โดย load test ที่ห้าเท่าของ traffic ปกติ สาม ลดขนาดแอปจาก 92 MB เหลือ 70 MB สี่ AR beta ภายใน 15 ธ.ค. เฉพาะเครื่อง RAM 4GB ขึ้นไป เพื่อไม่ให้เกิดปัญหา crash เดิมอีก\n\n---\n\n## Slide 10: ทำไม Q4 ต้องมีการสนับสนุนเพิ่ม\n*(~1.5 นาที)*\n\n**บน slide**\n- ทีมเรามี QA **1 : dev 7**\n- release ทุก 2 สัปดาห์ + 2 incident ใน Q3 ที่ทดสอบก่อนปล่อยไม่ครอบคลุม (push segment, iOS 16)\n- Q4 มี 11.11 / 12.12 ซึ่ง traffic สูงและพลาดไม่ได้\n- payment SDK เจ้าเดิมมีปัญหา 3 ครั้งในปีนี้\n\n**Speaker notes**\nสรุปเหตุผลสั้นๆ ค่ะ ตอนนี้ QA หนึ่งคนต้องดูแล dev เจ็ดคน ขณะที่เรา release ทุกสองสัปดาห์ ทั้งสอง incident ใน Q3 คือจุดที่ทดสอบก่อนปล่อยยังไม่ครอบคลุม และ Q4 มีแคมเปญใหญ่สองครั้งที่พลาดไม่ได้ ดิฉันจึงขอการสนับสนุนสี่ข้อในหน้าถัดไปค่ะ\n\n---\n\n## Slide 11: สิ่งที่ขอ\n*(~3 นาที)*\n\n**บน slide**\n1. **อนุมัติรับ QA automation เพิ่ม 1 คน** (ตอนนี้ QA 1 : dev 7)\n2. **งบ device farm 45,000 บาท/เดือน**\n3. **CTO ตัดสินใจภายใน 13 พ.ย.:** ใช้ payment SDK เจ้าเดิมต่อ หรือเปลี่ยนเจ้า\n4. **ช่วง 2 สัปดาห์ก่อน 11.11 และ 12.12 ไม่รับ feature request ใหม่**\n\n**Speaker notes**\nสี่เรื่องที่ขอค่ะ ข้อแรก อนุมัติรับ QA automation เพิ่มหนึ่งคน ข้อสอง งบ device farm 45,000 บาทต่อเดือน เพื่อให้ทดสอบบนเครื่องจริงได้หลากหลาย เช่น iOS 16 และเครื่อง RAM ต่ำ ข้อสาม ขอให้คุณอนุชาตัดสินใจภายใน 13 พ.ย. ว่าจะใช้ payment SDK เจ้าเดิมต่อหรือเปลี่ยนเจ้า เพราะเจ้าเดิมมีปัญหาสามครั้งในปีนี้ ข้อสี่ ขอคุณปวีณาช่วยให้ไม่รับ feature request ใหม่ในช่วงสองสัปดาห์ก่อน 11.11 และ 12.12 เพื่อให้ทีมโฟกัสที่ความเสถียรค่ะ ขอเปิดให้ถามและตัดสินใจเป็นรายข้อเลยนะคะ\n\n---\n\n## Slide 12: สรุปและขั้นตอนต่อไป\n*(~1 นาที)*\n\n**บน slide**\n- Q3: เสถียร เร็ว และขายดีขึ้น แต่มี 2 incident ที่แก้แล้ว\n- Q4: visual search 100% · พร้อมรับ 11.11/12.12 · แอปเล็กลง · AR beta\n- รอการตัดสินใจ 4 ข้อ (QA, device farm, payment SDK ภายใน 13 พ.ย., feature freeze)\n\n**Speaker notes**\nสรุปว่า Q3 ผลงานดีขึ้นทุกด้าน และบทเรียนจาก incident ถูกแก้เป็นกระบวนการแล้ว Q4 เป้าหมายคือรักษาความเสถียรผ่านช่วงแคมเปญใหญ่ไปพร้อมกับขยาย visual search ขอบคุณค่ะ ยินดีรับคำถามและข้อสรุปในแต่ละข้อ\n\n---\n\n## ข้อสังเกตก่อนนำเสนอ\n- **กำหนด 13 พ.ย. อยู่หลัง 11.11:** ถ้าตัดสินใจเปลี่ยน SDK วันที่ 13 พ.ย. 11.11 จะวิ่งบน SDK เดิมแน่ๆ และการเปลี่ยนต้องเสร็จก่อน 12.12 ซึ่งเหลือเวลาแคบ ควรเตรียมคำตอบถ้าคุณอนุชาถามว่าทำไมไม่ตัดสินใจเร็วกว่านี้\n- **feature freeze ช่วง 11.11 เริ่มประมาณ 28 ต.ค.** คือวันก่อนนำเสนอ และ freeze ช่วง 12.12 เริ่มราว 28 พ.ย. ควรเตรียมวันที่ชัดเจนไว้ถ้าถูกถาม\n- **ยังไม่ได้ใส่:** ตัวเลขที่คำนวณเอง (เช่น % การเพิ่มขึ้น หรือยอดรวมงบ device farm ทั้งไตรมาส) ใช้เฉพาะตัวเลขที่ให้มาตามที่ขอ\n\nถ้าต้องการ ดิฉันแปลงเป็นไฟล์ .pptx ให้ได้ค่ะ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7498,
+    "cache_read_input_tokens": 9165,
+    "output_tokens": 7473,
+    "output_tokens_details": {
+     "thinking_tokens": 1493
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7498,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 7473,
+      "cache_read_input_tokens": 9165,
+      "cache_creation_input_tokens": 7498,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7498
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.106112,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้มี 10 หน้า ตัวเลขใช้ตามที่ให้มา ส่วน \"เพิ่ม/ลด\" ที่เป็นผลต่างตรง ๆ (เช่น 42,000, 0.5 จุด, 1.7 วิ) ดิฉันคำนวณเองและไม่ได้ปัดเป็น % ช่วยเช็กอีกรอบ และอีกเรื่องคือ 13 พ.ย. อยู่หลัง 11.11 และห่างช่วงงดรับ feature request ก่อน 12.12 (เริ่มราว 28 พ.ย.) ไม่ถึง 3 สัปดาห์ ถ้าเปลี่ยนเจ้า SDK เวลาจะค่อนข้างตึง\n\n**QBR Q3 2026 | Mobile Commerce, Kluaymai Shop | พฤหัสที่ 29 ต.ค. | 30 นาที**\n\n---\n\n**หน้า 1 (1 นาที)**\n**หัวสไลด์:** QBR Q3 2026: Mobile Commerce\n- ทีม 9 คน: mobile 5, backend 2, QA 1, ดีไซเนอร์ 1\n- ผลงาน Q3\n- incident และสิ่งที่ได้เรียนรู้\n- แผน Q4\n- สิ่งที่ขอวันนี้ 4 เรื่อง\n\n**Notes:** สวัสดีค่ะคุณปวีณา คุณอนุชา วันนี้ดิฉันจะเล่าผลงานของทีมใน Q3 ปัญหาที่เจอ แผน Q4 และปิดด้วยสิ่งที่อยากขอ 4 เรื่อง ซึ่งมี 1 เรื่องที่ขอให้คุณอนุชาตัดสินใจ ขอให้คอยฟังตรงท้ายนะคะ\n\n---\n\n**หน้า 2 (3 นาที)**\n**หัวสไลด์:** MAU โตเป็น 452,000 และ conversion ขึ้นเป็น 2.9%\n- MAU 410,000 → 452,000 (เพิ่ม 42,000)\n- checkout conversion 2.4% → 2.9% (เพิ่ม 0.5 จุด)\n- rating Play Store 3.9 → 4.3\n- rating App Store 4.2 → 4.5\n\n**Notes:** เริ่มจากฝั่งธุรกิจและผู้ใช้ค่ะ MAU เพิ่มจาก 410,000 เป็น 452,000 conversion ตอน checkout ขึ้นจาก 2.4% เป็น 2.9% และ rating ขึ้นทั้งสอง store Play Store จาก 3.9 เป็น 4.3 App Store จาก 4.2 เป็น 4.5 หน้าถัดไปจะเป็นฝั่งคุณภาพและความเร็วของทีมที่อยู่เบื้องหลังตัวเลขพวกนี้ค่ะ\n\n---\n\n**หน้า 3 (3 นาที)**\n**หัวสไลด์:** แอปเสถียรและเร็วขึ้น ส่งงานถึงผู้ใช้ไวขึ้น\n- crash-free users 98.9% → 99.6%\n- cold start p50 (Android) 3.8 → 2.1 วินาที (ลด 1.7 วินาที)\n- release จากทุก 4 สัปดาห์ เป็นทุก 2 สัปดาห์\n- lead time จาก merge ถึงมือผู้ใช้ 19 → 9 วัน (ลด 10 วัน)\n\n**Notes:** crash-free users ขึ้นเป็น 99.6% cold start บน Android ลดจาก 3.8 เหลือ 2.1 วินาที ส่วนฝั่งการส่งมอบ เราปล่อยถี่ขึ้นเป็นทุก 2 สัปดาห์ และเวลาจาก merge ถึงมือผู้ใช้ลดจาก 19 เหลือ 9 วัน จุดนี้สำคัญกับหน้าขอทรัพยากรท้าย deck ค่ะ เพราะ release ถี่ขึ้นหมายถึงต้อง test บ่อยขึ้นเท่าตัว\n\n---\n\n**หน้า 4 (3 นาที)**\n**หัวสไลด์:** ฟีเจอร์ Q3: ผ่อน 0% คิดเป็น 14% ของ GMV ในแอป\n- ผ่อน 0% 3/6/10 เดือนผ่านบัตรเครดิต: 14% ของ GMV เดือน ก.ย.\n- หน้า order tracking ใหม่: ticket ถามสถานะ order ลด 31%\n- dark mode\n\n**Notes:** ฟีเจอร์ที่ส่งมอบใน Q3 มี 3 อย่างค่ะ ผ่อน 0% ผ่านบัตรเครดิต ยอดผ่อนเดือน ก.ย. คิดเป็น 14% ของ GMV ในแอป หน้า order tracking ใหม่ทำให้ ticket ถามสถานะ order ลดลง 31% ลดภาระทีมซัพพอร์ต และ dark mode ที่ปล่อยแล้วค่ะ\n\n---\n\n**หน้า 5 (3 นาที)**\n**หัวสไลด์:** Visual search beta: add to cart มากกว่า 1.6 เท่า\n- เปิด beta 10% ของผู้ใช้ผ่าน feature flag\n- ผู้ใช้ visual search add to cart มากกว่าคนค้นด้วยข้อความ 1.6 เท่า\n- AR วางเฟอร์นิเจอร์ในห้อง เลื่อนไป Q4 เพราะ crash บนเครื่อง RAM 3GB\n\n**Notes:** Visual search คือค้นหาด้วยรูป เปิดให้ผู้ใช้ 10% ผ่าน feature flag คนที่ใช้ add to cart มากกว่าคนที่ค้นด้วยข้อความ 1.6 เท่า เป็นสัญญาณดีค่ะ แต่ยังเป็นตัวเลขจาก beta 10% จะดูอีกครั้งเมื่อเปิดเต็ม ส่วน AR เราเลื่อนไป Q4 เพราะ crash บนเครื่อง RAM 3GB ตัดสินใจไม่ปล่อยของที่ crash ค่ะ\n\n---\n\n**หน้า 6 (3 นาที)**\n**หัวสไลด์:** Incident 8.8: ส่วนลดถูกใช้เกินงบ 186,000 บาท\n- เสาร์ที่ 8 ส.ค. push ส่วนลดส่งผิด segment ไป 120,000 ผู้ใช้ นาน 38 นาที\n- ส่วนลดที่ถูกใช้เกินงบ 186,000 บาท\n- แก้แล้ว: validate segment ก่อนส่ง\n- แก้แล้ว: ต้องมีคน approve 2 คนก่อนส่ง\n\n**Notes:** ช่วงแคมเปญ 8.8 วันเสาร์ที่ 8 ส.ค. push ส่วนลดของเราส่งผิด segment ไปหา 120,000 ผู้ใช้ นาน 38 นาที ส่วนลดที่ถูกใช้เกินงบไป 186,000 บาท ต้องขอโทษที่เกิดเรื่องนี้ค่ะ หลังจากนั้นเราแก้ 2 จุด คือ validate segment ก่อนส่งทุกครั้ง และต้องมีคน approve 2 คนก่อน push ออกไป\n\n---\n\n**หน้า 7 (3 นาที)**\n**หัวสไลด์:** Incident 22 ก.ย.: iOS 16 จ่ายบัตรไม่ได้ 5 ชั่วโมง\n- อังคารที่ 22 ก.ย. อัปเดต payment SDK\n- ผู้ใช้ iOS 16 จ่ายด้วยบัตรไม่ได้ 5 ชั่วโมง กระทบราว 2,300 orders\n- ปิดผ่าน feature flag แล้ว rollback SDK\n- เพิ่ม iOS 16 เข้า test matrix\n\n**Notes:** เรื่องที่สองกระทบ revenue โดยตรงค่ะ วันอังคารที่ 22 ก.ย. เราอัปเดต payment SDK แล้วผู้ใช้ iOS 16 จ่ายด้วยบัตรไม่ได้ 5 ชั่วโมง กระทบราว 2,300 orders เราปิดฟีเจอร์ผ่าน feature flag ก่อน แล้ว rollback SDK และเพิ่ม iOS 16 เข้า test matrix เรื่องนี้เชื่อมกับสิ่งที่จะขอในหน้า 9 และ 10 ค่ะ\n\n---\n\n**หน้า 8 (3 นาที)**\n**หัวสไลด์:** แผน Q4: visual search เต็ม 100% และเตรียมรับ 11.11 / 12.12\n- เปิด visual search 100% ภายใน 16 พ.ย.\n- load test ที่ 5 เท่าของ traffic ปกติ เพื่อรับ 11.11 / 12.12\n- ลดขนาดแอปจาก 92 MB เหลือ 70 MB\n- AR beta ภายใน 15 ธ.ค. เฉพาะเครื่อง RAM 4GB ขึ้นไป\n\n**Notes:** Q4 มี 4 งานหลักค่ะ visual search เปิดให้ผู้ใช้ทั้งหมดภายใน 16 พ.ย. เตรียมรับ 11.11 และ 12.12 โดย load test ที่ 5 เท่าของ traffic ปกติ ลดขนาดแอปจาก 92 เหลือ 70 MB และ AR beta ภายใน 15 ธ.ค. เฉพาะเครื่อง RAM 4GB ขึ้นไป เพื่อไม่ให้ซ้ำรอยเรื่อง crash ใน Q3 งานทั้งหมดนี้ต้องใช้ทั้งคนทดสอบและเครื่องทดสอบ ซึ่งนำไปสู่สิ่งที่ขอค่ะ\n\n---\n\n**หน้า 9 (3 นาที)**\n**หัวสไลด์:** ขอ QA automation เพิ่ม 1 คน และงบ device farm 45,000 บาท/เดือน\n- ตอนนี้ QA 1 : dev 7\n- ขออนุมัติรับ QA automation เพิ่ม 1 คน\n- ของบ device farm 45,000 บาท/เดือน\n- AR (RAM 3GB) และ iOS 16 เป็นปัญหาเฉพาะรุ่นเครื่อง\n\n**Notes:** ตอนนี้เรามี QA 1 คนต่อ dev 7 คน ขณะที่ release ถี่ขึ้นเป็นทุก 2 สัปดาห์ จึงขออนุมัติรับ QA automation เพิ่ม 1 คน และงบ device farm 45,000 บาทต่อเดือน เพราะทั้ง AR บนเครื่อง RAM 3GB และ iOS 16 เป็นปัญหาที่เกิดเฉพาะรุ่นเครื่อง ถ้ามี device farm จะจับได้ก่อนถึงมือผู้ใช้ค่ะ\n\n---\n\n**หน้า 10 (5 นาที รวมถามตอบ)**\n**หัวสไลด์:** ขออีก 2 เรื่อง: ตัดสินใจ payment SDK และงดรับ feature request ใหม่\n- payment SDK เจ้าเดิมมีปัญหา 3 ครั้งในปีนี้\n- ขอให้คุณอนุชาตัดสินใจภายใน 13 พ.ย. ว่าใช้เจ้าเดิมต่อหรือเปลี่ยนเจ้า\n- ขอไม่รับ feature request ใหม่ในช่วง 2 สัปดาห์ก่อน 11.11\n- ขอไม่รับ feature request ใหม่ในช่วง 2 สัปดาห์ก่อน 12.12\n\n**Notes:** เรื่องสุดท้ายค่ะ payment SDK เจ้าเดิมมีปัญหา 3 ครั้งในปีนี้ ครั้งล่าสุดคือวันที่ 22 ก.ย. ขอให้คุณอนุชาตัดสินใจภายใน 13 พ.ย. ว่าจะใช้เจ้าเดิมต่อหรือเปลี่ยนเจ้า ถ้ามีข้อมูลเทียบที่ต้องการ ทีมเตรียมให้ได้ค่ะ อีกเรื่องคือขอให้ช่วง 2 สัปดาห์ก่อน 11.11 และ 12.12 ไม่รับ feature request ใหม่ เพื่อให้ทีมโฟกัสที่ load test และความเสถียร ขอบคุณที่รับฟังค่ะ ยินดีตอบคำถามทั้ง 4 เรื่องเลยค่ะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 18583,
+    "cache_read_input_tokens": 50257,
+    "output_tokens": 11902,
+    "output_tokens_details": {
+     "thinking_tokens": 7031
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 18583,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 11385,
+      "cache_read_input_tokens": 24005,
+      "cache_creation_input_tokens": 3694,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3694
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1988352,
+   "turns": 4,
+   "returncode": 0
+  }
+ }
+}

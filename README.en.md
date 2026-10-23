@@ -15,7 +15,7 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 - **Five registers.** `formal`, `business`, `team`, `casual`, `social`, mapped from the five register levels taught in Thai schools. Chosen per genre by default, or set by you.
 - **Per-term vocabulary policy.** A glossary of 495 tech-workplace terms says, for each term, whether to keep English, transliterate (Royal Institute spelling), write Thai (English), or translate. Teams can add their own `.thai-native/glossary.csv`.
 - **Research-backed rules.** Thai grammar and connectors, translation theory (Skopos, Interpretive Theory, translationese universals), Thai register and workplace pragmatics, and how LLMs drift into English-shaped Thai. See `docs/research/`.
-- **Terms pushed, knowledge indexed.** Whenever a message is about Thai writing, a hook tells Claude how the glossary writes the tech terms in it. The rest of the knowledge is split into 183 cards with IDs, searchable by ID, genre or keyword (`card`, `search`, `prep`), and attached to lint findings where they apply.
+- **Terms pushed, knowledge indexed.** Whenever a message is about Thai writing, a hook tells Claude how the glossary writes the tech terms in it. The rest of the knowledge is split into 185 cards with IDs, searchable by ID, genre or keyword (`card`, `search`, `prep`), and attached to lint findings where they apply.
 - **A Thai lint.** 75 rules for translationese, AI-isms, register and particle errors, mechanics and spelling, in standard-library Python. Runs on demand, as a hook after Claude writes Markdown or other text files (with a ❌/✅ example of each flagged rule), and (opt-in) before Thai text is posted through MCP tools like Jira or Slack.
 - **Checks a script can decide.** Translations are checked against the source (numbers, negation, might/should/must, terms); polishing restores paragraphs that got worse; and if Claude's final reply has a certain error (ครับ/ค่ะ written with a slash, a misspelled particle), a Stop hook asks for one corrected reply.
 - **Learns from your edits** (`thai-learn`, opt-in). Keeps local copies of Claude's Thai drafts, compares them with your edited versions and proposes your own terms and lint rules; you approve each one.
@@ -80,40 +80,73 @@ In Claude Code, a hook lints Markdown and other text files Claude just wrote (tu
 
 ## Results
 
-30 real tasks (Jira, tickets, slides, email, code review, Slack, LINE, translation, meeting notes, postmortem, UX copy, formal announcement, and term-heavy tasks). Answers come from Claude Code + Sonnet 5.5; judges compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. Two baselines: plain Claude, and Claude with a one-sentence system prompt ("write natural Thai the way Thai tech teams write"), which separates the plugin's effect from simply asking for good Thai.
+The bench has two task sets:
+- **30 short tasks**: Jira, tickets, slides, email, code review, Slack, LINE, translation, meeting notes, postmortem, UX copy, a formal announcement, and term-heavy tasks.
+- **9 long tasks**: answers around 2,500 Thai characters.
 
-**Measured by script: clearly better**
+Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, Haiku 5.5) compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. There are two baselines:
+- plain Claude;
+- Claude with a one-sentence system prompt ("write natural Thai the way Thai tech teams write"). This one separates the plugin's effect from simply asking for good Thai.
 
-| | Plain Claude | + one-sentence hint | thai-native |
-|---|---|---|---|
-| Task terms written as the glossary says | 87% | 88% | **93%** |
-| Lint errors+warnings per 1,000 Thai chars (single-shot) | 1.40 | 1.14 | **0.50** |
-| Lint errors+warnings per 1,000 Thai chars (multi-turn sessions) | 1.71 | 1.30 | **0.81** |
-| Answers with "ครับ/ค่ะ" written with a slash | 5/30 (17%) | 4/90 (4%) | **0/90** |
+**0.2.2 clearly beats the one-sentence hint on short tasks** (30 tasks, polite particle set to ครับ)
 
-**Judged by LLMs: beats plain Claude, not yet distinguishable from the one-sentence hint**
-
-| thai-native vs | Judge | Wins | Losses | Ties |
+| Judge | Wins | Losses | Ties | 0.2.1 (per run) |
 |---|---|---|---|---|
-| Plain Claude (1 run) | Opus | **17** | 8 | 5 |
-| Plain Claude (1 run) | Haiku | **17** | 4 | 9 |
-| Plain Claude (1 run) | Majority of 3 judges | **18** | 4 | 8 |
-| One-sentence hint (3 runs) | Opus | 37 | 33 | 20 |
-| One-sentence hint (3 runs) | Haiku | **38** | 16 | 36 |
+| Fable | **26** | 0 | 4 | 16–5 |
+| Opus | **25** | 2 | 3 | 12–11 |
+| Haiku | **18** | 3 | 9 | 13–5 |
+| Majority of 3 judges | **25** | 0 | 5 | 13–5 |
+
+0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
+- the hook's formal renderings leaked into team documents;
+- the model copied reference examples verbatim;
+- particle notes were trailing the drafts.
+
+0.2.2 fixes the 25 items on that list.
+
+**Long text: no drift from start to end, but no clear edge either** ([details](bench/results/long-2026-10-23/README.md))
+
+| | thai-native | one-sentence hint |
+|---|---|---|
+| Lint per 1,000 chars, first → last third | 0.36 → 0.13 | 0.96 → 1.14 |
+| AI-isms, first → last third | 0.36 → 0.12 | 0.63 → 1.22 |
+| Answers with more AI-isms at the end than the start | 1/14 | 9/16 |
+
+- **Judged:** Opus scored the long tasks 7–5–6 over two runs.
+- **Where it lost:** terms. One term was written two ways in one document, and the hook suggested renderings for ambiguous words (*client timeout* became "customer side").
+- **After the fix:** the three affected tasks re-ran 4–1–1, up from 2–2–2. That's a small sample.
+
+**Measured by script**
+
+| | Plain Claude | + one-sentence hint | thai-native 0.2.2 |
+|---|---|---|---|
+| Task terms written as the glossary says | 87% | 87–88% | **92%** |
+| Lint errors+warnings per 1,000 Thai chars (single-shot) | 1.56 | 1.15–1.52 | **0.70** (0.49 without correct date warnings) |
+| Lint errors+warnings per 1,000 Thai chars (multi-turn sessions) | 1.58 | 1.30 | **0.81** |
+| Answers ending in a note or an unasked offer | – | 16/30 | **6/30** |
 
 **Cost and time**
 
 | | Plain Claude | + one-sentence hint | thai-native |
 |---|---|---|---|
-| Per task, single-shot | $0.057 | $0.083 | $0.092 |
-| Per 4–6 turn session | $0.133 | $0.115 | $0.156 (+18%) |
-| Wall-clock per session | 44 s | 45 s | 56 s (+30%) |
+| Per short task | $0.057 | $0.054–0.083 | $0.098 |
+| Per long task | – | $0.088 | $0.172 |
+| Per 4–6 turn session | $0.133 | $0.115 | $0.159 (+20%) |
+| Wall-clock per session | 44 s | 45 s | 47 s (+7%) |
 
-Read with care: judges disagree with each other (Opus and Haiku agree on 44% of verdicts, kappa 0.17), and 14 of 30 tasks flip between a win and a loss across three runs, so the judged gap to the one-sentence hint is within noise. Opus's reasons point to two fixable causes, both fixed after this run and not yet re-measured: no polite particle when the user hasn't set one (installation asks for it), and translating team terms in documents for developers. The 0.2.0 numbers first published here (21–2, "judged by Opus") were in fact judged by Sonnet 5.5, because the bench didn't pin the judge model; it does now. All answers, judge reasons and blind rating sheets are in [`bench/`](bench/). With judges this inconsistent, 3–5 Thai developers rating blind will settle more than any model can.
+**Read with care:**
+- **The judges are not fully independent.** Fable chose the fixes and Opus made them. Haiku did neither and agrees on direction, but judges still agree on only 60–87% of verdicts.
+- **0.2.2 was measured in one run.** The gap is larger than the run-to-run swings seen before.
+- **Some earlier numbers were off.**
+  - The 0.2.0 numbers first published as "judged by Opus" were judged by Sonnet 5.5.
+  - Earlier lint numbers skipped drafts inside code blocks.
+- **Earlier bench runs were not tool-isolated.** A few answers read a project status document. The ones that affect 0.2.2 were regenerated.
+
+All answers, judge reasons and blind rating sheets are in [`bench/`](bench/) ([0.2.2 vs Fable's criteria](bench/results/v3-verification-2026-10-23.md)). 3–5 Thai developers rating blind will settle more than any model can.
 
 ## Design
 
-[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,300 tokens (SKILL.md, settings, core terms); a genre file adds about 1,000–1,600; the term note on a Thai message is at most ~250 tokens. Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
+[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,300 tokens (SKILL.md, settings, core terms); a genre file adds about 1,000–1,600; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
 
 ## Privacy
 

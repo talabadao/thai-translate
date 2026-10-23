@@ -327,6 +327,17 @@ class LintTests(IsolatedConfig):
         self.assertNotIn("docs/a.md", masked)
         self.assertEqual(masked.count("ทำการ"), 1)  # the closed block is masked, the stray tag is not
 
+    def test_unwrap_prose_fences(self):
+        draft = "ร่าง\n```text\nแจ้งเลื่อน deploy นะครับ\nจากวันนี้เป็นพรุ่งนี้ 10 โมง\n```\nจบ"
+        out = tn.unwrap_prose_fences(draft)
+        self.assertEqual(len(out), len(draft))                 # offsets kept
+        self.assertEqual(out.count("\n"), draft.count("\n"))   # line numbers kept
+        self.assertNotIn("```", out)
+        self.assertIn("แจ้งเลื่อน deploy", tn.mask_non_prose(out))
+        for code in ("```python\nprint('ครับ')\n```", "```\nconst a = 'สวัสดีครับ'\n```",
+                     "```\nnpm run build && npm test\n```"):
+            self.assertEqual(tn.unwrap_prose_fences(code), code, code)
+
     def test_json_output(self):
         code, out = run_cli(["lint", "--json", "ระบบถูกพัฒนาโดยทีมงานของเรา"])
         data = json.loads(out)
@@ -555,6 +566,16 @@ class PromptHookTests(IsolatedConfig):
         self.assertNotIn("page→", note)
         self.assertNotIn("copy→", note)
         self.assertIn("pagination", note)
+        # long bench 0.2.2: "client timeout" → "ฝั่งลูกค้า", "git tag" → แท็ก/tag mixed
+        note = tn.prompt_term_note("timeout ฝั่ง client แล้ว rebuild จาก git tag v4.11.3 ใหม่", {"register": "auto"})
+        self.assertNotIn("client→", note)
+        self.assertNotIn("tag→", note)
+
+    def test_prompt_note_long_text_line(self):
+        short = tn.prompt_term_note("ช่วยแปลหน่อย deploy แล้ว rollback", {"register": "auto"})
+        self.assertNotIn("long text", short)
+        long_prompt = "ช่วยแปล design doc นี้ " + "The sync queue retries with backoff before rollout. " * 40
+        self.assertIn("long text: write each term one way", tn.prompt_term_note(long_prompt, {"register": "auto"}))
 
     def test_english_prompt_is_silent_in_auto(self):
         code, out = self.run_prompt("please deploy the hotfix to staging")

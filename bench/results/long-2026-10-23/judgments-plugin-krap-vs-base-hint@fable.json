@@ -1,0 +1,326 @@
+{
+ "long-tr-help-article": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นกว่า ไม่ติด \"ได้รับผลกระทบ\" ซ้ำ B ใช้ \"นะคะ\" แค่จุดเดียวไม่สม่ำเสมอ และแถมหมายเหตุผู้ตรวจที่ไม่ได้ขอ",
+    "_cost_usd": 0.28371125,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียน (ของไม่ครบ ได้ของผิด ถูกตัดเงินซ้ำ) A ติดกลิ่นแปล เช่น ได้รับผลกระทบ ซ้ำหลายจุด และหมายเหตุท้ายปนค่ะ/ผม",
+    "_cost_usd": 0.26052525000000004,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-tr-design-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียน A มีหลุด \"0.18% of sessions\" และโครงประโยคแปลตรง แต่ A คงศัพท์ dev ตรงกว่า เช่น user, battery saver mode",
+    "_cost_usd": 0.32853604999999997,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ลื่นกว่า โครงประโยคเป็นไทย ศัพท์ใช้สม่ำเสมอ B มีเศษอังกฤษหลุด เช่น \"0.18% of sessions\" \"กลางคัน batch\" และสลับ จ่ายบิล/bill payment",
+    "_cost_usd": 0.33491354999999995,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-blog-post": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เกาะโน้ตแน่นกว่า เติมน้อย B แต่งรายละเอียดเพิ่มหลายจุด (instrumentation argument, network mock, ค่า default ในสคริปต์) ทั้งที่ห้ามแต่ง และยาวเกินกรอบ",
+    "_cost_usd": 0.2987703500000001,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งคู่เป็นไทยธรรมชาติ ศัพท์เหมาะ dev B ลื่นกว่าเล็กน้อย แต่ A ระบุชัดว่าส่วนไหนเติมเอง B แต่งเหตุผลและ flag -read-only โดยไม่บอก",
+    "_cost_usd": 0.34539035000000007,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-mom-from-thread": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์แบบทีม dev พูดจริง (maintenance window, upload slip, model ฝั่ง app) สม่ำเสมอกว่า A ที่แปลบางคำเป็นไทยจนแปลก เนื้อหาครบถ้วนทั้งคู่",
+    "_cost_usd": 0.24146855,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เก็บศัพท์แบบที่ทีม dev พูดจริง (maintenance window, campaign, model) ส่วน B แปลเป็น ปิดปรับปรุงระบบ/แคมเปญ/โมเดล ฟังแข็ง เนื้อหาครบใกล้กัน",
+    "_cost_usd": 0.25926055,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-email-client-change": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เรียกชื่อลูกค้าชัดไม่กำกวม ศัพท์คงเส้นคงวา B ใช้ 'ทางบริษัท' กำกวม 'กราฟ Gantt' แปลก แต่เปิดด้วยสรุปและลงท้ายเป็นทางการกว่า",
+    "_cost_usd": 0.28744245,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B เรียกลูกค้าว่า ทองพูน รีเทล ชัดเจน ศัพท์คงที่แบบที่ทีมไทยใช้ A ใช้ ทางบริษัท กำกวม และ กราฟ Gantt/เทรน/คอล ไม่สม่ำเสมอ แม้ B เติมประโยคเองเล็กน้อย",
+    "_cost_usd": 0.29903945000000004,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-rewrite-mt": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "ทั้งคู่ลื่นและครบ แต่ B ใช้ PR ตามที่ทีมพูดจริง ส่วน A เขียน pull request เต็มทุกครั้งซึ่งผิดจากที่ขอ B มี note เกินเล็กน้อย",
+    "_cost_usd": 0.19959715,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ PR ตามที่ทีมพูดจริงและผู้ใช้ขอ B เขียน pull request เต็มทุกครั้งฟังไม่เหมือน dev ไทย สำนวน A ลื่นกว่าเล็กน้อย",
+    "_cost_usd": 0.20464464999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-onboarding-guide": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ภาษาลื่นแบบทีม dev ไทย ใช้ Ceremony ตรงที่ A แปลเป็น พิธีกรรม และไม่ใช้อีโมจิ ทั้งคู่ครบ A มีโน้ตช่องว่างดี B เติมเช็กลิสต์เอง",
+    "_cost_usd": 0.30809245,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ประโยคสั้นอ่านลื่นแบบเอกสารทีมไทย B ใช้คำว่า \"พิธีกรรมของทีม\" และ bold/emoji เยอะจนดูแปล เพิ่มหัวข้อที่ 8 กับขั้นตอนที่โน้ตไม่ได้บอก",
+    "_cost_usd": 0.31551245000000006,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-slides-qbr": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ประโยคเปิดพิมพ์ตก และเติมตัวเลขส่วนต่าง/ผู้ตัดสินใจเองที่ไม่ได้ให้มา B ใช้ตัวเลขตรงเป๊ะ มีเวลาต่อหน้า โน้ตพูดลื่นเป็นธรรมชาติ",
+    "_cost_usd": 0.39765855,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครบ 12 หน้า แยก title/บน slide/notes ชัด ใช้ตัวเลขตามที่ให้เป๊ะ ส่วน B เติมตัวเลขคำนวณเอง ใส่คอลัมน์ผู้ตัดสินใจที่ไม่ได้ขอ และมีสำนวนแปลเช่น \"120,000 ผู้ใช้\"",
+    "_cost_usd": 0.41803854999999995,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "long-postmortem": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B timeline วันพุธเรียงถูกและครบ (A สลับ 10:30/10:15 และตก 09:20) แต่ B สะกด แท็ก/ซัพพอร์ต ปนกับ tag ไม่คงที่",
+    "_cost_usd": 0.5561155999999999,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B ใช้ศัพท์แบบทีม dev ไทย (prod, DB, tag, client timeout) อ่านลื่นกว่า A แปลเกิน เช่น ซัพพอร์ต แท็ก และแปล client เป็นลูกค้าผิด แต่ B เรียง timeline พุธสลับและเติมส่วนเสริมเยอะ",
+    "_cost_usd": 0.48682385,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ }
+}

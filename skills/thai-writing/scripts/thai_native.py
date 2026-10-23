@@ -602,6 +602,31 @@ SEVERITY_WEIGHT = {"error": 3, "warn": 2, "info": 1}
 SEVERITY_ORDER = {"error": 0, "warn": 1, "info": 2}
 
 
+PROSE_FENCE_RX = re.compile(r"^([ \t]*)(```|~~~)[ \t]*(text|txt|plain|plaintext|markdown|md)?[ \t]*\n(.*?)^[ \t]*\2[ \t]*$",
+                            re.S | re.M | re.I)
+
+
+CODE_LINE_RX = re.compile(r"[;{}]|[A-Za-z_]\w*\([^)\n]*\)|^\s*(?:def|class|import|from|const|let|var|function|return|if|for|while)\b"
+                          r"|^\s*[A-Za-z_][\w.]*\s*=[^=]", re.M)
+
+
+def unwrap_prose_fences(text: str) -> str:
+    """Drafts are often put in a ```text block so the user can copy them: that block is Thai prose,
+    not code. Blank only the fence lines of plain/text/markdown blocks that are mostly Thai and have
+    no code-looking line, so the gate and the bench check the draft itself (offsets and line numbers
+    are kept). Blocks with a code language tag, little Thai, or code syntax stay masked as code."""
+    def unwrap(m):
+        body = m.group(4)
+        letters = len(re.findall(r"[A-Za-zก-๎]", body))
+        if not letters or len(THAI_RE.findall(body)) < 0.4 * letters or CODE_LINE_RX.search(body):
+            return m.group(0)
+        whole = m.group(0)
+        head_len = whole.index("\n") + 1
+        tail_start = whole.rstrip("\n").rfind("\n") + 1
+        return " " * (head_len - 1) + "\n" + whole[head_len:tail_start] + " " * (len(whole) - tail_start)
+    return PROSE_FENCE_RX.sub(unwrap, text or "")
+
+
 def mask_non_prose(text: str) -> str:
     """Blank out code blocks, inline code, URLs, HTML tags, front matter — keep offsets."""
     def blank(m):
@@ -1276,9 +1301,14 @@ def _seen_before(digest: str) -> bool:
 PROMPT_TRIGGER_RX = re.compile(r"[\u0E00-\u0E7F]|\bthai\b", re.I)
 PROMPT_HOOK_MAX_TERMS = 40
 # everyday words whose sense depends on context (pagination vs UI page, UX copy vs copy-paste,
-# people vs resources): a one-line hint misleads more than it helps (bench 0.2.0, jira-blocked:
-# "page→หน้า" became "เลขหน้า" for page-based pagination)
-PROMPT_HOOK_SKIP_TERMS = {"page", "copy", "resource"}
+# people vs resources, software client vs customer, git tag vs tagging a person): a one-line hint
+# misleads more than it helps (bench 0.2.0, jira-blocked: "page→หน้า" became "เลขหน้า" for
+# page-based pagination; long bench 0.2.2: "client timeout" became "timeout ฝั่งลูกค้า" and
+# "git tag" turned into แท็ก in some lines and tag in others)
+PROMPT_HOOK_SKIP_TERMS = {"page", "copy", "resource", "client", "tag"}
+# a long message (a document to translate, notes to write up) mentions each term many times;
+# in the long bench most term complaints were one term written two ways in one document
+PROMPT_LONG_CHARS = 1500
 
 
 def prompt_term_note(prompt: str, cfg: dict) -> str:
@@ -1312,9 +1342,11 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
         parts.append("write as: " + " · ".join(write))
     if base_reg != "formal":
         parts.append("formal letter or official document only: thai_native.py terms --register formal \"<text>\"")
-    parts.append("readers outside tech (app users, sales, marketing; an executive only when the user says so): "
-                 "say what it means for them in everyday Thai, no English in brackets. Heads, directors and a "
-                 "client's IT team in a tech company read the terms above")
+    parts.append("readers outside tech (app users, sales, marketing; executives only if the user says so): "
+                 "everyday Thai, no English in brackets. Tech-company heads, directors and client IT teams "
+                 "read the terms above")
+    if len(prompt) >= PROMPT_LONG_CHARS:
+        parts.append("long text: write each term one way from start to end (English or the rendering above, not both)")
     return "\n".join(parts)
 
 

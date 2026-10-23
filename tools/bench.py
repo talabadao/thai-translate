@@ -45,6 +45,12 @@ KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-krap", "plugin-noglossary",
 BASE_HINT = ("When you write Thai, write natural, concise Thai the way Thai tech teams write it, "
              "not translated-sounding Thai.")
 _TASKS_PATH = [TASKS]
+# Tools a bench run may use: Claude Code's own file and shell tools only. Without this a nested
+# `claude -p` inherits whatever the host session has (MCP servers, browser, remote-session tools
+# that send files to a user or read a claude.ai project), which leaks side effects out of the bench
+# and lets answers depend on context the task does not give.
+BENCH_TOOLS = "Skill,Read,Bash,Write,Edit,Glob,Grep"
+ISOLATE = ["--strict-mcp-config", "--no-chrome"]
 
 
 def load_tasks(only=None):
@@ -58,7 +64,7 @@ def load_tasks(only=None):
 def claude_cmd(prompt, arm, model, max_turns):
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
            "--max-turns", str(max_turns),
-           "--allowedTools", "Skill", "Read", "Bash(python3:*)"]
+           "--tools", BENCH_TOOLS, "--allowedTools", "Skill", "Read", "Bash(python3:*)"] + ISOLATE
     if model:
         cmd += ["--model", model]
     if arm.startswith("plugin"):
@@ -98,6 +104,7 @@ def arm_env(arm, out_dir):
 def parse_stream(lines):
     info = {"text": "", "skills": [], "reads": [], "bash": [], "usage": {}, "model": "", "cost_usd": None,
             "turns": None}
+    files = {}
     for line in lines:
         line = line.strip()
         if not line.startswith("{"):
@@ -118,11 +125,35 @@ def parse_stream(lines):
                         info["reads"].append(inp.get("file_path", ""))
                     elif name == "Bash":
                         info["bash"].append(inp.get("command", "")[:200])
+                    elif name == "Write" and inp.get("file_path"):
+                        files[inp["file_path"]] = inp.get("content") or ""
+                    elif name == "Edit" and inp.get("file_path") in files:
+                        old, new = inp.get("old_string") or "", inp.get("new_string") or ""
+                        body = files[inp["file_path"]]
+                        if old and old in body:
+                            replace_all = str(inp.get("replace_all")).lower() == "true"
+                            files[inp["file_path"]] = body.replace(old, new) if replace_all else body.replace(old, new, 1)
         if ev.get("type") == "result":
             info["text"] = ev.get("result") or ""
             info["usage"] = ev.get("usage") or {}
             info["cost_usd"] = ev.get("total_cost_usd")
             info["turns"] = ev.get("num_turns")
+    return with_files(info, files)
+
+
+def with_files(info, files):
+    """Long deliverables sometimes go to a file and the final message only describes it. The user
+    gets both, so the judged answer is the file(s) Claude wrote (with its later edits applied)
+    followed by the final message. When the message already carries the document, the file was a
+    working copy and the message alone is the answer."""
+    docs = [(path, body) for path, body in files.items() if body.strip()]
+    thai = lambda t: len(re.findall("[\u0e00-\u0e7f]", t))
+    if docs and thai(info["text"]) >= 0.6 * sum(thai(body) for _, body in docs):
+        docs = []    # a working copy (e.g. written to run lint on); the deliverable is in the message
+    if docs:
+        info["files"] = [path for path, _ in docs]
+        info["text"] = "\n\n".join(["<file %s>\n%s\n</file>" % (Path(path).name, body) for path, body in docs]
+                                    + [info["text"]])
     return info
 
 
@@ -193,7 +224,7 @@ def judge_once(request, a, b, model, attempts=5):
     Returns {"error": …} only after every attempt failed; errors are never counted as ties."""
     import time
     prompt = JUDGE_PROMPT.format(request=request, a=a, b=b)
-    cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", "1", "--tools", ""]
+    cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", "1", "--tools", ""] + ISOLATE
     if model:
         cmd += ["--model", model]
     last = ""
@@ -280,9 +311,11 @@ def cmd_judge(args):
 
 
 def lint_stats(text, genre):
+    """Lint the answer as the reader gets it: a draft in a ```text block is prose and counts
+    (bench 0.2.2: a quarter of one arm's Thai sat in such blocks and lint skipped it)."""
     cfg, _, _ = tn.load_config()
     register = tn._effective_register(cfg, genre)
-    findings, stats = tn.lint_text(text, cfg, register, genre)
+    findings, stats = tn.lint_text(tn.unwrap_prose_fences(text), cfg, register, genre)
     serious = sum(f.count for f in findings if f.severity in ("error", "warn"))
     return stats, serious
 

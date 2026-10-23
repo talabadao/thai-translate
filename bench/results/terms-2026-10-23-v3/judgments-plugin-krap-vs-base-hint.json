@@ -1,0 +1,434 @@
+{
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นแบบ dev ไทยพูดจริง เช่น 'รัน pipeline ใหม่' และ 'ขึ้น staging' ส่วน A ซ้ำซ้อนใน 're-run ใหม่' และเติมหัวข้อกับคำว่า 'อัตโนมัติ' ที่ต้นฉบับไม่มี",
+    "_cost_usd": 0.03723459999999999,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแบบใช้ศัพท์ที่ทีม dev ไทยพูดกันจริง แต่ B เติมหัวข้อและคำว่า \"อัตโนมัติ\" ที่ต้นฉบับไม่มี ส่วน \"re-run ใหม่\" ก็ซ้ำความ A กระชับกว่าและตรงต้นฉบับกว่า",
+    "_cost_usd": 0.0368836,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแบบใช้ศัพท์ที่ dev ไทยพูดกันจริง แต่ A กระชับและแปลครบ ส่วน B เติมคำอธิบาย Retry-After ว่าเป็นวินาที ซึ่งไม่ถูกเสมอ และมีหมายเหตุท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.0410776,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและตรงต้นฉบับ อ่านเป็นภาษาที่ dev ไทยใช้จริง ส่วน A เขียนศัพท์ไม่สม่ำเสมอ (limit/ลิมิต) เติมคำอธิบาย Retry-After ที่ต้นฉบับไม่มี และมีหมายเหตุที่ไม่ได้ขอ",
+    "_cost_usd": 0.0395661,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นและใช้ระดับภาษาสม่ำเสมอกว่า เช่น 'เข้าสู่ระบบได้สะดวกขึ้น' ส่วน B ใช้ 'กินแบตเตอรี่' ซึ่งกันเองไปหน่อย แต่ A เติมหมายเหตุที่ไม่ได้ขอมา",
+    "_cost_usd": 0.0447212,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นกว่า เช่น 'เข้าสู่ระบบได้สะดวกขึ้น' และ 'ประหยัดแบตเตอรี่มากขึ้น' ส่วน A มีประโยคกำกวมเรื่องแบตเตอรี่ หมายเหตุของ B เกินคำขอเล็กน้อย",
+    "_cost_usd": 0.0414232,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติแบบ comment ใน Jira จริง ส่วน B ใช้ 'ครับ/ค่ะ' แบบไม่เลือก หัวข้อเยอะ ลอกคำขอมาตรงตัว และเสนอ connector ทั้งที่ไม่ได้ขอ",
+    "_cost_usd": 0.0379578,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและอ่านเหมือน dev ไทยเขียน comment ใน Jira เอง ส่วน A ใส่หัวข้อเยอะเกินไป ใช้ 'ครับ/ค่ะ' ซึ่งดูแข็ง และเสนอเรื่อง connector ที่ไม่ได้ขอ",
+    "_cost_usd": 0.0377738,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียนเอง edge case ละเอียดและตรงประเด็นกว่า ส่วน A ห้วนกว่าและท้ายคำตอบเสนองานเพิ่มที่ผู้ใช้ไม่ได้ขอ ศัพท์เทคนิคและระดับภาษาของทั้งสองแบบใกล้เคียงกัน",
+    "_cost_usd": 0.0668719,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นเหมือนคนไทยเขียนและใช้ศัพท์สม่ำเสมอ B ปนหัวข้ออังกฤษมากกว่า เขียน auto-fill/autofill ซ้ำ และมีข้อเสนอท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.06540839999999999,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B เหมาะกับผู้บริหารกว่า เพราะไม่ใช้คำว่า incident และหัวเรื่องชัด แต่เติมว่าจะรู้ก่อนลูกค้าได้รับผลกระทบ ซึ่งต้นฉบับไม่ได้บอก ส่วน A ตรงต้นฉบับกว่า",
+    "_cost_usd": 0.0484946,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและเป็นธรรมชาติกว่า แต่หัวข้อใช้คำว่า incident ส่วน A เติมข้อความว่า alert จะเตือนก่อนลูกค้าได้รับผลกระทบ ซึ่งต้นฉบับไม่ได้บอก",
+    "_cost_usd": 0.04837810000000001,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งสองอ่านเป็นธรรมชาติ A ใช้คำว่า library แบบที่ทีม dev ไทยพูดกันจริงและเขียนตรงคำขอเรื่อง rollout ทีละ 10% ส่วน B เติม checklist ก่อน merge ที่ไม่ได้ขอ",
+    "_cost_usd": 0.052247999999999996,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแบบอ่านลื่นและใช้ศัพท์แบบที่ dev ไทยใช้จริง แต่ B เติมเรื่อง pod install, ขั้นตอน rollout และ diff ว่างเปล่าที่ผู้ใช้ไม่ได้ให้มา ส่วน A ครบตามคำขอและไม่แต่งข้อมูลเพิ่ม",
+    "_cost_usd": 0.051169000000000006,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติแบบที่คนพิมพ์ใน Slack จริง B ใช้เทมเพลต incident แบบ AI และเติมคำสั่งให้ hold การ deploy ซึ่งผู้ใช้ไม่ได้ขอ",
+    "_cost_usd": 0.0354084,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ เป็นธรรมชาติแบบ Slack ทีม dev และครบทุกข้อ ส่วน A มีโครงแบบ template และเพิ่มคำสั่ง hold deploy ที่ผู้ใช้ไม่ได้ขอ",
+    "_cost_usd": 0.0344249,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A เล่าเป็นลำดับด่านได้ลื่นและยกตัวอย่างเห็นภาพ ส่วน B อ่านเหมือนไล่นิยามทีละข้อ แต่ B ใช้คำว่าระบบจริงตลอด ขณะที่ A ใช้คำว่า production โดยไม่อธิบาย",
+    "_cost_usd": 0.052003100000000003,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ไล่ด่านเป็นลำดับ ลื่นกว่าและยกตัวอย่างชัด เช่น เปิดให้ 5% แรกหรือปิดได้ในไม่กี่วินาที อธิบายการลด downtime ครบกว่า ส่วน A ขึ้นต้นประโยคด้วย 'ส่วน' ซ้ำหลายครั้ง",
+    "_cost_usd": 0.051144600000000005,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ทักท้วงความกำกวมของ rate limit; B บอกเองว่า v1 จะใช้ไม่ได้ ใช้ทั้ง ยกเลิก/deprecate และเติมขั้นตอนที่ไม่ได้ขอ",
+    "_cost_usd": 0.0523819,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและเป็นธรรมชาติแบบทีม dev ไทย ส่วน A เติมเองว่า v1 จะใช้ไม่ได้หลังวันนั้น และใส่ขั้นตอนที่ไม่ได้ขอ B ยังทักเรื่องความกำกวมของ rate limit ไว้ด้วย",
+    "_cost_usd": 0.0531519,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ถูกต้องครบ ใช้ศัพท์ dev คงที่ ส่วน B เติม owner 'ทั้งทีม' และสรุปสาเหตุเองซึ่งโน้ตไม่ได้ระบุ แถมเขียน E2E/e2e ไม่สม่ำเสมอ",
+    "_cost_usd": 0.0384916,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและตรงตามโน้ต ส่วน A ใส่ owner \"ทั้งทีม\" เอง และเดาสาเหตุในย่อหน้าภาพรวมแบบภาษา AI แม้ B ใช้ \"review code\" แปลกไปนิด",
+    "_cost_usd": 0.0370086,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครบตามคำขอ กระชับ ภาษาลื่นกว่า ส่วน A เติมขั้นตอน release และ checklist ที่ไม่ได้ขอ แม้ B อ้างว่า Jira ผูก branch ให้เองโดยไม่มีข้อมูลรองรับ",
+    "_cost_usd": 0.068283,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ภาษาเป็นธรรมชาติพอกันและครบคำขอทั้งคู่ แต่ B เติมกฎและขั้นตอน release ที่ผู้ใช้ไม่ได้ให้มาหลายจุด ส่วน A กระชับและตรงข้อมูลกว่า",
+    "_cost_usd": 0.0594503,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

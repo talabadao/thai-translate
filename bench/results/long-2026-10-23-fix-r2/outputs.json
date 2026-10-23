@@ -1,0 +1,288 @@
+{
+ "long-postmortem": {
+  "base-hint": {
+   "text": "# Postmortem: ลูกค้าจ่ายเงินผ่าน Fahsai Pay ไม่ได้ (13 ต.ค.)\n\n**วันที่เกิดเหตุ:** อังคาร 13 ต.ค. 20:05–20:58 (53 นาที)\n**ระบบที่กระทบ:** payment-api (v4.12.0) และ ScoreNest (fraud check ของ vendor)\n**รูปแบบ:** blameless เน้นดูว่าระบบและกระบวนการอะไรเปิดช่องให้เกิดเหตุ ไม่ได้หาคนผิด\n\n---\n\n## 1. สรุปเหตุการณ์\n\nเวลา 19:40 ทีมขึ้น payment-api v4.12.0 ซึ่งมี fraud check ใหม่ เรียก ScoreNest ก่อนตัดเงิน เวลา 20:05 ScoreNest ช้าลงจากราว 120ms เป็น 8–9 วินาที เพราะ vendor มี incident ฝั่งเขา (database ช้า) HTTP client ของเราไม่ได้ตั้ง timeout (ใช้ default 30 วินาที) thread pool 200 ตัวจึงค้างที่การเรียก ScoreNest จนเต็ม และ request จ่ายเงินทั้งระบบเริ่มล้มเหลว\n\nเราตัดสินใจ rollback กลับ v4.11.3 แต่ image หายจาก registry เพราะ cleanup job เก็บแค่ 5 tag ล่าสุด ต้อง rebuild จาก git tag ใน CI ทำให้เสียเวลาเพิ่ม ระบบกลับมาปกติที่ 20:58 หลัง deploy v4.11.3 แบบ canary แล้วขยายเป็น 100% ScoreNest แจ้งว่าฝั่งเขา recover ที่ 21:20\n\n## 2. ผลกระทบ\n\n| ตัวชี้วัด | ค่า |\n|---|---|\n| ช่วงที่กระทบ | 20:05–20:58 (53 นาที) |\n| ธุรกรรมที่พยายามจ่าย | 41,200 รายการ |\n| ธุรกรรมที่ fail | 18,400 รายการ (ประมาณ 45%) |\n| ผู้ใช้ที่โดนอย่างน้อย 1 ครั้ง | 9,850 คน |\n| ร้านค้าที่โดน | 312 ร้าน |\n| มูลค่าธุรกรรมที่ fail | ประมาณ 4.7 ล้านบาท |\n| ตัดเงินผู้ใช้แล้วแต่ร้านไม่ได้ confirm | 146 รายการ (recon และคืนเงินเสร็จ 14 ต.ค. 10:30) |\n| สายเข้า call center | 1,020 สายใน 2 ชั่วโมง |\n| success rate ต่ำสุดที่บันทึกไว้ | 61% (20:11) |\n\nหมายเหตุ: ก่อนเหตุ success rate อยู่ที่ 99.7% (19:52) และหลังแก้กลับมาที่ 99.6% (20:58)\n\n## 3. Timeline\n\n**อังคาร 13 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 19:40 | deploy payment-api v4.12.0 ขึ้น prod ผ่าน pipeline ปกติ (ผ่าน staging แล้ว) มี fraud check ใหม่ที่เรียก ScoreNest ก่อนตัดเงิน |\n| 19:52 | dashboard ปกติ success rate 99.7% |\n| 20:05 | latency ของ ScoreNest เริ่มขึ้นจาก ~120ms เป็น 8–9 วินาที (รู้ทีหลัง ตอนนั้นไม่มี alert ฝั่ง vendor) |\n| 20:07 | PagerDuty alert: success rate < 95% |\n| 20:09 | on-call (ตี๋) ack |\n| 20:11 | success rate เหลือ 61% error ส่วนใหญ่เป็น timeout ฝั่ง client |\n| 20:12 | เปิด war room ใน #inc-payment ดึงพลอย นัท มุก เข้ามา |\n| 20:15 | สมมติฐานแรก: DB connection เต็ม |\n| 20:17 | นัทตรวจแล้วตัดทิ้ง DB CPU 35% connection ใช้ 40% |\n| 20:20 | call center เริ่มมีสายเข้า ลูกค้าสแกนจ่ายที่ร้านไม่ผ่าน บางรายเงินถูกตัดแล้ว |\n| 20:22 | พลอยดู thread dump พบ thread เกือบทั้งหมดค้างที่การเรียก ScoreNest pool 200 ตัวเต็ม |\n| 20:23 | พบว่า HTTP client ไม่ได้ตั้ง timeout ใช้ default 30 วินาที |\n| 20:25 | ตรวจว่า ScoreNest อยู่หลัง feature flag หรือไม่ พบว่าไม่ได้อยู่ ปิดไม่ได้ |\n| 20:26 | ตัดสินใจ rollback กลับ v4.11.3 |\n| 20:31 | rollback ไม่ได้ image v4.11.3 หายจาก registry |\n| 20:33 | พบสาเหตุ: cleanup job เก็บแค่ 5 tag ล่าสุด วันนั้น build 6 รอบ (รวม build จาก test branch) |\n| 20:35 | วางแผน rebuild จาก git tag v4.11.3 ใน CI ประเมิน 12–15 นาที |\n| 20:38 | CI เริ่ม build |\n| 20:41 | พลอยเสนอ hotfix คู่ขนาน: ตั้ง timeout 800ms และ fail open เมื่อ ScoreNest ไม่ตอบ |\n| 20:43 | คุณเอก (head of eng) เข้าห้อง อนุมัติให้ทำสองทางพร้อมกัน ทางไหนเสร็จก่อนใช้ทางนั้น |\n| 20:44 | ขึ้น status page (ตอนแรกไม่ชัดว่าใครต้องเป็นคนกด) |\n| 20:47 | ติดต่อ ScoreNest ผ่าน LINE support แจ้งว่าฝั่งเขามี incident (db ช้า) |\n| 20:52 | build v4.11.3 เสร็จ deploy canary 25% |\n| 20:55 | canary ปกติ success rate กลุ่มนั้น 99.5% ขยายเป็น 100% |\n| 20:58 | success rate รวมกลับมา 99.6% |\n| 21:05 | CS ส่ง script ให้ call center: ถ้าเงินถูกตัดแต่ร้านไม่ได้รับ จะคืนอัตโนมัติภายใน 24 ชั่วโมง |\n| 21:10 | hotfix PR #2214 review ไม่ทัน ตัดสินใจไม่ขึ้นคืนนี้ |\n| 21:20 | ScoreNest recover ฝั่งเขา (แจ้งเมื่อ 21:31) |\n| 21:30 | monitor ครบ 30 นาที นิ่ง ปิด incident |\n\n**พุธ 14 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 09:15 | data team สรุปตัวเลขผลกระทบ |\n| 09:20 | พบ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm เริ่ม recon และคืนเงิน |\n| 09:40 | call center รับสายเรื่องนี้ 1,020 สายใน 2 ชั่วโมง |\n| 10:00 | merge และ deploy hotfix PR #2214 (timeout 800ms และ fail open ชั่วคราว) |\n| 10:15 | ประชุมสรุป action items |\n| 10:30 | recon และคืนเงิน 146 รายการเสร็จ |\n\n**ตัวเลขช่วงเวลาสำคัญ**\n\n| ช่วง | ระยะเวลา |\n|---|---|\n| alert → ack | 2 นาที |\n| alert → เจอสาเหตุ (thread ค้างที่ ScoreNest) | 15 นาที (20:07 → 20:22) |\n| alert → ขึ้น status page | 37 นาที (20:07 → 20:44) |\n| ตัดสินใจ rollback → ได้ artifact ที่ deploy ได้ | 26 นาที (20:26 → 20:52) |\n| alert → กลับมาปกติ | 51 นาที (20:07 → 20:58) |\n\n## 4. Root cause\n\n**ตัวจุดชนวน (trigger):** ScoreNest ซึ่งเป็น vendor ช้าลงเป็น 8–9 วินาทีตั้งแต่ 20:05 เนื่องจาก incident ฝั่ง vendor เอง (ตามที่ ScoreNest แจ้ง)\n\nVendor ช้าอย่างเดียวไม่ควรทำให้ระบบจ่ายเงินล่มทั้งหมด ที่ลามเป็น outage เพราะช่องโหว่ในระบบของเราหลายจุดซ้อนกัน:\n\n1. **ไม่มี timeout และ circuit breaker ที่การเรียก ScoreNest** HTTP client ใช้ default 30 วินาที เมื่อ vendor ช้า thread pool 200 ตัวถูกใช้หมด ทำให้ request จ่ายเงินทั้งหมดค้างตามไปด้วย ความช้าของ dependency ตัวเดียวจึงกลายเป็นความล้มเหลวของทั้ง payment-api\n2. **ScoreNest ไม่ได้อยู่หลัง feature flag** ใส่ตรงๆ ในโค้ด จึงปิด integration ที่มีปัญหาโดยไม่ deploy ใหม่ไม่ได้ ทางเดียวคือ rollback\n3. **rollback ใช้ไม่ได้ในทันที** cleanup job เก็บแค่ 5 tag ล่าสุดและนับ build จาก test branch ด้วย tag v4.11.3 ซึ่งเป็นเวอร์ชันที่รันบน prod อยู่ก่อนหน้า จึงถูกลบ ต้อง rebuild ใน CI (เริ่ม 20:38 เสร็จ 20:52) ทำให้การแก้เสียเวลาเพิ่มราว 26 นาที\n4. **ไม่เคยทดสอบสถานการณ์ vendor ช้า** staging ผ่านเพราะตอนนั้น ScoreNest ตอบเร็ว load test ไม่มีกรณี inject latency ปัญหาเรื่อง timeout จึงไม่ถูกจับก่อนขึ้น prod\n5. **ไม่มี alert ฝั่ง vendor** latency ของ ScoreNest เป็น 8–9 วินาทีตั้งแต่ 20:05 แต่เราเห็นผ่านอาการปลายทาง (success rate) เท่านั้น เป็นการรู้ทีหลังจาก thread dump\n\n**ปัจจัยที่เสริมให้เหตุรุนแรงหรือรับมือช้า:**\n\n- ไม่ชัดเจนว่าใครมีหน้าที่ขึ้น status page ขึ้นได้ที่นาทีที่ 37 หลัง alert\n- มี policy ห้าม deploy prod หลัง 18:00 วันธรรมดา แต่ไม่ได้บังคับในระบบ v4.12.0 ขึ้นตอน 19:40 โดย pipeline ไม่ได้ขวาง\n\n**ที่ยังไม่มีคำอธิบายในโน้ต:** กลไกที่ทำให้ 146 รายการถูกตัดเงินแล้วแต่ร้านไม่ได้ confirm (fraud check เรียกก่อนตัดเงิน จึงต้องระบุว่า fail ตรงขั้นไหนหลังตัดเงิน) ควรเติมก่อนปิดเอกสาร\n\n## 5. อะไรที่ทำได้ดี\n\n- **alert ทำงานและ ack เร็ว** alert ดังที่ 20:07 (2 นาทีหลัง latency เริ่มขึ้น) on-call ack ใน 2 นาที และเปิด war room ที่ 20:12\n- **ตัดสมมติฐานผิดได้เร็ว** DB ถูกตรวจและตัดทิ้งใน 2 นาที (20:15 → 20:17) ไม่เสียเวลาลงลึกผิดทาง\n- **เจอสาเหตุจริงจาก thread dump** ใช้เวลา 15 นาทีนับจาก alert และเห็นทั้งปัญหา pool เต็มและ timeout ที่ไม่ได้ตั้ง\n- **ทำสองทางขนานกัน** rebuild และ hotfix วิ่งไปพร้อมกัน head of eng ตัดสินใจในห้องทันที ไม่มีการรอ approval ข้ามทีม\n- **rollout ระมัดระวังแม้เร่ง** deploy canary 25% ตรวจ success rate ก่อนขยายเป็น 100%\n- **ตัดสินใจไม่ขึ้น hotfix ที่ยังไม่ผ่าน review** ตอนเกือบสี่ทุ่มของคืนเกิดเหตุ ทั้งที่ระบบกลับมาปกติแล้ว\n- **ดูแลลูกค้าต่อเนื่อง** ส่ง script ให้ call center ที่ 21:05 และ recon กับคืนเงิน 146 รายการเสร็จภายใน 10:30 วันถัดมา\n- **ติดตามหลังปิด incident** monitor 30 นาทีก่อนปิด และ data team สรุปตัวเลขเช้าวันถัดไป\n\n## 6. อะไรที่ยังไม่ดี\n\n- **ขาด timeout และ circuit breaker** ที่ outbound call ซึ่งเป็นช่องโหว่หลัก\n- **integration ใหม่กับ 3rd party ไม่มีทางปิดฉุกเฉิน** (ไม่มี feature flag)\n- **rollback artifact หายจาก registry** ทำให้ทางแก้ที่ควรเร็วที่สุดเสียเวลา 26 นาที\n- **ไม่มี alert ฝั่ง vendor** รู้จากอาการปลายทางเท่านั้น\n- **status page ช้า (37 นาทีหลัง alert)** ไม่มีเจ้าของที่ชัดเจน\n- **policy ห้าม deploy ช่วงเย็นไม่ถูกบังคับในระบบ**\n- **ไม่เคยทดสอบกรณี vendor ช้า** ก่อนเปิด integration\n- **ผู้ใช้โดนตัดเงินโดยไม่ได้รับบริการ** 146 รายการ ต้องรอ recon ข้ามคืนกว่าจะคืนเงิน\n- **hotfix เข้า prod ตอนนี้เป็น fail open** (ผ่านก่อนถ้า ScoreNest ไม่ตอบ) ซึ่งหมายความว่าช่วงที่ ScoreNest ล่ม fraud check จะถูกข้าม และเรายังไม่มีการตัดสินใจระยะยาวว่าจะเป็น fail open หรือ fail closed (ดู action item สุดท้าย)\n\n## 7. Action items\n\n| # | Action | แก้ปัญหาข้อ | Owner | Due |\n|---|---|---|---|---|\n| 1 | ทุก outbound call ต้องมี timeout และ circuit breaker | Root cause 1 | พลอย | 30 ต.ค. |\n| 2 | integration ใหม่กับ 3rd party ต้องอยู่หลัง feature flag เสมอ และใส่ใน PR checklist | Root cause 2 | ตี๋ | 23 ต.ค. |\n| 3 | registry เก็บ tag อย่างน้อย 30 อัน และห้ามลบ tag ที่เคยขึ้น prod | Root cause 3 | นัท | 20 ต.ค. |\n| 4 | runbook: status page ต้องขึ้นภายใน 15 นาทีหลัง alert และกำหนดคนกดให้ชัด | ปัจจัยเสริม (status page) | มุก | 23 ต.ค. |\n| 5 | pipeline บล็อก deploy prod หลัง 18:00 วันธรรมดา (บังคับ policy ที่มีอยู่แล้ว) | ปัจจัยเสริม (deploy ช่วงเย็น) | กวาง | 6 พ.ย. |\n| 6 | load test แบบ vendor ช้า (inject latency) ก่อนเปิด integration ใหม่ | Root cause 4 | ตี๋ + พลอย | 13 พ.ย. |\n| 7 | ทบทวนว่า fraud check ควร fail open หรือ fail closed ในระยะยาว | ข้อเสียของ hotfix ปัจจุบัน | คุณเอก + ทีม risk | **ยังไม่กำหนด** |\n\n**สถานะ:** [เติมก่อนส่ง] ข้อ 3 ครบกำหนด 20 ต.ค. แล้ว และข้อ 2, 4 ครบกำหนดวันนี้ (23 ต.ค.)\n\n**ข้อเสนอเพิ่มเติม (ยังไม่ได้คุยในที่ประชุม ไม่มี owner และ due date):**\n\n- **alert ฝั่ง vendor** ตั้ง alert จาก latency และ error rate ของ ScoreNest โดยตรง (root cause 5 ยังไม่มี action item รองรับ)\n- **ตรวจกลไกของ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm** และพิจารณา auto-reversal เพื่อไม่ต้องรอ recon ข้ามคืน\n- **กำหนด due date ข้อ 7** เพราะตอนนี้ prod รัน fail open อยู่โดยไม่มีวันครบกำหนดตัดสินใจ\n\n---\n\n**ข้อควรรู้ก่อนส่ง** (ไม่ต้องใส่ในเอกสาร):\n\n1. ข้อ 7 ไม่มี due date และตอนนี้ prod รันแบบ fail open อยู่ ผู้บริหารน่าจะถามเรื่องนี้ ผมเลยเน้นไว้ในหัวข้อ \"ยังไม่ดี\"\n2. ตัวเลข 1,020 สาย \"ใน 2 ชม.\" โน้ตไม่ระบุว่านับช่วงไหน ผมคงข้อความไว้ตามโน้ต ถ้า CS ยืนยันช่วงเวลาได้ ควรแก้ให้ชัด\n3. action item 3 (20 ต.ค.) เลยกำหนดแล้ว และข้อ 2 กับ 4 ครบกำหนดวันนี้ ผมไม่ทราบสถานะจริงจึงเว้นคอลัมน์สถานะไว้ให้เติม\n4. ผมไม่ได้ใส่ severity level เพราะโน้ตไม่ได้ระบุ ถ้าบริษัทมี scale ให้เติมที่หัวเอกสาร",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 10329,
+    "output_tokens": 10698,
+    "output_tokens_details": {
+     "thinking_tokens": 3687
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 10698,
+      "cache_read_input_tokens": 10329,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1385953,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "(ร่างนี้ใช้ due date ตามโน้ตทุกข้อ แต่ข้อของนัท 20 ต.ค. เลยกำหนดมาแล้ว และของตี๋กับมุกตรงกับวันนี้ 23 ต.ค. ผมเลยไม่ได้ใส่สถานะความคืบหน้า ถ้ามีให้เติมในตาราง action items)\n\n# Postmortem: ลูกค้าจ่ายเงินผ่าน Fahsai Pay ไม่ได้ (อังคารที่ 13 ต.ค. 2569)\n\n## 1. สรุปเหตุการณ์\n\nช่วง 20:05–20:58 (53 นาที) การจ่ายเงินผ่าน Fahsai Pay ไม่ผ่านประมาณ 45% ของรายการที่พยายามจ่าย success rate ต่ำสุดที่เห็นคือ 61% ตอน 20:11\n\npayment-api v4.12.0 ที่ deploy ตอน 19:40 มี fraud check ใหม่ ซึ่งคอลไป ScoreNest (vendor) ก่อนตัดเงิน พอ ScoreNest ช้าลงเพราะ incident ฝั่งเขา request ก็ค้างรอ ไม่มี timeout ที่สั้นพอ และ thread pool 200 ตัวถูกใช้หมด การ rollback กลับ v4.11.3 ทำไม่ได้ในทันทีเพราะ image ถูก cleanup job ลบไปแล้ว ทีมต้อง rebuild จาก git tag ใช้เวลาเพิ่ม และระบบกลับมาปกติหลัง deploy v4.11.3 ผ่าน canary release\n\n## 2. ผลกระทบ\n\n| ด้าน | ตัวเลข |\n|---|---|\n| ช่วงเวลาที่กระทบ | 20:05–20:58 (53 นาที) |\n| ธุรกรรมที่พยายามจ่าย | 41,200 รายการ |\n| ธุรกรรมที่ไม่ผ่าน | 18,400 รายการ (ประมาณ 45%) |\n| มูลค่าธุรกรรมที่ไม่ผ่าน | ประมาณ 4.7 ล้านบาท |\n| ผู้ใช้ที่เจออย่างน้อย 1 ครั้ง | 9,850 คน |\n| ร้านค้าที่ได้รับผลกระทบ | 312 ร้าน |\n| ตัดเงินผู้ใช้แล้วแต่ร้านไม่ได้ confirm | 146 รายการ (recon และคืนเงินเสร็จ 10:30 วันพุธที่ 14 ต.ค.) |\n| สายเข้า call center | 1,020 สายใน 2 ชม. |\n| success rate ต่ำสุด | 61% (20:11) |\n\nตัวเลขจาก data team สรุปเมื่อ 09:15 วันพุธที่ 14 ต.ค.\n\n## 3. ไทม์ไลน์\n\n**อังคารที่ 13 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 19:40 | deploy payment-api v4.12.0 ขึ้น production ผ่าน pipeline ปกติ ผ่าน staging มาแล้ว (มี fraud check ใหม่ คอล ScoreNest ก่อนตัดเงิน) |\n| 19:52 | dashboard ปกติ success rate 99.7% |\n| 20:05 | latency ของ ScoreNest เพิ่มจาก ~120ms เป็น 8–9 วินาที (เห็นย้อนหลัง ตอนนั้นไม่มี alert ฝั่ง vendor) |\n| 20:07 | alert success rate < 95% ดังที่ PagerDuty |\n| 20:09 | on-call ack และเริ่มตรวจ |\n| 20:11 | success rate เหลือ 61% error ส่วนใหญ่เป็น timeout ฝั่ง client |\n| 20:12 | เปิด war room ใน #inc-payment ดึงคนเข้ามาเพิ่ม |\n| 20:15–20:17 | ตรวจฐานข้อมูลเป็นอย่างแรก CPU 35% connection ใช้ 40% ไม่ใช่สาเหตุ |\n| 20:20 | call center เริ่มมีสายเข้า สแกนจ่ายที่ร้านไม่ผ่าน และบางรายถูกตัดเงินไปแล้ว |\n| 20:22 | thread dump พบว่า thread เกือบทั้งหมดค้างที่การคอล ScoreNest pool 200 ตัวเต็ม |\n| 20:23 | พบว่า http client ไม่ได้ตั้ง timeout ใช้ default 30 วินาที |\n| 20:25 | ScoreNest ไม่ได้อยู่หลัง feature flag ปิดจากหน้าบ้านไม่ได้ |\n| 20:26 | ตัดสินใจ rollback กลับ v4.11.3 |\n| 20:31 | rollback ไม่ได้ image v4.11.3 หายจาก registry |\n| 20:33 | พบสาเหตุ cleanup job เก็บแค่ 5 tag ล่าสุด วันนั้น build ไป 6 รอบ (รวม build จาก test branch) |\n| 20:35 | ตัดสินใจ rebuild จาก git tag v4.11.3 ใน CI คาดว่า 12–15 นาที |\n| 20:38 | CI เริ่ม build |\n| 20:41 | เสนอ hotfix คู่ขนาน: ตั้ง timeout 800ms และ fail open (ถ้า ScoreNest ไม่ตอบ ให้ธุรกรรมผ่านไปก่อนแล้ว review ทีหลัง) |\n| 20:43 | head of engineering เข้าห้อง อนุมัติให้ทำสองทางพร้อมกัน ทางไหนเสร็จก่อนใช้ทางนั้น |\n| 20:44 | ขึ้น status page (ตอนแรกยังไม่ชัดว่าใครเป็นคนกด) |\n| 20:47 | ติดต่อ ScoreNest ทาง LINE support แจ้งว่าฝั่งเขามี incident ฐานข้อมูลช้า |\n| 20:52 | build v4.11.3 เสร็จ deploy canary 25% |\n| 20:55 | canary กลุ่มนั้น success rate 99.5% ขยายเป็น 100% |\n| 20:58 | success rate รวมกลับมา 99.6% |\n| 21:05 | ส่งสคริปต์ให้ call center แจ้งลูกค้าว่าถ้าเงินถูกตัดแต่ร้านไม่ได้รับ จะคืนอัตโนมัติภายใน 24 ชม. |\n| 21:10 | hotfix PR #2214 (timeout 800ms + fail open) review ไม่ทัน ตัดสินใจไม่ขึ้นคืนนั้น |\n| 21:20 | ScoreNest recover (แจ้งเมื่อ 21:31) |\n| 21:30 | monitor ครบ 30 นาที ระบบนิ่ง ปิด incident |\n\n**พุธที่ 14 ต.ค.**\n\n| เวลา | เหตุการณ์ |\n|---|---|\n| 09:15 | data team สรุปตัวเลขผลกระทบ |\n| 09:20 | พบ 146 รายการที่ตัดเงินแล้วแต่ร้านไม่ได้ confirm เริ่ม recon และคืนเงิน |\n| 10:00 | merge และ deploy hotfix PR #2214 (timeout 800ms + fail open ชั่วคราว) |\n| 10:15 | ประชุมกำหนด action items |\n| 10:30 | recon และคืนเงินครบ 146 รายการ |\n\n## 4. Root cause\n\nตัวกระตุ้นคือ ScoreNest ช้าลงจาก incident ฝั่ง vendor แต่ที่ทำให้กระทบถึงการจ่ายเงินและแก้ช้าเกิดจากช่องว่างในระบบและกระบวนการของเราเอง 6 จุด\n\n1. **คอล vendor โดยไม่มี timeout ที่เหมาะสมและไม่มี circuit breaker** http client ใช้ default 30 วินาที ขณะที่ ScoreNest ตอบ 8–9 วินาที thread ทั้ง 200 ตัวจึงค้างรอ ธุรกรรมใหม่เข้าคิวไม่ได้ทั้งที่ฐานข้อมูลและส่วนอื่นปกติ\n2. **integration ใหม่ไม่ได้อยู่หลัง feature flag** ปิด fraud check ระหว่าง incident ไม่ได้ ทางเดียวที่เหลือคือ rollback ทั้งเวอร์ชัน\n3. **registry ไม่มีหลักประกันว่า tag ที่ใช้อยู่บน production จะไม่ถูกลบ** cleanup job เก็บแค่ 5 tag ล่าสุด และ build จาก test branch นับรวมด้วย v4.11.3 จึงถูกลบ rollback ที่คิดว่าทำได้ในไม่กี่นาทีกลายเป็นต้อง rebuild (20:26 ตัดสินใจ rollback → 20:52 deploy canary v4.11.3)\n4. **ไม่ได้ทดสอบกรณี vendor ช้า** v4.12.0 ผ่าน staging แต่ไม่มีการจำลอง latency ของ ScoreNest\n5. **deploy ตอนค่ำวันธรรมดา** มี policy ห้าม deploy production หลัง 18:00 อยู่แล้ว แต่ pipeline ไม่ได้บังคับ v4.12.0 ขึ้นตอน 19:40 โดยไม่ติดอะไร\n6. **ไม่มี owner ชัดเจนสำหรับการขึ้น status page** ขึ้นตอน 20:44 หรือ 37 นาทีหลัง alert (20:07)\n\n## 5. อะไรที่ทำได้ดี\n\n- alert ดัง 2 นาทีหลัง latency เริ่มผิดปกติ (20:05 → 20:07) on-call ack ภายใน 2 นาที และเปิด war room ตอน 20:12\n- ตรวจฐานข้อมูลแล้วตัดออกได้เร็ว (20:17) จากนั้นหา root cause ได้จาก thread dump ภายใน 15 นาทีหลัง alert\n- ตอน rollback ไม่ได้ ทีมเดินสองทางพร้อมกัน (rebuild และ hotfix) โดย head of engineering ตัดสินใจในห้องทันที\n- ขยาย v4.11.3 แบบ canary 25% ก่อน 100% แม้อยู่ระหว่าง incident\n- ตัดสินใจไม่ขึ้น hotfix ที่ review ไม่ทันในคืนนั้น และขึ้นหลัง review ในวันถัดมา\n- CS ส่งสคริปต์ให้ call center ภายใน 1 ชม. หลัง service กลับมา บอกลูกค้าเรื่องการคืนเงินอัตโนมัติ\n- data team สรุปตัวเลขผลกระทบเสร็จ 09:15 เช้าวันถัดมา และคืนเงิน 146 รายการครบ 10:30\n- monitor 30 นาทีก่อนปิด incident\n\n## 6. อะไรที่ยังไม่ดี\n\n- ไม่มี alert ฝั่ง vendor latency ทีมมารู้ว่า ScoreNest ช้าเมื่อไล่ย้อนหลังและติดต่อ vendor ตอน 20:47\n- rollback ซึ่งเป็นแผนหลักใช้ไม่ได้ ทำให้ระบบกลับมาช้ากว่าที่ควร\n- status page ขึ้นช้า เพราะไม่มีใครรู้ว่าต้องเป็นคนกด\n- policy ที่มีอยู่ (ห้าม deploy หลัง 18:00) ไม่มีระบบบังคับ\n- ลูกค้าบางส่วนถูกตัดเงินแต่ร้านไม่ได้รับ และต้องรอคืนเงินถึงเช้าวันถัดมา\n\n## 7. Action items\n\n| # | งาน | Owner | Due date |\n|---|---|---|---|\n| 1 | ทุก outbound call ต้องมี timeout และ circuit breaker | พลอย | 30 ต.ค. |\n| 2 | integration ใหม่กับ 3rd party ต้องอยู่หลัง feature flag เสมอ และใส่ในเช็กลิสต์ของ PR | ตี๋ | 23 ต.ค. |\n| 3 | registry เก็บ tag อย่างน้อย 30 อัน และห้ามลบ tag ที่เคยขึ้น production | นัท | 20 ต.ค. |\n| 4 | เพิ่มใน runbook: status page ต้องขึ้นภายใน 15 นาทีหลัง alert และกำหนดคนกดให้ชัด | มุก | 23 ต.ค. |\n| 5 | pipeline บล็อก deploy production หลัง 18:00 วันธรรมดา (บังคับตาม policy ที่มีอยู่) | กวาง | 6 พ.ย. |\n| 6 | load test แบบ vendor ช้า (inject latency) ก่อนเปิด integration ใหม่ | ตี๋ + พลอย | 13 พ.ย. |\n| 7 | ทบทวนว่า fraud check ควร fail open หรือ fail closed ในระยะยาว | คุณเอก + ทีม risk | ยังไม่กำหนด |\n\n**สถานะปัจจุบันของ hotfix:** PR #2214 (timeout 800ms + fail open ชั่วคราว) deploy แล้วเมื่อ 10:00 วันที่ 14 ต.ค. ตอนนี้ fraud check จึงทำงานแบบ fail open จนกว่าข้อ 7 จะมีข้อสรุป\n\n**เรื่องที่ยังไม่มี owner หรือวันที่**\n- ข้อ 7 ยังไม่มี due date ต้องกำหนดเพราะ fail open ที่ใช้อยู่เป็นมาตรการชั่วคราว\n- ยังไม่มี action item เรื่อง alert ฝั่ง vendor latency (ช่องว่างในข้อ 6) ขอให้ที่ประชุมเลือก owner",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 19452,
+    "cache_read_input_tokens": 53657,
+    "output_tokens": 9282,
+    "output_tokens_details": {
+     "thinking_tokens": 3905
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19452,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 8972,
+      "cache_read_input_tokens": 25018,
+      "cache_creation_input_tokens": 4714,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4714
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1764056,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "long-tr-design-doc": {
+  "base-hint": {
+   "text": "# Offline Sync สำหรับ Scheduled Transfer และ Bill Payment\n\nRFC-0142 · ผู้เขียน: Pim Sornsawan · สถานะ: Draft · 4 พ.ย. 2026\n\n## 1. Context\n\nMekhala Go ซึ่งเป็นแอปของ Mekhala Bank มี MAU 2.3 ล้านคน และประมาณ 38% อยู่ในพื้นที่ที่สัญญาณหลุดวันละหลายครั้ง ตอนนี้ทุก write ต้องใช้เน็ตตลอด ถ้าเน็ตหลุดระหว่างที่ user กำลังสร้าง scheduled transfer หรือจ่ายบิล request จะ fail และฟอร์มจะถูกล้าง ticket ที่ติด tag \"lost transfer draft\" เพิ่มจาก 410 ในเดือนมิถุนายน เป็น 1,180 ในเดือนกันยายน\n\nเรายังเจอ duplicate payment จาก user ที่กด \"Pay\" ซ้ำหลัง timeout โดยใน Q3 เราต้อง refund ด้วยมือไปแล้ว 214 รายการ\n\nเอกสารนี้เสนอ offline sync layer สำหรับ 2 flow เท่านั้น คือ scheduled transfer และ bill payment โดย action ของ user จะรออยู่ใน local queue แล้วแอป sync ขึ้นไปอย่างปลอดภัยเมื่อเน็ตกลับมา\n\n## 2. Goals และ non-goals\n\nGoals:\n- User สร้าง แก้ไข หรือยกเลิก scheduled transfer หรือ bill payment ตอน offline ได้ และ action จะถูก sync ภายใน 30 วินาทีหลังเน็ตกลับมา\n- ไม่มี duplicate payment ที่เกิดจาก retry ทุก write ต้องแนบ idempotency key และ server จะมองว่า request ที่มี idempotency key เดียวกันคือ operation เดียว\n- p95 latency ของ sync call ต้องต่ำกว่า 800 ms บน 4G\n- Crash rate ต้องไม่เกิน 0.18% ของ session (ค่าปัจจุบัน) ตลอดช่วง rollout\n\nNon-goals:\n- Instant transfer ยังเป็น online-only\n- ไม่ทำ sync ข้ามอุปกรณ์ของ user โดย server ยังเป็น source of truth\n\n## 3. Design\n\n### 3.1 Local queue\nทุก action ของ user จะถูกเก็บเป็น operation ใน local queue ที่เข้ารหัสไว้ (SQLite + SQLCipher) แต่ละ operation ประกอบด้วย type, payload, base version ของ record ที่จะแก้ และ idempotency key ที่ generate บนเครื่อง (UUID v7) queue เรียงลำดับแยกตาม record เพื่อไม่ให้ส่ง edit ไปก่อน create ที่มันพึ่งพาอยู่\n\n### 3.2 Sync worker\nSync worker จะทำงานเมื่อแอปกลับมา foreground, เมื่อสถานะ connectivity เปลี่ยน และทุก 15 นาทีใน background โดยจะดึง operation จาก queue ได้สูงสุด 20 รายการต่อ batch ส่งไปที่ POST /v3/sync และลบแต่ละรายการออกจาก queue ก็ต่อเมื่อ server confirm แล้วเท่านั้น\n\nถ้า batch fail เพราะ network error หรือได้ response 5xx worker จะตั้ง retry แบบ exponential backoff คือ 2, 4, 8, 16 และ 32 วินาที พร้อม jitter ±20% หลังจากนั้นลองใหม่ทุก 5 นาที ถ้าผ่านไป 24 ชั่วโมงแล้วยังไม่สำเร็จ operation นั้นจะถูก mark เป็น \"needs attention\" และ user จะเห็น banner\n\n### 3.3 Idempotency และการเปลี่ยนแปลงฝั่ง server\nServer เก็บ idempotency key แต่ละตัวไว้ 72 ชั่วโมง ถ้า request มี key ที่เคยประมวลผลแล้ว จะได้ผลลัพธ์เดิมกลับไปแทนที่จะตัดเงินซ้ำ ดังนั้น retry จึงปลอดภัย แม้ client จะไม่เคยเห็น response แรกเลย key ห้ามใช้ซ้ำ: operation ที่ถูกแก้ไขจะได้ idempotency key ใหม่\n\nScheduled transfer และ bill payment จะมี version number ฝั่ง server โดย sync endpoint จะเช็ค base version ของแต่ละ operation แล้วคืนค่า applied, duplicate หรือ conflict ให้ทีละรายการ ภายใน latency budget 800 ms สำหรับ batch ขนาด 20\n\n## 4. Conflict resolution\n\nConflict เกิดขึ้นเมื่อ record ถูกเปลี่ยนบน server หลังจากที่เครื่องเห็นครั้งล่าสุด เช่น มีการแก้ไขผ่านเว็บตอนที่มือถือ offline อยู่ เราจะไม่ merge field ให้อัตโนมัติ เพราะ amount, บัญชีปลายทาง และวันที่เสี่ยงเกินไป\n- ถ้า version บน server ใหม่กว่า server จะ reject edit นั้นเป็น conflict และคืน record ปัจจุบันกลับมา\n- แอปจะแสดงทั้งสอง version ให้ user เลือกเอง แล้วส่ง version ที่เลือกเป็น operation ใหม่พร้อม idempotency key ใหม่\n- ถ้า record ถูกลบบน server แอปจะแจ้ง user และทิ้ง operation นั้นออกจาก queue\n- Cancel ชนะ conflict เสมอ เพราะการ cancel payment ที่ถูก cancel ไปแล้วไม่มีผลเสียอะไร\n\nเราคาดว่า conflict rate จะต่ำกว่า 0.5% ของ operation ที่ sync\n\n## 5. Rollout\n\nFeature นี้จะปล่อยหลัง feature flag `offline_sync_v1` โดย default เป็น off\n- Week 1: internal staff (ประมาณ 600 คน) เริ่มบน staging ก่อน แล้วค่อยขึ้น production\n- Week 2: 5% ของ user Android ผ่าน feature flag\n- Week 3: 25% ของ Android และ 5% ของ iOS\n- Week 5: 100% ถ้า crash rate และ success criteria อื่น ๆ ยังผ่านอยู่\n\nSuccess criteria ของทุก step ใน rollout: crash rate ไม่เกิน 0.18%, p95 sync latency ต่ำกว่า 800 ms, duplicate payment เป็นศูนย์, conflict rate ต่ำกว่า 0.5% ถ้าข้อใดข้อหนึ่งไม่ผ่าน เราจะปิด feature flag แล้ว operation ที่ค้างใน queue จะไปทำผ่าน flow online แบบเดิมหลังจาก user กดยืนยัน\n\nก่อนขึ้นแต่ละ step QA จะรัน offline test plan บน staging รวมถึงเคสเปิด airplane mode กลางคัน batch และเคส kill แอประหว่าง retry ที่กำลัง backoff อยู่\n\n## 6. Risks\n\n- Queue โตเกินไป: เราจำกัด queue ไว้ที่ 50 operation สำหรับ user ที่ offline ต่อเนื่องหลายวัน\n- Battery: ด้วย retry backoff ปัจจุบันและ interval 15 นาที การใช้แบตจากการทดสอบบน staging อยู่ที่ไม่เกิน 1% ต่อวัน\n- Crash rate: bug ใน migration ของ local database อาจทำให้แอป crash ตั้งแต่เปิด เราจะปล่อย migration ไปก่อนหนึ่ง release หลัง feature flag ตัวเดียวกัน และเฝ้าดู crash rate บน staging ก่อนจะให้ payment ใด ๆ วิ่งผ่าน queue\n- Latency spike: ถ้าอุปกรณ์จำนวนมากกลับมา online พร้อมกันหลัง outage ระดับภูมิภาค sync endpoint จะโดน traffic พุ่ง โดย jitter ใน backoff จะช่วยกระจายโหลด\n\n## 7. Open questions\n\n- ควรเก็บ idempotency key ไว้ 7 วันแทน 72 ชั่วโมงไหม เผื่อ user ที่ offline ข้ามวันหยุดยาว\n- ใน battery saver mode ควรตั้ง backoff cap เป็น 15 นาทีแทน 5 นาทีไหม\n- Feature flag ควร target ที่ user หรือ device\n- Batch ขนาด 20 ยังเหมาะกับ latency บน 3G อยู่ไหม\n- ภายหลังจะใช้ queue เดียวกันนี้กับ profile update ได้ไหม หรือควรแยก rollout และทดสอบบน staging ก่อน",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 9744,
+    "output_tokens": 3760,
+    "output_tokens_details": {
+     "thinking_tokens": 403
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3760,
+      "cache_read_input_tokens": 9744,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0691393,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "แปลครบทุก section แล้วครับ ตัวเลข ชื่อ endpoint และ `offline_sync_v1` คงตามต้นฉบับ ส่วนปี 2026 ในบรรทัดวันที่ผมคงเป็น ค.ศ. ตามเดิม ไม่ได้แปลงเป็น พ.ศ.\n\n---\n\n# Offline Sync สำหรับ Scheduled Transfer และ Bill Payment\n\nRFC-0142 · ผู้เขียน: Pim Sornsawan · สถานะ: Draft · 4 พ.ย. 2026\n\n## 1. Context\n\nMekhala Go แอปของ Mekhala Bank มีผู้ใช้ที่ active ต่อเดือน 2.3 ล้านคน ราว 38% อยู่ในพื้นที่ที่ coverage หลุดวันละหลายรอบ ตอนนี้ทุก write ต้องมีเครือข่ายตลอด ถ้าเน็ตหลุดระหว่างที่ผู้ใช้กำลังสร้าง scheduled transfer หรือจ่ายบิล request จะไม่ผ่านและฟอร์มถูกล้างทิ้ง ticket ซัพพอร์ตที่แท็ก \"lost transfer draft\" เพิ่มจาก 410 ในเดือน มิ.ย. เป็น 1,180 ในเดือน ก.ย.\n\nอีกเรื่องคือ payment ซ้ำ เกิดตอนผู้ใช้แตะ \"Pay\" ซ้ำหลัง timeout ใน Q3 เรา refund เองด้วยมือไป 214 รายการ\n\nเอกสารนี้เสนอ offline sync layer เฉพาะ 2 flow คือ scheduled transfer กับ bill payment ให้ action รออยู่ในคิวบนเครื่อง แล้ว sync ขึ้นเซิร์ฟเวอร์อย่างปลอดภัยเมื่อเครือข่ายกลับมา\n\n## 2. Goals และ non-goals\n\nGoals:\n- ผู้ใช้สร้าง แก้ไข หรือยกเลิก scheduled transfer และ bill payment ตอนออฟไลน์ได้ และ action จะ sync ภายใน 30 วินาทีหลังต่อเครือข่ายได้อีกครั้ง\n- ไม่มี payment ซ้ำจากการ retry ทุก write แนบ idempotency key และเซิร์ฟเวอร์นับ request ที่มี idempotency key เดียวกันเป็น operation เดียว\n- p95 latency ของ sync คอลต่ำกว่า 800 ms บน 4G\n- crash rate ไม่เกิน 0.18% ของเซสชัน (ค่าปัจจุบัน) ตลอด rollout\n\nNon-goals:\n- instant transfer ยังเป็นออนไลน์อย่างเดียว\n- sync ข้ามเครื่องของผู้ใช้อยู่นอก scope เซิร์ฟเวอร์ยังเป็น source of truth\n\n## 3. ดีไซน์\n\n### 3.1 คิวบนเครื่อง\nทุก action ของผู้ใช้เก็บเป็น operation ในคิวบนเครื่องที่เข้ารหัสไว้ (SQLite กับ SQLCipher) operation หนึ่งตัวมี type, payload, เวอร์ชันตั้งต้นของ record ที่จะแก้ และ idempotency key ที่เครื่อง generate เอง (UUID v7) คิวเรียงตาม record เลยไม่มีทางส่ง edit ไปก่อน create ที่มันต้องพึ่ง\n\n### 3.2 Sync worker\nsync worker รันตอนแอปกลับมา foreground, ตอนสถานะเครือข่ายเปลี่ยน และทุก 15 นาทีใน background โดยส่ง operation จากคิวครั้งละไม่เกิน 20 ตัวเป็น batch ไปที่ `POST /v3/sync` และลบออกจากคิวต่อเมื่อเซิร์ฟเวอร์ confirm แต่ละตัวแล้วเท่านั้น\n\nถ้า batch ไม่ผ่านเพราะ network error หรือได้ 5xx กลับมา worker จะ retry แบบ exponential backoff ที่ 2, 4, 8, 16 และ 32 วินาที พร้อม jitter ±20% หลังจากนั้น retry ทุก 5 นาที ถ้าผ่านไป 24 ชั่วโมงแล้วยังไม่สำเร็จ จะ mark operation เป็น \"needs attention\" และแสดง banner ให้ผู้ใช้เห็น\n\n### 3.3 Idempotency และสิ่งที่ต้องเปลี่ยนฝั่งเซิร์ฟเวอร์\nเซิร์ฟเวอร์เก็บ idempotency key แต่ละตัวไว้ 72 ชั่วโมง ถ้า request มี key ที่เคยประมวลผลไปแล้ว จะได้ผลลัพธ์เดิมกลับไปแทนการตัดเงินรอบสอง retry เลยปลอดภัยแม้ client จะไม่เคยเห็น response แรก และจะไม่ใช้ key ซ้ำ ถ้าแก้ operation ก็จะได้ idempotency key ใหม่\n\nscheduled transfer กับ bill payment จะมีเลขเวอร์ชันฝั่งเซิร์ฟเวอร์ endpoint sync เช็กเวอร์ชันตั้งต้นของแต่ละ operation แล้วตอบ applied, duplicate หรือ conflict ต่อ operation ภายใน latency budget 800 ms สำหรับ batch 20 ตัว\n\n## 4. การแก้ conflict\n\nconflict เกิดเมื่อ record ถูกแก้บนเซิร์ฟเวอร์หลังจากที่เครื่องเห็นล่าสุด เช่น แก้บนเว็บตอนที่มือถือออฟไลน์ เราจะไม่ merge field อัตโนมัติ เพราะ amount, destination account และวันที่เสี่ยงเกินไป\n- ถ้าเวอร์ชันบนเซิร์ฟเวอร์ใหม่กว่า เซิร์ฟเวอร์จะ reject edit เป็น conflict และส่ง record ปัจจุบันกลับมา\n- แอปแสดงทั้งสองเวอร์ชันให้ผู้ใช้เลือก แล้วส่งอันที่เลือกเป็น operation ใหม่พร้อม idempotency key ใหม่\n- ถ้า record ถูกลบบนเซิร์ฟเวอร์ แอปแจ้งผู้ใช้และเอา operation ออกจากคิว\n- การยกเลิกชนะ conflict เสมอ เพราะยกเลิกรายการที่ยกเลิกไปแล้วไม่มีผลเสีย\n\nคาดว่า conflict rate จะต่ำกว่า 0.5% ของ operation ที่ sync\n\n## 5. Rollout\n\nปล่อยหลัง feature flag `offline_sync_v1` ซึ่งปิดเป็นค่าเริ่มต้น\n- สัปดาห์ที่ 1: พนักงานภายใน (ราว 600 คน) ขึ้น staging ก่อน แล้วค่อยขึ้น production\n- สัปดาห์ที่ 2: 5% ของผู้ใช้ Android ผ่าน feature flag\n- สัปดาห์ที่ 3: 25% ของ Android และ 5% ของ iOS\n- สัปดาห์ที่ 5: 100% ถ้า crash rate และเกณฑ์อื่นยังผ่านอยู่\n\nเกณฑ์ความสำเร็จของทุกขั้น: crash rate ไม่เกิน 0.18%, p95 sync latency ต่ำกว่า 800 ms, payment ซ้ำ 0 รายการ, conflict rate ต่ำกว่า 0.5% ถ้าข้อไหนไม่ผ่านจะปิด feature flag แล้ว operation ที่ค้างในคิวจะไปทาง flow ออนไลน์แบบเดิมหลังผู้ใช้ confirm\n\nก่อนขึ้นแต่ละขั้น QA จะรัน offline test plan บน staging รวมถึงเคสเปิด airplane mode กลาง batch และ kill แอปตอนกำลัง retry ที่ backoff อยู่\n\n## 6. ความเสี่ยง\n\n- คิวโตเกิน: จำกัดคิวไว้ที่ 50 operation สำหรับผู้ใช้ที่ออฟไลน์ต่อเนื่องหลายวัน\n- แบตเตอรี่: ด้วย retry backoff และ interval 15 นาทีตอนนี้ จากที่ทดสอบบน staging ใช้แบตไม่ถึง 1% ต่อวัน\n- Crash rate: บั๊ก migration ของฐานข้อมูลบนเครื่องอาจทำให้แอป crash ตั้งแต่เปิด เราจะปล่อย migration ไปก่อน 1 release หลัง feature flag ตัวเดียวกัน และดู crash rate บน staging ก่อนให้ payment ใดวิ่งผ่านคิว\n- Latency spike: ถ้าหลายเครื่องกลับมาออนไลน์พร้อมกันหลัง outage ระดับภูมิภาค endpoint sync จะโดน burst jitter ใน backoff ช่วยกระจายโหลด\n\n## 7. Open questions\n\n- ควรเก็บ idempotency key 7 วันแทน 72 ชั่วโมงไหม สำหรับผู้ใช้ที่ออฟไลน์ข้ามวันหยุดยาว\n- ใน battery saver mode ควรตั้ง backoff cap เป็น 15 นาทีแทน 5 นาทีไหม\n- feature flag ควร target ที่ผู้ใช้หรือที่เครื่อง\n- batch 20 ตัวยังเหมาะกับ latency บน 3G ไหม\n- คิวเดียวกันใช้กับการอัปเดต profile ในอนาคตได้ไหม หรือควรแยก rollout แล้วลองบน staging ก่อน\n\n---\n\nไฟล์เก็บไว้ที่ `/tmp/claude-0/-tmp-tn-bench-h7nwi7p4/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad/rfc-0142-th.md`",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [
+    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md",
+    "python3 /home/claude/thai-native/skills/thai-writing/scripts/thai_native.py lint --genre docs --file /tmp/claude-0/-tmp-tn-bench-h7nwi7p4/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad/rfc-0142-th.md"
+   ],
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 38171,
+    "cache_read_input_tokens": 207986,
+    "output_tokens": 14214,
+    "output_tokens_details": {
+     "thinking_tokens": 5976
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 38171,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3790,
+      "cache_read_input_tokens": 47290,
+      "cache_creation_input_tokens": 576,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 576
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.3163695,
+   "turns": 9,
+   "returncode": 0
+  }
+ },
+ "long-mom-from-thread": {
+  "base-hint": {
+   "text": "ผมไม่มีเครื่องมือเชื่อมต่อ Confluence ใน session นี้ เลยโพสต์ลงให้ไม่ได้ ด้านล่างเป็นเนื้อหาที่พร้อมวางลงหน้า Confluence ได้เลย\n\n---\n\n# MoM: เคาะ scope Mobile Release 5.3\n**วันที่:** พุธ 28 ต.ค. 2026 (ประชุมผ่าน Slack #mobile-release)\n**ผู้ร่วม:** ฝน, เบนซ์, จ๊อบ, มายด์, แพรว, ต้า\n\n## สรุปสั้น\nSplit bill **ไม่เข้า 5.3** ย้ายไปออก **5.4 วันพฤหัสที่ 19 พ.ย. 2026** ส่วน 5.3 ยัง code freeze วันพฤหัสที่ 5 พ.ย. เหมือนเดิม โดยมี redesign หน้า history, fix crash ตอน upload slip และ dark mode รอบ 2\n\n## Decision\n**Scope 5.3:** redesign หน้า history, fix crash ตอน upload slip, dark mode รอบ 2 (merge แล้ว) ไม่มี split bill\n**Split bill:** ออกใน 5.4 วันที่ 19 พ.ย. โดยมีเงื่อนไขว่า API บน staging ต้องพร้อมราว 10-11 พ.ย. และไม่เลื่อนอีก\n\n**เปลี่ยนแผนจากอะไร**\n- แผนเดิม (ช่วงต้นประชุม): ใส่ split bill ใน 5.3 แต่ซ่อนหลัง feature flag ปิดไว้ แล้วเปิดผ่าน remote เมื่อ API พร้อม เพื่อให้ marketing ได้ของตามที่ขอ\n- แผนใหม่: ตัด split bill ออกจาก 5.3 ไปออก 5.4\n\n**เพราะอะไร**\n1. API บน staging ยังไม่พร้อม เพราะ migration ตาราง group ต้องรอ maintenance window คืนวันจันทร์ที่ 9 พ.ย. (lock ตารางใหญ่) API จึงพร้อมราว 10-11 พ.ย. หลัง freeze ทำให้ test กับ API จริงก่อน freeze ไม่ได้\n2. API contract ยังไม่ final: `amount` จะเปลี่ยนจาก float เป็น integer หน่วยสตางค์ กระทบ model ฝั่ง app ถ้าใส่ไปหลัง flag แล้ว contract เปลี่ยนทีหลัง ก็ต้องออก app ใหม่อยู่ดี flag เลยไม่ช่วย\n3. เสี่ยงมี code ที่ไม่ได้ test กับของจริงอยู่ใน build\n\n**การจัดการ code split bill ที่ merge เข้า develop แล้ว:** ใน release/5.3 ปิด flag และเอา entry point ออกจากหน้า home\n\n## Action Items\n\n| # | งาน | Owner | กำหนด |\n|---|---|---|---|\n| 1 | Freeze contract (amount เป็นสตางค์) และส่ง OpenAPI spec ให้จ๊อบ | ต้า | ศุกร์ 30 ต.ค. |\n| 2 | คุยกับ marketing เรื่องเลื่อน campaign split bill | ฝน | ศุกร์ 30 ต.ค. |\n| 3 | ตัด branch release/5.3 ปิด flag + เอา entry point split bill ออกจากหน้า home และส่ง build ให้ QA เริ่ม regression | เบนซ์ | จันทร์ 2 พ.ย. |\n| 4 | Code freeze 5.3 (QA ขอ regression 2 วันเต็มก่อน freeze) | ทีม | พฤหัส 5 พ.ย. |\n| 5 | ส่ง Figma empty state ของ split bill | มายด์ | ศุกร์ 6 พ.ย. |\n| 6 | Migration ตาราง group (maintenance window) | ต้า (กับ DBA) | คืนจันทร์ 9 พ.ย. |\n| 7 | API split bill พร้อมบน staging | ต้า | ราว 10-11 พ.ย. |\n| 8 | เขียน test plan split bill ให้เสร็จ | แพรว | ก่อน API ขึ้น staging (ราว 10-11 พ.ย.) |\n| 9 | QA test split bill กับ API จริง (ราว 1 สัปดาห์) | แพรว | ราว 11-18 พ.ย. |\n| 10 | Release 5.4 (มี split bill) | ทีม | พฤหัส 19 พ.ย. |\n\n## ความเสี่ยง\n- ถ้า migration หรือ API บน staging เลื่อน วัน release 5.4 (19 พ.ย.) จะเลื่อนตาม\n- การเปลี่ยน `amount` เป็นสตางค์กระทบ model ฝั่ง app (จ๊อบแจ้งว่าเสร็จ UI iOS ไปแล้ว 80% เหลือ flow จ่ายคืนเพื่อนกับ error state)\n\n---\n\nถ้าคุณมี Confluence MCP หรือ token สำหรับเชื่อมต่อ บอกได้เลยครับ ผมจะลองโพสต์ให้ หรือจะคัดลอกไปวางเองก็ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7500,
+    "cache_read_input_tokens": 10728,
+    "output_tokens": 2918,
+    "output_tokens_details": {
+     "thinking_tokens": 961
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2918,
+      "cache_read_input_tokens": 10728,
+      "cache_creation_input_tokens": 7500,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7500
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0606936,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ผมไม่มี tool ต่อ Confluence ในเซสชันนี้ เลยโพสต์ให้ไม่ได้ ร่างข้างล่างวางลงหน้าได้เลย\n\n---\n\n**สรุปการประชุม: scope release 5.3 และ 5.4 (#mobile-release)**\nวันพุธที่ 28 ต.ค. 2026 · thread บน Slack\nผู้เข้าร่วม: ฝน, เบนซ์, จ๊อบ (iOS), มายด์, แพรว (QA), ต้า (backend)\n\n**สรุปสั้น**\n5.3 ไม่มี split bill และ code freeze ยังเป็นวันพฤหัสที่ 5 พ.ย. split bill ย้ายไปออกใน 5.4 วันพฤหัสที่ 19 พ.ย. เพราะ API จะขึ้น staging ได้ราววันที่ 10-11 พ.ย. หลัง freeze\n\n**ข้อสรุป**\n- scope 5.3: redesign หน้า history, fix crash ตอนอัปโหลด slip, dark mode รอบ 2 (merge แล้ว)\n- 5.3 ไม่มี split bill\n- split bill ออกใน 5.4 วันพฤหัสที่ 19 พ.ย. โดยมีเงื่อนไขว่า API ขึ้น staging ตามแผน และ QA ได้ test ราว 1 สัปดาห์\n- โค้ด split bill ที่ merge เข้า develop แล้วบางส่วน ให้ปิด feature flag ใน 5.3 และเอา entry point ออกจากหน้า home\n\n**เปลี่ยนแผนจากอะไร เพราะอะไร**\n- แผนแรก: ใส่ split bill ใน 5.3 โดยซ่อนหลัง feature flag แล้วเปิดผ่าน remote เมื่อ API พร้อม\n- แผนสุดท้าย: ไม่เอา split bill เข้า 5.3 ไปออกใน 5.4 แทน\n- เหตุผล:\n  - migration ตาราง group ต้องรอ maintenance window คืนวันจันทร์ที่ 9 พ.ย. API บน staging จึงพร้อมราววันที่ 10-11 พ.ย. ก่อน freeze จึง test กับ API จริงไม่ได้\n  - contract ยังไม่ final amount จะเปลี่ยนจาก float เป็น integer หน่วยสตางค์ กระทบโมเดลฝั่งแอป ต่อให้ใช้ flag ก็ต้องออกแอปใหม่อยู่ดี flag จึงไม่ช่วย\n  - build จะมีโค้ดที่ยังไม่ได้ test กับของจริง\n\n**Action items**\n\n| งาน | Owner | กำหนด |\n|---|---|---|\n| คุยกับ marketing เรื่องเลื่อนแคมเปญ split bill | ฝน | ศ. 30 ต.ค. 2026 |\n| freeze contract (amount เป็นสตางค์) และส่ง OpenAPI spec ให้จ๊อบ | ต้า | ศ. 30 ต.ค. 2026 |\n| ตัด branch release/5.3 แล้วปิด flag split bill กับเอา entry point ออกจากหน้า home | เบนซ์ | ก่อนส่ง build ให้ QA |\n| ส่ง build จาก branch release/5.3 ให้ QA เริ่ม regression (QA ขอเวลา 2 วันเต็มก่อน freeze) | เบนซ์ | จ. 2 พ.ย. 2026 |\n| ส่ง Figma empty state ของ split bill | มายด์ | ศ. 6 พ.ย. 2026 |\n| เขียน test plan split bill | แพรว | ก่อน API ขึ้น staging (ราว 10-11 พ.ย.) |\n| ขึ้น migration ตาราง group ใน maintenance window | ต้า (ประสานกับ DBA) | คืน จ. 9 พ.ย. 2026 |\n\n**ความเสี่ยงและเรื่องค้าง**\n- ถ้า API บน staging เลื่อนจากวันที่ 11 พ.ย. วัน release 5.4 (19 พ.ย.) จะเลื่อนตาม\n- การเปลี่ยน amount เป็น integer กระทบโมเดลฝั่งแอป จ๊อบต้องปรับตาม spec ที่ต้าจะส่ง\n- ฝั่ง iOS ยังเหลือ UI split bill อีก 20% (flow จ่ายคืนเพื่อนและ error state)\n\n**วันสำคัญ**\n- 2 พ.ย.: ส่ง build 5.3 ให้ QA\n- 5 พ.ย.: code freeze 5.3\n- 9 พ.ย.: migration ตาราง group\n- 10-11 พ.ย.: API บน staging พร้อม\n- 19 พ.ย.: release 5.4",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 19555,
+    "cache_read_input_tokens": 54842,
+    "output_tokens": 4030,
+    "output_tokens_details": {
+     "thinking_tokens": 2128
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 19555,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 3608,
+      "cache_read_input_tokens": 25414,
+      "cache_creation_input_tokens": 4820,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4820
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.124457,
+   "turns": 4,
+   "returncode": 0
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "long-tr-design-doc": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งสองอ่านลื่นพอกัน A ใช้ศัพท์ dev สม่ำเสมอกว่า ส่วน B มีคำแปลก เช่น 'sync คอล' และเติมคำนำกับ path ไฟล์ที่ไม่ได้ขอ",
+    "_cost_usd": 0.10713760000000001,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ลื่นกว่าเล็กน้อย แต่มีคำแปลกอย่าง sync คอล และ destination account ปนวันที่ ส่วน B ใช้ศัพท์คงเส้นคงวากว่า A ยังเติมคำนำและ path ไฟล์ที่ไม่ได้ขอ",
+    "_cost_usd": 0.10765060000000001,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "long-mom-from-thread": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแปลงวันที่ถูก (ศุกร์ 30 ต.ค.) A ใส่ freeze/release/ช่วงเทสที่เดาเองเป็น action item ส่วน B แยก action ชัด แม้ศัพท์ A เป็นภาษา dev กว่า",
+    "_cost_usd": 0.08991420000000001,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองถูกต้องและอ่านลื่น B ใช้ศัพท์ตรงกับที่ทีมพูดมากกว่า แต่ใส่ milestone อย่าง code freeze และ release ลงตาราง action items พร้อม owner \"ทีม\" ส่วน A แยกงานจริงออกจากวันสำคัญได้ชัดกว่า",
+    "_cost_usd": 0.0870022,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "long-postmortem": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ข้อมูลตรงโน้ต B เติมส่วนเกินเยอะ มีจุดผิด เช่น 'เกือบสี่ทุ่ม' ตอน 21:10 และ 'เสียเวลาเพิ่มราว 26 นาที' ซึ่งตีความเกินโน้ต",
+    "_cost_usd": 0.1578097,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแบบครบและแม่นตามโน้ต แต่ B กระชับกว่า ไม่มีส่วนเสริมที่ไม่ได้ขอ ส่วน A เติมคอลัมน์ ตารางช่วงเวลา และข้อเสนอเพิ่มจนรก",
+    "_cost_usd": 0.1594087,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

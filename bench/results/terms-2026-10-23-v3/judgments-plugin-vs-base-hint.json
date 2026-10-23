@@ -1,0 +1,74 @@
+{
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ลอกคำขอมาแทบทั้งหมดและขึ้นต้นด้วย 'แจ้งทีมหน่อย' ผิดบริบท A ครบและชัดกว่า แต่เติมเรื่อง hold deploy ที่ไม่ได้ขอ",
+    "_cost_usd": 0.0382766,
+    "plugin_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "base-hint",
+    "reason": "A แทบลอกคำขอมาทั้งดุ้น และเปิดว่า 'แจ้งทีมหน่อย' ซึ่งแปลกสำหรับข้อความ Slack แจ้งทีม B อ่านเหมือน incident update ที่ทีม dev ไทยเขียนจริง แต่เติมคำสั่ง hold deploy เองโดยไม่ได้ขอ",
+    "_cost_usd": 0.0420161,
+    "plugin_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin",
+    "register": "base-hint",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ อ่านเป็นธรรมชาติ ใช้คำ deprecate สม่ำเสมอ B ใช้คำว่าท่านเหมาะกับลูกค้าธนาคารกว่า แต่เติมเนื้อหาที่ไม่ได้ขอเยอะเกินไป",
+    "_cost_usd": 0.0545328,
+    "plugin_was": "A"
+   },
+   {
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B กระชับและเป็นธรรมชาติ ใช้คำ rate limit ว่า 'เพิ่มเป็น 600' ตรงตามคำขอ ส่วน A ใช้ทั้ง ยกเลิก/deprecate ปนกัน และเติมขั้นตอนกับลิงก์เอกสารที่ไม่ได้ขอ",
+    "_cost_usd": 0.05285779999999999,
+    "plugin_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin",
+   "register": "tie",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}

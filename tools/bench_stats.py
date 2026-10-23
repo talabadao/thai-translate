@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from math import comb
 from pathlib import Path
@@ -84,7 +85,7 @@ def main():
                 if not data:
                     continue
                 for tid, v in data.items():
-                    key = (folder.name.split("-v2")[0] + ":" + tid)
+                    key = re.sub(r"(-v\d+)?(-r\d+)?$", "", folder.name) + ":" + tid   # one task across repeats
                     if key not in tasks:
                         tasks.append(key)
                     fin = v["final"]

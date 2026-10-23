@@ -62,6 +62,19 @@ class StopGateTests(GateBase):
                 "| persona | ขอบคุณครับ/ค่ะ |\nเอาไปใช้ได้เลยครับ ขอให้สนุกกับการเขียนโปรแกรมนะครับ ทุกคน")
         self.assertIsNone(self.gate(text))
 
+    def test_draft_in_text_fence_is_checked(self):
+        # a Slack draft in a copyable block is what the user pastes: gate it like prose
+        text = ("ร่างข้อความถึงพี่ต้นอยู่ด้านล่าง\n\n```text\nพี่ต้นครับ/ค่ะ รบกวนช่วย review PR #231 หน่อย "
+                "ต้อง merge ก่อนบ่ายสามเพราะ QA รอทดสอบอยู่\n```\n")
+        out = self.gate(text)
+        self.assertIsNotNone(out)
+        self.assertEqual(out["decision"], "block")
+
+    def test_code_fence_with_thai_string_is_not_checked(self):
+        text = ("ใช้ฟังก์ชันนี้แสดงข้อความต้อนรับผู้ใช้ใหม่ในหน้าแรกของแอปได้เลย\n"
+                "```js\nconst msg = 'ขอบคุณครับ/ค่ะ'\n```\n")
+        self.assertIsNone(self.gate(text))
+
     def test_misspelled_particle_blocks(self):
         text = "ได้เลยนะค่ะ เดี๋ยวส่งไฟล์ให้ภายในวันนี้ ถ้ามีอะไรเพิ่มเติมบอกได้เลยนะคะ ขอบคุณมากค่ะ ทุกคนช่วยกันเต็มที่"
         out = self.gate(text)

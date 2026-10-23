@@ -180,7 +180,9 @@ def _allow_block(session_id: str, digest: str) -> bool:
 
 
 def gate_findings(text: str, cfg: dict, tn) -> list:
-    """List of report lines for certain errors in `text` (empty when nothing to gate)."""
+    """List of report lines for certain errors in `text` (empty when nothing to gate).
+    A draft inside a ```text block is checked like prose: it is what the user will paste."""
+    text = tn.unwrap_prose_fences(text)
     masked = tn.mask_non_prose(text)
     if _thai_count(masked) < MIN_THAI_CHARS:
         return []
