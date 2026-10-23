@@ -57,7 +57,7 @@ def main() -> int:
     table = term_table(terms)
     title = "# การเขียนภาษาไทย (thai-native)"
     intro = ("กฎสำหรับ AI เวลาเขียนภาษาไทย ทั้งงาน การเรียน และชีวิตประจำวัน (เด่นที่งานทีมเทค) ฉบับเต็มพร้อม script ตรวจภาษาและคลังคำอยู่ที่ "
-             "https://github.com/YOUR_GITHUB_USER/thai-native")
+             "https://github.com/Sophon-Kr/thai-native")
     body = "\n\n".join([rules, table])
 
     write(OUT / "AGENTS.md", "\n\n".join([GENERATED, title, intro, body]))
@@ -93,7 +93,7 @@ def main() -> int:
 | ChatGPT Free/Go | `chatgpt/custom-instructions-1500.txt` | Settings → Personalization → Custom instructions |
 | ChatGPT Plus ขึ้นไป | `chatgpt/custom-instructions-5000.txt` | เหมือนข้างบน (มีรายการศัพท์เทคนิคด้วย) |
 
-agent ที่รองรับ Agent Skills (Codex, Cursor, Gemini CLI, Copilot) ใช้ `npx skills add YOUR_GITHUB_USER/thai-native` ดีกว่า เพราะได้ทั้ง reference, คลังคำ และ lint
+agent ที่รองรับ Agent Skills (Codex, Cursor, Gemini CLI, Copilot) ใช้ `npx skills add Sophon-Kr/thai-native` ดีกว่า เพราะได้ทั้ง reference, คลังคำ และ lint
 """
     write(OUT / "README.md", readme)
     return 0

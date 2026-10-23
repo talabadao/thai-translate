@@ -203,7 +203,7 @@ lint นับร่างที่อยู่ใน code block ด้วย (�
 **Claude Code**
 
 ```text
-/plugin marketplace add YOUR_GITHUB_USER/thai-native
+/plugin marketplace add Sophon-Kr/thai-native
 /plugin install thai-native@thai-native
 ```
 
@@ -219,7 +219,7 @@ lint นับร่างที่อยู่ใน code block ด้วย (�
 **Codex, Cursor, Gemini CLI, Copilot และ agent อื่นที่รองรับ Agent Skills**
 
 ```bash
-npx skills add YOUR_GITHUB_USER/thai-native
+npx skills add Sophon-Kr/thai-native
 ```
 
 เลือกติดตั้งเฉพาะ `thai-writing` skill อื่นใช้ความสามารถที่มีแค่ใน Claude Code

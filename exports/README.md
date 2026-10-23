@@ -10,4 +10,4 @@
 | ChatGPT Free/Go | `chatgpt/custom-instructions-1500.txt` | Settings → Personalization → Custom instructions |
 | ChatGPT Plus ขึ้นไป | `chatgpt/custom-instructions-5000.txt` | เหมือนข้างบน (มีรายการศัพท์เทคนิคด้วย) |
 
-agent ที่รองรับ Agent Skills (Codex, Cursor, Gemini CLI, Copilot) ใช้ `npx skills add YOUR_GITHUB_USER/thai-native` ดีกว่า เพราะได้ทั้ง reference, คลังคำ และ lint
+agent ที่รองรับ Agent Skills (Codex, Cursor, Gemini CLI, Copilot) ใช้ `npx skills add Sophon-Kr/thai-native` ดีกว่า เพราะได้ทั้ง reference, คลังคำ และ lint

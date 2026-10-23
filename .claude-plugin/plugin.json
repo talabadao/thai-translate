@@ -4,9 +4,9 @@
   "displayName": "Thai Native",
   "version": "0.3.0",
   "description": "Natural Thai for work, study and everyday life, strongest for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs, office reports, theses, social posts, articles, personal messages and EN→TH translation, with selectable register, per-term vocabulary policy and a Thai lint.",
-  "author": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
-  "homepage": "https://github.com/YOUR_GITHUB_USER/thai-native",
-  "repository": "https://github.com/YOUR_GITHUB_USER/thai-native",
+  "author": { "name": "Sophon Kraipinit", "url": "https://github.com/Sophon-Kr" },
+  "homepage": "https://github.com/Sophon-Kr/thai-native",
+  "repository": "https://github.com/Sophon-Kr/thai-native",
   "license": "MIT",
   "keywords": ["thai", "thai-language", "writing", "localization", "agent-skills", "translation", "jira", "code-review", "academic-writing", "copywriting"],
   "userConfig": {

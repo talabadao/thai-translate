@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "thai-native",
   "description": "Natural Thai writing for work, study and everyday life, strongest for Thai tech teams",
-  "owner": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
+  "owner": { "name": "Sophon Kraipinit", "url": "https://github.com/Sophon-Kr" },
   "plugins": [
     {
       "name": "thai-native",

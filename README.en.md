@@ -29,7 +29,7 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 **Claude Code**
 
 ```text
-/plugin marketplace add YOUR_GITHUB_USER/thai-native
+/plugin marketplace add Sophon-Kr/thai-native
 /plugin install thai-native@thai-native
 ```
 
@@ -45,7 +45,7 @@ Four settings: your particle, register, term policy and lint after writing files
 **Codex, Cursor, Gemini CLI, Copilot and other Agent Skills clients**
 
 ```bash
-npx skills add YOUR_GITHUB_USER/thai-native
+npx skills add Sophon-Kr/thai-native
 ```
 
 Install only `thai-writing`; the other skills rely on Claude Code features.
