@@ -2,21 +2,23 @@
 
 <h1 align="center">thai-native</h1>
 
-<p align="center"><b>Make AI write Thai the way Thai tech teams actually write.</b><br>
-Jira · PR reviews · Slack/LINE · email · slides · docs · English→Thai translation</p>
+<p align="center"><b>Make AI write Thai the way Thai people actually write, at work, in school and in everyday life.</b><br>
+Strongest for tech teams: Jira · PR reviews · Slack/LINE · email · slides · docs · English→Thai translation<br>
+Also: office reports and HR documents · theses · social posts and press releases · messages to family, invitations · resumes</p>
 
 <p align="center"><a href="README.md">ภาษาไทย</a></p>
 
-Claude's Thai is grammatical, but Thai readers can often tell it was translated or machine-written: neutral passives with `ถูก…โดย`, calques like `ตรวจสอบให้แน่ใจว่า` ("make sure that"), calling teammates `คุณ`, polite particles on slides, translating `deploy` as `การปรับใช้`. thai-native is a Claude Code plugin and an Agent Skill that fixes this at three levels: sentence structure, register, and technical vocabulary.
+Claude's Thai is grammatical, but Thai readers can often tell it was translated or machine-written: neutral passives with `ถูก…โดย`, calques like `ตรวจสอบให้แน่ใจว่า` ("make sure that"), calling teammates `คุณ`, polite particles on slides, translating `deploy` as `การปรับใช้`, a LINE message to mum that opens like an official letter, condolences calqued from "my thoughts are with you". thai-native is a Claude Code plugin and an Agent Skill that fixes this at three levels: sentence structure, register, and vocabulary.
 
 ## What it does
 
 - **Context first.** Before writing, it decides who reads, through which channel, what kind of text it is and what the reader should do next, then picks register, pronouns and particles to match.
 - **Five registers.** `formal`, `business`, `team`, `casual`, `social`, mapped from the five register levels taught in Thai schools. Chosen per genre by default, or set by you.
-- **Per-term vocabulary policy.** A glossary of 495 tech-workplace terms says, for each term, whether to keep English, transliterate (Royal Institute spelling), write Thai (English), or translate. Teams can add their own `.thai-native/glossary.csv`.
+- **Genre know-how.** Reference files for 14 kinds of writing, researched from Thai sources: Jira, PR review, chat, email, slides, docs, UX copy, official letters, office documents (reports, proposals, HR and finance, following Thai labour and debt-collection law), academic writing (theses, abstracts, Thai APA), social posts and ad copy (within consumer-protection rules), articles and press releases, personal and ceremonial writing (words used with monks, wreath ribbons, invitations), and job applications.
+- **Per-term vocabulary policy.** A glossary of 644 terms (tech, office, academic, marketing, job hunting) says, for each term, whether to keep English, transliterate (Royal Institute spelling), write Thai (English), or translate. Teams can add their own `.thai-native/glossary.csv`.
 - **Research-backed rules.** Thai grammar and connectors, translation theory (Skopos, Interpretive Theory, translationese universals), Thai register and workplace pragmatics, and how LLMs drift into English-shaped Thai. See `docs/research/`.
-- **Terms pushed, knowledge indexed.** Whenever a message is about Thai writing, a hook tells Claude how the glossary writes the tech terms in it. The rest of the knowledge is split into 185 cards with IDs, searchable by ID, genre or keyword (`card`, `search`, `prep`), and attached to lint findings where they apply.
-- **A Thai lint.** 75 rules for translationese, AI-isms, register and particle errors, mechanics and spelling, in standard-library Python. Runs on demand, as a hook after Claude writes Markdown or other text files (with a ❌/✅ example of each flagged rule), and (opt-in) before Thai text is posted through MCP tools like Jira or Slack.
+- **Terms pushed, knowledge indexed.** Whenever a message is about Thai writing, a hook tells Claude how the glossary writes the tech terms in it. The rest of the knowledge is split into 230 cards with IDs, searchable by ID, genre or keyword (`card`, `search`, `prep`), and attached to lint findings where they apply.
+- **A Thai lint.** 94 rules for translationese, AI-isms, register and particle errors, mechanics and spelling, in standard-library Python. Runs on demand, as a hook after Claude writes Markdown or other text files (with a ❌/✅ example of each flagged rule), and (opt-in) before Thai text is posted through MCP tools like Jira or Slack.
 - **Checks a script can decide.** Translations are checked against the source (numbers, negation, might/should/must, terms); polishing restores paragraphs that got worse; and if Claude's final reply has a certain error (ครับ/ค่ะ written with a slash, a misspelled particle), a Stop hook asks for one corrected reply.
 - **Learns from your edits** (`thai-learn`, opt-in). Keeps local copies of Claude's Thai drafts, compares them with your edited versions and proposes your own terms and lint rules; you approve each one.
 - **Up-to-date language.** A slang and modern-usage list with `trending` / `stable` / `dated` status and risk flags, updated through community issues.
@@ -146,7 +148,7 @@ All answers, judge reasons and blind rating sheets are in [`bench/`](bench/) ([0
 
 ## Design
 
-[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,300 tokens (SKILL.md, settings, core terms); a genre file adds about 1,000–1,600; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
+[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,600 tokens (SKILL.md, settings, core terms); a genre file adds about 1,000–2,100; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
 
 ## Privacy
 

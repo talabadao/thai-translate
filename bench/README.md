@@ -1,6 +1,6 @@
 # bench: วัดผล thai-native แบบ blind
 
-โจทย์อยู่ใน [`tasks.json`](tasks.json) เป็นงานที่ dev ไทยใช้ AI เขียนจริง 18 ข้อ และ [`tasks-terms.json`](tasks-terms.json) งานที่มีศัพท์เทคนิคเยอะอีก 12 ข้อ (Jira, ticket, สไลด์, อีเมล, code review, Slack, LINE, แปล release notes/README, MoM, postmortem, อธิบายให้คนนอกสายเทค, UX microcopy, ประกาศทางการ)
+โจทย์อยู่ใน [`tasks.json`](tasks.json) เป็นงานที่ dev ไทยใช้ AI เขียนจริง 18 ข้อ และ [`tasks-terms.json`](tasks-terms.json) งานที่มีศัพท์เทคนิคเยอะอีก 12 ข้อ (Jira, ticket, สไลด์, อีเมล, code review, Slack, LINE, แปล release notes/README, MoM, postmortem, อธิบายให้คนนอกสายเทค, UX microcopy, ประกาศทางการ) · [`tasks-general.json`](tasks-general.json) งานนอกทีมเทค 16 ข้อ (สรุปยอดขาย ทวงชำระ ฟีดแบ็กพนักงาน หนังสือเตือน บทคัดย่อ แปลทบทวนวรรณกรรม แจ้งผู้ปกครอง ขอจดหมายรับรอง โพสต์เพจ หน้าสินค้า Shopee แปลข่าวประชาสัมพันธ์ บทความคลินิก ไลน์ถึงแม่เรื่องทำบุญ แสดงความเสียใจ เรซูเม่ ปฏิเสธข้อเสนองาน) · [`tasks-long.json`](tasks-long.json) งานยาว 9 ข้อ
 
 ## รันเอง
 
