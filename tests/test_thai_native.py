@@ -483,5 +483,45 @@ class HookTests(IsolatedConfig):
         self.assertEqual(tn._hook_genre({}), "")
 
 
+class PromptHookTests(IsolatedConfig):
+    def run_prompt(self, prompt, env=None):
+        return run_cli(["hook", "prompt"], stdin_text=json.dumps({"prompt": prompt}), env=env)
+
+    def test_thai_prompt_with_terms(self):
+        code, out = self.run_prompt("ช่วยเขียน comment ว่า deploy ขึ้น staging แล้ว ต้อง rollback database ก่อน")
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        ctx = data["hookSpecificOutput"]["additionalContext"]
+        self.assertEqual(data["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
+        self.assertIn("deploy", ctx)
+        self.assertIn("ฐานข้อมูล", ctx)
+
+    def test_english_prompt_is_silent_in_auto(self):
+        code, out = self.run_prompt("please deploy the hotfix to staging")
+        self.assertEqual((code, out.strip()), (0, ""))
+
+    def test_english_prompt_mentioning_thai(self):
+        code, out = self.run_prompt("Translate to Thai: deploy the hotfix to staging")
+        self.assertIn("deploy", out)
+
+    def test_always_mode(self):
+        run_cli(["config", "set", "prompt_hook", "always"])
+        code, out = self.run_prompt("please deploy the hotfix to staging")
+        self.assertIn("staging", out)
+
+    def test_off_mode(self):
+        run_cli(["config", "set", "prompt_hook", "off"])
+        code, out = self.run_prompt("ช่วย deploy ขึ้น staging")
+        self.assertEqual(out.strip(), "")
+
+    def test_no_terms_is_silent(self):
+        code, out = self.run_prompt("สวัสดีครับ วันนี้อากาศดีมาก")
+        self.assertEqual(out.strip(), "")
+
+    def test_alias_event_name(self):
+        code, out = run_cli(["hook", "user-prompt-submit"], stdin_text=json.dumps({"prompt": "ช่วย deploy ขึ้น staging"}))
+        self.assertIn("staging", out)
+
+
 if __name__ == "__main__":
     unittest.main()

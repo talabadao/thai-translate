@@ -1,5 +1,5 @@
 {
-  "description": "thai-native: lint Thai text in Markdown/text files Claude just wrote (file_hook, default warn) and, if enabled with post_hook, Thai text about to be posted through Jira/Confluence/Slack/Linear/Notion MCP tools (default off). Silent when there is no Thai or no issue.",
+  "description": "thai-native: (1) when a message is about Thai writing, add how the glossary writes the tech terms it contains (prompt_hook, default auto, silent when no term matches); (2) lint Thai text in Markdown/text files Claude just wrote (file_hook, default warn); (3) if enabled with post_hook, lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it (default off).",
   "hooks": {
     "PostToolUse": [
       {
@@ -31,6 +31,22 @@
               "pre"
             ],
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
+              "hook",
+              "prompt"
+            ],
+            "timeout": 10
           }
         ]
       }

@@ -4,7 +4,7 @@ commit,commits,git,core,keep_en,,คอมมิต,,,,commit ล่าสุด
 merge,merged|merging,git,core,keep_en,รวมโค้ด,เมิร์จ,,,,approve แล้ว merge ให้หน่อย,,stable,buu course notes: Merge เข้า Main ให้เร็ว; blognone ใช้ merge; Claude มักแปลเป็น ผสาน (lint TM03 จับ ผสานโค้ด/ผสานสาขา)
 branch,branches,git,core,keep_en,,แบรนช์,,,,แตก branch ใหม่จาก main แล้วค่อยเปิด PR,,stable,buu course notes: สร้าง Feature Branch ใหม่; Claude มักแปลเป็น สาขา (lint TM03 จับ สร้างสาขา/สาขา main)
 conflict,conflicts|merge conflict,git,core,keep_en,,คอนฟลิกต์,,,,แก้ conflict ใน package.json ก่อนนะ,,stable,buu course notes: อาจเกิด Conflict; Claude มักแปลเป็น ความขัดแย้ง
-review,code review|reviewer,git,core,keep_en,,รีวิว,,translit,,ฝาก review PR นี้หน่อยครับ,,stable,blognone เขียน รีวิว; buu course notes เขียน review; เปลี่ยนจาก draft: ลบ alias CR ที่ซ้ำกับ change request
+review,code review|reviewer,git,core,keep_en,,รีวิว,,translit,translit,ฝาก review PR นี้หน่อยครับ,,stable,blognone เขียน รีวิว; buu course notes เขียน review; เปลี่ยนจาก draft: ลบ alias CR ที่ซ้ำกับ change request
 approve,approval|approved,business,core,keep_en,อนุมัติ,แอปพรูฟ,,translate,,approve PR แล้ว เดี๋ยว merge ให้นะครับ,,stable,อนุมัติ ใช้ทั่วไป; ในบริบท PR ใช้ approve; เปลี่ยนจาก draft: policy translate→keep_en เพราะในงานทีม approve ส่วนใหญ่คือ PR หรือ Jira; ทางการใช้ อนุมัติ; งบ ลา และเรื่องบริหารใช้ อนุมัติ ได้ทุก register
 comment,comments|commented,general,core,keep_en,ความคิดเห็น,คอมเมนต์,,th_en,,ฝาก comment ใน PR ไว้แล้วนะครับ,คอมเม้น|คอมเมนท์,stable,trueplook (ถูก: คอมเมนต์); ในแชต dev เขียน comment ได้; Claude มักแปลเป็น หมายเหตุ ซึ่งผิดความหมาย; เปลี่ยนจาก draft: policy translit→keep_en และ formal translate→th_en ตาม DESIGN.md §5.2; คอมเมนต์ ก็ใช้ได้; Claude มักแปลเป็น หมายเหตุ ซึ่งแปลว่า note
 deploy,deployment|deployed|deploying,devops,core,keep_en,นำขึ้นระบบ,ดีพลอย,,th_en,,deploy ขึ้น staging แล้ว ฝาก QA test ต่อด้วยครับ,การปรับใช้|ทำการ deploy|การวางกำลัง,stable,buu course notes: Deploy ได้ทันที; blognone เขียน ดีพลอย ในข่าว; การปรับใช้ คือคำแปลที่คนไม่ใช้
@@ -16,7 +16,7 @@ incident,incidents|INC,devops,core,keep_en,เหตุขัดข้อง,อ
 server,servers,devops,core,translit,,เซิร์ฟเวอร์,เครื่องบริการ,,keep_en,เซิร์ฟเวอร์ตัวนี้ CPU เต็มตั้งแต่เมื่อคืน,เซิฟเวอร์|เครื่องแม่ข่าย (ในแชต),stable,blognone เขียน เซิร์ฟเวอร์; buu course notes เขียน Server
 database,DB|databases,code,core,translate,ฐานข้อมูล,ดาตาเบส,ฐานข้อมูล,,keep_en,ฐานข้อมูลฝั่ง production ห้ามแก้ตรงนะ,ดาต้าเบส (ในเอกสาร),stable,ฐานข้อมูล เป็นคำที่ใช้จริงทั้งพูดและเขียน; แชตย่อ DB
 bug,bugs,code,core,translit,,บั๊ก,จุดบกพร่อง,,,เจอบั๊กตอนกดปุ่มชำระเงิน ฝากดูหน่อยครับ,,stable,blognone.com ใช้ บั๊ก สม่ำเสมอ; superdevacademy.com; th_official ตามพจนานุกรมศัพท์คอมพิวเตอร์ ราชบัณฑิตฯ (ยังไม่ได้ตรวจกับฐานข้อมูลโดยตรง); Claude มักแปลเป็น ข้อบกพร่อง หรือ จุดบกพร่อง; บัก (ไม่มีไม้ตรี) ผิด
-test,testing|tested|tests,qa,core,keep_en,ทดสอบ,เทสต์,,translate,,test บน iOS ผ่านแล้ว แต่ Android ยังไม่ได้ลอง,,stable,superdevacademy ใช้ ทดสอบ (Testing); แชตเขียน test หรือ เทส (สะกดตามหลักคือ เทสต์); แชตทีมมักเขียน เทส แต่ตามหลักคือ เทสต์
+test,testing|tested|tests,qa,core,keep_en,ทดสอบ,เทสต์,,translate,translit,test บน iOS ผ่านแล้ว แต่ Android ยังไม่ได้ลอง,,stable,superdevacademy ใช้ ทดสอบ (Testing); แชตเขียน test หรือ เทส (สะกดตามหลักคือ เทสต์); แชตทีมมักเขียน เทส แต่ตามหลักคือ เทสต์; casual ใช้ เทสต์ เพราะแชตไทยเขียนทั้ง test และ เทส/เทสต์
 QA,quality assurance,qa,core,keep_en,,คิวเอ,,,,ส่งให้ QA test ต่อได้เลยค่ะ,การประกันคุณภาพ (ในแชต),stable,superdevacademy และ clickup th ใช้ QA เป็นอังกฤษ
 reproduce,repro|reproducible,qa,core,keep_en,ทำให้เกิดซ้ำ,รีโปรดิวซ์,,translate,,repro ไม่ได้บนเครื่องผม ขอวิดีโอหน่อยครับ,ผลิตซ้ำ,stable,แชต QA ใช้ repro; Claude มักแปลผิดเป็น สืบพันธุ์ หรือ ผลิตซ้ำ; Claude มักแปลเป็น สืบพันธุ์ หรือ ผลิตซ้ำ
 crash,crashes|crashed,mobile,core,keep_en,หยุดทำงาน,แครช,,th_en,,แอป crash ตอนเปิดกล้องบน Android 14,,stable,คนไทยพูด แอปเด้ง; dev ใช้ crash (crash rate); ทางการ แอปหยุดทำงาน (crash); เปลี่ยนจาก draft: th แอปเด้ง→หยุดทำงาน และ casual translate→ว่าง เพราะ formal th_en จะได้ แอปเด้ง (crash) ซึ่งเป็นภาษาพูด; แชตทีมพูด แอปเด้ง; Claude มักแปลเป็น ชน หรือ พังทลาย
@@ -161,7 +161,7 @@ mock,mocks|mocking|mock data,qa,ext,keep_en,ข้อมูลจำลอง,�
 sign-off,sign off|signoff,qa,ext,keep_en,อนุมัติผล,ไซน์ออฟ,,th_en,,รอลูกค้า sign-off UAT ก่อนขึ้น prod,,stable,ศัพท์โครงการ IT ใช้อังกฤษ
 known issue,known issues,qa,ext,keep_en,ปัญหาที่ทราบแล้ว,,,th_en,,ใส่เป็น known issue ใน release note ไปก่อน,ประเด็นที่รู้จัก,stable,ศัพท์ release ใช้อังกฤษ
 application,,mobile,ext,translit,,แอปพลิเคชัน,โปรแกรมประยุกต์,,,ดาวน์โหลดแอปพลิเคชันได้ทั้ง iOS และ Android,แอพพลิเคชั่น|แอปพลิเคชั่น|แอพลิเคชั่น,stable,trueplook (ถูก: แอปพลิเคชัน); เอกสารทางการใช้รูปเต็ม ส่วนแชตใช้ แอป
-emulator,emulators|simulator,mobile,ext,keep_en,,อีมูเลเตอร์,,,,บน emulator ไม่เจอ แต่เครื่องจริงเจอ,,stable,ศัพท์ mobile dev ใช้อังกฤษ
+emulator,emulators,mobile,ext,keep_en,,อีมูเลเตอร์,,,,บน emulator ไม่เจอ แต่เครื่องจริงเจอ,,stable,ศัพท์ mobile dev ใช้อังกฤษ; แยก simulator เป็นแถวของตัวเอง (iOS ใช้ simulator)
 device,devices,mobile,ext,translate,เครื่อง,ดีไวซ์,อุปกรณ์,,keep_en,test บนเครื่องจริงแล้วยัง crash อยู่,,stable,แชตใช้ เครื่อง หรือ device; เอกสารใช้ อุปกรณ์
 store review,app review|review (store),mobile,ext,keep_en,การตรวจสอบของสโตร์,,,th_en,,ติด store review ของ Apple มา 2 วันแล้ว,,stable,ศัพท์ mobile release ใช้อังกฤษ
 submit,submission|submitted,mobile,ext,keep_en,ส่งตรวจ,ซับมิต,,translate,,submit build ใหม่ไปแล้วเมื่อเช้า,,stable,ศัพท์ store release ใช้อังกฤษ; เปลี่ยนจาก draft: th ส่ง→ส่งตรวจ เพราะ ส่ง อยู่แทบทุกข้อความ
@@ -374,3 +374,123 @@ campaign,campaigns,business,ext,translit,,แคมเปญ,,,,แคมเป�
 brand,brands|branding,business,ext,translit,,แบรนด์,ตราสินค้า,,,ใช้สีตามแบรนด์เท่านั้น,,stable,blognone: จำแบรนด์ได้ (skooldio)
 quarter,Q1|Q2|Q3|Q4,business,ext,keep_en,ไตรมาส,ควอเตอร์,ไตรมาส,translate,,Q4 นี้ต้องปิดฟีเจอร์ใหญ่สองตัว,,stable,blognone ใช้ ไตรมาส 3/2026; แชตใช้ Q3
 available,availability,general,ext,translate,ว่าง,อเวลาเบิล,,,keep_en,พรุ่งนี้บ่ายว่างไหม ขอคุยสั้น ๆ,,stable,ในบริบทนัดหมายใช้ ว่าง; ในบริบทระบบใช้ ใช้งานได้
+real device,real devices|physical device|physical devices,mobile,ext,translate,เครื่องจริง,,,,,บน emulator ผ่านหมด แต่บนเครื่องจริงกล้องเปิดไม่ขึ้นครับ,,stable,judgment: แชต mobile/QA ไทยพูด เครื่องจริง แทบทุกครั้ง สอดคล้องกับแถว device (เครื่อง) และ usage ของแถว emulator
+simulator,simulators|iOS simulator,mobile,ext,keep_en,,,,,,บน simulator ไม่เจอ ต้องลองบน iPhone จริงอีกรอบค่ะ,,stable,แยกจาก alias ของแถว emulator: iOS เรียก simulator ส่วน Android เรียก emulator ถ้าเป็น alias ผล terms จะแนะนำให้เขียน emulator แทน
+device farm,device cloud|device lab,qa,ext,keep_en,บริการเครื่องทดสอบบนคลาวด์,,,th_en,,รัน regression บน device farm ทุกคืน จะได้เจอบั๊กเฉพาะรุ่นเร็วขึ้น,,stable,judgment: ศัพท์ mobile QA ใช้อังกฤษ; ทางการอธิบายเป็นไทยครั้งแรก
+Maestro,Maestro CLI|Maestro Studio,qa,ext,keep_en,,,,,,เขียน flow Maestro ของหน้า login เสร็จแล้ว รันผ่านทั้ง iOS และ Android ครับ,,trending,ชื่อเฉพาะ สะกดตามเจ้าของ; trending เพราะเพิ่งแพร่หลายในทีม mobile และรูปที่ทีมใช้ยังเปลี่ยนได้ (judgment)
+Maestro Cloud,,qa,ext,keep_en,,,,,,ย้าย regression ไปรันบน Maestro Cloud จะได้ไม่ต้องเปิด emulator บน CI เอง,,trending,ชื่อเฉพาะ สะกดตามเจ้าของ
+test flow,Maestro flow|flow file|flow files,qa,ext,keep_en,ชุดขั้นตอนทดสอบ,,,th_en,,แยก test flow ของ checkout เป็นไฟล์ละเคส จะได้ retry ทีละอัน,,stable,judgment: Maestro เรียกไฟล์ทดสอบว่า flow; flow เดี่ยวเป็น alias ของ user flow (UX) จึงแยกแถวนี้ไว้
+YAML,yml,code,ext,keep_en,,,,,,flow ของ Maestro เขียนเป็น YAML ย่อหน้าผิดนิดเดียวก็รันไม่ได้,,stable,ชื่อรูปแบบไฟล์ คงตามจริง
+Appium,,qa,ext,keep_en,,,,,,test เก่าที่เขียนด้วย Appium ช้ามาก กำลังทยอยย้ายไป Maestro,,stable,"ประกาศงาน QA mobile ไทย (jobs.techtalkthai.com) เขียน Appium, XCUITest, Espresso เป็นอังกฤษ"
+Espresso,,qa,ext,keep_en,,,,,,UI test ฝั่ง Android ยังเป็น Espresso อยู่ ยังไม่ได้ย้ายค่ะ,,stable,"ประกาศงาน QA mobile ไทย (jobs.techtalkthai.com) เขียน Appium, XCUITest, Espresso เป็นอังกฤษ"
+XCUITest,,qa,ext,keep_en,,,,,,XCUITest หาปุ่มไม่เจอเพราะยังไม่ได้ใส่ accessibility ID,,stable,"ประกาศงาน QA mobile ไทย (jobs.techtalkthai.com) เขียน Appium, XCUITest, Espresso เป็นอังกฤษ"
+selector,selectors|locator|locators,qa,ext,keep_en,ตัวระบุองค์ประกอบ,,,th_en,,selector ผูกกับข้อความบนปุ่ม พอแก้คำแล้ว test พังหมดเลย,,stable,judgment: ศัพท์ UI automation ใช้อังกฤษ
+test ID,testID|testTag|data-testid,qa,ext,keep_en,,,,,,ใส่ test ID ให้ปุ่มหลักทุกตัว selector จะได้ไม่พังตอนแก้ข้อความ,,stable,ชื่อ prop ใน React Native (testID) และ Compose (testTag) คงตามโค้ด
+accessibility ID,accessibility identifier|accessibilityIdentifier|content description|contentDescription,qa,ext,keep_en,,,,,,ฝั่ง iOS ใช้ accessibility ID เป็น selector ได้ แต่ห้ามซ้ำกันในหน้าเดียว,,stable,ชื่อ property ใน iOS/Android คงตามโค้ด
+element,elements|UI element,qa,ext,keep_en,องค์ประกอบบนหน้าจอ,,,,,element โหลดช้า ต้องรอให้ขึ้นก่อนค่อยแตะ,,stable,judgment: ศัพท์ UI automation ใช้อังกฤษ
+assertion,assertions|assert|asserts,qa,ext,keep_en,การตรวจผลลัพธ์,,,th_en,,เพิ่ม assertion เช็กยอดเงินหลังจ่ายด้วย ไม่งั้น test ผ่านทั้งที่ยอดผิด,,stable,judgment: ศัพท์ test ใช้อังกฤษ
+wait,waitFor|waitUntil|wait for,qa,ext,keep_en,รอ,,,translate,,ใส่ wait รอให้ element ขึ้นก่อน แทนการ sleep แบบตายตัว,,stable,judgment: หมายถึงคำสั่งรอใน UI test จึงคงอังกฤษ; ข้อความทั่วไปเขียน รอ
+retry,retries|retried,qa,ext,keep_en,การลองซ้ำ,,,th_en,,ตั้ง retry ไว้ 2 รอบสำหรับ test ที่ flaky แต่ต้องเปิด ticket ตามแก้ด้วย,,stable,judgment: แชต dev/QA ใช้อังกฤษ; th ไม่ใช้ ลองใหม่ เพราะเป็นข้อความ UI ที่เจอบ่อย terms จะชี้มาผิด
+rerun,re-run|reran,devops,ext,translate,รันใหม่,,,,,รันใหม่แล้วผ่าน น่าจะเป็น test ที่ flaky,,stable,judgment: แชตทีมพูด รันใหม่ เป็นธรรมชาติ; ชื่อปุ่ม Re-run บนจอให้คงตามจอ
+scroll,scrolled|scrolling,ux,ext,translate,เลื่อนหน้าจอ,,,,,ต้องเลื่อนหน้าจอลงไปก่อนถึงจะเห็นปุ่มยืนยัน,,stable,judgment: คู่กับแถว tap (แตะ) และ swipe (ปัด); แชต dev ก็พูด scroll; th ไม่ใช้ เลื่อน เดี่ยว เพราะชนกับ เลื่อนนัด
+input text,type text|enter text,qa,ext,translate,กรอกข้อความ,,,,,กรอกข้อความยาวเกิน 50 ตัวอักษรแล้วปุ่มส่งหายไป,,stable,judgment: test case ไทยใช้ กรอก; คำสั่ง inputText ของ Maestro ให้คงตามโค้ด
+headless,headless mode|headless emulator|headless browser,devops,ext,keep_en,แบบไม่แสดงหน้าจอ,,,th_en,,รัน emulator แบบ headless บน CI ประหยัด RAM ไปเยอะ,,stable,judgment: ศัพท์ CI ใช้อังกฤษ
+UI test,UI tests|UI testing|UI automation,qa,ext,keep_en,การทดสอบหน้าจอ,,,th_en,,UI test รันบน emulator ใน CI ทุกครั้งที่เปิด PR,,stable,judgment: ศัพท์ mobile QA ใช้อังกฤษ
+e2e test,E2E|end-to-end|end-to-end test|e2e testing,qa,ext,keep_en,การทดสอบตั้งแต่ต้นจนจบ,,,th_en,,e2e test ของ flow สมัครสมาชิกพังตั้งแต่เปลี่ยนหน้า OTP,,stable,judgment: ศัพท์ QA ใช้อังกฤษ
+integration test,integration tests|integration testing,qa,ext,keep_en,การทดสอบการทำงานร่วมกัน,,,th_en,,integration test ยิง API จริงของ staging เลย flaky บ่อย,,stable,judgment: ศัพท์ dev ใช้อังกฤษ; ตำราไทยบางเล่มใช้ การทดสอบแบบบูรณาการ
+sanity test,sanity check|sanity testing,qa,ext,keep_en,การทดสอบเฉพาะจุดที่แก้,,,th_en,,hotfix รอบนี้ทำแค่ sanity test หน้า payment ก็พอครับ,ทดสอบสติ,stable,judgment: ศัพท์ QA ใช้อังกฤษ; ทดสอบสติ เป็นการแปลตรงตัวแบบเดียวกับ การทดสอบควัน ในแถว smoke test
+snapshot test,snapshot tests|snapshot testing,qa,ext,keep_en,,,,,,snapshot test พังเพราะเปลี่ยนฟอนต์ ต้องอัปเดต snapshot ใหม่,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+screenshot test,screenshot tests|screenshot testing|visual regression,qa,ext,keep_en,การทดสอบเทียบภาพหน้าจอ,,,th_en,,screenshot test จับได้ว่าปุ่มขยับไป 2 px บน iPhone SE,,stable,judgment: ศัพท์ mobile QA ใช้อังกฤษ
+performance test,performance testing|perf test|load test|load testing|stress test|stress testing,qa,ext,keep_en,การทดสอบประสิทธิภาพ,,,th_en,,ทำ load test ก่อนแคมเปญปลายเดือนด้วย รอบที่แล้วระบบล่มตอนเที่ยงคืน,,stable,ประกาศงาน QA mobile ไทย (jobs.techtalkthai.com) เขียน performance testing เป็นอังกฤษ
+test suite,test suites|suite,qa,ext,keep_en,ชุดการทดสอบ,,,th_en,,test suite ทั้งชุดใช้เวลา 40 นาที ต้องแบ่ง shard แล้วค่ะ,,stable,judgment: ศัพท์ QA ใช้อังกฤษ
+test runner,test runners,qa,ext,keep_en,,,,,,เปลี่ยน test runner เป็นตัวที่รัน parallel ได้ เวลาลดลงครึ่งหนึ่ง,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+test plan,test plans,qa,ext,keep_en,แผนการทดสอบ,,,translate,,ส่ง test plan ของ sprint นี้ให้ PO ดูก่อนเริ่ม test,,stable,judgment: เอกสาร QA ใช้อังกฤษ; ทางการ แผนการทดสอบ เป็นคำไทยที่ใช้จริง
+test data,,qa,ext,keep_en,ข้อมูลทดสอบ,,,translate,,test data บน staging โดนล้าง ต้อง seed ใหม่,,stable,judgment: ศัพท์ QA ใช้อังกฤษ
+test account,test accounts|test user|test users,qa,ext,keep_en,บัญชีทดสอบ,,,translate,,ขอ test account ที่ผูกบัตรไว้แล้วสัก 1 บัญชีค่ะ,,stable,judgment: แชต QA ใช้อังกฤษ
+test report,test reports|test result|test results,qa,ext,keep_en,รายงานผลการทดสอบ,,,translate,,แปะลิงก์ test report จาก CI ไว้ใน PR ด้วย,,stable,judgment: ศัพท์ QA ใช้อังกฤษ
+bug report,bug reports,qa,ext,keep_en,รายงานบั๊ก,,,translate,,bug report ต้องมี steps to reproduce และรุ่นเครื่องทุกครั้ง,,stable,judgment: ศัพท์ QA ใช้อังกฤษ; ทางการใช้ บั๊ก ตามแถว bug
+precondition,preconditions|pre-condition,qa,ext,keep_en,เงื่อนไขก่อนทดสอบ,,,th_en,,precondition ของเคสนี้คือต้อง login ด้วยบัญชีที่ยืนยันอีเมลแล้ว,,stable,judgment: ฟิลด์ใน test case ใช้อังกฤษ
+actual result,actual,qa,ext,keep_en,ผลที่เกิดขึ้นจริง,,,translate,,actual result คือกลับไปหน้าแรกโดยไม่มีข้อความแจ้ง,,stable,judgment: ฟิลด์ใน bug report ใช้อังกฤษ คู่กับแถว expected result
+tester,testers|beta tester|beta testers,qa,ext,keep_en,ผู้ทดสอบ,,,translate,,เพิ่ม tester ภายนอก 20 คนใน TestFlight แล้วครับ,,stable,judgment: แชตและประกาศงานใช้ tester; ไม่ใส่ translit เพราะ เทสเตอร์ ในภาษาทั่วไปมักหมายถึงขวดทดลองน้ำหอม
+screenshot,screenshots|screen capture|screen shot,qa,ext,keep_en,ภาพหน้าจอ,สกรีนช็อต,,translate,,แนบ screenshot หน้า error มาใน ticket ด้วยนะคะ,สกรีนช็อท,stable,judgment: UI ไทยของ iOS/Android ใช้ ภาพหน้าจอ; แชตใช้ screenshot หรือ แคปจอ; translit ตามหลัก -t = ต (ตรวจซ้ำกับ orst)
+screen recording,screen record|screen recordings,qa,ext,keep_en,วิดีโออัดหน้าจอ,,,translate,,repro ยาก ขอ screen recording ตอนเกิดบั๊กหน่อยครับ,,stable,judgment: แชต QA ใช้ screen record หรือ อัดหน้าจอ
+stub,stubs|stubbed|stubbing,qa,ext,keep_en,,,,,,stub response ของ API profile ไว้ test หน้าตั้งค่า,,stable,judgment: ศัพท์ test ใช้อังกฤษ คู่กับแถว mock
+fixture,fixtures|test fixture,qa,ext,keep_en,,,,,,เก็บ JSON ตัวอย่างไว้เป็น fixture ใช้ร่วมกันทุก test,,stable,judgment: ศัพท์ test ใช้อังกฤษ
+seed data,seeding|seed script,qa,ext,keep_en,ข้อมูลตั้งต้นสำหรับทดสอบ,,,th_en,,รัน seed data ใหม่ก่อน test ทุกรอบ ข้อมูลจะได้ไม่ปนกัน,,stable,judgment: ศัพท์ dev/QA ใช้อังกฤษ
+sandbox,sandboxes|sandbox environment,devops,ext,keep_en,ระบบทดสอบแยกจากระบบจริง,,,th_en,,ตัดบัตรใน sandbox ของ payment gateway ผ่านแล้ว แต่บน prod ยังไม่ได้ลอง,,stable,judgment: ศัพท์ payment/API ใช้อังกฤษ
+TestFlight,,mobile,ext,keep_en,,,,,,ส่ง build ใหม่ขึ้น TestFlight แล้ว ฝาก QA test ต่อด้วยค่ะ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+Play Console,Google Play Console,mobile,ext,keep_en,,,,,,อัปโหลด AAB ขึ้น Play Console แล้ว รอ review อยู่,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ; ชื่อเมนูข้างในคงตามจอ
+App Store Connect,,mobile,ext,keep_en,,,,,,แก้คำอธิบายแอปใน App Store Connect แล้ว ส่ง review ใหม่ได้เลยครับ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+internal testing,internal testing track|internal track|internal test,mobile,ext,keep_en,กลุ่มทดสอบภายใน,,,th_en,,ปล่อยขึ้น internal testing ก่อน ให้ทีมลองใช้สัก 2 วัน,,stable,ชื่อ track ใน Play Console คงตามจอ; ทางการอธิบายเป็นไทยครั้งแรก (judgment)
+store listing,app listing|store page,mobile,ext,keep_en,หน้าแอปในสโตร์,,,th_en,,store listing ยังใช้ screenshot ชุดเก่า ต้องอัปเดตก่อน release,,stable,ชื่อเมนูใน Play Console (Store listing) คงตามจอ; th เป็น judgment
+staged rollout,phased release|phased rollout|percentage rollout,mobile,ext,keep_en,การทยอยปล่อยเป็นเปอร์เซ็นต์,,,th_en,,ตั้ง staged rollout 20% บน Play Console แล้วค่อยดู ANR อีกที,,stable,ชื่อฟีเจอร์ใน Play Console (staged rollout) และ App Store Connect (phased release) คงตามจอ
+release notes,release note|what's new,mobile,ext,keep_en,รายละเอียดเวอร์ชันใหม่,,,th_en,,เขียน release notes ภาษาไทยให้ด้วย จะใส่ใน store รอบนี้,,stable,judgment: ศัพท์ release ใช้อังกฤษ; usage ของแถว known issue ก็ใช้ release note
+force update,forced update|force upgrade|mandatory update,mobile,ext,keep_en,บังคับอัปเดตแอป,,,th_en,,เวอร์ชันต่ำกว่า 3.2 ต้องขึ้น force update เพราะ API เก่าจะปิดสิ้นเดือน,,stable,judgment: แชต mobile ใช้อังกฤษ
+remote config,Firebase Remote Config,mobile,ext,keep_en,การตั้งค่าจากเซิร์ฟเวอร์,,,th_en,,ปิดแบนเนอร์ผ่าน remote config ได้เลย ไม่ต้องออกเวอร์ชันใหม่,,stable,judgment: ชื่อบริการ Firebase และศัพท์ mobile ใช้อังกฤษ
+Gradle,gradlew|Gradle sync,mobile,ext,keep_en,,,,,,Gradle sync ไม่ผ่านหลังอัปเกรดปลั๊กอินเป็นเวอร์ชันใหม่,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+CocoaPods,pod install|Podfile,mobile,ext,keep_en,,,,,,รัน pod install ใหม่แล้ว build บน Xcode ผ่านแล้วค่ะ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+Xcode,,mobile,ext,keep_en,,,,,,ต้องอัปเดต Xcode เป็นเวอร์ชันล่าสุดก่อน submit ขึ้น store,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ (ไม่ใช่ XCode)
+Android Studio,,mobile,ext,keep_en,,,,,,เปิด Android Studio ดู logcat ตอนแอป crash ให้หน่อย,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+SDK,SDKs|software development kit,code,ext,keep_en,ชุดเครื่องมือพัฒนาซอฟต์แวร์,,,th_en,,อัปเดต SDK ของ payment เป็นเวอร์ชันใหม่ก่อนสิ้นเดือนนี้,,stable,judgment: ศัพท์ dev ใช้ตัวย่อ; ทางการขยายครั้งแรก
+API level,API levels,mobile,ext,keep_en,,,,,,เคสนี้เจอเฉพาะเครื่องที่ API level 34 ขึ้นไป,,stable,judgment: ศัพท์ Android ใช้อังกฤษ
+minSdk,minSdkVersion|min SDK|minimum SDK,mobile,ext,keep_en,เวอร์ชัน Android ต่ำสุดที่รองรับ,,,th_en,,จะขยับ minSdk เป็น 26 ต้องแจ้ง PM ก่อน เพราะตัดผู้ใช้เครื่องเก่าออก,,stable,ชื่อค่าใน Gradle คงตามโค้ด; ทางการอธิบายเป็นไทย (judgment)
+target SDK,targetSdk|targetSdkVersion,mobile,ext,keep_en,,,,,,Play Console เตือนว่า target SDK ต่ำกว่าที่กำหนด ต้องขยับก่อนส่งเวอร์ชันถัดไป,,stable,ชื่อค่าใน Gradle คงตามโค้ด
+ABI,ABIs,mobile,ext,keep_en,,,,,,แยก APK ตาม ABI แล้วไฟล์เล็กลงเกือบครึ่ง,,stable,judgment: ศัพท์ Android ใช้ตัวย่อ
+APK,APKs,mobile,ext,keep_en,ไฟล์ติดตั้งแอป Android,,,th_en,,ส่งไฟล์ APK ให้ลูกค้าลองติดตั้งก่อนได้เลยครับ,,stable,ชื่อชนิดไฟล์ใช้ตัวย่อ; ทางการถึงลูกค้าอธิบายครั้งแรก (judgment)
+AAB,Android App Bundle|app bundle,mobile,ext,keep_en,ไฟล์แอปสำหรับส่งขึ้น Google Play,,,th_en,,ตั้ง CI ให้ build เป็น AAB แล้วอัปโหลดขึ้น Play Console อัตโนมัติ,,stable,ชื่อชนิดไฟล์ใช้ตัวย่อ; ทางการอธิบายครั้งแรก (judgment)
+IPA,,mobile,ext,keep_en,ไฟล์ติดตั้งแอป iOS,,,th_en,,export IPA จาก Xcode ไม่ได้เพราะ provisioning profile หมดอายุ,,stable,ชื่อชนิดไฟล์ใช้ตัวย่อ; ทางการอธิบายครั้งแรก (judgment)
+build variant,build variants,mobile,ext,keep_en,,,,,,เลือก build variant ผิด แอปเลยต่อ API ของ prod แทน staging,,stable,judgment: ศัพท์ Android/Gradle ใช้อังกฤษ
+flavor,flavors|flavour|product flavor,mobile,ext,keep_en,,,,,,แยก flavor dev กับ prod ไว้ จะได้ลงสองแอปในเครื่องเดียวกันได้,,stable,judgment: ศัพท์ Gradle/Flutter ใช้อังกฤษ
+build number,version code|versionCode|CFBundleVersion,mobile,ext,keep_en,,,,,,build number ซ้ำกับรอบก่อน App Store Connect เลยไม่รับ,,stable,ชื่อค่าในโปรเจกต์คงตามโค้ดและจอ
+bundle ID,bundle identifier|application ID|applicationId|package name,mobile,ext,keep_en,,,,,,bundle ID เปลี่ยนไม่ได้แล้วหลังขึ้น store,,stable,ชื่อค่าในโปรเจกต์คงตามโค้ดและจอ
+provisioning profile,provisioning profiles|provisioning,mobile,ext,keep_en,,,,,,เพิ่ม UDID เครื่องใหม่แล้วต้องสร้าง provisioning profile ใหม่ด้วยครับ,,stable,judgment: ศัพท์ iOS ใช้อังกฤษ
+code signing,signing|app signing,mobile,ext,keep_en,การลงนามแอป,,,th_en,,signing บน CI พังเพราะ cert ใน keychain หมดอายุ,,stable,judgment: แชตใช้ signing หรือ sign แอป; ทางการ การลงนามแอป
+keystore,keystores|key store|upload key|signing key,mobile,ext,keep_en,ไฟล์กุญแจสำหรับลงนามแอป,,,th_en,,keystore ของ release เก็บไว้ใน secret ของ CI ห้าม commit ขึ้น repo,,stable,judgment: ศัพท์ Android ใช้อังกฤษ
+obfuscation,obfuscate|obfuscated|code obfuscation,mobile,ext,keep_en,การอำพรางโค้ด,,,th_en,,เปิด obfuscation แล้ว stack trace อ่านไม่ออก ต้องอัปโหลด mapping file ขึ้น Crashlytics ด้วย,,stable,judgment: ศัพท์ mobile security ใช้อังกฤษ
+ProGuard,R8|ProGuard rules,mobile,ext,keep_en,,,,,,R8 ตัด class ที่เรียกผ่าน reflection ทิ้ง ต้องเพิ่ม keep rule ค่ะ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+hot reload,hot-reload|hot restart,mobile,ext,keep_en,,,,,,แก้ UI แล้ว hot reload ไม่ขึ้น ต้อง build ใหม่ทั้งแอป,,stable,judgment: ศัพท์ Flutter/React Native ใช้อังกฤษ
+Crashlytics,Firebase Crashlytics,mobile,ext,keep_en,,,,,,เปิด Crashlytics ดู stack trace ของ crash ล่าสุดให้หน่อยค่ะ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+crash log,crash logs|crash report|crash reports,mobile,ext,keep_en,บันทึกการหยุดทำงานของแอป,,,th_en,,แนบ crash log จาก Crashlytics มาใน ticket ด้วยครับ,,stable,judgment: แชต mobile ใช้อังกฤษ
+crash rate,crash-free|crash-free users|crash-free rate,mobile,ext,keep_en,อัตราแอปหยุดทำงาน,,,th_en,,crash-free users ตกเหลือ 98.5% หลัง release เมื่อวาน,,stable,ตัวชี้วัดใน Crashlytics และ Play Console คงตามจอ; th ตามแถว crash (หยุดทำงาน)
+ANR,ANRs|Application Not Responding,mobile,ext,keep_en,แอปค้างไม่ตอบสนอง,,,th_en,,ANR เพิ่มขึ้นหลังย้าย query ไปไว้บน main thread,,stable,judgment: ศัพท์ Android vitals ใช้ตัวย่อ; ทางการอธิบายครั้งแรก
+OOM,out of memory|OutOfMemoryError,mobile,ext,keep_en,หน่วยความจำไม่พอ,,,th_en,,เปิดรูปความละเอียดสูงหลายรูปติดกันแล้วโดน OOM บนเครื่องรุ่นเก่า,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+main thread,UI thread,mobile,ext,keep_en,,,,,,อย่าอ่านไฟล์ใหญ่บน main thread ไม่งั้นโดน ANR,,stable,judgment: ศัพท์ mobile ใช้อังกฤษ
+cold start,cold launch|app startup|startup time,mobile,ext,keep_en,เวลาเปิดแอปจากสถานะปิด,,,th_en,,cold start บน Android ช้าลง 400 ms หลังเพิ่ม SDK โฆษณา,,stable,judgment: ศัพท์ performance ของ mobile ใช้อังกฤษ
+universal link,universal links|app link|app links,mobile,ext,keep_en,,,,,,universal link จากอีเมลยังเปิดใน Safari แทนที่จะเข้าแอป,,stable,"judgment: ศัพท์ mobile ใช้อังกฤษ (iOS universal link, Android App Links) คู่กับแถว deep link"
+FCM,Firebase Cloud Messaging,mobile,ext,keep_en,,,,,,token ของ FCM เปลี่ยนหลังลงแอปใหม่ ต้องส่งให้เซิร์ฟเวอร์ใหม่ด้วย,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
+APNs,Apple Push Notification service,mobile,ext,keep_en,,,,,,cert ของ APNs หมดอายุ push เลยไม่เข้าเครื่อง iOS ทั้งหมดครับ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ (Apple สะกด APNs)
+background fetch,background task|background tasks|background refresh,mobile,ext,keep_en,การดึงข้อมูลเบื้องหลัง,,,th_en,,background fetch บน iOS ไม่ทำงานถ้าผู้ใช้ปิด Background App Refresh,,stable,judgment: ศัพท์ mobile ใช้อังกฤษ; ชื่อ setting บนจอคงตามจอ
+permission dialog,permission dialogs|permission popup|permission prompt,mobile,ext,keep_en,หน้าต่างขอสิทธิ์,,,th_en,,flow ค้างเพราะ permission dialog ขึ้นมาบัง ต้องสั่งกด Allow ก่อน,,stable,judgment: แชต QA ใช้อังกฤษ; ชื่อปุ่มบนจอคงตามจอ
+runtime permission,runtime permissions,mobile,ext,keep_en,การขอสิทธิ์ระหว่างใช้งาน,,,th_en,,Android 13 ขึ้นไปต้องขอ runtime permission สำหรับ notification ด้วย,,stable,judgment: ศัพท์ Android ใช้อังกฤษ
+A/B test,A/B testing|AB test|split test,product,ext,keep_en,การทดสอบแบบ A/B,,,translate,,ทำ A/B test ปุ่มสมัคร 2 แบบ เก็บ conversion สัก 2 สัปดาห์,,stable,judgment: ศัพท์ product/growth ใช้อังกฤษ
+canary release,canary|canary deployment|canary build,devops,ext,keep_en,การปล่อยให้ผู้ใช้กลุ่มเล็กก่อน,,,th_en,,เปิด canary ให้ผู้ใช้ 5% ก่อน ถ้า crash rate ไม่ขึ้นค่อยขยาย,,stable,judgment: ศัพท์ release ใช้อังกฤษ
+code freeze,feature freeze,devops,ext,keep_en,ช่วงหยุดรับโค้ดใหม่ก่อน release,,,th_en,,code freeze วันพุธ หลังจากนั้นรับเฉพาะงานแก้บั๊ก,,stable,judgment: ศัพท์ release ใช้อังกฤษ
+release candidate,RC|release candidates,devops,ext,keep_en,เวอร์ชันที่เตรียมปล่อยจริง,,,th_en,,RC รอบสองผ่าน regression แล้ว รอ PO sign-off ค่ะ,,stable,judgment: ศัพท์ release ใช้อังกฤษ
+runner,runners|CI runner|build agent|build agents,devops,ext,keep_en,เครื่องที่ใช้รัน CI,,,,,runner macOS ไม่พอ job iOS เลยต่อคิวยาวครับ,,stable,judgment: ศัพท์ CI ใช้อังกฤษ (GitHub Actions/GitLab ใช้ runner)
+self-hosted runner,self-hosted runners|self hosted runner|self-hosted,devops,ext,keep_en,เครื่องรัน CI ของทีมเอง,,,th_en,,ตั้ง self-hosted runner บน Mac mini ในออฟฟิศไว้รัน UI test ฝั่ง iOS,,stable,judgment: ศัพท์ CI ใช้อังกฤษ
+job,jobs|CI job|build job,devops,ext,keep_en,งานย่อยใน pipeline,,,,,job lint ผ่านแล้ว แต่ job test ค้างตอนเปิด emulator,,stable,judgment: ศัพท์ CI ใช้อังกฤษ
+stage,stages|pipeline stage,devops,ext,keep_en,,,,,,pipeline มี 3 stage คือ build test และ deploy,,stable,judgment: ศัพท์ CI ใช้อังกฤษ; ไม่ใส่ th เพราะ ขั้นตอน เป็นของแถว step
+artifact,artifacts|build artifact|build artifacts,devops,ext,keep_en,ไฟล์ที่ได้จากการ build,,,th_en,,โหลด APK จาก artifact ของ job ล่าสุดไปลองได้เลย,,stable,judgment: ศัพท์ CI ใช้อังกฤษ
+matrix build,build matrix|matrix strategy,devops,ext,keep_en,,,,,,ตั้ง matrix build ให้รัน test ทั้ง API level 29 และ 34,,stable,judgment: ศัพท์ CI ใช้อังกฤษ
+trigger,triggers|triggered,devops,ext,keep_en,สั่งให้เริ่มทำงาน,,,th_en,,pipeline นี้ trigger เฉพาะตอน merge เข้า main,,stable,judgment: ศัพท์ CI ใช้อังกฤษ; ไม่ใส่ translit เพราะ ทริกเกอร์ ในภาษาทั่วไปมักหมายถึงสิ่งกระตุ้นอารมณ์
+cron job,cron|cronjob|cron jobs|scheduled job,devops,ext,keep_en,งานที่ตั้งเวลาให้รันอัตโนมัติ,,,th_en,,ตั้ง cron ให้รัน regression ตีสองทุกวัน,,stable,judgment: ศัพท์ devops ใช้อังกฤษ
+secret,secrets|CI secret|repository secret,devops,ext,keep_en,ข้อมูลลับที่ใช้ใน pipeline,,,th_en,,เก็บรหัสผ่าน keystore ไว้ใน secret ของ CI ห้ามใส่ในโค้ด,,stable,judgment: ชื่อเมนูใน GitHub/GitLab (Secrets) คงตามจอ
+environment variable,environment variables|env var|env vars,devops,ext,keep_en,ตัวแปรสภาพแวดล้อม,,,th_en,,เพิ่ม env var ของ API key ใน CI ด้วย ไม่งั้น build ไม่ผ่าน,,stable,แชตใช้ env var; th ตาม Windows ภาษาไทย (ตัวแปรสภาพแวดล้อม) ตรวจซ้ำ
+Docker image,Docker images|container image|container images,devops,ext,keep_en,,,,,,Docker image ของ CI มี Android SDK ติดมาแล้ว ไม่ต้องลงใหม่ทุก job,,stable,judgment: ศัพท์ devops ใช้อังกฤษ; ไม่ใส่ translit เพราะ อิมเมจ ในภาษาทั่วไปหมายถึงภาพลักษณ์
+parallel,parallelism|parallel run|parallel test|run in parallel,devops,ext,keep_en,การรันแบบขนาน,,,th_en,,เปิด parallel 4 เครื่อง test suite เหลือ 10 นาที,,stable,judgment: แชต CI ใช้อังกฤษ; th ตามศัพท์ การประมวลผลแบบขนาน
+shard,shards|sharding|test sharding,qa,ext,keep_en,การแบ่งชุดทดสอบไปรันหลายเครื่อง,,,th_en,,แบ่ง shard ตามจำนวน flow ให้แต่ละ shard จบใกล้กัน,,stable,judgment: ศัพท์ CI ใช้อังกฤษ; ในงานฐานข้อมูล sharding หมายถึงการแบ่งข้อมูล ไม่ใช่ชุดทดสอบ
+lint,linter|linting|lint error,code,ext,keep_en,การตรวจรูปแบบโค้ด,,,th_en,,lint ไม่ผ่านเพราะลืมลบ import ที่ไม่ได้ใช้ค่ะ,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+static analysis,static code analysis,code,ext,keep_en,การวิเคราะห์โค้ดแบบสถิต,,,th_en,,เพิ่ม static analysis ใน pipeline จะได้จับ null ตั้งแต่ก่อน merge,,stable,judgment: ศัพท์ dev ใช้อังกฤษ; th ตามศัพท์ตำรา
+code smell,code smells,code,ext,keep_en,โค้ดที่ส่อว่ามีปัญหา,,,th_en,,ฟังก์ชันยาว 300 บรรทัดแบบนี้เป็น code smell ชัดเจน,กลิ่นโค้ด,stable,judgment: ศัพท์ dev ใช้อังกฤษ; กลิ่นโค้ด เป็นการแปลตรงตัว
+breaking change,breaking changes,code,ext,keep_en,การเปลี่ยนแปลงที่ไม่รองรับของเดิม,,,th_en,,SDK ตัวใหม่มี breaking change ต้องแก้ทุกจุดที่เรียก login,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+changelog,change log,code,ext,keep_en,บันทึกการเปลี่ยนแปลง,,,th_en,,อ่าน changelog ก่อนอัปเกรดไลบรารีทุกครั้งนะคะ,,stable,judgment: ศัพท์ dev ใช้อังกฤษ; ชื่อไฟล์ CHANGELOG.md คงตามจริง
+semantic versioning,semver,code,ext,keep_en,หลักการตั้งเลขเวอร์ชัน,,,th_en,,ตาม semver ถ้ามี breaking change ต้องขึ้นเลข major,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+monorepo,mono-repo|monorepos,git,ext,keep_en,,,,,,ย้ายแอปกับ backend มาอยู่ใน monorepo เดียวกันแล้ว CI ต้องแยกตาม path,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+lockfile,lock file|package-lock.json|yarn.lock|Podfile.lock|pubspec.lock,code,ext,keep_en,,,,,,อย่าลืม commit lockfile ด้วย ไม่งั้น CI ได้ dependency คนละเวอร์ชัน,,stable,judgment: ศัพท์ package manager ใช้อังกฤษ; ชื่อไฟล์คงตามจริง
+stack trace,stacktrace|stack traces|traceback,code,ext,keep_en,ลำดับการเรียกฟังก์ชันตอนเกิดข้อผิดพลาด,,,th_en,,แปะ stack trace เต็ม ๆ มาด้วย จะได้รู้ว่าพังที่บรรทัดไหน,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+profiler,profiling,code,ext,keep_en,เครื่องมือวัดประสิทธิภาพ,,,th_en,,เปิด profiler ดูแล้ว หน้า feed ใช้ CPU เกือบ 100% ตอนเลื่อนหน้าจอ,,stable,judgment: ศัพท์ dev ใช้อังกฤษ
+memory leak,memory leaks,code,ext,keep_en,หน่วยความจำรั่ว,,,th_en,,เปิดปิดหน้านี้ 10 รอบแล้วแรมขึ้นเรื่อย ๆ น่าจะมี memory leak,,stable,judgment: ศัพท์ dev ใช้อังกฤษ; ทางการ หน่วยความจำรั่ว
+throughput,,devops,ext,keep_en,ปริมาณงานที่ระบบรับได้,,,th_en,,throughput ตกเหลือครึ่งเดียวหลังเปิด debug log,,stable,judgment: ศัพท์ performance ใช้อังกฤษ
+webhook,webhooks|web hook,code,ext,keep_en,,,,,,ตั้ง webhook ให้แจ้งเข้า Slack ทุกครั้งที่ build บน main ไม่ผ่าน,,stable,judgment: ศัพท์ API ใช้อังกฤษ
+header,headers|HTTP header|request header,code,ext,keep_en,,,,,,ลืมส่ง header Authorization เลยโดน 401,,stable,judgment: ศัพท์ HTTP ใช้อังกฤษ
+pagination,paging|paginate|paginated,code,ext,keep_en,การแบ่งหน้า,,,th_en,,API ใหม่เปลี่ยน pagination เป็นแบบ cursor แล้วนะครับ,,stable,judgment: ศัพท์ API ใช้อังกฤษ

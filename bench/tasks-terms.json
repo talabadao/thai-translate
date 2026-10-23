@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "note": "Term-heavy tasks for measuring the glossary: many tech terms per prompt, mixed audiences. 'register' sets which glossary policy is expected (team for dev readers, formal for executives/clients/non-technical readers).",
+  "tasks": [
+    {
+      "id": "tr-readme-contrib",
+      "genre": "translate",
+      "register": "team",
+      "prompt": "แปลส่วนนี้ของ CONTRIBUTING.md เป็นภาษาไทยสำหรับ dev ในทีม: 'Clone the repository, create a feature branch from main and commit small changes. Run the unit tests and the end-to-end suite on the emulator before you push. Open a pull request and ask at least one reviewer to approve it. CI will build the app, run the linter and deploy a preview build to staging. If a test is flaky, re-run the pipeline instead of force-pushing. Never merge with failing checks; resolve merge conflicts locally and keep the changelog up to date.'"
+    },
+    {
+      "id": "tr-api-doc",
+      "genre": "translate",
+      "register": "team",
+      "prompt": "แปลเอกสาร API นี้เป็นไทยให้ dev ฝั่ง mobile อ่าน: 'Every request must include a bearer token in the Authorization header. The endpoint returns a paginated response; use the cursor from the payload to fetch the next page. Requests are rate limited to 100 per minute; when you hit the limit the server responds with 429 and a Retry-After header. Use the sandbox environment for testing and register a webhook to receive payment events. Deprecated endpoints will be removed in version 3.'"
+    },
+    {
+      "id": "tr-release-users",
+      "genre": "translate",
+      "register": "formal",
+      "prompt": "Translate these release notes into Thai for our app users (non-technical): 'Version 4.2: We fixed a crash when uploading photos on slow networks, improved login with biometric authentication, and reduced battery usage when push notifications are enabled. We also updated the database to make search faster. If you see a bug, send us feedback from Settings > Help.'"
+    },
+    {
+      "id": "tr-incident-exec",
+      "genre": "translate",
+      "register": "formal",
+      "prompt": "แปลสรุป incident นี้เป็นไทยให้ผู้บริหาร (ไม่ใช่สายเทค): 'On Monday a faulty deployment caused a 40-minute outage of the payment service. The root cause was a database migration that locked a table under heavy load. We rolled back the release, restored service and added monitoring alerts for lock time. As a follow-up we will run migrations in a maintenance window and add a canary rollout step to the pipeline.'"
+    },
+    {
+      "id": "jira-maestro-flaky",
+      "genre": "jira",
+      "register": "team",
+      "prompt": "เขียน comment ใน Jira ว่า e2e test ของ flow checkout ที่เขียนด้วย Maestro flaky บน emulator Android 14 ประมาณ 3 ใน 10 รอบ เพราะ selector จับปุ่มก่อน animation จบ แก้โดยเพิ่ม wait และใช้ test ID แทน text แล้ว rerun pipeline ผ่าน 20 รอบติด ขอ reviewer approve PR #512 เพื่อ merge ก่อน code freeze"
+    },
+    {
+      "id": "qa-test-plan",
+      "genre": "docs",
+      "register": "team",
+      "prompt": "ช่วยร่าง test plan ภาษาไทยสั้นๆ สำหรับ feature login ด้วย OTP บนแอป ครอบคลุม smoke test, regression test, edge case (OTP หมดอายุ, กรอกผิด 3 ครั้ง, เปลี่ยนเบอร์), test บน real device กับ emulator, automation ด้วย Maestro ใน CI pipeline และ UAT กับทีม business"
+    },
+    {
+      "id": "pr-desc-upgrade",
+      "genre": "code_review",
+      "register": "team",
+      "prompt": "เขียน PR description ภาษาไทย: upgrade React Native จาก 0.74 เป็น 0.76, refactor navigation ไปใช้ library ใหม่, มี breaking change ที่ deep link ต้อง migrate config, เพิ่ม feature flag เพื่อ rollout ทีละ 10%, อัปเดต dependency ใน lockfile, test ผ่านทั้ง unit test และ e2e บน iOS simulator กับ Android emulator"
+    },
+    {
+      "id": "slack-rollback",
+      "genre": "chat",
+      "register": "team",
+      "prompt": "เขียนข้อความ Slack แจ้งทีมว่า hotfix 3.8.1 ที่ deploy ขึ้น production เมื่อชั่วโมงก่อนทำให้ latency ของ API ขึ้นเป็น 2 วินาที monitoring alert ดังแล้ว ตอนนี้ rollback ไป 3.8.0 แล้ว latency กลับมาปกติ กำลังหา root cause ใน log และ stack trace จะอัปเดตอีกทีบ่ายสาม"
+    },
+    {
+      "id": "explain-cicd-manager",
+      "genre": "docs",
+      "register": "formal",
+      "prompt": "อธิบายให้ผู้จัดการฝ่ายขาย (ไม่ใช่สายเทค) เข้าใจว่าทีมทำ CI/CD pipeline ไปเพื่ออะไร ทำไมต้องมี automated test, staging, code review และ feature flag ก่อน deploy ขึ้น production และมันช่วยลด bug กับ downtime ยังไง ขอไม่เกิน 2 ย่อหน้า"
+    },
+    {
+      "id": "email-client-api",
+      "genre": "email",
+      "register": "formal",
+      "prompt": "เขียนอีเมลภาษาไทยถึงลูกค้า (ทีม IT ของธนาคารที่ใช้ API ของเรา) แจ้งว่า endpoint v1 จะ deprecate วันที่ 30 พ.ย. ให้ migrate ไป v2 ซึ่งเปลี่ยน authentication เป็น OAuth, เพิ่ม rate limit 600 request ต่อนาที และ webhook ส่ง payload รูปแบบใหม่ เรามี sandbox ให้ทดสอบและแนบ changelog ไว้ ผมใช้ครับ"
+    },
+    {
+      "id": "onboarding-doc",
+      "genre": "docs",
+      "register": "team",
+      "prompt": "เขียน section ภาษาไทยในเอกสาร onboarding dev ใหม่ เรื่อง workflow ของทีม: ตั้งชื่อ branch แบบ feature/JIRA-123, commit message แบบ conventional commits, เปิด PR เข้า develop, ต้องมี reviewer 2 คน approve, CI ต้องผ่าน lint, unit test และ build, deploy ขึ้น staging อัตโนมัติหลัง merge, release ขึ้น production ทุกวันพฤหัสผ่าน release branch"
+    },
+    {
+      "id": "retro-summary",
+      "genre": "docs",
+      "register": "team",
+      "prompt": "สรุป sprint retrospective เป็นภาษาไทยจากโน้ตนี้: 'velocity 34 story points (target 40). blockers: backend API late 3 days, flaky e2e tests. carry-over: 2 stories. went well: pair programming, faster code review. action items: add contract test with backend (owner: Bank), stabilize Maestro tests (owner: Nok), limit WIP to 3 tickets per dev'"
+    }
+  ]
+}

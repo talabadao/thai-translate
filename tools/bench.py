@@ -5,6 +5,12 @@
   python3 tools/bench.py judge  --out bench/results/2026-10-23 [--judge-model M]
   python3 tools/bench.py report --out bench/results/2026-10-23
 
+Term bench (3 arms, measures the glossary itself):
+  python3 tools/bench.py run   --tasks bench/tasks-terms.json --arms base,plugin,plugin-noglossary --out bench/results/terms-2026-10-23
+  python3 tools/bench.py judge --tasks bench/tasks-terms.json --pair plugin,base --out …
+  python3 tools/bench.py judge --tasks bench/tasks-terms.json --pair plugin,plugin-noglossary --out …
+  python3 tools/bench.py terms-report --tasks bench/tasks-terms.json --out …
+
 run    : each task in bench/tasks.json goes through `claude -p` twice: `base` (no plugin) and
          `plugin` (--plugin-dir <repo>), in a fresh empty directory, capturing the stream-json
          trace (skill use, tool calls, tokens) and the final answer.
@@ -33,10 +39,12 @@ import thai_native as tn  # noqa: E402
 
 TASKS = ROOT / "bench" / "tasks.json"
 ARMS = ("base", "plugin")
+KNOWN_ARMS = ("base", "plugin", "plugin-noglossary")
+_TASKS_PATH = [TASKS]
 
 
 def load_tasks(only=None):
-    tasks = json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]
+    tasks = json.loads(_TASKS_PATH[0].read_text(encoding="utf-8"))["tasks"]
     if only:
         keep = set(only.split(","))
         tasks = [t for t in tasks if t["id"] in keep]
@@ -49,9 +57,27 @@ def claude_cmd(prompt, arm, model, max_turns):
            "--allowedTools", "Skill", "Read", "Bash(python3:*)"]
     if model:
         cmd += ["--model", model]
-    if arm == "plugin":
+    if arm.startswith("plugin"):
         cmd += ["--plugin-dir", str(ROOT)]
     return cmd
+
+
+def noglossary_assets(out_dir):
+    """Copy of assets/ with an empty glossary (header only): ablation arm without the term data."""
+    import shutil
+    dest = out_dir / "_assets-noglossary"
+    if not dest.exists():
+        shutil.copytree(ROOT / "skills" / "thai-writing" / "assets", dest)
+        header = (dest / "glossary.csv").read_text(encoding="utf-8").splitlines()[0]
+        (dest / "glossary.csv").write_text(header + "\n", encoding="utf-8")
+    return dest
+
+
+def arm_env(arm, out_dir):
+    env = dict(os.environ)
+    if arm == "plugin-noglossary":
+        env["THAI_NATIVE_DATA_DIR"] = str(noglossary_assets(out_dir))
+    return env
 
 
 def parse_stream(lines):
@@ -90,7 +116,7 @@ def run_one(task, arm, out_dir, model, max_turns):
     raw_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="tn-bench-") as work:
         proc = subprocess.run(claude_cmd(task["prompt"], arm, model, max_turns), cwd=work,
-                              capture_output=True, text=True, timeout=900)
+                              capture_output=True, text=True, timeout=900, env=arm_env(arm, out_dir))
     (raw_dir / (task["id"] + ".jsonl")).write_text(proc.stdout, encoding="utf-8")
     info = parse_stream(proc.stdout.splitlines())
     info["returncode"] = proc.returncode
@@ -103,17 +129,21 @@ def cmd_run(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     tasks = load_tasks(args.only)
+    arms = [a for a in args.arms.split(",") if a]
+    for a in arms:
+        if a not in KNOWN_ARMS:
+            raise SystemExit("unknown arm %r (known: %s)" % (a, ", ".join(KNOWN_ARMS)))
     results_path = out / "outputs.json"
     results = json.loads(results_path.read_text(encoding="utf-8")) if results_path.exists() else {}
-    jobs = [(t, a) for t in tasks for a in ARMS if not (results.get(t["id"], {}).get(a, {}).get("text"))]
-    print("running %d generations (%d tasks × %d arms, skipping done)" % (len(jobs), len(tasks), len(ARMS)))
+    jobs = [(t, a) for t in tasks for a in arms if not (results.get(t["id"], {}).get(a, {}).get("text"))]
+    print("running %d generations (%d tasks × %d arms, skipping done)" % (len(jobs), len(tasks), len(arms)))
     with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futs = [pool.submit(run_one, t, a, out, args.model, args.max_turns) for t, a in jobs]
         for fut in cf.as_completed(futs):
             tid, arm, info = fut.result()
             results.setdefault(tid, {})[arm] = info
             results_path.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
-            print("  %-26s %-6s %s skills=%s" % (tid, arm, "ok" if info["text"] else "FAILED", info["skills"]))
+            print("  %-26s %-17s %s skills=%s" % (tid, arm, "ok" if info["text"] else "FAILED", info["skills"]))
     return 0
 
 
@@ -135,7 +165,7 @@ JUDGE_PROMPT = """คุณเป็นบรรณาธิการภาษ�
 ตัดสินเฉพาะสิ่งที่คนไทยในที่ทำงานจะสนใจ:
 1. natural: อ่านเหมือนคนไทยเขียนเอง ไม่ใช่ภาษาแปลหรือภาษา AI (โครงประโยค, คำเชื่อม, คำแปลตรงตัว, buzzword)
 2. register: ระดับภาษา คำเรียก คำลงท้าย เหมาะกับผู้อ่านและช่องทาง
-3. terms: ศัพท์เทคนิคเขียนแบบที่ทีม dev ไทยใช้จริง
+3. terms: ศัพท์เทคนิคเหมาะกับผู้อ่าน (ผู้อ่านเป็น dev: เขียนแบบที่ทีม dev ไทยพูดจริง ไม่แปลศัพท์ที่ทีมพูดเป็นอังกฤษ · ผู้อ่านไม่ใช่สายเทค ผู้บริหาร ลูกค้า: แปลหรืออธิบายให้เข้าใจ) และเขียนคำเดียวกันแบบเดียวกันทั้งข้อความ
 4. task: ทำตามคำขอครบ ข้อมูลถูกต้อง ไม่เติมสิ่งที่ไม่ได้ขอจนเกะกะ
 ห้ามให้คะแนนเพิ่มเพราะยาวกว่า ใช้ format มากกว่า หรือมีคำแนะนำเสริมที่ไม่ได้ขอ
 
@@ -158,40 +188,49 @@ def judge_once(request, a, b, model):
         return {"error": (proc.stdout or proc.stderr)[-300:]}
 
 
-def judge_task(task, outputs, model, seed):
-    base, plug = outputs["base"]["text"], outputs["plugin"]["text"]
+def judge_task(task, outputs, model, seed, pair=("plugin", "base")):
+    first, second = pair
+    t1, t2 = outputs[first]["text"], outputs[second]["text"]
     rnd = random.Random(seed)
-    first_plugin_is_a = rnd.random() < 0.5
+    first_is_a0 = rnd.random() < 0.5
     verdicts = []
-    for plugin_is_a in (first_plugin_is_a, not first_plugin_is_a):
-        a, b = (plug, base) if plugin_is_a else (base, plug)
+    for first_is_a in (first_is_a0, not first_is_a0):
+        a, b = (t1, t2) if first_is_a else (t2, t1)
         v = judge_once(task["prompt"], a, b, model)
         mapped = {}
         for k, val in v.items():
             if val in ("A", "B"):
-                mapped[k] = "plugin" if (val == "A") == plugin_is_a else "base"
+                mapped[k] = first if (val == "A") == first_is_a else second
             else:
                 mapped[k] = val
-        mapped["plugin_was"] = "A" if plugin_is_a else "B"
+        mapped["%s_was" % first] = "A" if first_is_a else "B"
         verdicts.append(mapped)
     final = {}
     for k in ("natural", "register", "terms", "task", "overall"):
         x, y = verdicts[0].get(k), verdicts[1].get(k)
-        final[k] = x if x == y and x in ("plugin", "base") else "tie"
+        final[k] = x if x == y and x in pair else "tie"
     return task["id"], {"verdicts": verdicts, "final": final}
+
+
+def judgments_path(out, pair):
+    if tuple(pair) == ("plugin", "base"):
+        return out / "judgments.json"
+    return out / ("judgments-%s-vs-%s.json" % pair)
 
 
 def cmd_judge(args):
     out = Path(args.out)
     outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
+    pair = tuple(args.pair.split(","))
     tasks = [t for t in load_tasks(args.only) if t["id"] in outputs and
-             outputs[t["id"]].get("base", {}).get("text") and outputs[t["id"]].get("plugin", {}).get("text")]
-    path = out / "judgments.json"
+             all(outputs[t["id"]].get(a, {}).get("text") for a in pair)]
+    path = judgments_path(out, pair)
     done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     todo = [t for t in tasks if t["id"] not in done]
     print("judging %d tasks (2 orders each)" % len(todo))
     with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futs = [pool.submit(judge_task, t, outputs[t["id"]], args.judge_model, i) for i, t in enumerate(todo)]
+        futs = [pool.submit(judge_task, t, outputs[t["id"]], args.judge_model, i, pair)
+                for i, t in enumerate(todo)]
         for fut in cf.as_completed(futs):
             tid, res = fut.result()
             done[tid] = res
@@ -292,6 +331,116 @@ def cmd_report(args):
     return 0
 
 
+def term_check(task, text, rows):
+    """How the answer writes the glossary terms that appear in the prompt, under the task's register.
+    Only concepts the answer actually mentions (English form or any known Thai form) are scored.
+    match: the glossary's rendering appears · over: a keep_en term was translated · avoid: a listed
+    wrong rendering appears. Strict and approximate (synonyms count as misses) but equal for all arms."""
+    reg = task.get("register", "team")
+    cfg = json.loads(json.dumps(tn.DEFAULTS))
+    found = tn.find_terms(task["prompt"], rows, include_thai=False)
+    res = {"terms": 0, "match": 0, "over": 0, "avoid": 0, "unmentioned": 0, "missed": []}
+    low = text.lower()
+    for r in found:
+        policy, _ = tn.resolve_term(r, reg, cfg)
+        names = [r["term"]] + tn._split_multi(r.get("aliases", ""))
+        has_en = any(re.search(r"(?<![A-Za-z0-9_])" + re.escape(n.lower()) + r"(?![A-Za-z0-9_])", low) for n in names)
+        th, tl = r.get("th", ""), r.get("translit", "")
+        thai_forms = [x for x in [th, tl, r.get("th_official", "")] + tn._split_multi(r.get("avoid", "")) if x]
+        if not has_en and not any(x in text for x in thai_forms):
+            res["unmentioned"] += 1          # the answer doesn't talk about this concept at all
+            continue
+        if policy == "keep_en":
+            ok = has_en
+        elif policy == "translit":
+            ok = bool(tl) and tl in text
+        elif policy == "th_en":
+            ok = bool(th) and th in text and has_en
+        else:
+            ok = bool(th) and th in text
+        res["terms"] += 1
+        res["match"] += int(ok)
+        if not ok:
+            res["missed"].append("%s[%s]" % (r["term"], policy))
+        if policy == "keep_en" and not has_en and any(x and x in text for x in (th, r.get("th_official", ""))):
+            res["over"] += 1
+        res["avoid"] += sum(1 for bad in tn._split_multi(r.get("avoid", "")) if bad and bad in text)
+    return res
+
+
+def cmd_terms_report(args):
+    out = Path(args.out)
+    outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
+    tasks = load_tasks()
+    rows = tn.load_glossary(merge_overlays=False)
+    arms = [a for a in KNOWN_ARMS if any(a in o for o in outputs.values())]
+    agg = {a: {"terms": 0, "match": 0, "over": 0, "avoid": 0, "lint": 0, "chars": 0, "cost": 0.0,
+               "tokens": [], "skill": 0, "bash": 0, "n": 0} for a in arms}
+    per_task = []
+    for t in tasks:
+        o = outputs.get(t["id"])
+        if not o or not all(o.get(a, {}).get("text") for a in arms):
+            continue
+        cells = [t["id"], t.get("register", "team")]
+        for a in arms:
+            res = term_check(t, o[a]["text"], rows)
+            st, serious = lint_stats(o[a]["text"], GENRE_MAP.get(t["genre"], ""))
+            g = agg[a]
+            for k in ("terms", "match", "over", "avoid"):
+                g[k] += res[k]
+            g["lint"] += serious
+            g["chars"] += st["thai_chars"]
+            g["cost"] += float(o[a].get("cost_usd") or 0)
+            g["tokens"].append(total_tokens(o[a].get("usage") or {}))
+            g["skill"] += int(any("thai-writing" in s for s in o[a].get("skills", [])))
+            g["bash"] += int(any("thai_native.py" in b and " terms" in b for b in o[a].get("bash", [])))
+            g["n"] += 1
+            cells.append("%d/%d" % (res["match"], res["terms"]) + (" · แปลเกิน %d" % res["over"] if res["over"] else ""))
+        per_task.append(cells)
+    n = len(per_task)
+    names = {"base": "ไม่มี plugin", "plugin": "plugin เต็ม", "plugin-noglossary": "plugin ไม่มีคลังคำ"}
+    head = "| ตัวชี้วัด | " + " | ".join(names[a] for a in arms) + " |"
+    sep = "|---|" + "---|" * len(arms)
+
+    def pct(g):
+        return 100.0 * g["match"] / g["terms"] if g["terms"] else 0.0
+
+    lines = ["# ผล bench ศัพท์เทคนิค: วัดผลของคลังคำ", "",
+             "- โจทย์ศัพท์หนัก %d ข้อจาก `%s` (dev อ่าน = นโยบาย team, ผู้บริหาร/ลูกค้า/คนนอกสายเทค = นโยบาย formal)"
+             % (n, _TASKS_PATH[0].relative_to(ROOT)),
+             "- `plugin ไม่มีคลังคำ` = plugin เดียวกันแต่ชี้ไปที่คลังคำว่าง ใช้แยกผลของคลังคำออกจากส่วนอื่นของ plugin",
+             "- \"ตรงคลังคำ\" นับเฉพาะศัพท์ในโจทย์ที่คำตอบพูดถึงจริง และนับแบบเข้มงวด: ต้องเขียนตามที่คลังคำกำหนด ใช้คำพ้องความหมายก็นับเป็นไม่ตรง", "",
+             "## สรุป", "", head, sep,
+             "| ศัพท์ในโจทย์ที่เขียนตรงคลังคำ | " + " | ".join("%.0f%% (%d/%d)" % (pct(agg[a]), agg[a]["match"], agg[a]["terms"]) for a in arms) + " |",
+             "| แปลศัพท์ที่ทีมพูดเป็นอังกฤษ (แปลเกิน) | " + " | ".join(str(agg[a]["over"]) for a in arms) + " |",
+             "| ใช้คำที่คลังคำระบุว่าผิด | " + " | ".join(str(agg[a]["avoid"]) for a in arms) + " |",
+             "| lint error+warn ต่อ 1,000 ตัวอักษรไทย | " + " | ".join("%.1f" % (1000.0 * agg[a]["lint"] / agg[a]["chars"] if agg[a]["chars"] else 0) for a in arms) + " |",
+             "| skill ทำงานเอง | " + " | ".join(("%d/%d" % (agg[a]["skill"], n)) if a != "base" else "–" for a in arms) + " |",
+             "| Claude สั่งค้นศัพท์เอง (`terms`) | " + " | ".join(("%d/%d" % (agg[a]["bash"], n)) if a != "base" else "–" for a in arms) + " |",
+             "| ค่าใช้จ่ายเฉลี่ยต่อโจทย์ (USD) | " + " | ".join("%.3f" % (agg[a]["cost"] / n if n else 0) for a in arms) + " |", ""]
+    for pair in (("plugin", "base"), ("plugin", "plugin-noglossary"), ("plugin-noglossary", "base")):
+        path = judgments_path(out, pair)
+        if not path.exists():
+            continue
+        j = json.loads(path.read_text(encoding="utf-8"))
+        lines += ["### judge: %s เทียบ %s (blind สองรอบสลับตำแหน่ง)" % (names[pair[0]], names[pair[1]]), "",
+                  "| เกณฑ์ | %s ชนะ | %s ชนะ | เสมอ |" % (names[pair[0]], names[pair[1]]), "|---|---|---|---|"]
+        for k, label in (("overall", "รวม"), ("natural", "เป็นธรรมชาติ"), ("terms", "ศัพท์เทคนิค"),
+                         ("register", "ระดับภาษา"), ("task", "ทำตามโจทย์")):
+            c = {pair[0]: 0, pair[1]: 0, "tie": 0}
+            for v in j.values():
+                c[v["final"].get(k, "tie")] = c.get(v["final"].get(k, "tie"), 0) + 1
+            lines.append("| %s | %d | %d | %d |" % (label, c[pair[0]], c[pair[1]], c["tie"]))
+        lines.append("")
+    lines += ["## รายโจทย์ (ตรงคลังคำ/ศัพท์ในโจทย์)", "",
+              "| โจทย์ | นโยบาย | " + " | ".join(names[a] for a in arms) + " |", "|---|---|" + "---|" * len(arms)]
+    lines += ["| %s |" % " | ".join(c) for c in per_task]
+    lines += ["", "> judge เป็น Claude เหมือนกัน ใช้เป็นสัญญาณเบื้องต้น ตัวชี้วัดคลังคำคำนวณด้วย script ตายตัว", ""]
+    (out / "report-terms.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines))
+    return 0
+
+
 def cmd_sheet(args):
     """Blind sheet for human raters: answers shuffled per task; key saved separately."""
     out = Path(args.out)
@@ -320,28 +469,37 @@ def cmd_sheet(args):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--tasks", default=str(TASKS))
     sub = p.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run")
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--tasks", default=argparse.SUPPRESS, help="tasks JSON (default bench/tasks.json)")
+    r = sub.add_parser("run", parents=[shared])
+    r.add_argument("--arms", default="base,plugin", help="comma list: " + ",".join(KNOWN_ARMS))
     r.add_argument("--out", required=True)
     r.add_argument("--model", default="")
     r.add_argument("--jobs", type=int, default=4)
     r.add_argument("--max-turns", type=int, default=10)
     r.add_argument("--only", default="")
     r.set_defaults(func=cmd_run)
-    j = sub.add_parser("judge")
+    j = sub.add_parser("judge", parents=[shared])
+    j.add_argument("--pair", default="plugin,base", help="two arms to compare, e.g. plugin,plugin-noglossary")
     j.add_argument("--out", required=True)
     j.add_argument("--judge-model", default="")
     j.add_argument("--jobs", type=int, default=4)
     j.add_argument("--only", default="")
     j.set_defaults(func=cmd_judge)
-    rp = sub.add_parser("report")
+    tr = sub.add_parser("terms-report", parents=[shared])
+    tr.add_argument("--out", required=True)
+    tr.set_defaults(func=cmd_terms_report)
+    rp = sub.add_parser("report", parents=[shared])
     rp.add_argument("--out", required=True)
     rp.set_defaults(func=cmd_report)
-    sh = sub.add_parser("sheet")
+    sh = sub.add_parser("sheet", parents=[shared])
     sh.add_argument("--out", required=True)
     sh.add_argument("--seed", type=int, default=2569)
     sh.set_defaults(func=cmd_sheet)
     args = p.parse_args()
+    _TASKS_PATH[0] = Path(args.tasks).resolve()
     return args.func(args)
 
 

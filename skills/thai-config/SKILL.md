@@ -24,6 +24,7 @@ Script: `python3 "${CLAUDE_SKILL_DIR}/../thai-writing/scripts/thai_native.py" --
 | `emoji` | auto, off, on | emoji in chat |
 | `self_check` | auto, lint, checklist | when to run the lint |
 | `file_hook` | warn, off | lint Markdown/text files after Write/Edit |
+| `prompt_hook` | auto, always, off | add how the glossary writes the tech terms in your message (auto = only when the message is about Thai) |
 | `post_hook` | off, warn, block-once | lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it |
 | `term` | `"<term> <policy> [thai]"` | personal override for one term |
 

@@ -64,6 +64,7 @@ CONFIG_SCHEMA = {
     "self_check": ["auto", "lint", "checklist"],
     "file_hook": ["warn", "off"],
     "post_hook": ["off", "warn", "block-once"],
+    "prompt_hook": ["auto", "always", "off"],
 }
 
 DEFAULTS = {
@@ -77,6 +78,7 @@ DEFAULTS = {
     "self_check": "auto",
     "file_hook": "warn",
     "post_hook": "off",
+    "prompt_hook": "auto",
     "term_overrides": {},
 }
 
@@ -371,8 +373,8 @@ def _term_regex(rows: list):
     return re.compile(pattern, re.IGNORECASE), names
 
 
-def find_terms(text: str, rows: list) -> list:
-    """Terms whose English form, alias, or Thai rendering appears in text (ordered, unique)."""
+def find_terms(text: str, rows: list, include_thai: bool = True) -> list:
+    """Terms whose English form, alias, or (include_thai) Thai rendering appears in text."""
     found = []
     seen = set()
     rx, names = _term_regex(rows)
@@ -382,7 +384,7 @@ def find_terms(text: str, rows: list) -> list:
             if row["term"] not in seen:
                 seen.add(row["term"])
                 found.append(row)
-    for row in rows:
+    for row in rows if include_thai else []:
         if row["term"] in seen:
             continue
         for thai in [row.get("th", ""), row.get("translit", "")] + _split_multi(row.get("avoid", "")):
@@ -1119,6 +1121,45 @@ def _seen_before(digest: str) -> bool:
     return False
 
 
+PROMPT_TRIGGER_RX = re.compile(r"[\u0E00-\u0E7F]|\bthai\b", re.I)
+PROMPT_HOOK_MAX_TERMS = 40
+
+
+def prompt_term_note(prompt: str, cfg: dict) -> str:
+    """Compact note on how the glossary writes the tech terms found in a user prompt ('' if none).
+    Phrased as information (hook output), not as an instruction."""
+    mode = cfg.get("prompt_hook", "auto")
+    if mode == "off" or not isinstance(prompt, str) or not prompt.strip():
+        return ""
+    if mode == "auto" and not PROMPT_TRIGGER_RX.search(prompt):
+        return ""
+    rows = [r for r in load_glossary() if r.get("status") != "dated"]
+    found = find_terms(prompt[:50000], rows, include_thai=False)[:PROMPT_HOOK_MAX_TERMS]
+    if not found:
+        return ""
+    reg = cfg.get("register", "auto")
+    base_reg = reg if reg in REGISTERS else "team"
+    keep, write, formal = [], [], []
+    for r in found:
+        policy, rendering = resolve_term(r, base_reg, cfg)
+        if policy == "keep_en":
+            keep.append(r["term"])
+        else:
+            write.append("%s→%s" % (r["term"], rendering))
+        if base_reg not in ("formal", "business"):
+            fpol, frender = resolve_term(r, "formal", cfg)
+            if frender != rendering:
+                formal.append("%s→%s" % (r["term"], frender))
+    parts = ["thai-native glossary, terms in this message (%s register):" % base_reg]
+    if keep:
+        parts.append("keep English: " + ", ".join(keep))
+    if write:
+        parts.append("write as: " + " · ".join(write))
+    if formal:
+        parts.append("for formal or non-technical readers: " + " · ".join(formal))
+    return "\n".join(parts)
+
+
 def cmd_hook(args) -> int:
     try:
         payload = json.loads(sys.stdin.read() or "{}")
@@ -1126,6 +1167,12 @@ def cmd_hook(args) -> int:
         return 0
     cfg, _, _ = load_config()
     event = args.event
+    if event == "prompt":
+        note = prompt_term_note(payload.get("prompt") or "", cfg)
+        if note:
+            out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}}
+            print(json.dumps(out, ensure_ascii=False))
+        return 0
     mode = cfg.get("file_hook") if event == "post" else cfg.get("post_hook")
     if mode == "off":
         return 0
@@ -1377,7 +1424,8 @@ def build_parser():
     g.set_defaults(func=cmd_config)
 
     h = add("hook", help="Claude Code hook entry (stdin JSON)")
-    h.add_argument("event", choices=["post", "pre", "post-tool-use", "pre-tool-use"])
+    h.add_argument("event", choices=["post", "pre", "prompt", "post-tool-use", "pre-tool-use",
+                                    "user-prompt-submit"])
     h.set_defaults(func=cmd_hook)
 
     d = add("check-data", help="validate data files")
@@ -1416,6 +1464,8 @@ def main(argv=None) -> int:
             _PLUGIN_OPTIONS[key.strip()] = value.strip()
     if getattr(args, "event", "").endswith("-tool-use"):
         args.event = args.event.split("-")[0]
+    elif getattr(args, "event", "") == "user-prompt-submit":
+        args.event = "prompt"
     if not getattr(args, "func", None):
         parser.print_help()
         return 0
