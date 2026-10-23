@@ -24,7 +24,7 @@ Script: `python3 "${CLAUDE_SKILL_DIR}/../thai-writing/scripts/thai_native.py" --
 | `emoji` | auto, off, on | emoji in chat |
 | `self_check` | auto, lint, checklist | when to run the lint |
 | `file_hook` | warn, off | lint Markdown/text files after Write/Edit |
-| `post_hook` | off, warn, block-once | lint Thai text before MCP tools post it (Jira, Slack…) |
+| `post_hook` | off, warn, block-once | lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it |
 | `term` | `"<term> <policy> [thai]"` | personal override for one term |
 
 Add `--project` to save in `.thai-native/config.json` at the project root (commit it to share with the team). Claude Code users can also set register, particle, term policy and the file hook in `/plugin configure thai-native@thai-native`; the config file wins when both are set.

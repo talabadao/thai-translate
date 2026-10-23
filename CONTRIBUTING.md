@@ -19,7 +19,7 @@
 - `usage_th` เป็นประโยคที่แต่งเอง ห้ามคัดลอกจากเว็บหรือบทความ
 - `evidence` ใส่ลิงก์หรือแหล่งที่เห็นคำนี้ใช้จริง
 
-สแลงและคำใหม่อยู่ใน `assets/slang.csv` คำใหม่เข้าเป็น `trending` ก่อน และต้องมีหลักฐานอย่างน้อย 2 แหล่ง โดย 1 แหล่งต้องไม่เก่ากว่า 6 เดือน คำหยาบหรือคำเหยียดใส่ `risk=blocked` เพื่อให้ lint จับได้ แต่ skill จะไม่ใช้
+สแลงและคำใหม่อยู่ใน `assets/slang.csv` คำใหม่เข้าเป็น `trending` ก่อน และต้องมีหลักฐานอย่างน้อย 2 แหล่ง โดย 1 แหล่งต้องไม่เก่ากว่า 6 เดือน คำหยาบหรือคำเหยียดใส่ `risk=blocked` skill จะไม่หยิบไปใช้ไม่ว่าระดับภาษาไหน
 
 ## เพิ่มกฎ lint (`skills/thai-writing/assets/patterns.json`)
 
@@ -38,7 +38,7 @@ python3 skills/thai-writing/scripts/thai_native.py check-data
 python3 -m unittest discover -s tests
 python3 tools/check_skills.py
 python3 tools/build_exports.py      # ถ้าแก้ rules หรือคลังคำ
-claude plugin validate .            # ถ้ามี Claude Code
+claude plugin validate . --strict   # ถ้ามี Claude Code
 ```
 
 CI รันชุดเดียวกันทุก PR

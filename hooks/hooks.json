@@ -1,5 +1,5 @@
 {
-  "description": "thai-native: lint Thai text in Markdown/text files Claude just wrote (file_hook, default warn) and, if enabled, Thai text about to be posted through MCP tools such as Jira/Slack (post_hook, default off). Silent when there is no Thai or no issue.",
+  "description": "thai-native: lint Thai text in Markdown/text files Claude just wrote (file_hook, default warn) and, if enabled with post_hook, Thai text about to be posted through Jira/Confluence/Slack/Linear/Notion MCP tools (default off). Silent when there is no Thai or no issue.",
   "hooks": {
     "PostToolUse": [
       {
@@ -8,7 +8,11 @@
           {
             "type": "command",
             "command": "python3",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py", "hook", "post"],
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
+              "hook",
+              "post"
+            ],
             "timeout": 15
           }
         ]
@@ -16,12 +20,16 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "mcp__.*",
+        "matcher": "mcp__.*([Jj]ira|[Aa]tlassian|[Cc]onfluence|[Ss]lack|[Ll]inear|[Nn]otion).*",
         "hooks": [
           {
             "type": "command",
             "command": "python3",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py", "hook", "pre"],
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
+              "hook",
+              "pre"
+            ],
             "timeout": 15
           }
         ]

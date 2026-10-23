@@ -23,10 +23,10 @@ python3 tools/bench.py sheet  --out bench/results/<วันที่>          
 
 ถ้าคุณเป็นคนไทยที่ทำงานสายเทค ช่วยได้แบบนี้:
 
-1. เปิด `results/<วันที่>/blind-sheet.md` (ห้ามเปิด `blind-key.json`)
+1. เปิด `results/<วันที่>/blind-sheet.md` (รอบล่าสุดมีให้แล้ว รอบใหม่สร้างด้วย `python3 tools/bench.py sheet --out bench/results/<วันที่>`) อย่าเปิด `blind-key.json` ก่อนให้คะแนนเสร็จ
 2. แต่ละข้อ เลือกคำตอบที่ "คนไทยในทีมเทคจะเขียนเอง" มากกว่า หรือใส่ `=` ถ้าพอ ๆ กัน
 3. ส่งผลเป็น issue หรือ PR ใน `results/<วันที่>/human/<ชื่อเล่น>.md`
 
 ## ผลล่าสุด
 
-ดู `results/` โฟลเดอร์ล่าสุด: `report.md` (สรุป), `outputs.json` (คำตอบทั้งหมด), `judgments.json` (คำตัดสินรายข้อพร้อมเหตุผล)
+ดู [`results/2026-10-23/`](results/2026-10-23/) (`2026-10-23-r1/` คือรอบแรกก่อนปรับ SKILL.md): `report.md` (สรุป), `outputs.json` (คำตอบทั้งหมด), `judgments.json` (คำตัดสินรายข้อพร้อมเหตุผล)
