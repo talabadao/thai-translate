@@ -32,7 +32,7 @@ import tempfile
 import time
 from pathlib import Path
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
@@ -734,6 +734,22 @@ def _avoid_is_misspelling(bad: str, row: dict) -> bool:
     return difflib.SequenceMatcher(None, bad, translit).ratio() >= 0.7
 
 
+_WEEKDAYS = {"จันทร์": 0, "อังคาร": 1, "พุธ": 2, "พฤหัสบดี": 3, "พฤหัส": 3, "ศุกร์": 4, "เสาร์": 5, "อาทิตย์": 6,
+             "จ.": 0, "อ.": 1, "พ.": 2, "พฤ.": 3, "ศ.": 4, "ส.": 5, "อา.": 6}
+_WEEKDAY_NAMES = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"]
+_MONTH_ABBR = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+_MONTH_FULL = ["", "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม",
+               "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+_MONTHS_TH = {name: i for i, name in enumerate(_MONTH_ABBR) if name}
+_MONTHS_TH.update({name: i for i, name in enumerate(_MONTH_FULL) if name})
+# full day names may follow วัน; abbreviations (จ. อ. พ. …) need a space then the day number so they
+# do not collide with month abbreviations such as พ.ย. or พ.ค.
+_WEEKDAY_DATE_RX = re.compile(
+    r"(?:วัน)?(จันทร์|อังคาร|พุธ|พฤหัสบดี|พฤหัส|ศุกร์|เสาร์|อาทิตย์|(?<![ก-๙.])(?:อา|พฤ|จ|อ|พ|ศ|ส)\.(?=[ \t]))"
+    r"[ \t]*(?:ที่)?[ \t]*(\d{1,2})[ \t]*(" + "|".join(re.escape(m) for m in sorted(_MONTHS_TH, key=len, reverse=True)) +
+    r")(?:[ \t]*(\d{4}))?")
+
+
 def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) -> list:
     """Checks that need config/glossary knowledge. Return list of (start, end, message)."""
     hits = []
@@ -843,6 +859,42 @@ def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) ->
         ratio = float(rule.get("min_ratio", 0.75))
         if particles >= min_count and ends and particles * 1.0 / ends >= ratio:
             hits.append((first[0], first[1], "ครับ/ค่ะ ปิด %d จาก %d ประโยค" % (particles, ends)))
+    elif name == "weekday_date":
+        # "วันเสาร์ที่ 1 พ.ย. 2569" when 1 Nov 2569 is a Sunday. Year ≥ 2400 is BE; without a year the
+        # date passes if it matches this year or next year. Reported, never fixed: the user may have
+        # meant the other day (docs/review/fable-decisions-2026-10-23.md (c)).
+        import datetime
+        for m in _WEEKDAY_DATE_RX.finditer(masked):
+            day_name, d, mon, year = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+            want = _WEEKDAYS.get(day_name)
+            month = _MONTHS_TH.get(mon)
+            if want is None or not month:
+                continue
+            years = []
+            if year:
+                y = int(year)
+                years = [y - 543 if y >= 2400 else y]
+            else:
+                today = datetime.date.today()
+                years = [today.year, today.year + 1]
+            ok, actual = False, None
+            for y in years:
+                try:
+                    wd = datetime.date(y, month, d).weekday()
+                except ValueError:
+                    continue
+                actual = actual if actual is not None else (y, wd)
+                if wd == want:
+                    ok = True
+                    break
+            if ok or actual is None:
+                continue
+            y, wd = actual
+            shift = (want - wd) % 7
+            alt = datetime.date(y, month, d) + datetime.timedelta(days=shift if shift <= 3 else shift - 7)
+            hits.append((m.start(), m.end(), "%s ไม่ตรงปฏิทิน (%d %s คือวัน%s · วัน%sที่ใกล้ที่สุดคือ %d %s)" % (
+                m.group(0).strip(), d, mon, _WEEKDAY_NAMES[wd], _WEEKDAY_NAMES[want], alt.day,
+                _MONTH_ABBR[alt.month])))
     elif name == "pronoun_gender":
         particle = cfg.get("particle", "auto")
         if particle == "krap":
@@ -1223,42 +1275,46 @@ def _seen_before(digest: str) -> bool:
 
 PROMPT_TRIGGER_RX = re.compile(r"[\u0E00-\u0E7F]|\bthai\b", re.I)
 PROMPT_HOOK_MAX_TERMS = 40
+# everyday words whose sense depends on context (pagination vs UI page, UX copy vs copy-paste,
+# people vs resources): a one-line hint misleads more than it helps (bench 0.2.0, jira-blocked:
+# "page→หน้า" became "เลขหน้า" for page-based pagination)
+PROMPT_HOOK_SKIP_TERMS = {"page", "copy", "resource"}
 
 
 def prompt_term_note(prompt: str, cfg: dict) -> str:
     """Compact note on how the glossary writes the tech terms found in a user prompt ('' if none).
-    Phrased as information (hook output), not as an instruction."""
+    Phrased as information (hook output), not as an instruction. Lists only the renderings of the
+    effective register: formal renderings pushed here leaked into team and business documents
+    (bench 0.2.0: 21 of 90 plugin answers used them, and the judges flagged every one)."""
     mode = cfg.get("prompt_hook", "auto")
     if mode == "off" or not isinstance(prompt, str) or not prompt.strip():
         return ""
     if mode == "auto" and not PROMPT_TRIGGER_RX.search(prompt):
         return ""
     rows = [r for r in load_glossary() if r.get("status") != "dated"]
-    found = find_terms(prompt[:50000], rows, include_thai=False)[:PROMPT_HOOK_MAX_TERMS]
+    found = [r for r in find_terms(prompt[:50000], rows, include_thai=False)
+             if r["term"].lower() not in PROMPT_HOOK_SKIP_TERMS][:PROMPT_HOOK_MAX_TERMS]
     if not found:
         return ""
     reg = cfg.get("register", "auto")
     base_reg = reg if reg in REGISTERS else "team"
-    keep, write, formal = [], [], []
+    keep, write = [], []
     for r in found:
         policy, rendering = resolve_term(r, base_reg, cfg)
         if policy == "keep_en":
             keep.append(r["term"])
         else:
             write.append("%s→%s" % (r["term"], rendering))
-        if base_reg != "formal":
-            fpol, frender = resolve_term(r, "formal", cfg)
-            if frender != rendering:
-                formal.append("%s→%s" % (r["term"], frender))
     parts = ["thai-native glossary, terms in this message (%s register):" % base_reg]
     if keep:
         parts.append("keep English: " + ", ".join(keep))
     if write:
         parts.append("write as: " + " · ".join(write))
-    if formal:
-        parts.append("only in formal letters and official documents (first mention): " + " · ".join(formal))
-    parts.append("non-technical readers (users, executives, sales): say what it means for them in everyday Thai, "
-                 "no English in brackets")
+    if base_reg != "formal":
+        parts.append("formal letter or official document only: thai_native.py terms --register formal \"<text>\"")
+    parts.append("readers outside tech (app users, sales, marketing; an executive only when the user says so): "
+                 "say what it means for them in everyday Thai, no English in brackets. Heads, directors and a "
+                 "client's IT team in a tech company read the terms above")
     return "\n".join(parts)
 
 

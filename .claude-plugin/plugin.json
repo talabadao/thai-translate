@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "thai-native",
   "displayName": "Thai Native",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Natural Thai for Thai tech teams: Jira, PR reviews, Slack/LINE, email, slides, docs and EN→TH translation — with selectable register, per-term vocabulary policy and a Thai lint.",
   "author": { "name": "YOUR_NAME", "url": "https://github.com/YOUR_GITHUB_USER" },
   "homepage": "https://github.com/YOUR_GITHUB_USER/thai-native",

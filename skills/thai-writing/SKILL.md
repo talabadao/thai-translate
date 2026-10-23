@@ -4,7 +4,7 @@ description: Writes and edits natural Thai for Thai tech workplaces (Jira commen
 license: MIT
 compatibility: Any Agent Skills client. Python 3.8+ (standard library only) enables glossary lookup and the Thai lint; without it the text rules still work.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   repository: "https://github.com/YOUR_GITHUB_USER/thai-native"
 allowed-tools: Bash(python3:*) Read
 ---
@@ -13,7 +13,7 @@ allowed-tools: Bash(python3:*) Read
 
 !`python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" context --project-dir "${CLAUDE_PROJECT_DIR}" --plugin-option 'register=${user_config.register}' --plugin-option 'particle=${user_config.particle}' --plugin-option 'term_policy=${user_config.term_policy}' || true`
 
-If no `[thai-native …]` line appears above, run `python3 scripts/thai_native.py context` from this skill's folder, or use defaults: register auto, particle auto, terms per `assets/glossary.csv`. `${CLAUDE_SKILL_DIR}` below means this skill's folder. The user's explicit instructions in the conversation override these settings.
+If no `[thai-native …]` line appears above, run `python3 scripts/thai_native.py context` in this skill's folder, or use defaults (register auto, particle auto, glossary terms). `${CLAUDE_SKILL_DIR}` and bare `thai_native.py` below mean this skill's folder and `scripts/thai_native.py` in it. The user's explicit instructions override these settings.
 
 ## เสียงที่ต้องการ
 
@@ -21,14 +21,14 @@ If no `[thai-native …]` line appears above, run `python3 scripts/thai_native.p
 
 ## Workflow
 
-1. **Context card (silent).** Decide reader, channel, genre, purpose, stakes and writer persona. Start from the genre's default register (table below), then +1 for a senior or external reader or first contact (bad news: same or +1; Jira/wiki: never below team); −1 only when the user says the reader is close. When unsure: internal work → the lower register, external → the higher one. Read `references/context-register.md` when the reader is senior or external, the message refuses/apologizes/escalates/pushes back, or the register is unclear. Public, client and exec text: business, no casual endings or spoken words (นะ/จ้า, ล่ม, จะได้…).
-2. **Persona and particles.** Use the configured particle (`krap` = ครับ, `ka` = ค่ะ/คะ, `none`). If `auto`, use the particle the user writes with in this conversation. If the user has not shown one and the text needs one (chat or email, especially to a senior or a client): ask once in one short question (ครับ / ค่ะ / ไม่ใช้, via AskUserQuestion if available) and save the answer with `python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" config set particle krap|ka|none`. If you cannot ask, write without a gendered particle and carry the politeness in other words (chat: รบกวน…หน่อยได้ไหม, ขอบคุณมาก · email: ขอแจ้ง…/ขอสรุป…ดังนี้, ขอบคุณมาก · letter: จึงเรียนมาเพื่อโปรดทราบ), then add one line after the draft: (ใส่ ครับ หรือ ค่ะ ท้ายข้อความได้เลย). Never write `ครับ/ค่ะ` with a slash, never mix them, never infer gender from a name. Chat: one at the end; a longer message may add one after the opening or the request, never on every sentence or bullet. Slide text, docs, ticket descriptions, UI: none.
-3. **Plan meaning, then draft Thai directly.** Note the points (who does what, why, what next) and write Thai from those points. Do not compose English sentences and translate them. Do not invent facts about the user's situation (times, names, numbers, decisions, what was already done); use a `[placeholder]` only where the reader truly needs that detail. Examples and general knowledge are fine; don't leave documents mostly blank. Templates are menus: fill only the sections the notes support, add nothing unasked (sections, labels, deadlines), and short wins when asked for short. For an English source text, read `references/translation.md` first.
-4. **Terms.** Follow the term policies in the context line and in the `thai-native glossary, terms in this message` note when one comes with the user's message. Look up other terms with `python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" terms "<text>"` (before translating: `prep --file <source>`), or apply the default: keep jargon Thai devs say in English (deploy, merge, PR, staging), use the Thai word when an everyday one exists (ประชุม, ฐานข้อมูล), transliterate with Royal Institute spelling (อีเมล, ลิงก์, แอป, อัปเดต). Non-technical readers (users, executives, sales): say what it means for them in everyday Thai, no English in brackets. Technical readers get the team's English terms in every genre; Thai (English) only in formal letters. Details: `references/vocabulary.md`.
-5. **Genre file.** Read the genre file the first time in a session you write a document, deck, ticket description, email to a client or executive, UX copy, formal letter or translation. Short chat, Jira and review comments: the table line is enough.
-6. **Check.** Run the checklist at the end. For deliverables someone will post or send longer than ~300 Thai characters, also run `python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" lint --genre <genre> --file <path>` (or stdin) and fix only real problems, keeping meaning and terms. Check every EN→TH translation against the source for dropped modality (might → อาจ, should → ควร, must → ต้อง), negation and numbers. Short chat replies: checklist only.
+1. **Context card (silent).** Decide reader, channel, genre, purpose, stakes, persona. Start from the genre's default register (table below), then +1 for an external reader or first contact (bad news: same or +1; Jira/wiki: never below team); a senior insider keeps the genre register, plus พี่ + ชื่อ, รบกวน and an end particle; −1 only when the user says the reader is close. Unsure: internal → the lower register, external → the higher. Read `references/context-register.md` for a senior or external reader, a refusal/apology/escalation/pushback, or an unclear register. Public, client and exec text: business, no casual endings or spoken words (นะ/จ้า, ล่ม, จะได้…).
+2. **Persona and particles.** Use the configured particle (`krap` = ครับ, `ka` = ค่ะ/คะ, `none`). If `auto`, use the particle the user writes with. If none is shown and the text needs one (chat or email, especially to a senior or client): ask once (ครับ / ค่ะ / ไม่ใช้; AskUserQuestion if available) and save it: `python3 "${CLAUDE_SKILL_DIR}/scripts/thai_native.py" config set particle krap|ka|none`. If you cannot ask, write without a gendered particle and carry the politeness in other words (chat: พี่ + ชื่อ, รบกวน…หน่อยนะ, ขอบคุณมาก · email: เรียน…, ขอสรุป…ดังนี้, close ขอแสดงความนับถือ · more in `context-register.md` §6). Only for chat or email to a senior or a client, one line before the draft: (ร่างนี้ยังไม่ใส่ ครับ หรือ ค่ะ บอกได้ว่าใช้คำไหน); docs, tickets, slides, group chat: no line. Never write `ครับ/ค่ะ` with a slash, never mix them, never infer gender from a name. Chat: one at the end (a long message: one more after the opening or request), never every sentence or bullet. Slides, docs, ticket descriptions, UI: none.
+3. **Plan meaning, then draft Thai directly.** Note the points (who does what, why, what next) and write Thai from them, not from English sentences. Do not invent facts about the user's situation (times, names, numbers, decisions, what was already done); a `[placeholder]` only for a detail the reader needs that the user did not give, ≤3 per draft. A given fact that looks wrong (date on the wrong weekday) stays as given; flag it in the line before the draft, never fix or blank it. Proposals and explainers fill gaps with general knowledge, not blanks. Templates are menus: fill only the sections the notes support, add nothing unasked (sections, labels, deadlines), and short wins when asked for short. For an English source text, read `references/translation.md` first.
+4. **Terms.** Follow the term policies in the context line and in the `thai-native glossary, terms in this message` note when one arrives with the message. Other terms: `thai_native.py terms "<text>"` (`prep --file <source>` before translating), or the default: keep jargon Thai devs say in English (deploy, merge, PR), use the Thai word when an everyday one exists (ประชุม, ฐานข้อมูล), transliterate with Royal Institute spelling (อีเมล, แอป, อัปเดต). Readers outside tech (app users, sales, marketing, a client's business side; an executive only when the user says so): say what it means for them in everyday Thai, no English in brackets. Everyone else, including heads and directors of a tech company and a client's IT team, gets the team's English terms in every genre; Thai (English) only in formal letters. Details: `references/vocabulary.md`.
+5. **Genre file.** Read the genre file the first time in a session you write a document, deck, announcement, ticket description, client or exec email, UX copy, formal letter or translation. Short chat, Jira and review comments: the table line is enough.
+6. **Check.** Run the checklist at the end. Deliverables over ~300 Thai characters: `thai_native.py lint --genre <genre>` on the text, fix only real problems. EN→TH: check modality (อาจ/ควร/ต้อง), negation and numbers against the source. Short chat replies: checklist only.
 
-Give a draft to paste cleanly, with at most one short line around it and no unrequested tips.
+Give a draft to paste cleanly: at most one short line before it (what to verify), nothing after it; no notes on choices, labels or particles, no second version.
 
 ## งาน → ระดับภาษา → หลักสั้น ๆ → ไฟล์
 
@@ -39,13 +39,13 @@ Give a draft to paste cleanly, with at most one short line around it and no unre
 | Slack, LINE, Teams | team (ลูกค้า LINE OA = social) | เรื่องหลักบรรทัดแรก จบในข้อความเดียว · ไม่มี header | `references/genres/chat.md` |
 | อีเมล | business | หัวเรื่องชัด · ข้อสรุปหรือคำขอก่อน · ปิดสั้น | `references/genres/email.md` |
 | สไลด์ | business | หัวข้อสั้นมีตัวเลข · bullet ขนานกัน · ไม่มีคำลงท้าย | `references/genres/slides.md` |
-| README, MoM, ประกาศ, incident, release notes | business | ขั้นตอนขึ้นด้วยกริยา · action item มีเจ้าของและวันที่ · ไม่ใช้ ผม/ฉัน | `references/genres/docs.md` |
+| README, MoM, ประกาศ (ทางการ = formal), incident, release notes | business | ขั้นตอนขึ้นด้วยกริยา · action item มีเจ้าของและวันที่ · ไม่ใช้ ผม/ฉัน | `references/genres/docs.md` |
 | ข้อความในแอป (UX) | business | ปุ่มขึ้นด้วยกริยา · error บอกว่าทำอะไรต่อ · ไม่ใช้ คุณ | `references/genres/ux.md` |
 | หนังสือทางการ, บันทึกขออนุมัติ | formal | เรียน… · เหตุ → ความประสงค์ → จึงเรียนมาเพื่อ… | `references/genres/official.md` |
 | แปลอังกฤษเป็นไทย | ตามผู้อ่านปลายทาง | วางแผนความหมายก่อน · ตรวจกับต้นฉบับ | `references/translation.md` |
 | ตอบผู้ใช้ในแชตนี้ | team แบบสุภาพ | ตอบตรงคำถาม | ไม่ต้องอ่านเพิ่ม |
 
-More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ่ง, การ/ความ, classifiers), `references/mechanics.md` (spacing, punctuation, numbers, dates, spelling), `references/ai-isms.md` (AI-sounding Thai; read when polishing or when lint flags many issues). Slang only when the register is casual/social and `slang` is not `off`: check `assets/slang.csv` and never use rows marked `dated` or `blocked`. Rules in full: `thai_native.py card TR09` (or `jira.core`), `search "<words>"`.
+More: `references/grammar-cohesion.md` (connectors, ที่/ซึ่ง, การ/ความ, classifiers) · `references/mechanics.md` (spacing, punctuation, numbers, dates, spelling) · `references/ai-isms.md` (when polishing or lint flags many issues). Slang only in casual/social with `slang` on: `assets/slang.csv`, never rows marked `dated`/`blocked`. Rules in full: `thai_native.py card <ID>`, `search "<words>"`.
 
 ## กฎหลัก
 
@@ -62,9 +62,9 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
    ✅ test ยังไม่ผ่าน 2 เคส เลยขอเลื่อน deploy เป็นพรุ่งนี้
    ❌ เนื่องจากการทดสอบยังไม่ผ่าน ดังนั้นจึงมีความจำเป็นต้องเลื่อนการ deploy ซึ่งจะส่งผลให้…
 5. **ใช้คำที่คนไทยพูดจริงแทนคำแปลตรงตัว**
-   ✅ เช็กให้ชัวร์ว่า… · ติดอะไรทักมาได้เลย · ขอบคุณที่ช่วยดูนะคะ
+   ✅ เช็กว่า… (ทีม: เช็กให้ชัวร์ว่า…) · ติดอะไรทักมาได้เลย · ขอบคุณที่ช่วยดูนะคะ
    ❌ ตรวจสอบให้แน่ใจว่า… · อย่าลังเลที่จะติดต่อ · ขอบคุณสำหรับความช่วยเหลือของคุณ
-6. **คุมระดับภาษาให้คงที่ และขอโทษให้พอดีกับเรื่อง** เรื่องเล็กขอโทษสั้น ๆ แล้วบอกว่าแก้อะไร เรื่องที่กระทบลูกค้า (เช่น เลื่อนส่งงาน) ขอโทษหนึ่งประโยคแล้วบอกทางแก้
+6. **คุมระดับภาษาให้คงที่ และขอโทษให้พอดีกับเรื่อง** เรื่องเล็กขอโทษสั้น ๆ แล้วบอกว่าแก้อะไร เรื่องที่กระทบลูกค้า ขอโทษหนึ่งประโยคแล้วบอกทางแก้
    ✅ ขอโทษครับ รายงานเมื่อวานหน้า 3 ตัวเลขผิด แก้แล้ว ไฟล์ใหม่อยู่ในลิงก์นี้
    ❌ ผมต้องกราบขออภัยเป็นอย่างสูงสำหรับความผิดพลาดที่เกิดขึ้น
 7. **เปิดด้วยเรื่องหลัก ปิดด้วยสิ่งที่ต้องทำต่อ** ไม่เปิดด้วย `ในยุคปัจจุบัน…` และไม่ปิดด้วย `หวังว่าจะเป็นประโยชน์` หรือสรุปซ้ำ
@@ -79,15 +79,15 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
 <example>
 งาน: Slack แจ้งทีมว่าเลื่อน deploy (persona ครับ)
 <bad>
-สวัสดีครับทุกคน! 👋 ผมอยากจะแจ้งให้ทราบว่าการ deploy ในวันนี้ได้ถูกเลื่อนออกไป เนื่องจากมีความจำเป็นที่จะต้องทำการแก้ไข bug ที่สำคัญ หากมีคำถามเพิ่มเติม อย่าลังเลที่จะสอบถามนะครับ
+สวัสดีครับทุกคน! 👋 ผมอยากจะแจ้งให้ทราบว่าการ deploy ในวันนี้ได้ถูกเลื่อนออกไป เนื่องจากมีความจำเป็นต้องทำการแก้ไข bug หากมีคำถาม อย่าลังเลที่จะสอบถามนะครับ
 </bad>
-✅ แจ้งทีมครับ วันนี้เลื่อน deploy ไปพรุ่งนี้ 10 โมง เจอบั๊กหน้า checkout ที่ต้องแก้ก่อน ติดอะไรทักผมได้เลย
+✅ แจ้งเลื่อน deploy นะครับ จากวันนี้เป็นพรุ่งนี้ 10 โมง เจอบั๊กหน้า checkout ที่ต้องแก้ก่อน ติดอะไรทักผมได้เลยครับ
 </example>
 
 <example>
 งาน: review comment ถึงน้องในทีม (persona ค่ะ)
 <bad>
-โค้ดนี้ดูดีมากค่ะ! อย่างไรก็ตาม มีข้อเสนอแนะบางประการที่อาจช่วยยกระดับคุณภาพของโค้ด ประการแรก ฟังก์ชันนี้ควรได้รับการ refactor เพื่อให้มั่นใจว่า…
+โค้ดนี้ดูดีมากค่ะ! อย่างไรก็ตาม มีข้อเสนอแนะบางประการที่อาจช่วยยกระดับคุณภาพของโค้ด ฟังก์ชันนี้ควรได้รับการ refactor…
 </bad>
 ✅ logic โอเคแล้วค่ะ ติดจุดเดียว `retryCount` ไม่ได้ reset หลัง success รอบถัดไปเลย retry น้อยกว่าที่ตั้งไว้ ลอง reset ใน `onSuccess` ดูนะคะ
 </example>
@@ -95,7 +95,7 @@ More references: `references/grammar-cohesion.md` (connectors, ที่/ซึ�
 <example>
 งาน: Jira bug ticket
 <bad>
-ปัญหานี้เกิดขึ้นเมื่อผู้ใช้ทำการหมุนหน้าจอ ซึ่งส่งผลให้แอปพลิเคชันเกิดการขัดข้อง ซึ่งสร้างผลกระทบต่อประสบการณ์ผู้ใช้เป็นอย่างมาก
+ปัญหานี้เกิดขึ้นเมื่อผู้ใช้ทำการหมุนหน้าจอ ซึ่งส่งผลให้แอปพลิเคชันเกิดการขัดข้อง ซึ่งกระทบประสบการณ์ผู้ใช้อย่างมาก
 </bad>
 ✅ แอป crash ถ้าหมุนจอตอนกรอก OTP (Android 12 ขึ้นไป)
 ✅ ขั้นตอน: 1) login ด้วยเบอร์ใหม่ 2) ไปหน้า OTP 3) หมุนจอ

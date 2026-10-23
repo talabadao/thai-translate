@@ -170,6 +170,12 @@ class GateReviewCases(GateBase):
         for text in cases:
             self.assertIsNone(self.gate(text, session="q%d" % len(text)), text)
 
+    def test_statement_with_question_word_is_not_gated(self):
+        # "ไม่รู้ทำไมค่ะ" is a statement: ค่ะ is right (RG04 used to autofix it and gate the reply)
+        text = ("รับทราบค่ะ build เมื่อคืนพังตอนรัน e2e แต่ไม่รู้ทำไมค่ะ เดี๋ยวเช็ก log อีกรอบ "
+                "แล้วจะอัปเดตในเธรดนี้ก่อนเที่ยงค่ะ")
+        self.assertIsNone(self.gate(text, session="why"))
+
     def test_unsaved_state_never_blocks(self):
         bad = Path(self.tmp.name) / "a-file"
         bad.write_text("x", encoding="utf-8")

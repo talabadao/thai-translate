@@ -4,10 +4,10 @@ commit,commits,git,core,keep_en,,คอมมิต,,,,commit ล่าสุด
 merge,merged|merging,git,core,keep_en,รวมโค้ด,เมิร์จ,,,,approve แล้ว merge ให้หน่อย,,stable,buu course notes: Merge เข้า Main ให้เร็ว; blognone ใช้ merge; Claude มักแปลเป็น ผสาน (lint TM03 จับ ผสานโค้ด/ผสานสาขา)
 branch,branches,git,core,keep_en,,แบรนช์,,,,แตก branch ใหม่จาก main แล้วค่อยเปิด PR,,stable,buu course notes: สร้าง Feature Branch ใหม่; Claude มักแปลเป็น สาขา (lint TM03 จับ สร้างสาขา/สาขา main)
 conflict,conflicts|merge conflict,git,core,keep_en,,คอนฟลิกต์,,,,แก้ conflict ใน package.json ก่อนนะ,,stable,buu course notes: อาจเกิด Conflict; Claude มักแปลเป็น ความขัดแย้ง
-review,code review|reviewer,git,core,keep_en,,รีวิว,,translit,translit,ฝาก review PR นี้หน่อยครับ,,stable,blognone เขียน รีวิว; buu course notes เขียน review; เปลี่ยนจาก draft: ลบ alias CR ที่ซ้ำกับ change request
+review,code review|reviewer,git,core,keep_en,ตรวจสอบ,รีวิว,,th_en,translit,ฝาก review PR นี้หน่อยครับ,,stable,blognone เขียน รีวิว; buu course notes เขียน review; เปลี่ยนจาก draft: ลบ alias CR ที่ซ้ำกับ change request
 approve,approval|approved,business,core,keep_en,อนุมัติ,แอปพรูฟ,,translate,,approve PR แล้ว เดี๋ยว merge ให้นะครับ,,stable,อนุมัติ ใช้ทั่วไป; ในบริบท PR ใช้ approve; เปลี่ยนจาก draft: policy translate→keep_en เพราะในงานทีม approve ส่วนใหญ่คือ PR หรือ Jira; ทางการใช้ อนุมัติ; งบ ลา และเรื่องบริหารใช้ อนุมัติ ได้ทุก register
 comment,comments|commented,general,core,keep_en,ความคิดเห็น,คอมเมนต์,,th_en,,ฝาก comment ใน PR ไว้แล้วนะครับ,คอมเม้น|คอมเมนท์,stable,trueplook (ถูก: คอมเมนต์); ในแชต dev เขียน comment ได้; Claude มักแปลเป็น หมายเหตุ ซึ่งผิดความหมาย; เปลี่ยนจาก draft: policy translit→keep_en และ formal translate→th_en ตาม DESIGN.md §5.2; คอมเมนต์ ก็ใช้ได้; Claude มักแปลเป็น หมายเหตุ ซึ่งแปลว่า note
-deploy,deployment|deployed|deploying,devops,core,keep_en,นำขึ้นระบบ,ดีพลอย,,th_en,,deploy ขึ้น staging แล้ว ฝาก QA test ต่อด้วยครับ,การปรับใช้|ทำการ deploy|การวางกำลัง,stable,buu course notes: Deploy ได้ทันที; blognone เขียน ดีพลอย ในข่าว; การปรับใช้ คือคำแปลที่คนไม่ใช้
+deploy,deployment|deployed|deploying,devops,core,keep_en,นำขึ้นระบบจริง,ดีพลอย,,th_en,,deploy ขึ้น staging แล้ว ฝาก QA test ต่อด้วยครับ,การปรับใช้|ทำการ deploy|การวางกำลัง,stable,buu course notes: Deploy ได้ทันที; blognone เขียน ดีพลอย ในข่าว; การปรับใช้ คือคำแปลที่คนไม่ใช้
 release,releases|released,git,core,keep_en,ออกเวอร์ชันใหม่,รีลีส,,translate,,release รอบนี้มี 12 ticket,การปล่อยตัว,stable,buu course notes ใช้ ปล่อยเวอร์ชันใหม่ ในเนื้อความ; แชตใช้ release; ออกเวอร์ชันใหม่ ใช้ได้ทุก register
 rollback,roll back|rolled back,devops,core,keep_en,ย้อนกลับเวอร์ชัน,โรลแบ็ก,,th_en,,rollback ไปเวอร์ชันก่อนหน้าแล้ว ระบบกลับมาปกติ,ม้วนกลับ,stable,buu course notes: ต้อง rollback ด้วยการ redeploy
 staging,stg|staging environment,devops,core,keep_en,,สเตจจิง,,,,ขึ้น staging แล้วนะ ลอง test ได้เลย,,stable,ชื่อ environment ใช้อังกฤษ
@@ -24,20 +24,20 @@ edge case,edge cases,qa,core,keep_en,กรณีพิเศษ,,,th_en,,ลอ
 sprint,sprints,agile,core,keep_en,,สปรินต์,,,,sprint นี้รับงานเกินไปหน่อย,สปริ้นท์,stable,ศัพท์ Scrum; Jira UI เป็นอังกฤษ
 backlog,product backlog|sprint backlog,agile,core,keep_en,,แบ็กล็อก,,,,ย้ายเรื่องนี้ไปไว้ใน backlog ก่อน,,stable,ศัพท์ Scrum; Jira UI เป็นอังกฤษ; Claude มักแปลเป็น งานคั่งค้าง
 ticket,tickets,agile,core,keep_en,,ทิกเก็ต,,,,เปิด ticket ใน Jira ไว้ก่อนนะ,,stable,ทีม IT ไทยใช้ ticket เป็นอังกฤษ; Claude มักแปลเป็น ตั๋ว
-issue,issues,agile,core,keep_en,,อิสชู,,,,สร้าง issue ไว้ใน Jira แล้ว assign ให้พี่ต้นนะคะ,,stable,blognone: Jira คือ issue tracker; ความหมายทั่วไปใช้ ประเด็น หรือ ปัญหา ตามบริบท; เปลี่ยนจาก draft: ลบ th ประเด็น (ไม่ได้ใช้ใน policy ไหน และทำให้ terms ชี้ issue ทุกครั้งที่เจอ ประเด็น); ความหมายทั่วไปใช้ ประเด็น หรือ ปัญหา ตามบริบท; Claude มักแปล Jira issue เป็น ปัญหา ทั้งที่ issue อาจเป็น story หรือ task
+issue,issues,agile,core,keep_en,,อิชชู,,,,สร้าง issue ไว้ใน Jira แล้ว assign ให้พี่ต้นนะคะ,,stable,blognone: Jira คือ issue tracker; ความหมายทั่วไปใช้ ประเด็น หรือ ปัญหา ตามบริบท; เปลี่ยนจาก draft: ลบ th ประเด็น (ไม่ได้ใช้ใน policy ไหน และทำให้ terms ชี้ issue ทุกครั้งที่เจอ ประเด็น); ความหมายทั่วไปใช้ ประเด็น หรือ ปัญหา ตามบริบท; Claude มักแปล Jira issue เป็น ปัญหา ทั้งที่ issue อาจเป็น story หรือ task
 story,user story|stories,agile,core,keep_en,,สตอรี,,,,แตก story นี้ให้เล็กลงหน่อย,เรื่องราวของผู้ใช้,stable,ประเภท issue ใน Jira ใช้อังกฤษ; Claude มักแปลเป็น เรื่องราว
 epic,epics,agile,core,keep_en,,เอพิก,,,,story นี้อยู่ใต้ epic ไหน,,stable,ประเภท issue ใน Jira ใช้อังกฤษ; Claude มักแปลเป็น มหากาพย์
 standup,daily standup|daily|stand-up|daily scrum,agile,core,keep_en,,สแตนด์อัป,,,,daily พรุ่งนี้เลื่อนเป็น 10 โมงนะ,การยืนประชุม|ประชุมยืน,stable,ทีมไทยเรียก daily หรือ standup
 retrospective,retro|retros,agile,core,keep_en,,เรโทร,,,,retro รอบนี้ขอคุยเรื่อง release ที่พังด้วยค่ะ,,stable,ศัพท์ Scrum ใช้อังกฤษ; Claude มักแปลเป็น การมองย้อนหลัง
 refinement,backlog refinement|grooming|backlog grooming,agile,core,keep_en,,,,,,บ่ายนี้มี refinement ช่วยอ่าน story ล่วงหน้าด้วย,,stable,ศัพท์ Scrum ใช้อังกฤษ; เปลี่ยนจาก draft: term grooming→refinement (Scrum Guide เลิกใช้ grooming แล้ว ทีมไทยพูด refinement); Claude มักแปล grooming เป็น การแต่งตัว
 blocker,blocked|block|blocking,agile,core,keep_en,,บล็อกเกอร์,,,,ติด blocker เรื่อง API ของ partner ยังไม่พร้อม,,stable,ศัพท์ standup ใช้อังกฤษ; พูดว่า ติด block หรือ โดน block; Claude มักแปลเป็น สิ่งกีดขวาง
-feedback,feedbacks,product,core,translit,,ฟีดแบ็ก,,,keep_en,ขอบคุณที่ให้ฟีดแบ็กนะครับ เดี๋ยวปรับให้,ข้อมูลย้อนกลับ|การป้อนกลับ|ฟีดแบค|ฟีดแบ็ค,stable,jobsdb และ thestandard ใช้ ฟีดแบ็ก; skooldio เขียน Feedback; clickup th ใช้ ข้อมูลย้อนกลับ (ไม่เป็นธรรมชาติ); ข้อเสนอแนะ ฟังเป็นภาษาราชการในแชตทีม แต่ใช้ได้ในงานทางการ
+feedback,feedbacks,product,core,keep_en,ความคิดเห็น,ฟีดแบ็ก,ข้อเสนอแนะ,translate,keep_en,ขอ feedback หน่อยครับ เดี๋ยวปรับให้ (ถึงผู้ใช้หรือทางการ: ส่งความคิดเห็นได้ที่ การตั้งค่า > ความช่วยเหลือ),ข้อมูลย้อนกลับ|การป้อนกลับ|ฟีดแบค|ฟีดแบ็ค,stable,dev/PM ไทยพิมพ์ feedback ในแชตและ Jira (slang.csv: ขอ feedback หน่อยครับ); jobsdb และ thestandard ใช้ ฟีดแบ็ก; bench 0.2.0: judge 2 ครั้งว่า ฟีดแบ็ก ลำลองเกินสำหรับ release notes ถึงผู้ใช้ จึงให้ formal และข้อความถึงผู้ใช้เป็น ความคิดเห็น; ข้อเสนอแนะ เป็นศัพท์ทางการ
 meeting,meetings|mtg,business,core,translate,ประชุม,มีตติง,,,,บ่ายนี้มีประชุม sprint planning นะคะ,มีตติ้ง,stable,ประชุม เป็นคำที่ใช้จริงทุก register; borntodev สรุปการประชุม
 deadline,deadlines,business,core,translit,กำหนดส่ง,เดดไลน์,,translate,keep_en,เดดไลน์งานนี้คือศุกร์หน้า,เดทไลน์,stable,superdevacademy ใช้ เส้นตาย (deadlines) ในบทความ; แชตทีมใช้ เดดไลน์ หรือ deadline; เส้นตาย แข็งไปในแชตทีม
 sync,sync up|catch up,business,core,keep_en,ประชุมติดตามงาน,ซิงก์,,translate,,ขอ sync สั้น ๆ 15 นาทีได้ไหมคะ,ประสานเวลา,stable,ภาษาออฟฟิศไทยใช้ sync หรือ คุยกันหน่อย; เปลี่ยนจาก draft: th คุยอัปเดตกัน→ประชุมติดตามงาน เพราะ formal ใช้ th และ คุยอัปเดตกัน เป็นภาษาพูด; Claude มักแปลเป็น ประสานเวลา
 follow up,follow-up|f/u,business,core,keep_en,ติดตาม,ฟอลโลว์อัป,,translate,,เดี๋ยว follow up กับลูกค้าให้นะคะ,,stable,ภาษาออฟฟิศไทยใช้ follow up หรือ ตามงาน
 align,alignment|aligned,business,core,keep_en,ทำความเข้าใจให้ตรงกัน,อะไลน์,,translate,,ขอ align กับทีม design ก่อนเริ่มทำ,,stable,skooldio: ให้ทีมเข้าใจตรงกัน; แชตออฟฟิศใช้ align ทั่วไป; Claude มักแปลเป็น จัดแนว
-escalate,escalation|escalated,business,core,keep_en,แจ้งหัวหน้าให้ช่วยตัดสินใจ,เอสคาเลต,,translate,,ถ้าพรุ่งนี้ลูกค้ายังไม่ตอบ escalate ไปที่ PM เลยค่ะ,,stable,ภาษาองค์กรใช้ escalate; Claude มักแปลเป็น บานปลาย; Claude มักแปลเป็น บานปลาย ซึ่งความหมายตรงข้าม
+escalate,escalation|escalated,business,core,keep_en,ยกระดับปัญหา,เอสคาเลต,,th_en,,ถ้าพรุ่งนี้ลูกค้ายังไม่ตอบ escalate ไปที่ PM เลยค่ะ,,stable,ภาษาองค์กรใช้ escalate; Claude มักแปลเป็น บานปลาย; Claude มักแปลเป็น บานปลาย ซึ่งความหมายตรงข้าม
 action item,action items,business,core,keep_en,สิ่งที่ต้องทำต่อ,,,th_en,,สรุป action item หลังประชุมส่งในกลุ่มด้วย,รายการการกระทำ|รายการปฏิบัติการ|ไอเท็มแอ็กชัน,stable,ภาษาประชุมใช้อังกฤษ; ทางการ สิ่งที่ต้องดำเนินการต่อ (action item); เปลี่ยนจาก draft: ลบ alias AI และ todo ที่ซ้ำกับ term อื่น
 email,e-mail|emails|mail,business,core,translit,,อีเมล,ไปรษณีย์อิเล็กทรอนิกส์,,,ส่งอีเมลสรุปให้ลูกค้าหลังประชุมด้วยค่ะ,อีเมล์|อี-เมล|อีเมลล์|จดหมายอิเล็กทรอนิกส์ (ในแชต),stable,trueplook (ถูก: อีเมล); mgronline คอลัมน์ราชบัณฑิตฯ; thestandard ใช้ อีเมล
 link,links,general,core,translit,,ลิงก์,,,,ส่งลิงก์ Figma มาให้หน่อยค่ะ,ลิงค์|ลิ้ง,stable,trueplook (ถูก: ลิงก์)
@@ -122,8 +122,8 @@ cluster,clusters,devops,ext,keep_en,,คลัสเตอร์,,,,cluster prod
 monitor,monitoring|monitored,devops,ext,keep_en,เฝ้าระวัง,มอนิเตอร์,,translate,,monitor ดู error rate หลัง deploy ด้วยนะ,,stable,buu course notes: Monitor อย่างต่อเนื่อง; blognone ใช้ เฝ้า ในข่าว
 alert,alerts|alerting,devops,ext,keep_en,การแจ้งเตือน,อะเลิร์ต,,translate,,alert ดังทั้งคืนเพราะ disk เต็ม,,stable,แชตใช้ alert; ทางการใช้ การแจ้งเตือน
 downtime,down time,devops,ext,keep_en,ช่วงที่ระบบหยุดให้บริการ,ดาวน์ไทม์,,th_en,,ต้องมี downtime ประมาณ 10 นาทีตอนตีสอง,,stable,buu course notes: Scheduled downtime ที่ยอมรับได้
-outage,outages,devops,ext,translate,ระบบล่ม,เอาต์เทจ,,,keep_en,เมื่อคืนระบบล่มไปเกือบชั่วโมง,,stable,ล่ม เป็นคำที่คนไทยใช้จริง (blognone: ล่มไป 3.5 ชั่วโมง)
-down,go down|is down,devops,ext,translate,ล่ม,ดาวน์,,,keep_en,เว็บล่มอีกแล้ว ใครดูได้บ้าง,,stable,ล่ม ใช้จริงทั้งข่าวและแชต
+outage,outages,devops,ext,translate,ระบบใช้งานไม่ได้,เอาต์เทจ,ระบบขัดข้อง,translate,keep_en,ระบบชำระเงินใช้งานไม่ได้ 40 นาที (แชตทีม: เมื่อคืนระบบล่มไปเกือบชั่วโมง),,stable,ล่ม เป็นคำที่คนไทยใช้จริง (blognone: ล่มไป 3.5 ชั่วโมง) แต่เป็นภาษาพูด; bench 0.2.0 tr-incident-exec: hook ส่ง ระบบล่ม แล้วโมเดลใช้ ล่ม ในสรุปถึงผู้บริหาร judge ตำหนิ; th จึงเป็นรูปกลาง ระบบใช้งานไม่ได้ ที่ใช้ได้ทุกระดับ ส่วน ล่ม ให้โมเดลเลือกเองในแชตทีม; ทางการ ระบบขัดข้อง
+down,go down|is down,devops,ext,translate,ใช้งานไม่ได้,ดาวน์,ขัดข้อง,translate,keep_en,เว็บใช้งานไม่ได้ตั้งแต่ 10 โมง (แชตทีม: เว็บล่มอีกแล้ว ใครดูได้บ้าง),,stable,ล่ม ใช้จริงทั้งข่าวและแชต แต่ SKILL ห้ามในข้อความถึงลูกค้า/ผู้บริหาร; th เป็นรูปกลาง ใช้งานไม่ได้; ทางการ ขัดข้อง
 latency,,devops,ext,keep_en,ความหน่วง,เลเทนซี,,translate,,latency ของ API ขึ้นไปถึง 2 วินาที,ความแฝง|ความล่าช้าแฝง,stable,แชตใช้อังกฤษ; ทางการใช้ ความหน่วง
 scale,scaling|scale up|scale out,devops,ext,keep_en,ขยายระบบ,สเกล,,translate,,ต้อง scale เพิ่มก่อนแคมเปญ 11.11,,stable,ศัพท์ devops ใช้อังกฤษ
 load,loading|workload,devops,ext,translit,,โหลด,,,keep_en,ช่วงเที่ยงโหลดหนักมาก,,stable,โหลด เป็นคำทับศัพท์ที่กลืนเป็นคำไทยแล้ว
@@ -141,10 +141,10 @@ certificate,cert|SSL certificate|TLS,devops,ext,keep_en,ใบรับรอง
 queue,queues,devops,ext,translit,,คิว,,,keep_en,message ค้างในคิวเป็นหมื่น,คิวว์,stable,คิว เป็นคำทับศัพท์ที่กลืนเป็นคำไทยแล้ว
 maintenance,MA,devops,ext,translate,ปิดปรับปรุงระบบ,เมนเทนแนนซ์,,,keep_en,คืนนี้ปิดปรับปรุงระบบตั้งแต่เที่ยงคืนถึงตีสอง,,stable,ประกาศผู้ใช้ไทยใช้ ปิดปรับปรุงระบบ; สัญญา IT ใช้ MA
 test case,test cases|TC,qa,ext,keep_en,กรณีทดสอบ,เทสต์เคส,,th_en,,เขียน test case เพิ่มสำหรับเคสบัตรหมดอายุ,คดีทดสอบ|กล่องทดสอบ,stable,ศัพท์ QA ใช้อังกฤษ
-regression,regression test|regression testing,qa,ext,keep_en,การทดสอบซ้ำ,รีเกรสชัน,,th_en,,รัน regression ทั้งหมดก่อน release,,stable,ศัพท์ QA ใช้อังกฤษ (ระวังสับสนกับ regression ในสถิติ)
+regression,regression test|regression testing,qa,ext,keep_en,การทดสอบถดถอย,รีเกรสชัน,,th_en,,รัน regression ทั้งหมดก่อน release (เอกสาร QA ทางการ: การทดสอบถดถอย (regression)),,stable,ศัพท์ QA ใช้อังกฤษ (ระวังสับสนกับ regression ในสถิติ); เอกสาร QA/TOR ไทยใช้ การทดสอบถดถอย ส่วน การทดสอบซ้ำ แปลว่า retest (bench 0.2.0 qa-test-plan: judge ว่า การทดสอบซ้ำ (regression) ไม่ตรงความหมาย)
 UAT,user acceptance test,qa,ext,keep_en,การทดสอบเพื่อการยอมรับของผู้ใช้,,,th_en,,ลูกค้าจะเริ่ม UAT วันจันทร์,,stable,ศัพท์ใช้ทั่วไปในงาน IT ไทย; ทางการขยายครั้งแรก
 automate,automation|automated|auto test,qa,ext,keep_en,ทำเป็นอัตโนมัติ,ออโตเมต,,th_en,,automate เคส login ไปแล้ว เหลือ checkout,,stable,แชตใช้ automate; ทางการ การทดสอบอัตโนมัติ (automation test)
-manual test,manual testing,qa,ext,keep_en,ทดสอบด้วยคน,,,th_en,,เคสนี้ยังต้อง manual test อยู่,ทดสอบแบบคู่มือ,stable,ศัพท์ QA ใช้อังกฤษ
+manual test,manual testing,qa,ext,keep_en,ทดสอบด้วยมือ,,,th_en,,เคสนี้ยังต้อง manual test อยู่,ทดสอบแบบคู่มือ,stable,ศัพท์ QA ใช้อังกฤษ
 flaky,flaky test|flakiness,qa,ext,keep_en,,เฟลกี,,,,test นี้ flaky ผ่านบ้างไม่ผ่านบ้าง,,stable,ศัพท์ QA ใช้อังกฤษ; Claude มักแปลเป็น เปราะบาง
 coverage,test coverage|code coverage,qa,ext,keep_en,ความครอบคลุมของการทดสอบ,คัฟเวอเรจ,,th_en,,coverage ตอนนี้ 72% ยังไม่ถึงเป้า,,stable,ศัพท์ QA ใช้อังกฤษ
 happy path,,qa,ext,keep_en,,,,,,test แค่ happy path ไม่พอนะ,เส้นทางแห่งความสุข,stable,ศัพท์ dev/QA ใช้อังกฤษ
@@ -163,7 +163,7 @@ known issue,known issues,qa,ext,keep_en,ปัญหาที่ทราบแ�
 application,,mobile,ext,translit,,แอปพลิเคชัน,โปรแกรมประยุกต์,,,ดาวน์โหลดแอปพลิเคชันได้ทั้ง iOS และ Android,แอพพลิเคชั่น|แอปพลิเคชั่น|แอพลิเคชั่น,stable,trueplook (ถูก: แอปพลิเคชัน); เอกสารทางการใช้รูปเต็ม ส่วนแชตใช้ แอป
 emulator,emulators,mobile,ext,keep_en,,อีมูเลเตอร์,,,,บน emulator ไม่เจอ แต่เครื่องจริงเจอ,,stable,ศัพท์ mobile dev ใช้อังกฤษ; แยก simulator เป็นแถวของตัวเอง (iOS ใช้ simulator)
 device,devices,mobile,ext,translate,เครื่อง,ดีไวซ์,อุปกรณ์,,keep_en,test บนเครื่องจริงแล้วยัง crash อยู่,,stable,แชตใช้ เครื่อง หรือ device; เอกสารใช้ อุปกรณ์
-store review,app review|review (store),mobile,ext,keep_en,การตรวจสอบของสโตร์,,,th_en,,ติด store review ของ Apple มา 2 วันแล้ว,,stable,ศัพท์ mobile release ใช้อังกฤษ
+store review,app review|review (store),mobile,ext,keep_en,การตรวจสอบของ App Store / Google Play,,,th_en,,ติด store review ของ Apple มา 2 วันแล้ว,,stable,ศัพท์ mobile release ใช้อังกฤษ
 submit,submission|submitted,mobile,ext,keep_en,ส่งตรวจ,ซับมิต,,translate,,submit build ใหม่ไปแล้วเมื่อเช้า,,stable,ศัพท์ store release ใช้อังกฤษ; เปลี่ยนจาก draft: th ส่ง→ส่งตรวจ เพราะ ส่ง อยู่แทบทุกข้อความ
 permission,permissions,mobile,ext,keep_en,สิทธิ์การเข้าถึง,เพอร์มิชชัน,,translate,,ยังไม่ได้ขอ permission กล้องก่อนเปิด,,stable,UI ไทยใช้ อนุญาตให้เข้าถึง
 push notification,push noti,mobile,ext,keep_en,การแจ้งเตือน,พุชโนติฟิเคชัน,,translate,,push notification ไม่เด้งบน iOS,การผลักแจ้งเตือน|การแจ้งผลัก,stable,ศัพท์ mobile ใช้อังกฤษ; เปลี่ยนจาก draft: ลบ alias push ที่ซ้ำกับ git push
@@ -287,7 +287,7 @@ schedule,scheduled|scheduling,business,ext,translate,ตารางเวลา
 invite,invitation|calendar invite,business,ext,keep_en,ส่งนัด,อินไวต์,,translate,,ส่ง invite ไปแล้วนะ เช็กในปฏิทิน,,stable,ภาษาออฟฟิศใช้ ส่ง invite
 reschedule,rescheduled,business,ext,translate,เลื่อนนัด,รีสเกดูล,,,keep_en,ขอเลื่อนประชุมเป็นพรุ่งนี้บ่ายได้ไหม,,stable,เลื่อน ใช้ทั่วไป
 cancel,cancelled|canceled,business,ext,translate,ยกเลิก,แคนเซิล,,,translit,ยกเลิกประชุมวันนี้นะ ไม่มีวาระ,,stable,ยกเลิก ใช้ทั่วไป; แชตใช้ แคนเซิล
-confirm,confirmed|confirmation,business,ext,translate,ยืนยัน,คอนเฟิร์ม,,,translit,ลูกค้าคอนเฟิร์มวัน go-live แล้ว,,stable,ภาษาออฟฟิศใช้ คอนเฟิร์ม มาก; ทางการใช้ ยืนยัน
+confirm,confirmed|confirmation,business,ext,translate,ยืนยัน,คอนเฟิร์ม,,,translit,ลูกค้ายืนยันวัน go-live แล้ว (แชต: คอนเฟิร์ม),,stable,ภาษาออฟฟิศใช้ คอนเฟิร์ม มาก; ทางการใช้ ยืนยัน
 remind,reminder|reminders,business,ext,translate,เตือน,รีไมนด์,,,keep_en,เตือนทีมส่ง timesheet ก่อนศุกร์,,stable,เตือน ใช้ทั่วไป
 ASAP,,business,ext,keep_en,ด่วนที่สุด,,,translate,,ขอไฟล์ ASAP นะคะ ลูกค้ารออยู่,,stable,ภาษาออฟฟิศใช้ ASAP หรือ ด่วน
 FYI,,business,ext,keep_en,แจ้งเพื่อทราบ,,,translate,,FYI ลูกค้าขอเลื่อน UAT ไปสัปดาห์หน้า,เพื่อข้อมูลของคุณ,stable,ภาษาออฟฟิศใช้ FYI; ทางการใช้ เรียนเพื่อทราบ
@@ -301,11 +301,11 @@ outsource,outsourcing|outsourced,business,ext,translit,จ้างภายน�
 performance review,perf review|appraisal,business,ext,keep_en,การประเมินผลงาน,,,translate,,ใกล้ช่วง performance review แล้ว,,stable,ภาษา HR ไทยใช้ ประเมินผลงาน
 target,targets,business,ext,translate,เป้า,ทาร์เก็ต,,,keep_en,เป้ายอดขายไตรมาสนี้ยังไม่ถึง,ทาร์เก็ท,stable,เป้า หรือ เป้าหมาย ใช้ทั่วไป
 process,processes,business,ext,translate,กระบวนการ,โพรเซส,,,keep_en,กระบวนการขออนุมัติงบใช้เวลาสองอาทิตย์,,stable,ราชบัณฑิตฯ ทับศัพท์ pro- เป็น โพร- แต่คนทั่วไปเขียน โปรเซส (ตรวจซ้ำ); เปลี่ยนจาก draft: casual translit→keep_en เพราะ โพรเซส ยังไม่ยืนยัน
-guideline,guidelines,business,ext,translate,แนวทาง,ไกด์ไลน์,,,keep_en,ทำตาม guideline ของ brand ด้วย,,stable,แนวทาง ใช้ทั่วไป; แชตใช้ guideline
+guideline,guidelines,business,ext,translate,แนวทาง,ไกด์ไลน์,,,keep_en,ทำตามแนวทางของแบรนด์ด้วย (แชต: guideline),,stable,แนวทาง ใช้ทั่วไป; แชตใช้ guideline
 best practice,best practices,business,ext,keep_en,แนวปฏิบัติที่ดี,,,th_en,,ตาม best practice ควรแยก env ให้ชัด,การปฏิบัติที่ดีที่สุด|การฝึกซ้อมที่ดีที่สุด,stable,buu course notes ใช้ Best Practices เป็นอังกฤษ
 progress,,business,ext,translate,ความคืบหน้า,โพรเกรส,,,keep_en,ขออัปเดตความคืบหน้าทุกเย็นวันศุกร์,,stable,ความคืบหน้า ใช้ทั่วไป
-resource,resources,business,ext,keep_en,คน,รีซอร์ส,ทรัพยากร,translate,,resource ไม่พอ ต้องตัด scope,,stable,ภาษาโครงการใช้ resource หมายถึงคน
-man-day,manday|man-days,business,ext,keep_en,วันทำงานต่อคน,แมนเดย์,,th_en,,งานนี้ประเมินไว้ 15 man-day,,stable,ภาษาโครงการ IT ไทยใช้ man-day ในใบเสนอราคา; เปลี่ยนจาก draft: ลบ alias MD ที่ชนกับไฟล์ .md
+resource,resources,business,ext,keep_en,กำลังคน,รีซอร์ส,ทรัพยากร,translate,,resource ไม่พอ ต้องตัด scope,,stable,ภาษาโครงการใช้ resource หมายถึงคน
+man-day,manday|man-days,business,ext,keep_en,คน-วัน,แมนเดย์,,th_en,,งานนี้ประเมินไว้ 15 man-day,,stable,ภาษาโครงการ IT ไทยใช้ man-day ในใบเสนอราคา; เปลี่ยนจาก draft: ลบ alias MD ที่ชนกับไฟล์ .md
 change request,CR,business,ext,keep_en,คำขอเปลี่ยนแปลง,,,th_en,,ฟีเจอร์นี้นอก scope ต้องเปิด CR,คำร้องขอเปลี่ยน,stable,ภาษาโครงการ IT ไทยใช้ CR
 kick-off,kickoff|kick off,business,ext,keep_en,ประชุมเริ่มโครงการ,คิกออฟ,,th_en,,kick-off โปรเจกต์ใหม่วันจันทร์หน้า,การเตะลูกเริ่ม,stable,ภาษาโครงการใช้อังกฤษ
 recap,recapped,business,ext,translate,สรุป,รีแคป,,,keep_en,สรุปสั้น ๆ จากประชุมเมื่อเช้านะครับ,,stable,สรุป ใช้ทั่วไป
@@ -410,7 +410,7 @@ test account,test accounts|test user|test users,qa,ext,keep_en,บัญชี�
 test report,test reports|test result|test results,qa,ext,keep_en,รายงานผลการทดสอบ,,,translate,,แปะลิงก์ test report จาก CI ไว้ใน PR ด้วย,,stable,judgment: ศัพท์ QA ใช้อังกฤษ
 bug report,bug reports,qa,ext,keep_en,รายงานบั๊ก,,,translate,,bug report ต้องมี steps to reproduce และรุ่นเครื่องทุกครั้ง,,stable,judgment: ศัพท์ QA ใช้อังกฤษ; ทางการใช้ บั๊ก ตามแถว bug
 precondition,preconditions|pre-condition,qa,ext,keep_en,เงื่อนไขก่อนทดสอบ,,,th_en,,precondition ของเคสนี้คือต้อง login ด้วยบัญชีที่ยืนยันอีเมลแล้ว,,stable,judgment: ฟิลด์ใน test case ใช้อังกฤษ
-actual result,actual,qa,ext,keep_en,ผลที่เกิดขึ้นจริง,,,translate,,actual result คือกลับไปหน้าแรกโดยไม่มีข้อความแจ้ง,,stable,judgment: ฟิลด์ใน bug report ใช้อังกฤษ คู่กับแถว expected result
+actual result,actual,qa,ext,keep_en,ผลที่ได้,,,translate,,actual result คือกลับไปหน้าแรกโดยไม่มีข้อความแจ้ง,,stable,judgment: ฟิลด์ใน bug report ใช้อังกฤษ คู่กับแถว expected result
 tester,testers|beta tester|beta testers,qa,ext,keep_en,ผู้ทดสอบ,,,translate,,เพิ่ม tester ภายนอก 20 คนใน TestFlight แล้วครับ,,stable,judgment: แชตและประกาศงานใช้ tester; ไม่ใส่ translit เพราะ เทสเตอร์ ในภาษาทั่วไปมักหมายถึงขวดทดลองน้ำหอม
 screenshot,screenshots|screen capture|screen shot,qa,ext,keep_en,ภาพหน้าจอ,สกรีนช็อต,,translate,,แนบ screenshot หน้า error มาใน ticket ด้วยนะคะ,สกรีนช็อท,stable,judgment: UI ไทยของ iOS/Android ใช้ ภาพหน้าจอ; แชตใช้ screenshot หรือ แคปจอ; translit ตามหลัก -t = ต (ตรวจซ้ำกับ orst)
 screen recording,screen record|screen recordings,qa,ext,keep_en,วิดีโออัดหน้าจอ,,,translate,,repro ยาก ขอ screen recording ตอนเกิดบั๊กหน่อยครับ,,stable,judgment: แชต QA ใช้ screen record หรือ อัดหน้าจอ
@@ -444,8 +444,8 @@ flavor,flavors|flavour|product flavor,mobile,ext,keep_en,,,,,,แยก flavor d
 build number,version code|versionCode|CFBundleVersion,mobile,ext,keep_en,,,,,,build number ซ้ำกับรอบก่อน App Store Connect เลยไม่รับ,,stable,ชื่อค่าในโปรเจกต์คงตามโค้ดและจอ
 bundle ID,bundle identifier|application ID|applicationId|package name,mobile,ext,keep_en,,,,,,bundle ID เปลี่ยนไม่ได้แล้วหลังขึ้น store,,stable,ชื่อค่าในโปรเจกต์คงตามโค้ดและจอ
 provisioning profile,provisioning profiles|provisioning,mobile,ext,keep_en,,,,,,เพิ่ม UDID เครื่องใหม่แล้วต้องสร้าง provisioning profile ใหม่ด้วยครับ,,stable,judgment: ศัพท์ iOS ใช้อังกฤษ
-code signing,signing|app signing,mobile,ext,keep_en,การลงนามแอป,,,th_en,,signing บน CI พังเพราะ cert ใน keychain หมดอายุ,,stable,judgment: แชตใช้ signing หรือ sign แอป; ทางการ การลงนามแอป
-keystore,keystores|key store|upload key|signing key,mobile,ext,keep_en,ไฟล์กุญแจสำหรับลงนามแอป,,,th_en,,keystore ของ release เก็บไว้ใน secret ของ CI ห้าม commit ขึ้น repo,,stable,judgment: ศัพท์ Android ใช้อังกฤษ
+code signing,signing|app signing,mobile,ext,keep_en,การเซ็นรับรองแอป,,,th_en,,signing บน CI พังเพราะ cert ใน keychain หมดอายุ,,stable,judgment: แชตใช้ signing หรือ sign แอป; ทางการ การลงนามแอป
+keystore,keystores|key store|upload key|signing key,mobile,ext,keep_en,ไฟล์กุญแจสำหรับเซ็นรับรองแอป,,,th_en,,keystore ของ release เก็บไว้ใน secret ของ CI ห้าม commit ขึ้น repo,,stable,judgment: ศัพท์ Android ใช้อังกฤษ
 obfuscation,obfuscate|obfuscated|code obfuscation,mobile,ext,keep_en,การอำพรางโค้ด,,,th_en,,เปิด obfuscation แล้ว stack trace อ่านไม่ออก ต้องอัปโหลด mapping file ขึ้น Crashlytics ด้วย,,stable,judgment: ศัพท์ mobile security ใช้อังกฤษ
 ProGuard,R8|ProGuard rules,mobile,ext,keep_en,,,,,,R8 ตัด class ที่เรียกผ่าน reflection ทิ้ง ต้องเพิ่ม keep rule ค่ะ,,stable,ชื่อเฉพาะ สะกดตามเจ้าของ
 hot reload,hot-reload|hot restart,mobile,ext,keep_en,,,,,,แก้ UI แล้ว hot reload ไม่ขึ้น ต้อง build ใหม่ทั้งแอป,,stable,judgment: ศัพท์ Flutter/React Native ใช้อังกฤษ

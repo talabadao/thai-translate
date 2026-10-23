@@ -136,7 +136,7 @@ python3 tools/set_owner.py <github-user> "<Your Name>"
 python3 tools/build_exports.py
 ```
 
-Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.2.1`).
+Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.2.2`).
 
 ## License
 

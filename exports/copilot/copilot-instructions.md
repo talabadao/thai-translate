@@ -48,10 +48,10 @@
 | merge | merge | เหมือนกัน |
 | branch | branch | เหมือนกัน |
 | conflict | conflict | เหมือนกัน |
-| review | review | รีวิว |
+| review | review | ตรวจสอบ (review) |
 | approve | approve | อนุมัติ |
 | comment | comment | ความคิดเห็น (comment) |
-| deploy | deploy | นำขึ้นระบบ (deploy) |
+| deploy | deploy | นำขึ้นระบบจริง (deploy) |
 | release | release | ออกเวอร์ชันใหม่ |
 | rollback | rollback | ย้อนกลับเวอร์ชัน (rollback) |
 | staging | staging | เหมือนกัน |
@@ -75,13 +75,13 @@
 | retrospective | retrospective | เหมือนกัน |
 | refinement | refinement | เหมือนกัน |
 | blocker | blocker | เหมือนกัน |
-| feedback | ฟีดแบ็ก | เหมือนกัน |
+| feedback | feedback | ความคิดเห็น |
 | meeting | ประชุม | เหมือนกัน |
 | deadline | เดดไลน์ | กำหนดส่ง |
 | sync | sync | ประชุมติดตามงาน |
 | follow up | follow up | ติดตาม |
 | align | align | ทำความเข้าใจให้ตรงกัน |
-| escalate | escalate | แจ้งหัวหน้าให้ช่วยตัดสินใจ |
+| escalate | escalate | ยกระดับปัญหา (escalate) |
 | action item | action item | สิ่งที่ต้องทำต่อ (action item) |
 | email | อีเมล | เหมือนกัน |
 | link | ลิงก์ | เหมือนกัน |

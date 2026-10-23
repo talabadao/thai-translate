@@ -240,7 +240,7 @@ python3 tools/set_owner.py <github-user> "<ชื่อ>"
 python3 tools/build_exports.py
 ```
 
-ไฟล์ zip ในหน้า Releases สร้างอัตโนมัติเมื่อ push tag ที่ตรงกับเวอร์ชันใน `.claude-plugin/plugin.json` (เช่น `v0.2.1`)
+ไฟล์ zip ในหน้า Releases สร้างอัตโนมัติเมื่อ push tag ที่ตรงกับเวอร์ชันใน `.claude-plugin/plugin.json` (เช่น `v0.2.2`)
 
 ## License
 

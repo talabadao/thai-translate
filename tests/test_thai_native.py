@@ -130,6 +130,26 @@ class TermPolicyTests(IsolatedConfig):
         self.assertEqual(len(tn.find_terms("ช่วยรีวิว PR หน่อย", rows)), 1)
 
 
+class WeekdayDateTests(IsolatedConfig):
+    def mc11(self, text):
+        f, _ = tn.lint_text(text, dict(tn.DEFAULTS), "team", "")
+        return [x.message for x in f if x.rule == "MC11"]
+
+    def test_wrong_weekday_is_reported_with_the_nearest_date(self):
+        msgs = self.mc11("ปิดปรับปรุงวันเสาร์ที่ 1 พ.ย. 2569 เวลา 22.00 น.")
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("วันอาทิตย์", msgs[0])
+        self.assertIn("31 ต.ค.", msgs[0])
+
+    def test_correct_dates_and_month_abbreviations_pass(self):
+        for text in ("เสร็จ พฤ. 29 ต.ค. 2569", "วันอาทิตย์ที่ 8 พฤศจิกายน 2569", "พ.ย. 2569 ทั้งเดือน",
+                     "ประชุม พ. 28 ต.ค. 2569 · 14:00", "Saturday 7 Nov 2026"):
+            self.assertEqual(self.mc11(text), [], text)
+
+    def test_ce_year(self):
+        self.assertEqual(len(self.mc11("วันเสาร์ที่ 1 พฤศจิกายน 2026")), 1)
+
+
 class TermsDomainTests(IsolatedConfig):
     def test_domain_lists_all_terms_without_text(self):
         code, out = run_cli(["terms", "--domain", "mobile"])
@@ -520,6 +540,21 @@ class PromptHookTests(IsolatedConfig):
         self.assertEqual(data["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
         self.assertIn("deploy", ctx)
         self.assertIn("ฐานข้อมูล", ctx)
+
+    def test_prompt_note_has_no_formal_renderings(self):
+        # 0.2.0 bench: formal renderings pushed here leaked into team and business documents
+        note = tn.prompt_term_note("เขียน PR description ภาษาไทย refactor navigation มี breaking change e2e ผ่าน",
+                                   {"register": "auto"})
+        self.assertIn("keep English", note)
+        self.assertIn("refactor", note)
+        for leaked in ("ปรับโครงสร้างโค้ด", "การทดสอบตั้งแต่ต้นจนจบ", "first mention"):
+            self.assertNotIn(leaked, note)
+
+    def test_prompt_note_skips_polysemous_words(self):
+        note = tn.prompt_term_note("pagination ใช้ cursor หรือ page และ copy หน้า onboarding", {"register": "auto"})
+        self.assertNotIn("page→", note)
+        self.assertNotIn("copy→", note)
+        self.assertIn("pagination", note)
 
     def test_english_prompt_is_silent_in_auto(self):
         code, out = self.run_prompt("please deploy the hotfix to staging")
