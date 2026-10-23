@@ -22,7 +22,7 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 - **Checks a script can decide.** Translations are checked against the source (numbers, negation, might/should/must, terms); polishing restores paragraphs that got worse; and if Claude's final reply has a certain error (ครับ/ค่ะ written with a slash, a misspelled particle), a Stop hook asks for one corrected reply.
 - **Learns from your edits** (`thai-learn`, opt-in). Keeps local copies of Claude's Thai drafts, compares them with your edited versions and proposes your own terms and lint rules; you approve each one.
 - **Up-to-date language.** A slang and modern-usage list with `trending` / `stable` / `dated` status and risk flags, updated through community issues.
-- **Low token overhead.** One model-invoked skill (~150 tokens when idle). Genre details load only when needed; the glossary never enters context in full.
+- **Low token overhead.** One model-invoked skill; `claude plugin details` puts the always-on cost at ~790 tokens (thai-writing ~280, five user-invoked commands ~80–120 each). Genre details load only when needed; the glossary never enters context in full.
 
 ## Install
 
@@ -33,15 +33,22 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 /plugin install thai-native@thai-native
 ```
 
-Lint, hooks and the glossary need `python3` (3.8+, standard library only); without it the skill still works and the hooks stay silent. Install asks for four defaults (register, your particle, term policy, lint after writing files). Change them later with `/thai-native:thai-config`.
+Lint, hooks and the glossary need `python3` (3.8+, standard library only); without it the skill still works and the hooks stay silent (on Windows, make Python available as `python3`, or every hook is silently off).
 
-**claude.ai / Cowork**: Customize → Plugins → Add marketplace with this repo's URL, or upload `thai-writing.zip` from [Releases](../../releases) under Customize → Skills.
+Four settings: your particle, register, term policy and lint after writing files.
+- Set them at install, or later with `/plugin configure thai-native@thai-native` or `/thai-native:thai-config`.
+- Until they are set, the first Thai task in a session makes Claude ask for them and save them (once per session).
+- `/thai-native:thai-config set setup_prompt off` stops the question; in `claude -p` or CI with nobody to answer, set `THAI_NATIVE_SETUP_PROMPT=off`.
+
+**claude.ai / Cowork**: Customize → Plugins → Add marketplace with this repo's URL, or upload `thai-writing.zip` from [Releases](../../releases) under Customize → Skills (`thai-native-plugin.zip` on the same page is the whole plugin).
 
 **Codex, Cursor, Gemini CLI, Copilot and other Agent Skills clients**
 
 ```bash
 npx skills add YOUR_GITHUB_USER/thai-native
 ```
+
+Install only `thai-writing`; the other skills rely on Claude Code features.
 
 **ChatGPT, Cursor rules, Copilot instructions, AGENTS.md**: see [`exports/`](exports/) (condensed rules, no lint).
 
@@ -72,6 +79,8 @@ Commit a `.thai-native/` folder to your team's repo:
 Precedence: chat instruction → the repo's `.thai-native/` → your `~/.config/thai-native/` → `/plugin configure` values → defaults.
 
 ## Lint
+
+These commands run from a clone of this repo (`comment.md` is your own file). Plugin users get the same checks through the hooks and `/thai-native:…` commands.
 
 ```bash
 python3 skills/thai-writing/scripts/thai_native.py lint --genre jira --file comment.md
@@ -165,15 +174,15 @@ All answers, judge reasons and blind rating sheets are in [`bench/`](bench/) ([0
 
 ## Design
 
-[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,600 tokens (SKILL.md, settings, core terms); a genre file adds about 1,000–2,100; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
+[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,700 tokens by the Thai ratio measured on Claude (SKILL.md, settings, core terms; `claude plugin details` estimates ~5,600); a genre file adds about 1,000–2,100; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
 
 ## Privacy
 
-Nothing leaves your machine. Scripts use only the Python standard library and read only the plugin's files, your config files and the files you ask them to check. `thai-learn` is off by default; when on, draft copies stay in the plugin's data folder on your machine for 30 days (`learn forget` deletes them). This is not a tool for evading AI detectors.
+Nothing leaves your machine. Scripts use only the Python standard library and read only the plugin's files, your config files and the files you ask them to check. `thai-learn` is off by default; when on, draft copies stay in the plugin's data folder on your machine for 30 days and draft/edited pairs for 60 days (`learn forget` deletes them). The Stop hook reads the tail of the session transcript (up to 400 KB) on your machine to find the last reply and your last message; nothing is stored or sent. This is not a tool for evading AI detectors.
 
 ## Contributing
 
-Found stiff or translated Thai? Open an "unnatural Thai" issue. To add or change a term, open a "new term" issue or send a PR to `glossary.csv`. Details in [CONTRIBUTING.md](CONTRIBUTING.md) (Thai).
+Found stiff or translated Thai? Open a "เจอสำนวนแปลก / ภาษาแปล" (unnatural Thai) issue. To add or change a term, open a "เสนอคำศัพท์" (new term) issue or send a PR to `glossary.csv`. Details in [CONTRIBUTING.md](CONTRIBUTING.md) (Thai).
 
 ## Credits
 
@@ -188,7 +197,7 @@ python3 tools/set_owner.py <github-user> "<Your Name>"
 python3 tools/build_exports.py
 ```
 
-Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.2.2`).
+Release zips are built when you push a tag that matches the version in `.claude-plugin/plugin.json` (e.g. `v0.3.0`).
 
 ## License
 

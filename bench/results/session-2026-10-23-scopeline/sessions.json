@@ -3139,7 +3139,7 @@
     "i": 3,
     "lang": "en",
     "genre": "",
-    "text": "```\nfeat(api-client): add retry with exponential backoff\n\nRetry failed requests on network errors and 429/5xx responses, waiting\nbase * 2^attempt between tries with random jitter to avoid thundering\nherd. Honor the Retry-After header on 429 when present, and give up\nafter a configurable max number of attempts.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n```\n\nI guessed the details in the body (429/5xx, jitter, `Retry-After`, configurable max attempts). Edit it to match what you actually implemented. I haven't committed anything.",
+    "text": "```\nfeat(api-client): add retry with exponential backoff\n\nRetry failed requests on network errors and 429/5xx responses, waiting\nbase * 2^attempt between tries with random jitter to avoid thundering\nherd. Honor the Retry-After header on 429 when present, and give up\nafter a configurable max number of attempts.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_(removed)\n```\n\nI guessed the details in the body (429/5xx, jitter, `Retry-After`, configurable max attempts). Edit it to match what you actually implemented. I haven't committed anything.",
     "cost_usd": 0.0110508,
     "cost_cum": 0.0975553,
     "wall_s": 8.29,
@@ -5171,7 +5171,7 @@
     "skills": [],
     "reads": [],
     "bash": [
-     "cat > /tmp/claude-0/-tmp-tn-session-hka1sc00/aedb59e9-9fe3-43ca-946e-06ee721d3e25/scratchpad/dur.py <<'EOF'\nimport re\n\n_DURATION = re.compile(\n    r\"^P(?:(?P<days>\\d+(?:\\.\\d+)?)D)?\"\n    r\"(?:T(?:(?P<h",
+     "cat > <tmp> <<'EOF'\nimport re\n\n_DURATION = re.compile(\n    r\"^P(?:(?P<days>\\d+(?:\\.\\d+)?)D)?\"\n    r\"(?:T(?:(?P<h",
      "python3 -I -c '\nimport re\n_D = re.compile(r\"^P(?:(?P<days>\\d+(?:\\.\\d+)?)D)?(?:T(?:(?P<hours>\\d+(?:\\.\\d+)?)H)?(?:(?P<minutes>\\d+(?:\\.\\d+)?)M)?(?:(?P<seconds>\\d+(?:\\.\\d+)?)S)?)?$\")\ndef p(v):\n    m = _D."
     ],
     "api_turns": 3,
@@ -5391,7 +5391,7 @@
      "thai-native:thai-writing"
     ],
     "reads": [
-     "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+     "skills/thai-writing/references/genres/email.md"
     ],
     "bash": [],
     "api_turns": 5,
@@ -5549,7 +5549,7 @@
     },
     "skills": [],
     "reads": [
-     "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+     "skills/thai-writing/references/genres/slides.md"
     ],
     "bash": [],
     "api_turns": 2,
@@ -5665,7 +5665,7 @@
      "thai-native:thai-writing"
     ],
     "reads": [
-     "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+     "skills/thai-writing/references/genres/email.md"
     ],
     "bash": [],
     "api_turns": 4,
@@ -5823,7 +5823,7 @@
     },
     "skills": [],
     "reads": [
-     "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+     "skills/thai-writing/references/genres/slides.md"
     ],
     "bash": [],
     "api_turns": 2,
@@ -6804,7 +6804,7 @@
     "skills": [],
     "reads": [],
     "bash": [
-     "cat > /tmp/claude-0/-tmp-tn-session-nrgphfwz/2ca6ddbf-264f-4908-ba98-4284185427a7/scratchpad/dur.py <<'EOF'\nimport re\n\n_DURATION = re.compile(\n    r\"^P(?:(?P<days>\\d+(?:\\.\\d+)?)D)?\"\n    r\"(?:T(?:(?P<h"
+     "cat > <tmp> <<'EOF'\nimport re\n\n_DURATION = re.compile(\n    r\"^P(?:(?P<days>\\d+(?:\\.\\d+)?)D)?\"\n    r\"(?:T(?:(?P<h"
     ],
     "api_turns": 2,
     "hook_notes": 0,
@@ -7179,7 +7179,7 @@
     },
     "skills": [],
     "reads": [
-     "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+     "skills/thai-writing/references/genres/slides.md"
     ],
     "bash": [],
     "api_turns": 2,

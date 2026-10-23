@@ -4,7 +4,7 @@ lint ของ thai-native แสดงผลให้ Claude และ hook อ
 
 ## ชุดกฎ
 
-69 กฎใน `skills/thai-writing/assets/patterns.json`
+69 กฎใน `skills/thai-writing/assets/patterns.json` ตอน calibrate (รุ่น 0.1.x) ตอนนี้มี 94 กฎ ตัวเลขในหน้านี้เป็นของรอบนั้น
 
 | หมวด | prefix | จำนวน | ตัวอย่าง |
 |---|---|---|---|

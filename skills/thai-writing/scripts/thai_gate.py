@@ -44,15 +44,56 @@ DISCUSS_RX = re.compile(r"คำว่า|สะกด|ที่ถูก|ไม
 QUOTED_RX = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|«[^»\n]*»|'[^'\n]{2,}'")
 
 
-def gate_view(masked: str) -> str:
-    """Blank (keeping offsets) what the gate must not judge: quote and table lines, lines that
-    discuss particles or spelling, and quoted spans (someone else's words)."""
+# a line next to a `>` block that says the block is someone else's text, not a draft
+OTHERS_QUOTE_RX = re.compile(r"ส่งมา|เขียนมา|พิมพ์มา|ทักมา|ถามมา|ต้นฉบับ|ข้อความเดิม|ฉบับเดิม|ก่อนแก้|ที่คุณเขียน|"
+                             r"ของลูกค้า|ลูกค้าเขียน|\boriginal\b|\bbefore\b", re.I)
+
+
+def _others_quote_lines(lines: list, user_flat: str) -> set:
+    """Indexes of `>` lines that quote someone else: the user's own message, or a block whose
+    neighbouring line says so ("ข้อความข้างบนคือที่ลูกค้าส่งมา", "ต้นฉบับ:")."""
+    out = set()
+    i = 0
+    while i < len(lines):
+        if not lines[i].lstrip().startswith(">"):
+            i += 1
+            continue
+        j = i
+        while j < len(lines) and lines[j].lstrip().startswith(">"):
+            j += 1
+        before = next((lines[k] for k in range(i - 1, -1, -1) if lines[k].strip()), "")
+        after = next((lines[k] for k in range(j, len(lines)) if lines[k].strip()), "")
+        if OTHERS_QUOTE_RX.search(before) or OTHERS_QUOTE_RX.search(after):
+            out.update(range(i, j))
+        else:
+            for k in range(i, j):
+                flat = re.sub(r"\s+", "", lines[k].lstrip().lstrip("> "))
+                if len(flat) >= 6 and flat[:60] in user_flat:
+                    out.add(k)
+        i = j
+    return out
+
+
+def gate_view(masked: str, user_text: str = "") -> str:
+    """Blank (keeping offsets) what the gate must not judge: table lines, lines that discuss
+    particles or spelling, quoted spans and `>` lines that quote someone else (the user's message,
+    or a block introduced as another person's text). Other `>` lines are drafts the user will
+    paste, so they are checked like prose."""
     def blank(m):
         return re.sub(r"[^\n]", " ", m.group(0))
+    lines = masked.split("\n")
+    others = _others_quote_lines(lines, re.sub(r"\s+", "", user_text or ""))
     out = []
-    for line in masked.split("\n"):
+    for idx, line in enumerate(lines):
         stripped = line.lstrip()
-        if stripped.startswith(">") or stripped.startswith("|") or DISCUSS_RX.search(line):
+        if idx in others:
+            out.append(" " * len(line))
+            continue
+        if stripped.startswith(">"):
+            body = stripped.lstrip("> ")
+            line = " " * (len(line) - len(body)) + body
+            stripped = body
+        if stripped.startswith("|") or DISCUSS_RX.search(line):
             out.append(" " * len(line))
         else:
             out.append(QUOTED_RX.sub(blank, line))
@@ -67,7 +108,30 @@ def _thai_count(text: str) -> int:
     return sum(1 for ch in text if "฀" <= ch <= "๿")
 
 
-def last_assistant_text(payload: dict) -> str:
+def _transcript_tail(payload: dict) -> list:
+    path = payload.get("transcript_path")
+    if not isinstance(path, str) or not path:
+        return []
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, os.SEEK_END)
+            size = fh.tell()
+            fh.seek(max(0, size - 400000))
+            return fh.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return []
+
+
+def _entry_text(entry: dict, kind: str) -> str:
+    content = (entry.get("message") or {}).get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == kind)
+    return ""
+
+
+def last_assistant_text(payload: dict, tail=None) -> str:
     """The final assistant text of this turn: the documented `last_assistant_message` field,
     else the last assistant entry with text in the transcript (written asynchronously, may lag)."""
     msg = payload.get("last_assistant_message")
@@ -77,18 +141,7 @@ def last_assistant_text(payload: dict) -> str:
         parts = [b.get("text", "") for b in msg.get("content", []) if isinstance(b, dict)]
         if any(parts):
             return "\n".join(parts)
-    path = payload.get("transcript_path")
-    if not isinstance(path, str) or not path:
-        return ""
-    try:
-        with open(path, "rb") as fh:
-            fh.seek(0, os.SEEK_END)
-            size = fh.tell()
-            fh.seek(max(0, size - 400000))
-            tail = fh.read().decode("utf-8", "replace").splitlines()
-    except OSError:
-        return ""
-    for line in reversed(tail):
+    for line in reversed(_transcript_tail(payload) if tail is None else tail):
         try:
             entry = json.loads(line)
         except ValueError:
@@ -97,13 +150,21 @@ def last_assistant_text(payload: dict) -> str:
             return ""  # reached the prompt of this turn without assistant text
         if entry.get("type") != "assistant":
             continue
-        content = (entry.get("message") or {}).get("content")
-        if isinstance(content, str) and content.strip():
-            return content
-        if isinstance(content, list):
-            texts = [b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text"]
-            if any(t.strip() for t in texts):
-                return "\n".join(texts)
+        text = _entry_text(entry, "text")
+        if text.strip():
+            return text
+    return ""
+
+
+def last_user_text(payload: dict, tail=None) -> str:
+    """The user's prompt of this turn ('' if the transcript is unavailable)."""
+    for line in reversed(_transcript_tail(payload) if tail is None else tail):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if entry.get("type") == "user" and not _is_tool_result(entry):
+            return _entry_text(entry, "text")
     return ""
 
 
@@ -121,9 +182,8 @@ def slash_findings(text: str, masked: str) -> list:
     for i, line in enumerate(lines_masked):
         if not SLASH_RX.search(line):
             continue
-        stripped = line.lstrip()
-        if stripped.startswith("|") or stripped.startswith(">"):
-            continue  # tables and quotes often show both personas on purpose
+        if line.lstrip().startswith("|"):
+            continue  # tables often show both personas on purpose
         if ABOUT_PARTICLES_RX.search(SLASH_RX.sub(" ", line)):
             continue
         m = SLASH_RX.search(line)
@@ -179,14 +239,14 @@ def _allow_block(session_id: str, digest: str) -> bool:
     return True
 
 
-def gate_findings(text: str, cfg: dict, tn) -> list:
+def gate_findings(text: str, cfg: dict, tn, user_text: str = "") -> list:
     """List of report lines for certain errors in `text` (empty when nothing to gate).
     A draft inside a ```text block is checked like prose: it is what the user will paste."""
     text = tn.unwrap_prose_fences(text)
     masked = tn.mask_non_prose(text)
     if _thai_count(masked) < MIN_THAI_CHARS:
         return []
-    view = gate_view(masked)
+    view = gate_view(masked, user_text)
     reports = []
     for line_no, excerpt in slash_findings(text, view):
         reports.append("- บรรทัด %d «%s»: ครับ/ค่ะ แบบมีทับ เอาไปวางใช้ไม่ได้ → ใช้คำเดียวตามที่ผู้ใช้ใช้ "
@@ -214,10 +274,13 @@ def stop_gate(payload: dict, cfg: dict, tn) -> dict | None:
         return None
     if payload.get("stop_hook_active"):
         return None
-    text = last_assistant_text(payload)[:MAX_TEXT_CHARS]
+    tail = None if payload.get("last_assistant_message") else _transcript_tail(payload)
+    text = last_assistant_text(payload, tail)[:MAX_TEXT_CHARS]
     if not text or _thai_count(text) < MIN_THAI_CHARS:
         return None
-    reports = gate_findings(text, cfg, tn)
+    if tail is None and ">" in text:
+        tail = _transcript_tail(payload)
+    reports = gate_findings(text, cfg, tn, last_user_text(payload, tail or []))
     if not reports:
         return None
     digest = hashlib.sha1(text.encode("utf-8")).hexdigest()

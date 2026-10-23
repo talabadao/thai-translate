@@ -326,7 +326,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -420,7 +420,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -514,7 +514,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -608,7 +608,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -1162,11 +1162,11 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/translation.md",
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md | head -150"
+    "cd skills/thai-writing/references && cat translation.md genres/docs.md | head -150"
    ],
    "usage": {
     "input_tokens": 8,
@@ -1351,7 +1351,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -1537,7 +1537,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/ux.md"
+    "skills/thai-writing/references/genres/ux.md"
    ],
    "bash": [],
    "usage": {
@@ -1631,10 +1631,10 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "date -d 2026-11-01 +%A; python3 /home/claude/thai-native/skills/thai-writing/scripts/thai_native.py terms --register formal \"HR system maintenance payslip leave request\""
+    "date -d 2026-11-01 +%A; python3 skills/thai-writing/scripts/thai_native.py terms --register formal \"HR system maintenance payslip leave request\""
    ],
    "usage": {
     "input_tokens": 6,

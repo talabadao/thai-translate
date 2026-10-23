@@ -407,7 +407,7 @@
 >
 > 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 >
-> https://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T
+> https://claude.ai/code/session_(removed)
 >
 > ตรง `[ ]` ผมเว้นไว้ให้เติม เพราะยังไม่รู้ชื่อไลบรารี, ชื่อ flag และรายละเอียด config ของ deep link
 
@@ -455,7 +455,7 @@
 >
 > 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 >
-> https://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T
+> https://claude.ai/code/session_(removed)
 >
 > ---
 >

@@ -142,7 +142,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md"
+    "skills/thai-writing/references/translation.md"
    ],
    "bash": [],
    "usage": {
@@ -878,7 +878,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -1064,7 +1064,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {

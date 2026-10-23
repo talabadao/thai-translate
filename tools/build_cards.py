@@ -50,8 +50,6 @@ FIELD_ORDER = ["id", "kind", "title", "genre", "task", "register", "act", "parti
 GENRE_FILES = ["jira", "code-review", "chat", "email", "slides", "docs", "ux", "official", "business", "academic", "article", "social", "application", "personal"]
 
 
-class BuildError(Exception):
-    pass
 
 
 def rel(path: Path) -> str:

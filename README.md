@@ -207,9 +207,14 @@ lint นับร่างที่อยู่ใน code block ด้วย (�
 /plugin install thai-native@thai-native
 ```
 
-ต้องมี `python3` (3.8 ขึ้นไป ไม่ต้องลง package เพิ่ม) สำหรับ lint, hook และคลังคำ ถ้าไม่มี skill ยังใช้ได้และ hook จะเงียบ ตอนติดตั้งจะถามค่าเริ่มต้น 4 ข้อ (ระดับภาษา, คำลงท้ายของคุณ, นโยบายศัพท์, lint หลังเขียนไฟล์) แก้ทีหลังได้ด้วย `/thai-native:thai-config`
+ต้องมี `python3` (3.8 ขึ้นไป ไม่ต้องลง package เพิ่ม) สำหรับ lint, hook และคลังคำ ถ้าไม่มี skill ยังใช้ได้และ hook จะเงียบ (Windows: ติดตั้ง Python ให้เรียกด้วยคำสั่ง `python3` ได้ ไม่อย่างนั้น hook ทั้งหมดจะปิดเงียบ ๆ)
 
-**claude.ai / Cowork** · Customize → Plugins → Add marketplace แล้วใส่ URL ของ repo นี้ หรือดาวน์โหลด `thai-writing.zip` จากหน้า [Releases](../../releases) แล้วอัปโหลดที่ Customize → Skills
+ค่าตั้ง 4 ข้อ: คำลงท้ายของคุณ ระดับภาษา นโยบายศัพท์ และ lint หลังเขียนไฟล์
+- ตั้งตอนติดตั้ง หรือภายหลังด้วย `/plugin configure thai-native@thai-native` หรือ `/thai-native:thai-config`
+- ถ้ายังไม่ได้ตั้ง งานภาษาไทยงานแรกของ session Claude จะถาม 4 ข้อนี้ก่อนแล้วบันทึกให้ ถามครั้งเดียวต่อ session จนกว่าจะตั้งครบ
+- ปิดคำถามนี้ด้วย `/thai-native:thai-config set setup_prompt off` ส่วน `claude -p` หรือ CI ที่ไม่มีคนตอบ ให้ตั้ง env `THAI_NATIVE_SETUP_PROMPT=off`
+
+**claude.ai / Cowork** · Customize → Plugins → Add marketplace แล้วใส่ URL ของ repo นี้ หรือดาวน์โหลด `thai-writing.zip` จากหน้า [Releases](../../releases) แล้วอัปโหลดที่ Customize → Skills (`thai-native-plugin.zip` ในหน้าเดียวกันคือ plugin ทั้งชุดสำหรับอัปโหลดเป็น plugin)
 
 **Codex, Cursor, Gemini CLI, Copilot และ agent อื่นที่รองรับ Agent Skills**
 
@@ -217,11 +222,13 @@ lint นับร่างที่อยู่ใน code block ด้วย (�
 npx skills add YOUR_GITHUB_USER/thai-native
 ```
 
+เลือกติดตั้งเฉพาะ `thai-writing` skill อื่นใช้ความสามารถที่มีแค่ใน Claude Code
+
 **ChatGPT, Cursor rules, Copilot instructions, AGENTS.md** · ใช้ไฟล์ใน [`exports/`](exports/) (กฎแบบย่อ ไม่มี lint)
 
 ## ใช้งาน
 
-ไม่ต้องสั่งอะไรเพิ่ม เวลาให้ Claude เขียนภาษาไทย skill `thai-writing` จะทำงานเอง คำสั่งที่เรียกเองได้:
+ไม่ต้องสั่งอะไรเพิ่ม เวลาให้ Claude เขียนภาษาไทย skill `thai-writing` จะทำงานเอง คำสั่งที่เรียกเองได้ (เฉพาะ Claude Code):
 
 | คำสั่ง | ทำอะไร |
 |---|---|
@@ -247,6 +254,8 @@ commit โฟลเดอร์ `.thai-native/` ไว้ใน repo ของ�
 
 ## Lint
 
+คำสั่งในส่วนนี้และส่วน command line รันจากโฟลเดอร์ของ repo ที่ clone มา (`comment.md` คือไฟล์ของคุณเอง) ผู้ใช้ plugin ใช้ผ่าน hook และคำสั่ง `/thai-native:…` ได้เลยโดยไม่ต้อง clone
+
 ```bash
 python3 skills/thai-writing/scripts/thai_native.py lint --genre jira --file comment.md
 python3 skills/thai-writing/scripts/thai_native.py lint --register team "ระบบถูกพัฒนาโดยทีมงานของเรา"
@@ -260,7 +269,7 @@ python3 skills/thai-writing/scripts/thai_native.py lint --register team "ระ�
 S=skills/thai-writing/scripts/thai_native.py
 python3 $S card jira.core TR09          # การ์ดตาม ID (ID เดียวกับกฎ lint)
 python3 $S search "ขอโทษลูกค้า เลื่อนส่งงาน"
-python3 $S terms --domain mobile          # ศัพท์ทั้งหมวด (code git devops qa mobile agile product ux data ai business)
+python3 $S terms --domain mobile          # ศัพท์ทั้งหมวด (code git devops qa mobile agile product ux data ai business academic general)
 python3 $S prep --file source.md        # ศัพท์ + การ์ดแปลของต้นฉบับ ก่อนแปล
 python3 $S check-source --source source.md --target draft-th.md
 ```
@@ -269,14 +278,16 @@ python3 $S check-source --source source.md --target draft-th.md
 
 | สถานะ | สิ่งที่เข้า context |
 |---|---|
-| ติดตั้งแล้ว ยังไม่ได้เขียนไทย | description ของ skill เดียว (~150 token) |
-| เขียนงานไทยครั้งแรกใน session | SKILL.md + ค่าตั้ง + ศัพท์หลัก ~3,600 token (โหลดครั้งเดียว อยู่ต่อทั้ง session) |
+| ติดตั้งแล้ว ยังไม่ได้เขียนไทย | description ของ skill ~790 token ตาม `claude plugin details` (thai-writing ~280 อีก 5 skill เป็นคำสั่งที่เรียกเอง ~80–120 ต่อ skill) |
+| เขียนงานไทยครั้งแรกใน session | SKILL.md + ค่าตั้ง + ศัพท์หลัก ~3,700 token ตามอัตราที่วัดกับ Claude (ไทย ~3 ตัวอักษรต่อ token) `claude plugin details` ประเมินไว้สูงกว่าที่ ~5,600 (โหลดครั้งเดียว อยู่ต่อทั้ง session) |
 | งานที่ไม่ใช่แชตสั้น (เอกสาร สไลด์ ticket อีเมลถึงลูกค้า รายงาน โพสต์ การ์ดเชิญ ฯลฯ) | + ไฟล์ของงานประเภทนั้น ~1,000–2,100 token |
 | ข้อความที่เกี่ยวกับภาษาไทย | ศัพท์ในข้อความที่อยู่ในคลังคำ มัธยฐาน ~140 token ข้อความยาวไม่เกิน ~300 token (สูงสุด 40 คำ) ข้อความอังกฤษล้วนไม่มี |
 | lint | เฉพาะผลตรวจ ~100–400 token + ตัวอย่าง ❌/✅ ~40–80 token |
 | ด่านคำตอบสุดท้าย | 0 ถ้าไม่มีจุดผิดแน่ ถ้ามี Claude ตอบใหม่หนึ่งรอบ |
 
 ค่าใช้จ่ายที่เพิ่มจริงส่วนใหญ่ไม่ได้มาจากเนื้อหาของ skill แต่มาจากการเรียก tool เพิ่ม 1–2 รอบ (โหลด skill, อ่านไฟล์ genre) ซึ่งแต่ละรอบส่ง context เดิมซ้ำแบบ cache ใน bench ที่ถามแค่คำถามเดียวแล้วจบ ค่าใช้จ่ายต่อโจทย์เพิ่มจาก $0.057 เป็น $0.098 (0.2.2, 30 โจทย์) ใน session ยาว ๆ ส่วนนี้จ่ายครั้งเดียว
+
+ข้อสังเกต: ใน session ที่โหลด skill แล้ว งานโค้ดภาษาอังกฤษมักถูกเขียนลงไฟล์แล้วรันทดสอบ ช้าลงราว 8–10 วินาที ([DESIGN §13](docs/DESIGN.md))
 
 ภาษาไทยกิน token ราว 2.1 เท่าของอังกฤษเมื่อสื่อความเดียวกัน (วัดกับ Claude จริง) คำสั่งเชิงขั้นตอนใน skill จึงเขียนเป็นอังกฤษ ส่วนตัวอย่างและ checklist เป็นไทย
 
@@ -287,7 +298,7 @@ python3 $S check-source --source source.md --target draft-th.md
 
 ## ความเป็นส่วนตัว
 
-thai-native ไม่ส่งข้อมูลออกนอกเครื่อง script ทุกตัวใช้ Python มาตรฐาน อ่านแค่ไฟล์ในโฟลเดอร์ของ plugin ไฟล์ตั้งค่า และไฟล์ที่สั่งให้ตรวจ `thai-learn` ปิดไว้เป็นค่าเริ่มต้น ถ้าเปิด สำเนาร่างจะเก็บในโฟลเดอร์ข้อมูลของ plugin บนเครื่องคุณ 30 วัน ลบได้ด้วย `learn forget` และ thai-native ไม่ได้มีไว้หลบ AI detector
+thai-native ไม่ส่งข้อมูลออกนอกเครื่อง script ทุกตัวใช้ Python มาตรฐาน อ่านแค่ไฟล์ในโฟลเดอร์ของ plugin ไฟล์ตั้งค่า และไฟล์ที่สั่งให้ตรวจ `thai-learn` ปิดไว้เป็นค่าเริ่มต้น ถ้าเปิด สำเนาร่างจะเก็บในโฟลเดอร์ข้อมูลของ plugin บนเครื่องคุณ 30 วัน และคู่ร่าง/ฉบับที่คุณแก้ 60 วัน ลบได้ด้วย `learn forget` ด่านคำตอบสุดท้ายอ่านท้าย transcript ของ session (ไม่เกิน 400 KB) บนเครื่องเพื่อหาคำตอบล่าสุดและข้อความที่คุณเพิ่งพิมพ์ ไม่ได้เก็บหรือส่งไปไหน และ thai-native ไม่ได้มีไว้หลบ AI detector
 
 ## ช่วยกันพัฒนา
 
@@ -311,7 +322,7 @@ python3 tools/set_owner.py <github-user> "<ชื่อ>"
 python3 tools/build_exports.py
 ```
 
-ไฟล์ zip ในหน้า Releases สร้างอัตโนมัติเมื่อ push tag ที่ตรงกับเวอร์ชันใน `.claude-plugin/plugin.json` (เช่น `v0.2.2`)
+ไฟล์ zip ในหน้า Releases สร้างอัตโนมัติเมื่อ push tag ที่ตรงกับเวอร์ชันใน `.claude-plugin/plugin.json` (เช่น `v0.3.0`)
 
 ## License
 

@@ -115,7 +115,7 @@ def main():
         l = sum(1 for _, v in vals if v == b)
         t = len(vals) - w - l
         per_task = {}
-        for (task, r, jj), v in vals:
+        for (task, _r, _j), v in vals:
             per_task.setdefault(task, []).append(score(v, pair))
         means = {task: sum(s) / float(len(s)) for task, s in per_task.items()}
         task_scores[j] = means

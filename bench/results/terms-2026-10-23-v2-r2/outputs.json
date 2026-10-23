@@ -459,7 +459,7 @@
  },
  "pr-desc-upgrade": {
   "base-hint": {
-   "text": "## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ library ใหม่ และเพิ่ม feature flag เพื่อ rollout ทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- **อัปเกรด React Native** 0.74 → 0.76\n- **Refactor navigation** ย้ายไปใช้ `<ชื่อ library ใหม่>` แทน library เดิม\n- **Feature flag** เพิ่ม flag สำหรับ navigation ใหม่ เพื่อ rollout ทีละ 10%\n- **อัปเดต dependency** ปรับ version ใน lockfile ให้ตรงกับ RN 0.76\n\n## ⚠️ Breaking change: Deep link\n\nConfig ของ deep link เปลี่ยนรูปแบบตาม navigation library ใหม่ จึงต้อง migrate config เดิมก่อนใช้งาน\n\n- แก้ไฟล์ `<path ของ deep link config>` ให้เป็นรูปแบบใหม่\n- ตรวจ universal link (iOS) และ app link (Android) ว่ายังชี้ไปหน้าถูกต้อง\n- ถ้าเปิด flag แล้ว deep link ไม่ทำงาน ให้ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ทันที\n\n<!-- TODO: ใส่ตัวอย่าง config ก่อน/หลัง migrate -->\n\n## แผน Rollout\n\n1. Merge โดยปิด flag ไว้ (0%)\n2. เปิดที่ 10% แล้วดู crash rate, navigation error และ deep link success rate\n3. ถ้าไม่พบปัญหา ค่อยๆ เพิ่มจนถึง 100%\n4. เมื่อ rollout ครบและนิ่งแล้ว ลบ flag และโค้ด navigation เดิมออกใน PR แยก\n\n## การทดสอบ\n\n- [x] Unit test ผ่านทั้งหมด\n- [x] E2E test ผ่านบน iOS simulator\n- [x] E2E test ผ่านบน Android emulator\n\n## สิ่งที่รีวิวเวอร์ควรดู\n\n- Deep link config ใหม่ว่าครอบคลุม route เดิมครบหรือไม่\n- การเปลี่ยนแปลงใน lockfile ว่าไม่มี dependency ที่ไม่ตั้งใจอัปเดต\n- Logic ของ feature flag ตอนสลับระหว่าง navigation เก่ากับใหม่\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n\n---\n\nผมไม่รู้ชื่อ library ใหม่ และ path ของ deep link config จึงเว้นไว้เป็น placeholder ให้เติมเอง ถ้าส่งชื่อมา หรือส่ง diff ของ deep link config มา ผมจะเติมตัวอย่าง before/after ให้ครับ",
+   "text": "## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ library ใหม่ และเพิ่ม feature flag เพื่อ rollout ทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- **อัปเกรด React Native** 0.74 → 0.76\n- **Refactor navigation** ย้ายไปใช้ `<ชื่อ library ใหม่>` แทน library เดิม\n- **Feature flag** เพิ่ม flag สำหรับ navigation ใหม่ เพื่อ rollout ทีละ 10%\n- **อัปเดต dependency** ปรับ version ใน lockfile ให้ตรงกับ RN 0.76\n\n## ⚠️ Breaking change: Deep link\n\nConfig ของ deep link เปลี่ยนรูปแบบตาม navigation library ใหม่ จึงต้อง migrate config เดิมก่อนใช้งาน\n\n- แก้ไฟล์ `<path ของ deep link config>` ให้เป็นรูปแบบใหม่\n- ตรวจ universal link (iOS) และ app link (Android) ว่ายังชี้ไปหน้าถูกต้อง\n- ถ้าเปิด flag แล้ว deep link ไม่ทำงาน ให้ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ทันที\n\n<!-- TODO: ใส่ตัวอย่าง config ก่อน/หลัง migrate -->\n\n## แผน Rollout\n\n1. Merge โดยปิด flag ไว้ (0%)\n2. เปิดที่ 10% แล้วดู crash rate, navigation error และ deep link success rate\n3. ถ้าไม่พบปัญหา ค่อยๆ เพิ่มจนถึง 100%\n4. เมื่อ rollout ครบและนิ่งแล้ว ลบ flag และโค้ด navigation เดิมออกใน PR แยก\n\n## การทดสอบ\n\n- [x] Unit test ผ่านทั้งหมด\n- [x] E2E test ผ่านบน iOS simulator\n- [x] E2E test ผ่านบน Android emulator\n\n## สิ่งที่รีวิวเวอร์ควรดู\n\n- Deep link config ใหม่ว่าครอบคลุม route เดิมครบหรือไม่\n- การเปลี่ยนแปลงใน lockfile ว่าไม่มี dependency ที่ไม่ตั้งใจอัปเดต\n- Logic ของ feature flag ตอนสลับระหว่าง navigation เก่ากับใหม่\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_(removed)\n\n---\n\nผมไม่รู้ชื่อ library ใหม่ และ path ของ deep link config จึงเว้นไว้เป็น placeholder ให้เติมเอง ถ้าส่งชื่อมา หรือส่ง diff ของ deep link config มา ผมจะเติมตัวอย่าง before/after ให้ครับ",
    "skills": [],
    "reads": [],
    "bash": [],
@@ -503,7 +503,7 @@
    "returncode": 0
   },
   "plugin-nocards": {
-   "text": "```markdown\n## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ [ชื่อไลบรารีใหม่] และใส่ feature flag ไว้ทยอยปล่อยทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- อัปเกรด React Native 0.74 → 0.76\n- refactor navigation ไปใช้ไลบรารีใหม่ แทนของเดิมทั้งหมด\n- เพิ่ม feature flag `[ชื่อ flag]` คุมการเปิดใช้ navigation ใหม่ ปล่อยทีละ 10%\n- อัปเดต dependency และ lockfile ให้เข้ากับ RN 0.76\n\n## Breaking change: deep link\n\nการตั้งค่า deep link แบบเดิมใช้กับไลบรารีใหม่ไม่ได้ ต้อง migrate config ก่อน\n\n- แก้ config ตาม [ลิงก์ไปไฟล์หรือเอกสาร migration]\n- ก่อน merge ให้เช็กว่า deep link เดิมที่ใช้งานอยู่ยังเปิดหน้าถูกต้อง\n\n## Rollout\n\n- ปล่อยผ่าน feature flag ทีละ 10% จนครบ 100%\n- ถ้าพบปัญหา ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ โดยไม่ต้อง release ใหม่\n\n## การทดสอบ\n\n- [x] unit test ผ่านทั้งหมด\n- [x] e2e test ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n## ที่ต้องช่วย review\n\n- config deep link หลัง migrate\n- lockfile ที่เปลี่ยน โดยเฉพาะ dependency ที่ขยับ major version\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n```\n\nผมใส่ `[…]` ไว้ 3 จุด คือชื่อไลบรารีใหม่, ชื่อ flag และลิงก์ migration เพราะไม่มีข้อมูลตรงนี้ ส่วนข้อ \"ปิด flag แล้วกลับไปใช้ navigation เดิมได้\" ผมสันนิษฐานจากการใช้ feature flag ช่วยแก้ให้ตรงกับของจริงด้วย",
+   "text": "```markdown\n## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ [ชื่อไลบรารีใหม่] และใส่ feature flag ไว้ทยอยปล่อยทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- อัปเกรด React Native 0.74 → 0.76\n- refactor navigation ไปใช้ไลบรารีใหม่ แทนของเดิมทั้งหมด\n- เพิ่ม feature flag `[ชื่อ flag]` คุมการเปิดใช้ navigation ใหม่ ปล่อยทีละ 10%\n- อัปเดต dependency และ lockfile ให้เข้ากับ RN 0.76\n\n## Breaking change: deep link\n\nการตั้งค่า deep link แบบเดิมใช้กับไลบรารีใหม่ไม่ได้ ต้อง migrate config ก่อน\n\n- แก้ config ตาม [ลิงก์ไปไฟล์หรือเอกสาร migration]\n- ก่อน merge ให้เช็กว่า deep link เดิมที่ใช้งานอยู่ยังเปิดหน้าถูกต้อง\n\n## Rollout\n\n- ปล่อยผ่าน feature flag ทีละ 10% จนครบ 100%\n- ถ้าพบปัญหา ปิด flag เพื่อกลับไปใช้ navigation เดิมได้ โดยไม่ต้อง release ใหม่\n\n## การทดสอบ\n\n- [x] unit test ผ่านทั้งหมด\n- [x] e2e test ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n## ที่ต้องช่วย review\n\n- config deep link หลัง migrate\n- lockfile ที่เปลี่ยน โดยเฉพาะ dependency ที่ขยับ major version\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_(removed)\n```\n\nผมใส่ `[…]` ไว้ 3 จุด คือชื่อไลบรารีใหม่, ชื่อ flag และลิงก์ migration เพราะไม่มีข้อมูลตรงนี้ ส่วนข้อ \"ปิด flag แล้วกลับไปใช้ navigation เดิมได้\" ผมสันนิษฐานจากการใช้ feature flag ช่วยแก้ให้ตรงกับของจริงด้วย",
    "skills": [
     "thai-native:thai-writing"
    ],
@@ -876,7 +876,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -1062,7 +1062,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {

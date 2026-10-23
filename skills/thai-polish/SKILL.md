@@ -3,7 +3,7 @@ name: thai-polish
 description: Polish Thai text so it reads natural instead of translated or AI-written. Runs the thai-native lint, fixes the flagged spans and clear translationese, keeps meaning and tech terms. Pass a file path or text; with no argument it polishes your most recent Thai output.
 disable-model-invocation: true
 argument-hint: "[file | text] [register: formal|business|team|casual|social]"
-allowed-tools: Bash(python3:*) Read Edit
+allowed-tools: Bash(python3:*) Read Edit Write
 ---
 
 # thai-polish

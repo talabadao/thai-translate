@@ -1,0 +1,56 @@
+{
+ "pair": [
+  "plugin-krap",
+  "base-hint"
+ ],
+ "tasks": {
+  "tr-readme-contrib": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "tr-api-doc": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "tr-release-users": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "tr-incident-exec": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "jira-maestro-flaky": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "qa-test-plan": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "pr-desc-upgrade": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "slack-rollback": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "explain-cicd-manager": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "email-client-api": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "onboarding-doc": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "retro-summary": [
+   "base-hint",
+   "plugin-krap"
+  ]
+ }
+}

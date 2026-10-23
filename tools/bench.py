@@ -87,6 +87,9 @@ def noglossary_assets(out_dir):
 
 def arm_env(arm, out_dir):
     env = dict(os.environ)
+    # `claude -p` cannot answer the first-use settings question; settings not given below stay at
+    # their defaults, as for a user who answered "use the defaults"
+    env["THAI_NATIVE_SETUP_PROMPT"] = "off"
     if arm == "plugin-noglossary":
         env["THAI_NATIVE_DATA_DIR"] = str(noglossary_assets(out_dir))
     if arm == "plugin-nocards":      # pull only: no cards pushed by the prompt hook (default since 0.2.0)
@@ -99,6 +102,13 @@ def arm_env(arm, out_dir):
         env["THAI_NATIVE_PROMPT_CARDS"] = "on"
         env["THAI_NATIVE_CARDS_RANDOM"] = "1"
     return env
+
+
+def portable(text: str) -> str:
+    """Repo-relative paths, ~ for home and <tmp> for temp dirs, so results hold no local paths."""
+    text = text.replace(str(ROOT) + "/", "").replace(str(ROOT), ".")
+    text = re.sub(r"/tmp/[\w.-]+(?:/[\w.-]+)*", "<tmp>", text)
+    return text.replace(str(Path.home()), "~")
 
 
 def parse_stream(lines):
@@ -122,9 +132,9 @@ def parse_stream(lines):
                     if name == "Skill":
                         info["skills"].append(inp.get("skill") or inp.get("command") or json.dumps(inp))
                     elif name == "Read":
-                        info["reads"].append(inp.get("file_path", ""))
+                        info["reads"].append(portable(inp.get("file_path", "")))
                     elif name == "Bash":
-                        info["bash"].append(inp.get("command", "")[:200])
+                        info["bash"].append(portable(inp.get("command", ""))[:200])
                     elif name == "Write" and inp.get("file_path"):
                         files[inp["file_path"]] = inp.get("content") or ""
                     elif name == "Edit" and inp.get("file_path") in files:
@@ -604,9 +614,9 @@ def cmd_sheet(args):
     lines = ["# ให้คะแนนแบบ blind", "",
              "แต่ละข้อมีคำขอหนึ่งข้อและคำตอบสองแบบ ไม่ต้องรู้ว่าแบบไหนมาจากไหน",
              "",
-             "1. อ่านคำตอบทีละแบบ คัดลอกช่วงที่ **คนไทยในทีมเทคจะไม่เขียนแบบนี้** ลงในช่อง \"จุดที่สะดุด\" "
+             "1. อ่านคำตอบทีละแบบ คัดลอกช่วงที่ **คนไทยที่เขียนงานแบบนี้เป็นประจำจะไม่เขียนแบบนี้** ลงในช่อง \"จุดที่สะดุด\" "
              "แล้ววงเล็บว่า เล็ก (อ่านแล้วสะดุดนิดหน่อย) หรือ ใหญ่ (ต้องแก้ก่อนส่ง ผิดความหมาย ผิดระดับภาษา)",
-             "2. เลือกคำตอบที่คนไทยในทีมจะเขียนเองมากกว่า: ใส่ 1, 2 หรือ = (พอ ๆ กัน) ไม่ต้องสนใจความยาวหรือ format",
+             "2. เลือกคำตอบที่คุณจะเขียนเองหรือส่งต่อได้เลยมากกว่า: ใส่ 1, 2 หรือ = (พอ ๆ กัน) ไม่ต้องสนใจความยาวหรือ format",
              "3. ส่งไฟล์กลับเป็น issue หรือ PR ใน `human/<ชื่อเล่น>.md` ใช้เวลาราว 4 นาทีต่อข้อ", ""]
     for t in load_tasks():
         o = outputs.get(t["id"])

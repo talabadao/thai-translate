@@ -234,7 +234,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/academic.md"
+    "skills/thai-writing/references/genres/academic.md"
    ],
    "bash": [],
    "usage": {
@@ -329,7 +329,7 @@
    ],
    "reads": [],
    "bash": [
-    "ls -la /tmp/tn-bench-xt7vzi1e /mnt/user-data/uploads 2>&1 | head -50"
+    "ls -la <tmp> /mnt/user-data/uploads 2>&1 | head -50"
    ],
    "usage": {
     "input_tokens": 6,
@@ -422,7 +422,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/social.md"
+    "skills/thai-writing/references/genres/social.md"
    ],
    "bash": [],
    "usage": {
@@ -516,7 +516,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/personal.md"
+    "skills/thai-writing/references/genres/personal.md"
    ],
    "bash": [],
    "usage": {
@@ -610,7 +610,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/application.md"
+    "skills/thai-writing/references/genres/application.md"
    ],
    "bash": [],
    "usage": {

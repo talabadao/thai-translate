@@ -541,6 +541,7 @@ class HookTests(IsolatedConfig):
 
 class PromptHookTests(IsolatedConfig):
     def run_prompt(self, prompt, env=None):
+        env = dict({"THAI_NATIVE_SETUP_PROMPT": "off"}, **(env or {}))   # SetupPromptTests cover the question
         return run_cli(["hook", "prompt"], stdin_text=json.dumps({"prompt": prompt}), env=env)
 
     def test_thai_prompt_with_terms(self):
@@ -570,6 +571,13 @@ class PromptHookTests(IsolatedConfig):
         note = tn.prompt_term_note("timeout ฝั่ง client แล้ว rebuild จาก git tag v4.11.3 ใหม่", {"register": "auto"})
         self.assertNotIn("client→", note)
         self.assertNotIn("tag→", note)
+
+    def test_prompt_note_reader_line_only_for_tech_terms(self):
+        tech = tn.prompt_term_note("แจ้งทีมว่า deploy ขึ้น staging แล้ว", {"register": "auto"})
+        self.assertIn("readers outside tech", tech)
+        office = tn.prompt_term_note("เขียนอีเมลทวงเงินลูกค้า invoice ยอด 53,500 บาท รวม VAT", {"register": "auto"})
+        self.assertIn("VAT", office)
+        self.assertNotIn("readers outside tech", office)
 
     def test_prompt_note_long_text_line(self):
         short = tn.prompt_term_note("ช่วยแปลหน่อย deploy แล้ว rollback", {"register": "auto"})
@@ -606,3 +614,66 @@ class PromptHookTests(IsolatedConfig):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SetupPromptTests(IsolatedConfig):
+    """First use: until particle/register/term_policy/file_hook are set, the prompt hook asks Claude to ask."""
+
+    def ctx(self, prompt, session="s1", argv=()):
+        data_dir = os.path.join(self.tmp.name, "data")
+        code, out = run_cli(["hook", "prompt"] + list(argv), env={"CLAUDE_PLUGIN_DATA": data_dir},
+                            stdin_text=json.dumps({"prompt": prompt, "session_id": session}))
+        self.assertEqual(code, 0)
+        return json.loads(out)["hookSpecificOutput"]["additionalContext"] if out.strip() else ""
+
+    def test_asks_once_per_session_when_unset(self):
+        first = self.ctx("ช่วยเขียนไลน์ถึงแม่หน่อย")
+        self.assertIn("not set up", first)
+        self.assertIn("config set particle=", first)
+        self.assertEqual(self.ctx("ช่วยเขียนไลน์ถึงแม่หน่อย"), "")            # same session: asked already
+        self.assertIn("not set up", self.ctx("เขียนอีเมลหน่อย", session="s2"))  # new session asks again
+
+    def test_english_prompt_is_not_asked(self):
+        self.assertEqual(self.ctx("Write a Python function"), "")
+
+    def test_saved_settings_stop_the_question(self):
+        code, _ = run_cli(["config", "set", "particle=krap", "register=auto", "term_policy=auto", "file_hook=warn"])
+        self.assertEqual(code, 0)
+        self.assertNotIn("not set up", self.ctx("ช่วยเขียนไลน์ถึงแม่หน่อย", session="s3"))
+
+    def test_user_config_values_count_and_placeholders_do_not(self):
+        opts = ["--plugin-option", "particle=ka", "--plugin-option", "register=${user_config.register}"]
+        ctx = self.ctx("ช่วยเขียนไลน์ถึงแม่หน่อย", session="s4", argv=opts)
+        self.assertIn("not set: register, term_policy, file_hook", ctx)
+
+    def test_plugin_option_env_counts_and_placeholders_do_not(self):
+        # hooks get userConfig as CLAUDE_PLUGIN_OPTION_<KEY>; shell-form hooks may not use ${user_config.*}
+        data_dir = os.path.join(self.tmp.name, "data")
+        env = {"CLAUDE_PLUGIN_DATA": data_dir, "CLAUDE_PLUGIN_OPTION_PARTICLE": "ka",
+               "CLAUDE_PLUGIN_OPTION_TERM_POLICY": "${user_config.term_policy}"}
+        code, out = run_cli(["hook", "prompt"], env=env,
+                            stdin_text=json.dumps({"prompt": "ช่วยเขียนไลน์ถึงแม่หน่อย", "session_id": "s6"}))
+        self.assertEqual(code, 0)
+        self.assertIn("not set: register, term_policy, file_hook", out)
+
+    def test_unattended_runs_are_not_asked(self):
+        data_dir = os.path.join(self.tmp.name, "data")
+        payload = {"prompt": "ช่วยเขียนไลน์ถึงแม่หน่อย", "session_id": "s7", "permission_mode": "dontAsk"}
+        code, out = run_cli(["hook", "prompt"], env={"CLAUDE_PLUGIN_DATA": data_dir}, stdin_text=json.dumps(payload))
+        self.assertNotIn("not set up", out)
+        payload = {"prompt": "ช่วยเขียนไลน์ถึงแม่หน่อย", "session_id": "s8"}
+        code, out = run_cli(["hook", "prompt"], env={"CLAUDE_PLUGIN_DATA": data_dir, "CLAUDE_CODE_EVAL_CONFINED": "1"},
+                            stdin_text=json.dumps(payload))
+        self.assertNotIn("not set up", out)
+
+    def test_hooks_do_not_use_user_config_placeholders(self):
+        hooks = (ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8")
+        self.assertNotIn("${user_config.", hooks)
+
+    def test_can_be_turned_off(self):
+        run_cli(["config", "set", "setup_prompt", "off"])
+        self.assertEqual(self.ctx("ช่วยเขียนไลน์ถึงแม่หน่อย", session="s5"), "")
+
+    def test_config_set_rejects_bad_pairs(self):
+        code, _ = run_cli(["config", "set", "particle=maybe"])
+        self.assertEqual(code, 2)

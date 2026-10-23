@@ -464,7 +464,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -512,7 +512,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -606,7 +606,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -654,7 +654,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
@@ -748,7 +748,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -888,7 +888,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -936,7 +936,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -1766,11 +1766,11 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/translation.md",
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md && grep -n -i -A12 \"release\" genres/docs.md | head -60"
+    "cd skills/thai-writing/references && cat translation.md && grep -n -i -A12 \"release\" genres/docs.md | head -60"
    ],
    "usage": {
     "input_tokens": 8,
@@ -1863,7 +1863,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -1911,7 +1911,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -2005,7 +2005,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -2053,7 +2053,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -2285,7 +2285,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/ux.md"
+    "skills/thai-writing/references/genres/ux.md"
    ],
    "bash": [],
    "usage": {
@@ -2333,7 +2333,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/ux.md"
+    "skills/thai-writing/references/genres/ux.md"
    ],
    "bash": [],
    "usage": {
@@ -2473,10 +2473,10 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "cd /home/claude/thai-native/skills/thai-writing/references/genres && cat docs.md official.md | head -250"
+    "cd skills/thai-writing/references/genres && cat docs.md official.md | head -250"
    ],
    "usage": {
     "input_tokens": 8,

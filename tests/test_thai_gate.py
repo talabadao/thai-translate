@@ -106,6 +106,23 @@ class StopGateTests(GateBase):
         self.cfg["stop_hook"] = "off"
         self.assertIsNone(self.gate(SLASH))
 
+    def test_draft_in_quote_is_checked(self):
+        # Claude often shows a draft as a > block: it is what the user pastes
+        text = ("ลองส่งแบบนี้ได้เลย\n\n> แม่คะ/ครับ ปีใหม่นี้หนูกลับบ้านไม่ได้จริง ๆ งานยังติดอยู่ "
+                "ขอโทษนะที่ไม่ได้กลับไปหา คิดถึงแม่มากเลย\n")
+        out = self.gate(text)
+        self.assertIsNotNone(out)
+        self.assertIn("แม่คะ/ครับ", out["reason"])
+
+    def test_quote_of_users_own_message_is_not_checked(self):
+        path = Path(self.tmp.name) / "tq.jsonl"
+        prompt = "ช่วยแก้ข้อความนี้หน่อย: ขอบคุณครับ/ค่ะ ที่ช่วยรีวิวให้ เดี๋ยวแก้ตามที่คอมเมนต์ไว้"
+        lines = [{"type": "user", "message": {"role": "user", "content": prompt}}]
+        path.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in lines) + "\n", encoding="utf-8")
+        text = ("> ขอบคุณครับ/ค่ะ ที่ช่วยรีวิวให้ เดี๋ยวแก้ตามที่คอมเมนต์ไว้\n\n"
+                "แก้เป็น: ขอบคุณที่ช่วยรีวิวให้ครับ เดี๋ยวแก้ตามคอมเมนต์แล้วจะแจ้งอีกทีครับ")
+        self.assertIsNone(self.gate(text, transcript_path=str(path)))
+
     def test_reads_transcript_when_field_missing(self):
         path = Path(self.tmp.name) / "t.jsonl"
         lines = [

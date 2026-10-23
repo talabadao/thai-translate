@@ -326,8 +326,8 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/translation.md",
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -600,7 +600,7 @@
    "returncode": 0
   },
   "plugin-krap": {
-   "text": "ใส่ชื่อไลบรารีกับชื่อ flag เป็น placeholder ไว้ให้เติมเอง\n\n```markdown\n## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ [ชื่อไลบรารีใหม่] และเพิ่ม feature flag เพื่อ rollout ทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- อัปเกรด React Native 0.74 → 0.76\n- refactor navigation จากไลบรารีเดิมไปใช้ [ชื่อไลบรารีใหม่]\n- เพิ่ม feature flag `[ชื่อ flag]` คุมการเปิดใช้งาน rollout ทีละ 10%\n- อัปเดต dependency และ lockfile ให้ตรงกับ React Native เวอร์ชันใหม่\n\n## Breaking change: deep link\n\nไลบรารี navigation ใหม่ใช้ config deep link รูปแบบต่างจากเดิม ต้อง migrate config ก่อนใช้งาน ถ้ายังไม่ migrate deep link จะเปิดหน้าไม่ถูก\n\n- แก้ config deep link ตามรูปแบบใหม่ในโค้ดของ PR นี้\n- ทีมที่มี deep link ของตัวเองต้องย้าย config ตามเช่นกัน\n\n## Rollout\n\nเปิดผ่าน feature flag เริ่มที่ 10% แล้วค่อยเพิ่มทีละ 10% เมื่อไม่พบปัญหา ถ้ามีปัญหาปิด flag เพื่อกลับไปใช้ flow เดิมได้\n\n## การทดสอบ\n\n- [x] unit test ผ่านทั้งหมด\n- [x] e2e test ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n## ที่ต้องดูตอน review\n\n- config deep link ที่ migrate ว่าครบทุกเส้นทางไหม\n- การเปลี่ยนเวอร์ชันของ dependency ใน lockfile\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T\n```",
+   "text": "ใส่ชื่อไลบรารีกับชื่อ flag เป็น placeholder ไว้ให้เติมเอง\n\n```markdown\n## สรุป\n\nอัปเกรด React Native จาก 0.74 เป็น 0.76 พร้อม refactor navigation ไปใช้ [ชื่อไลบรารีใหม่] และเพิ่ม feature flag เพื่อ rollout ทีละ 10%\n\n## สิ่งที่เปลี่ยน\n\n- อัปเกรด React Native 0.74 → 0.76\n- refactor navigation จากไลบรารีเดิมไปใช้ [ชื่อไลบรารีใหม่]\n- เพิ่ม feature flag `[ชื่อ flag]` คุมการเปิดใช้งาน rollout ทีละ 10%\n- อัปเดต dependency และ lockfile ให้ตรงกับ React Native เวอร์ชันใหม่\n\n## Breaking change: deep link\n\nไลบรารี navigation ใหม่ใช้ config deep link รูปแบบต่างจากเดิม ต้อง migrate config ก่อนใช้งาน ถ้ายังไม่ migrate deep link จะเปิดหน้าไม่ถูก\n\n- แก้ config deep link ตามรูปแบบใหม่ในโค้ดของ PR นี้\n- ทีมที่มี deep link ของตัวเองต้องย้าย config ตามเช่นกัน\n\n## Rollout\n\nเปิดผ่าน feature flag เริ่มที่ 10% แล้วค่อยเพิ่มทีละ 10% เมื่อไม่พบปัญหา ถ้ามีปัญหาปิด flag เพื่อกลับไปใช้ flow เดิมได้\n\n## การทดสอบ\n\n- [x] unit test ผ่านทั้งหมด\n- [x] e2e test ผ่านบน iOS simulator\n- [x] e2e test ผ่านบน Android emulator\n\n## ที่ต้องดูตอน review\n\n- config deep link ที่ migrate ว่าครบทุกเส้นทางไหม\n- การเปลี่ยนเวอร์ชันของ dependency ใน lockfile\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_(removed)\n```",
    "skills": [
     "thai-native:thai-writing"
    ],
@@ -879,7 +879,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -1065,7 +1065,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {

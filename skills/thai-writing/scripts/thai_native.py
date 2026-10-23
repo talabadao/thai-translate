@@ -73,6 +73,7 @@ CONFIG_SCHEMA = {
     "prompt_cards": ["off", "on"],  # prompt hook also pushes retrieval cards (thai_index.py); off = terms only
     "learn": ["off", "on"],   # thai-learn passive capture (thai_learn.py); off by default for privacy
     "stop_hook": ["auto", "off"],  # Stop gate (thai_gate.py): one retry for certain errors in the final reply
+    "setup_prompt": ["auto", "off"],  # ask for the main settings once per session until they are set
 }
 
 DEFAULTS = {
@@ -91,9 +92,8 @@ DEFAULTS = {
     "learn": "off",
     "stop_hook": "auto",
     "term_overrides": {},
+    "setup_prompt": "auto",
 }
-
-PARTICLE_TEXT = {"krap": "ครับ", "ka": "ค่ะ/คะ", "none": "ไม่ใช้คำลงท้าย", "auto": "ตามผู้ใช้"}
 
 GLOSSARY_FIELDS = [
     "term", "aliases", "domain", "tier", "policy", "th", "translit", "th_official",
@@ -227,7 +227,7 @@ def load_config(cli_overrides: dict | None = None) -> tuple[dict, dict, list]:
         for name in ("THAI_NATIVE_" + key.upper(), "CLAUDE_PLUGIN_OPTION_" + key.upper(),
                      "CLAUDE_PLUGIN_OPTION_" + key):
             val = os.environ.get(name)
-            if val:
+            if val and "${" not in val:  # an unset userConfig option may arrive as a literal placeholder
                 env_layer[key] = val
                 break
         # userConfig values reach `!` injection lines only as ${user_config.KEY} text, not as
@@ -469,15 +469,6 @@ def find_terms(text: str, rows: list, include_thai: bool = True) -> list:
                 found.append(row)
                 break
     return found
-
-
-def format_term_line(row: dict, register: str, cfg: dict, with_avoid: bool = True) -> str:
-    policy, rendering = resolve_term(row, register, cfg)
-    line = "%s→%s" % (row["term"], rendering)
-    avoid = _split_multi(row.get("avoid", ""))
-    if with_avoid and avoid:
-        line += " (ไม่ใช่: %s)" % ", ".join(avoid[:2])
-    return line
 
 
 # --------------------------------------------------------------------------- context
@@ -1208,9 +1199,19 @@ def cmd_config(args) -> int:
             print("warning: " + w)
         return 0
     data = _load_json(target) if target.is_file() else {}
-    if args.action == "set":
+    if args.action == "set" and args.key and "=" in args.key:   # config set particle=krap register=auto …
+        pairs = [x for x in [args.key, args.value] + list(getattr(args, "more", None) or []) if x]
+        for pair in pairs:
+            key, _, value = pair.partition("=")
+            allowed = CONFIG_SCHEMA.get(key)
+            if not allowed or value not in allowed:
+                print("invalid %r (keys and options: %s)" % (pair, "; ".join(
+                    "%s=%s" % (k, "|".join(v)) for k, v in CONFIG_SCHEMA.items())), file=sys.stderr)
+                return 2
+            data[key] = value
+    elif args.action == "set":
         if not args.key or args.value is None:
-            print("usage: config set KEY VALUE [--project]", file=sys.stderr)
+            print("usage: config set KEY VALUE [--project] · or: config set KEY=VALUE KEY=VALUE …", file=sys.stderr)
             return 2
         key = args.key
         if key == "term":  # config set term deploy th_en
@@ -1309,6 +1310,7 @@ PROMPT_HOOK_SKIP_TERMS = {"page", "copy", "resource", "client", "tag"}
 # a long message (a document to translate, notes to write up) mentions each term many times;
 # in the long bench most term complaints were one term written two ways in one document
 PROMPT_LONG_CHARS = 1500
+TECH_DOMAINS = {"code", "git", "devops", "qa", "mobile", "agile", "product", "ux", "data", "ai"}
 
 
 def prompt_term_note(prompt: str, cfg: dict) -> str:
@@ -1342,9 +1344,10 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
         parts.append("write as: " + " · ".join(write))
     if base_reg != "formal":
         parts.append("formal letter or official document only: thai_native.py terms --register formal \"<text>\"")
-    parts.append("readers outside tech (app users, sales, marketing; executives only if the user says so): "
-                 "everyday Thai, no English in brackets. Tech-company heads, directors and client IT teams "
-                 "read the terms above")
+    if any(r.get("domain") in TECH_DOMAINS for r in found):   # the reader line is about tech jargon only
+        parts.append("readers outside tech (app users, sales, marketing; executives only if the user says so): "
+                     "everyday Thai, no English in brackets. Tech-company heads, directors and client IT teams "
+                     "read the terms above")
     if len(prompt) >= PROMPT_LONG_CHARS:
         parts.append("long text: write each term one way from start to end (English or the rendering above, not both)")
     return "\n".join(parts)
@@ -1374,12 +1377,72 @@ def _cards_note(name: str, *args) -> str:
         return ""
 
 
+# settings the plugin asks for on first use (also the plugin's userConfig): until each one is set by the
+# user (userConfig, user or project file, env), the prompt hook asks Claude to ask for them first
+SETUP_KEYS = ("particle", "register", "term_policy", "file_hook")
+SETUP_QUESTIONS = {
+    "particle": "particle (คำลงท้ายของคุณ): ครับ = krap · ค่ะ = ka · ไม่ใช้ = none · ดูจากข้อความแต่ละครั้ง = auto",
+    "register": "register (ระดับภาษาเริ่มต้น): เลือกตามงาน (แนะนำ) = auto · ทางการ = formal · "
+                "งานลูกค้าและผู้บริหาร = business · ในทีม = team · กันเอง = casual · โพสต์โซเชียล = social",
+    "term_policy": "term_policy (ศัพท์อังกฤษ): ตามคลังคำทีละคำ (แนะนำ) = auto · คงอังกฤษ = keep_en · "
+                   "ทับศัพท์ = translit · ไทย (อังกฤษ) = th_en · แปลไทย = translate",
+    "file_hook": "file_hook (ตรวจภาษาไทยในไฟล์ที่ Claude เขียน): ตรวจและเตือน (แนะนำ) = warn · ไม่ตรวจ = off",
+}
+
+
+def setup_missing(cfg: dict, sources: dict) -> list:
+    if cfg.get("setup_prompt") == "off" or cfg.get("prompt_hook") == "off":
+        return []
+    return [k for k in SETUP_KEYS if sources.get(k, "default") == "default"]
+
+
+def _setup_asked(session_id) -> bool:
+    """True if this session was already asked (asks once per session; a fresh session asks again)."""
+    if not session_id:
+        return False
+    data_dir = _clean_path_arg(os.environ.get("CLAUDE_PLUGIN_DATA"))
+    state = Path(data_dir or tempfile.gettempdir()) / "thai-native-setup-asked.txt"
+    digest = hashlib.sha1(str(session_id).encode("utf-8")).hexdigest()[:16]
+    try:
+        seen = state.read_text(encoding="utf-8").split() if state.is_file() else []
+    except Exception:
+        seen = []
+    if digest in seen:
+        return True
+    try:
+        state.parent.mkdir(parents=True, exist_ok=True)
+        state.write_text("\n".join(seen[-199:] + [digest]) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+    return False
+
+
+def setup_note(prompt: str, cfg: dict, sources: dict, session_id=None) -> str:
+    """Instruction to ask for unset settings before a Thai task ('' when set up, off, or asked already)."""
+    if not isinstance(prompt, str) or not PROMPT_TRIGGER_RX.search(prompt):
+        return ""
+    missing = setup_missing(cfg, sources)
+    if not missing or _setup_asked(session_id):
+        return ""
+    script = Path(__file__).resolve()
+    example = " ".join("%s=<%s>" % (k, "|".join(CONFIG_SCHEMA[k])) for k in missing)
+    return "\n".join(
+        ["thai-native is installed but not set up (not set: %s). Before this task, ask the user these "
+         "questions together (AskUserQuestion if available, otherwise one short Thai message; show the Thai "
+         "labels, not the values), save the answers with one command, then do the task:" % ", ".join(missing)]
+        + ["- " + SETUP_QUESTIONS[k] for k in missing]
+        + ['save: python3 "%s" config set %s' % (script, example),
+           "If the user skips or says to use defaults, save the recommended values; a setting the user already "
+           "stated (ผมใช้ครับ) is saved without asking. Saved settings are never asked again; "
+           "to stop asking: config set setup_prompt=off"])
+
+
 def cmd_hook(args) -> int:
     try:
         payload = json.loads(sys.stdin.read() or "{}")
     except Exception:
         return 0
-    cfg, _, _ = load_config()
+    cfg, sources, _ = load_config()
     event = args.event
     if event == "post" and cfg.get("learn") == "on":
         _learn_capture(payload)  # thai-learn snapshot; silent, never fails, independent of file_hook
@@ -1402,10 +1465,14 @@ def cmd_hook(args) -> int:
         return 0
     if event == "prompt":
         prompt = payload.get("prompt") or ""
+        # nobody can answer when permissions never prompt (dontAsk: `claude plugin eval`, locked-down runs)
+        unattended = (payload.get("permission_mode") == "dontAsk"
+                      or os.environ.get("CLAUDE_CODE_EVAL_CONFINED") == "1")
+        setup = "" if unattended else setup_note(prompt, cfg, sources, payload.get("session_id"))
         note = prompt_term_note(prompt, cfg)
         cards = _cards_note("prompt_cards_note", prompt, cfg, payload.get("session_id"),
-                            PROMPT_HOOK_MAX_CHARS - len(note) - 1)
-        note = "\n".join(x for x in (note, cards) if x)
+                            PROMPT_HOOK_MAX_CHARS - len(note) - len(setup) - 2)
+        note = "\n".join(x for x in (setup, note, cards) if x)
         if note:
             out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}}
             print(json.dumps(out, ensure_ascii=False))
@@ -1762,6 +1829,7 @@ def build_parser():
     g.add_argument("action", nargs="?", choices=["show", "set", "unset", "reset"])
     g.add_argument("key", nargs="?")
     g.add_argument("value", nargs="?")
+    g.add_argument("more", nargs="*", help="more KEY=VALUE pairs: config set particle=krap register=auto")
     g.add_argument("--project", action="store_true", help="write .thai-native/config.json in the project instead of user config")
     g.set_defaults(func=cmd_config)
 

@@ -1,0 +1,72 @@
+{
+ "pair": [
+  "plugin-krap",
+  "base-hint"
+ ],
+ "tasks": {
+  "gen-office-sales-report": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "gen-office-dunning-2nd": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-office-hr-feedback": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "gen-office-warning-letter": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-academic-abstract": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-academic-litreview-tr": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-academic-parents-line": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "gen-academic-recletter-email": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "gen-public-fb-promo": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-public-shopee-listing": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-public-pr-translate": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-public-blog-dental": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-personal-line-mom": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-personal-condolence": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "gen-app-resume": [
+   "base-hint",
+   "plugin-krap"
+  ],
+  "gen-app-decline-offer": [
+   "plugin-krap",
+   "base-hint"
+  ]
+ }
+}

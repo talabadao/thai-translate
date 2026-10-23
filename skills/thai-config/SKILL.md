@@ -2,7 +2,7 @@
 name: thai-config
 description: Show or change thai-native settings, such as default register, your particle (ครับ/ค่ะ), tech-term policy, numerals, slang, lint hooks and per-term overrides. Saves to your user config or to the project's .thai-native/config.json for the whole team.
 disable-model-invocation: true
-argument-hint: "[show | set <key> <value> [--project] | unset <key> | reset]"
+argument-hint: "[show | set <key> <value> [--project] | set key=value … | unset <key> | reset]"
 allowed-tools: Bash(python3:*)
 ---
 
@@ -11,7 +11,7 @@ allowed-tools: Bash(python3:*)
 Script: `python3 "${CLAUDE_SKILL_DIR}/../thai-writing/scripts/thai_native.py" --project-dir "${CLAUDE_PROJECT_DIR}" config`
 
 - With arguments (`$ARGUMENTS`): run the script with them and report the result in one or two Thai lines.
-- Without arguments: run `config show`, then offer a quick setup. Ask, in one round, (1) particle: ครับ / ค่ะ / ไม่ใช้คำลงท้าย, (2) default register: auto / team / business / formal / casual, (3) tech terms: ตามคลังคำ (auto) / คงอังกฤษ / ทับศัพท์ / ไทย (อังกฤษ) / แปลไทย. Save each answer with `config set` and show the final config.
+- Without arguments: run `config show`, then offer a quick setup. Ask, in one round, (1) particle: ครับ / ค่ะ / ไม่ใช้คำลงท้าย / ดูจากข้อความ, (2) default register: auto / team / business / formal / casual / social, (3) tech terms: ตามคลังคำ (auto) / คงอังกฤษ / ทับศัพท์ / ไทย (อังกฤษ) / แปลไทย, (4) lint after writing files: warn / off. Save all answers with one command, `config set particle=… register=… term_policy=… file_hook=…`, and show the final config. Until these four are set, the plugin's prompt hook asks the same questions once per session before a Thai task (`setup_prompt off` stops it).
 
 | key | values | meaning |
 |---|---|---|
@@ -27,6 +27,7 @@ Script: `python3 "${CLAUDE_SKILL_DIR}/../thai-writing/scripts/thai_native.py" --
 | `prompt_hook` | auto, always, off | add how the glossary writes the tech terms in your message (auto = only when the message is about Thai) |
 | `prompt_cards` | off, on | also push short reference cards for the task with the glossary note (genre rules once per session, register, translation patterns). Off by default: in the 0.2.0 A/B, answers with pushed cards lost more often than without |
 | `stop_hook` | auto, off | if Claude's final reply has a certain Thai error (ครับ/ค่ะ with a slash, misspelled particle), ask once for a corrected reply |
+| `setup_prompt` | auto, off | until particle, register, term_policy and file_hook are set, ask for them once per session before a Thai task |
 | `post_hook` | off, warn, block-once | lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it |
 | `learn` | off, on | thai-learn: keep local copies of Thai files Claude writes so it can learn from your edits (user config only; a project file cannot turn it on) |
 | `term` | `"<term> <policy> [thai]"` | personal override for one term |

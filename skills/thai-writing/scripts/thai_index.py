@@ -39,7 +39,6 @@ KINDS = ["core", "pattern", "lint", "register", "example"]
 CARD_LIMITS = {"core": 500, "pattern": 150, "lint": 150, "register": 150, "example": 350}
 
 PROMPT_HOOK_MAX_CHARS = 4000     # whole prompt-hook output (terms + cards); Claude Code caps at 10,000
-LINT_HOOK_MAX_CHARS = 9000
 LINT_CARDS_MAX = 3
 PATTERN_CARDS_MAX = 8
 SOURCE_MIN_CHARS = 200           # English source text this long (or longer) gets pattern cards

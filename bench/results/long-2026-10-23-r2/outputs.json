@@ -50,11 +50,11 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/translation.md",
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md"
+    "cd skills/thai-writing/references && cat translation.md genres/docs.md"
    ],
    "usage": {
     "input_tokens": 8,
@@ -147,11 +147,11 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/translation.md",
-    "/home/claude/thai-native/skills/thai-writing/references/genres/ux.md"
+    "skills/thai-writing/references/translation.md",
+    "skills/thai-writing/references/genres/ux.md"
    ],
    "bash": [
-    "cd /home/claude/thai-native/skills/thai-writing/references && cat translation.md genres/docs.md | head -150"
+    "cd skills/thai-writing/references && cat translation.md genres/docs.md | head -150"
    ],
    "usage": {
     "input_tokens": 8,
@@ -244,7 +244,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -289,14 +289,14 @@
  },
  "long-blog-post": {
   "plugin-krap": {
-   "text": "ร่างบทความอยู่ด้านล่าง ตัวเลขทุกตัวมาจากโน้ต มีสองจุดที่ผมเพิ่มเอง คือ 14,000 บาท/เดือนที่คำนวณจาก 52,000 − 38,000 และประโยคอธิบายว่าทำไมเปลี่ยนเป็น runner ใหญ่ขึ้นแล้วช่วยได้น้อย ซึ่งเป็นการอนุมาน ถ้าทีมมีข้อมูลจริงเรื่องสาเหตุ แก้ได้เลยครับ ชื่อ AVD และพอร์ตในตัวอย่างคำสั่งเป็นชื่อสมมติ และผมบอกในบทความแล้ว\n\n---\n\n# ลดเวลา Android CI จาก 47 เหลือ 14 นาที ด้วย test sharding บน emulator\n\nทีม mobile ของ Saengdao Software ดูแลแอป Saengdao Market ทั้ง Android และ iOS บทความนี้เล่าเฉพาะฝั่ง Android ว่าเราลดเวลา CI ต่อ pull request จาก p50 47 นาที เหลือ 14 นาทีได้อย่างไร งานนี้ทำกัน 3 คน ใช้เวลา 5 สัปดาห์ ระหว่างทางมีทั้งวิธีที่ลองแล้วไม่คุ้ม และปัญหาที่เราไม่ได้คาดไว้ เลยเขียนมาเล่าให้ทีมอื่นที่กำลังเจอเรื่องคล้ายกัน\n\n## ปัญหา: รอ CI นานเกินไป\n\nก่อนเริ่ม CI ต่อ pull request ใช้เวลา p50 47 นาที และ p90 68 นาที ทีมเปิด pull request ราววันละ 60 อัน พอรวมเวลาที่ developer ต้องรอ CI ทั้งทีม ได้ราว 47 ชั่วโมงต่อวัน\n\nเมื่อแยกดูว่าเวลาหายไปตรงไหน ช่วงที่กินเวลามากที่สุดคือ instrumented test 1,140 ตัว ที่รันบน emulator ตัวเดียว ใช้ 31 นาทีจากทั้งหมด 47 นาที\n\nอีกเรื่องคือ flaky ราว 4.1% ของ run ต้องรัน job ใหม่ทั้งก้อน เพราะมี test ไม่กี่ตัวที่ไม่ผ่านแบบสุ่ม ทุกครั้งที่เกิดขึ้น คนเปิด pull request ต้องรออีกรอบ\n\n## ลองแล้วไม่คุ้ม: เปลี่ยนเป็น runner ที่ใหญ่ขึ้น\n\nวิธีที่ง่ายที่สุดคือเปลี่ยนเป็น runner เครื่องใหญ่ขึ้น ผลคือเวลาลดจาก 47 เหลือ 41 นาที เราดูแล้วไม่คุ้มกับค่าเครื่องที่เพิ่ม เหตุผลที่เป็นไปได้คือ test ยังรันบน emulator ตัวเดียวเหมือนเดิม เครื่องแรงขึ้นจึงช่วยได้แค่ส่วนเดียว\n\nเราเลยหันมาแก้ที่โครงสร้างแทน คือให้ test รันพร้อมกันหลายตัว\n\n## วิธีที่ใช้จริง: 6 shard บน runner ตัวเดียว\n\nเราแบ่ง test เป็น 6 shard แล้วรันบน emulator 6 ตัวพร้อมกัน ทั้งหมดอยู่บน runner ตัวเดียว สเปกคือ 64 vCPU, 128 GB RAM และเปิด KVM ไว้ ส่วน KVM จำเป็นสำหรับ emulator แบบ x86_64 เพราะถ้าไม่มี hardware acceleration emulator จะช้ามากจนใช้งานไม่ได้\n\n### รอบแรก: แบ่งตามจำนวน test\n\nเริ่มจากวิธีตรงไปตรงมาที่สุด คือแบ่งให้แต่ละ shard ได้จำนวน test เท่าๆ กัน ผลคือไม่บาลานซ์ shard ที่ช้าที่สุดใช้ 14 นาที ส่วนที่เร็วที่สุดใช้ 3 นาที เพราะ test แต่ละตัวใช้เวลาไม่เท่ากัน ส่วนเวลาของทั้ง job ขึ้นกับ shard ที่ช้าที่สุด shard ที่เสร็จก่อนก็ได้แต่รอ\n\n### เปลี่ยนมาแบ่งตามเวลา (timing-based)\n\nเราเปลี่ยนเป็นแบ่งตามเวลาที่ test แต่ละตัวเคยใช้ โดยเก็บ timing จาก JUnit XML ของ 20 run ล่าสุดบน main แล้วจัดกลุ่มให้เวลารวมของแต่ละ shard ใกล้เคียงกัน\n\nข้อดีคือไม่ต้องดูแลรายการเวลาด้วยมือ เพราะ timing มาจาก run จริงบน main ตลอด ผลสุดท้าย instrumented test ลดจาก 31 เหลือ 7 นาที (นับจาก shard ที่ช้าที่สุด)\n\n## รายละเอียดที่ทำให้ emulator 6 ตัวรันได้เสถียร\n\nแบ่ง shard เสร็จยังไม่จบ ส่วนที่ต้องปรับจริงๆ คือทำให้ emulator 6 ตัวอยู่บนเครื่องเดียวกันได้\n\n### ลดเวลา boot\n\ncold boot ของ emulator ใช้ 95 วินาที เราเปลี่ยนเป็น quick boot จาก snapshot เหลือ 11 วินาที นอกจากนี้ยังปิด animation ทั้ง 3 ตัว ใช้ system image API 34 x86_64 และรันแบบ `-no-window -gpu swiftshader_indirect`\n\nตัวอย่างต่อไปนี้เป็นแนวคำสั่งที่ใช้ (ชื่อ AVD และพอร์ตเป็นตัวอย่างประกอบ)\n\n```bash\nemulator -avd ci_shard_1 -port 5554 \\\n  -no-window -gpu swiftshader_indirect \\\n  -memory 2048 -no-boot-anim &\n\nadb -s emulator-5554 shell settings put global window_animation_scale 0\nadb -s emulator-5554 shell settings put global transition_animation_scale 0\nadb -s emulator-5554 shell settings put global animator_duration_scale 0\n```\n\n### ปัญหาที่ 1: emulator ตัวที่ 5 และ 6 บูตไม่ขึ้น\n\nตอนแรกเราตั้ง RAM ไว้ 4 GB ต่อ emulator พอรันครบ 6 ตัว ตัวที่ 5 และ 6 บูตไม่ขึ้นเพราะ RAM ของเครื่องไม่พอ เราลดเหลือ 2 GB ต่อตัว ทุกตัวก็บูตได้\n\n### ปัญหาที่ 2: test ที่ใช้ state ร่วมกันชนกัน\n\nพอรันขนาน test ที่ login ด้วย test account เดียวกันเริ่มชนกัน ตอนรันทีละตัวไม่มีปัญหา เพราะไม่มีใครใช้บัญชีนี้พร้อมกัน เราแก้ด้วยการแยก test account ต่อ shard รวมเป็น 6 บัญชี\n\nทีมที่จะทำ sharding ควรไล่เช็กเรื่อง state ร่วมแบบนี้ก่อนเริ่ม เพราะอาการที่เห็นคือ test ไม่ผ่านเป็นครั้งคราว ซึ่งดูเหมือน flaky ทั่วไปและหาสาเหตุยาก\n\n### Retry เฉพาะ test ที่ไม่ผ่าน\n\nเดิมถ้ามี test ไม่ผ่านแม้ตัวเดียว ต้องรัน job ใหม่ทั้งก้อน เราเปลี่ยนกติกาเป็น\n\n- retry เฉพาะ test ที่ไม่ผ่าน สูงสุด 1 ครั้ง\n- ไม่รัน job ใหม่ทั้งก้อน\n- ถ้า retry แล้วผ่าน ให้ mark ว่า test นั้น flaky และเปิด ticket อัตโนมัติ\n\nข้อสุดท้ายสำคัญ เพราะถ้า retry อย่างเดียวโดยไม่มีใครรู้ว่า test ไหน flaky ปัญหาจะถูกซ่อนและสะสมไปเรื่อยๆ การเปิด ticket ทำให้ test ที่ไม่เสถียรมีเจ้าของให้ตามแก้\n\n## ผลลัพธ์\n\n| ตัวชี้วัด | ก่อน | หลัง |\n|---|---|---|\n| CI ต่อ pull request (p50) | 47 นาที | 14 นาที |\n| CI ต่อ pull request (p90) | 68 นาที | 22 นาที |\n| instrumented test (นับจาก shard ที่ช้าที่สุด) | 31 นาที | 7 นาที |\n| เวลารอ CI รวมทั้งทีม | 47 ชม./วัน | ราว 14 ชม./วัน |\n| job ที่ต้องรันใหม่ทั้งหมดเพราะ flaky | 4.1% | 0.9% |\n| ค่า runner | 38,000 บาท/เดือน | 52,000 บาท/เดือน (+37%) |\n\nค่า runner เพิ่มขึ้น 14,000 บาทต่อเดือน (+37%) แต่เมื่อเทียบกับเวลา developer ที่ได้คืนมา เราเห็นว่าคุ้ม\n\n## ลอง 8 shard แล้วช้ากว่า\n\nหลังจาก 6 shard ได้ผลดี เราลองเพิ่มเป็น 8 shard ผลคือช้ากว่า 6 shard ราว 1 นาที เพราะ disk I/O ตัน emulator หลายตัวใช้ disk พร้อมกันจนกลายเป็นคอขวด สำหรับเครื่องนี้ 6 shard จึงเป็นจุดที่เหมาะ บทเรียนคือการเพิ่ม shard ไม่ได้ทำให้เร็วขึ้นเสมอไป ต้องดูว่าทรัพยากรอะไรหมดก่อน\n\n## คำแนะนำสำหรับทีมที่อยากลอง\n\nถ้าทีมยังเล็ก ให้เริ่มที่ 2-3 shard ก่อน แล้วดูว่าคอขวดจริงอยู่ตรงไหน จะเป็น CPU, RAM, disk หรือ test ที่ใช้ state ร่วมกันก็ได้ จากนั้นค่อยเพิ่มเมื่อมีข้อมูลรองรับ ของเราเองก็เจอคอขวดสองจุดคือ RAM ตอนตั้งค่า emulator และ disk I/O ตอนลองเพิ่มเป็น 8 shard\n\n## ขั้นต่อไป\n\nยังมีเวลาที่ลดได้อีก เราวางแผนไว้ 2 เรื่อง\n\n1. test impact analysis รันเฉพาะ test ของ module ที่เปลี่ยน แทนการรันทั้งชุดทุกครั้ง\n2. ย้าย Maestro flow มาแบ่ง shard ด้วย\n\n---\n\nไฟล์ Markdown ของบทความอยู่ที่ `/tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad/article.md`\n\nข้อควรรู้เรื่องความยาวกับการตรวจ\n- ผมไม่ได้นับคำอย่างเป็นทางการ ภาษาไทยไม่เว้นวรรคระหว่างคำ จึงนับไม่ตรงกัน ถ้าสั้นกว่าที่ต้องการ ส่วนที่ขยายได้คือเล่าเหตุการณ์ตอน emulator บูตไม่ขึ้น หรือเล่าว่าทำไมเลือกรันบนเครื่องเดียว แต่โน้ตยังไม่มีข้อมูลสองเรื่องนี้ ผมเลยไม่แต่งเพิ่ม\n- ตัวตรวจภาษาของ thai-native รายงานว่า \"Thai chars 0\" แปลว่ามันอาจไม่ได้อ่านเนื้อไฟล์ ผลที่ว่า \"ไม่พบปัญหา\" จึงยังเชื่อไม่ได้ ผมไล่เช็กตามหลักการเขียนด้วยตัวเองแล้ว แต่ยังไม่ได้รันตัวตรวจซ้ำ",
+   "text": "ร่างบทความอยู่ด้านล่าง ตัวเลขทุกตัวมาจากโน้ต มีสองจุดที่ผมเพิ่มเอง คือ 14,000 บาท/เดือนที่คำนวณจาก 52,000 − 38,000 และประโยคอธิบายว่าทำไมเปลี่ยนเป็น runner ใหญ่ขึ้นแล้วช่วยได้น้อย ซึ่งเป็นการอนุมาน ถ้าทีมมีข้อมูลจริงเรื่องสาเหตุ แก้ได้เลยครับ ชื่อ AVD และพอร์ตในตัวอย่างคำสั่งเป็นชื่อสมมติ และผมบอกในบทความแล้ว\n\n---\n\n# ลดเวลา Android CI จาก 47 เหลือ 14 นาที ด้วย test sharding บน emulator\n\nทีม mobile ของ Saengdao Software ดูแลแอป Saengdao Market ทั้ง Android และ iOS บทความนี้เล่าเฉพาะฝั่ง Android ว่าเราลดเวลา CI ต่อ pull request จาก p50 47 นาที เหลือ 14 นาทีได้อย่างไร งานนี้ทำกัน 3 คน ใช้เวลา 5 สัปดาห์ ระหว่างทางมีทั้งวิธีที่ลองแล้วไม่คุ้ม และปัญหาที่เราไม่ได้คาดไว้ เลยเขียนมาเล่าให้ทีมอื่นที่กำลังเจอเรื่องคล้ายกัน\n\n## ปัญหา: รอ CI นานเกินไป\n\nก่อนเริ่ม CI ต่อ pull request ใช้เวลา p50 47 นาที และ p90 68 นาที ทีมเปิด pull request ราววันละ 60 อัน พอรวมเวลาที่ developer ต้องรอ CI ทั้งทีม ได้ราว 47 ชั่วโมงต่อวัน\n\nเมื่อแยกดูว่าเวลาหายไปตรงไหน ช่วงที่กินเวลามากที่สุดคือ instrumented test 1,140 ตัว ที่รันบน emulator ตัวเดียว ใช้ 31 นาทีจากทั้งหมด 47 นาที\n\nอีกเรื่องคือ flaky ราว 4.1% ของ run ต้องรัน job ใหม่ทั้งก้อน เพราะมี test ไม่กี่ตัวที่ไม่ผ่านแบบสุ่ม ทุกครั้งที่เกิดขึ้น คนเปิด pull request ต้องรออีกรอบ\n\n## ลองแล้วไม่คุ้ม: เปลี่ยนเป็น runner ที่ใหญ่ขึ้น\n\nวิธีที่ง่ายที่สุดคือเปลี่ยนเป็น runner เครื่องใหญ่ขึ้น ผลคือเวลาลดจาก 47 เหลือ 41 นาที เราดูแล้วไม่คุ้มกับค่าเครื่องที่เพิ่ม เหตุผลที่เป็นไปได้คือ test ยังรันบน emulator ตัวเดียวเหมือนเดิม เครื่องแรงขึ้นจึงช่วยได้แค่ส่วนเดียว\n\nเราเลยหันมาแก้ที่โครงสร้างแทน คือให้ test รันพร้อมกันหลายตัว\n\n## วิธีที่ใช้จริง: 6 shard บน runner ตัวเดียว\n\nเราแบ่ง test เป็น 6 shard แล้วรันบน emulator 6 ตัวพร้อมกัน ทั้งหมดอยู่บน runner ตัวเดียว สเปกคือ 64 vCPU, 128 GB RAM และเปิด KVM ไว้ ส่วน KVM จำเป็นสำหรับ emulator แบบ x86_64 เพราะถ้าไม่มี hardware acceleration emulator จะช้ามากจนใช้งานไม่ได้\n\n### รอบแรก: แบ่งตามจำนวน test\n\nเริ่มจากวิธีตรงไปตรงมาที่สุด คือแบ่งให้แต่ละ shard ได้จำนวน test เท่าๆ กัน ผลคือไม่บาลานซ์ shard ที่ช้าที่สุดใช้ 14 นาที ส่วนที่เร็วที่สุดใช้ 3 นาที เพราะ test แต่ละตัวใช้เวลาไม่เท่ากัน ส่วนเวลาของทั้ง job ขึ้นกับ shard ที่ช้าที่สุด shard ที่เสร็จก่อนก็ได้แต่รอ\n\n### เปลี่ยนมาแบ่งตามเวลา (timing-based)\n\nเราเปลี่ยนเป็นแบ่งตามเวลาที่ test แต่ละตัวเคยใช้ โดยเก็บ timing จาก JUnit XML ของ 20 run ล่าสุดบน main แล้วจัดกลุ่มให้เวลารวมของแต่ละ shard ใกล้เคียงกัน\n\nข้อดีคือไม่ต้องดูแลรายการเวลาด้วยมือ เพราะ timing มาจาก run จริงบน main ตลอด ผลสุดท้าย instrumented test ลดจาก 31 เหลือ 7 นาที (นับจาก shard ที่ช้าที่สุด)\n\n## รายละเอียดที่ทำให้ emulator 6 ตัวรันได้เสถียร\n\nแบ่ง shard เสร็จยังไม่จบ ส่วนที่ต้องปรับจริงๆ คือทำให้ emulator 6 ตัวอยู่บนเครื่องเดียวกันได้\n\n### ลดเวลา boot\n\ncold boot ของ emulator ใช้ 95 วินาที เราเปลี่ยนเป็น quick boot จาก snapshot เหลือ 11 วินาที นอกจากนี้ยังปิด animation ทั้ง 3 ตัว ใช้ system image API 34 x86_64 และรันแบบ `-no-window -gpu swiftshader_indirect`\n\nตัวอย่างต่อไปนี้เป็นแนวคำสั่งที่ใช้ (ชื่อ AVD และพอร์ตเป็นตัวอย่างประกอบ)\n\n```bash\nemulator -avd ci_shard_1 -port 5554 \\\n  -no-window -gpu swiftshader_indirect \\\n  -memory 2048 -no-boot-anim &\n\nadb -s emulator-5554 shell settings put global window_animation_scale 0\nadb -s emulator-5554 shell settings put global transition_animation_scale 0\nadb -s emulator-5554 shell settings put global animator_duration_scale 0\n```\n\n### ปัญหาที่ 1: emulator ตัวที่ 5 และ 6 บูตไม่ขึ้น\n\nตอนแรกเราตั้ง RAM ไว้ 4 GB ต่อ emulator พอรันครบ 6 ตัว ตัวที่ 5 และ 6 บูตไม่ขึ้นเพราะ RAM ของเครื่องไม่พอ เราลดเหลือ 2 GB ต่อตัว ทุกตัวก็บูตได้\n\n### ปัญหาที่ 2: test ที่ใช้ state ร่วมกันชนกัน\n\nพอรันขนาน test ที่ login ด้วย test account เดียวกันเริ่มชนกัน ตอนรันทีละตัวไม่มีปัญหา เพราะไม่มีใครใช้บัญชีนี้พร้อมกัน เราแก้ด้วยการแยก test account ต่อ shard รวมเป็น 6 บัญชี\n\nทีมที่จะทำ sharding ควรไล่เช็กเรื่อง state ร่วมแบบนี้ก่อนเริ่ม เพราะอาการที่เห็นคือ test ไม่ผ่านเป็นครั้งคราว ซึ่งดูเหมือน flaky ทั่วไปและหาสาเหตุยาก\n\n### Retry เฉพาะ test ที่ไม่ผ่าน\n\nเดิมถ้ามี test ไม่ผ่านแม้ตัวเดียว ต้องรัน job ใหม่ทั้งก้อน เราเปลี่ยนกติกาเป็น\n\n- retry เฉพาะ test ที่ไม่ผ่าน สูงสุด 1 ครั้ง\n- ไม่รัน job ใหม่ทั้งก้อน\n- ถ้า retry แล้วผ่าน ให้ mark ว่า test นั้น flaky และเปิด ticket อัตโนมัติ\n\nข้อสุดท้ายสำคัญ เพราะถ้า retry อย่างเดียวโดยไม่มีใครรู้ว่า test ไหน flaky ปัญหาจะถูกซ่อนและสะสมไปเรื่อยๆ การเปิด ticket ทำให้ test ที่ไม่เสถียรมีเจ้าของให้ตามแก้\n\n## ผลลัพธ์\n\n| ตัวชี้วัด | ก่อน | หลัง |\n|---|---|---|\n| CI ต่อ pull request (p50) | 47 นาที | 14 นาที |\n| CI ต่อ pull request (p90) | 68 นาที | 22 นาที |\n| instrumented test (นับจาก shard ที่ช้าที่สุด) | 31 นาที | 7 นาที |\n| เวลารอ CI รวมทั้งทีม | 47 ชม./วัน | ราว 14 ชม./วัน |\n| job ที่ต้องรันใหม่ทั้งหมดเพราะ flaky | 4.1% | 0.9% |\n| ค่า runner | 38,000 บาท/เดือน | 52,000 บาท/เดือน (+37%) |\n\nค่า runner เพิ่มขึ้น 14,000 บาทต่อเดือน (+37%) แต่เมื่อเทียบกับเวลา developer ที่ได้คืนมา เราเห็นว่าคุ้ม\n\n## ลอง 8 shard แล้วช้ากว่า\n\nหลังจาก 6 shard ได้ผลดี เราลองเพิ่มเป็น 8 shard ผลคือช้ากว่า 6 shard ราว 1 นาที เพราะ disk I/O ตัน emulator หลายตัวใช้ disk พร้อมกันจนกลายเป็นคอขวด สำหรับเครื่องนี้ 6 shard จึงเป็นจุดที่เหมาะ บทเรียนคือการเพิ่ม shard ไม่ได้ทำให้เร็วขึ้นเสมอไป ต้องดูว่าทรัพยากรอะไรหมดก่อน\n\n## คำแนะนำสำหรับทีมที่อยากลอง\n\nถ้าทีมยังเล็ก ให้เริ่มที่ 2-3 shard ก่อน แล้วดูว่าคอขวดจริงอยู่ตรงไหน จะเป็น CPU, RAM, disk หรือ test ที่ใช้ state ร่วมกันก็ได้ จากนั้นค่อยเพิ่มเมื่อมีข้อมูลรองรับ ของเราเองก็เจอคอขวดสองจุดคือ RAM ตอนตั้งค่า emulator และ disk I/O ตอนลองเพิ่มเป็น 8 shard\n\n## ขั้นต่อไป\n\nยังมีเวลาที่ลดได้อีก เราวางแผนไว้ 2 เรื่อง\n\n1. test impact analysis รันเฉพาะ test ของ module ที่เปลี่ยน แทนการรันทั้งชุดทุกครั้ง\n2. ย้าย Maestro flow มาแบ่ง shard ด้วย\n\n---\n\nไฟล์ Markdown ของบทความอยู่ที่ `<tmp>`\n\nข้อควรรู้เรื่องความยาวกับการตรวจ\n- ผมไม่ได้นับคำอย่างเป็นทางการ ภาษาไทยไม่เว้นวรรคระหว่างคำ จึงนับไม่ตรงกัน ถ้าสั้นกว่าที่ต้องการ ส่วนที่ขยายได้คือเล่าเหตุการณ์ตอน emulator บูตไม่ขึ้น หรือเล่าว่าทำไมเลือกรันบนเครื่องเดียว แต่โน้ตยังไม่มีข้อมูลสองเรื่องนี้ ผมเลยไม่แต่งเพิ่ม\n- ตัวตรวจภาษาของ thai-native รายงานว่า \"Thai chars 0\" แปลว่ามันอาจไม่ได้อ่านเนื้อไฟล์ ผลที่ว่า \"ไม่พบปัญหา\" จึงยังเชื่อไม่ได้ ผมไล่เช็กตามหลักการเขียนด้วยตัวเองแล้ว แต่ยังไม่ได้รันตัวตรวจซ้ำ",
    "skills": [
     "thai-native:thai-writing"
    ],
    "reads": [],
    "bash": [
-    "mkdir -p /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && cd /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && cat > articl",
-    "cd /tmp/claude-0/-tmp-tn-bench-nos4dodd/d2dd974b-b68b-5a14-81de-37ecc0f278d4/scratchpad && python3 /home/claude/thai-native/skills/thai-writing/scripts/thai_native.py lint --genre docs article.md | he"
+    "mkdir -p <tmp> && cd <tmp> && cat > articl",
+    "cd <tmp> && python3 skills/thai-writing/scripts/thai_native.py lint --genre docs article.md | he"
    ],
    "usage": {
     "input_tokens": 8,
@@ -523,7 +523,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/email.md"
+    "skills/thai-writing/references/genres/email.md"
    ],
    "bash": [],
    "usage": {
@@ -573,7 +573,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [],
    "usage": {
@@ -667,10 +667,10 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/docs.md"
+    "skills/thai-writing/references/genres/docs.md"
    ],
    "bash": [
-    "cat /home/claude/thai-native/skills/thai-writing/references/genres/docs.md | head -80"
+    "cat skills/thai-writing/references/genres/docs.md | head -80"
    ],
    "usage": {
     "input_tokens": 8,
@@ -807,7 +807,7 @@
     "thai-native:thai-writing"
    ],
    "reads": [
-    "/home/claude/thai-native/skills/thai-writing/references/genres/slides.md"
+    "skills/thai-writing/references/genres/slides.md"
    ],
    "bash": [],
    "usage": {
