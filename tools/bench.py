@@ -39,7 +39,8 @@ import thai_native as tn  # noqa: E402
 
 TASKS = ROOT / "bench" / "tasks.json"
 ARMS = ("base", "plugin")
-KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-noglossary", "plugin-nocards", "plugin-cards", "plugin-randcards")
+KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-krap", "plugin-noglossary", "plugin-nocards", "plugin-cards",
+              "plugin-randcards")
 # control arm: plain Claude plus one line of style instruction (does the plugin beat a simple prompt?)
 BASE_HINT = ("When you write Thai, write natural, concise Thai the way Thai tech teams write it, "
              "not translated-sounding Thai.")
@@ -84,6 +85,8 @@ def arm_env(arm, out_dir):
         env["THAI_NATIVE_DATA_DIR"] = str(noglossary_assets(out_dir))
     if arm == "plugin-nocards":      # pull only: no cards pushed by the prompt hook (default since 0.2.0)
         env["THAI_NATIVE_PROMPT_CARDS"] = "off"
+    if arm == "plugin-krap":         # an installed plugin whose user answered "ครับ" at install time
+        env["THAI_NATIVE_PARTICLE"] = "krap"
     if arm == "plugin-cards":        # push: prompt hook adds genre/register/translation cards
         env["THAI_NATIVE_PROMPT_CARDS"] = "on"
     if arm == "plugin-randcards":    # control: same budget of random cards
@@ -235,13 +238,19 @@ def judge_task(task, outputs, model, seed, pair=("plugin", "base")):
     for k in ("natural", "register", "terms", "task", "overall"):
         x, y = verdicts[0].get(k), verdicts[1].get(k)
         final[k] = "error" if failed else (x if x == y and x in pair else "tie")
-    return task["id"], {"verdicts": verdicts, "final": final, "pair": list(pair)}
+    return task["id"], {"verdicts": verdicts, "final": final, "pair": list(pair), "judge": model or "cli-default"}
 
 
-def judgments_path(out, pair):
-    if tuple(pair) == ("plugin", "base"):
+DEFAULT_JUDGE = "opus"
+
+
+def judgments_path(out, pair, judge_model=None):
+    """judgments.json (plugin vs base) or judgments-A-vs-B.json for the default judge;
+    a second judge gets its own file: judgments-A-vs-B@haiku.json."""
+    suffix = "" if (not judge_model or judge_model == DEFAULT_JUDGE) else "@" + judge_model
+    if tuple(pair) == ("plugin", "base") and not suffix:
         return out / "judgments.json"
-    return out / ("judgments-%s-vs-%s.json" % pair)
+    return out / ("judgments-%s-vs-%s%s.json" % (pair[0], pair[1], suffix))
 
 
 def cmd_judge(args):
@@ -250,7 +259,7 @@ def cmd_judge(args):
     pair = tuple(args.pair.split(","))
     tasks = [t for t in load_tasks(args.only) if t["id"] in outputs and
              all(outputs[t["id"]].get(a, {}).get("text") for a in pair)]
-    path = judgments_path(out, pair)
+    path = judgments_path(out, pair, args.judge_model)
     done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
     def needs_judging(tid):
@@ -461,7 +470,7 @@ def term_check(task, text, rows):
 
 ARM_NAMES = {"base": "ไม่มี plugin", "base-hint": "ไม่มี plugin + คำสั่งหนึ่งบรรทัด",
              "plugin": "plugin เต็ม", "plugin-noglossary": "plugin ไม่มีคลังคำ",
-             "plugin-nocards": "plugin ไม่ดันการ์ด", "plugin-cards": "plugin ดันการ์ด",
+             "plugin-krap": "plugin ตั้งค่า ครับ", "plugin-nocards": "plugin ไม่ดันการ์ด", "plugin-cards": "plugin ดันการ์ด",
              "plugin-randcards": "plugin การ์ดสุ่ม"}
 
 
@@ -520,7 +529,7 @@ def cmd_terms_report(args):
              "| Claude สั่งค้นศัพท์เอง (`terms`) | " + " | ".join(("%d/%d" % (agg[a]["bash"], n)) if a.startswith("plugin") else "–" for a in arms) + " |",
              "| ค่าใช้จ่ายเฉลี่ยต่อโจทย์ (USD) | " + " | ".join("%.3f" % (agg[a]["cost"] / n if n else 0) for a in arms) + " |", ""]
     pairs = [("plugin", "base")] + [tuple(p.stem[len("judgments-"):].split("-vs-"))
-                                    for p in sorted(out.glob("judgments-*-vs-*.json"))]
+                                    for p in sorted(out.glob("judgments-*-vs-*.json")) if "@" not in p.stem]
     for pair in pairs:
         if pair[0] not in names or pair[1] not in names:
             continue
@@ -599,7 +608,8 @@ def main():
     j = sub.add_parser("judge", parents=[shared])
     j.add_argument("--pair", default="plugin,base", help="two arms to compare, e.g. plugin,plugin-noglossary")
     j.add_argument("--out", required=True)
-    j.add_argument("--judge-model", default="")
+    j.add_argument("--judge-model", default=DEFAULT_JUDGE,
+                   help="judge model (default %s); another model writes judgments-A-vs-B@MODEL.json" % DEFAULT_JUDGE)
     j.add_argument("--jobs", type=int, default=4)
     j.add_argument("--only", default="")
     j.set_defaults(func=cmd_judge)

@@ -89,6 +89,13 @@ class TermPolicyTests(IsolatedConfig):
         cfg, _, _ = tn.load_config()
         self.assertEqual(tn.resolve_term(self.row(), "formal", cfg), ("th_en", "นำขึ้นระบบ (deploy)"))
 
+    def test_business_register_keeps_team_terms(self):
+        # terms follow the reader: email, slides and docs for tech readers keep the team's terms
+        cfg, _, _ = tn.load_config()
+        self.assertEqual(tn.resolve_term(self.row(), "business", cfg), ("keep_en", "deploy"))
+        self.assertEqual(tn.term_bucket("business"), "team")
+        self.assertEqual(tn.register_bucket("business"), "formal")  # style rules stay formal
+
     def test_global_policy(self):
         cfg, _, _ = tn.load_config({"term_policy": "translate"})
         self.assertEqual(tn.resolve_term(self.row(), "team", cfg)[1], "นำขึ้นระบบ")

@@ -548,7 +548,7 @@ def classify(edit: dict, rows, cfg: dict, register: str) -> dict:
         return {"kind": "term-ok"}
     if term:
         row, policy, rendering = term
-        bucket = tn.register_bucket(register)
+        bucket = tn.term_bucket(register)
         return {"kind": "term", "key": ("term", row["term"].lower(), "%s:%s@%s" % (policy, rendering, bucket)),
                 "row": row, "policy": policy, "rendering": rendering, "bucket": bucket}
     if len(before) > 60 or len(after) > 60:
@@ -650,7 +650,7 @@ def _summary(kind: str, info: dict) -> str:
 
 
 def _bucket_register(bucket: str) -> str:
-    return {"formal": "business", "casual": "casual"}.get(bucket, "team")
+    return {"formal": "formal", "casual": "casual"}.get(bucket, "team")
 
 
 def _term_seen(row: dict, policy: str, rendering: str, masked: str) -> bool:
@@ -680,7 +680,7 @@ def mine(include_all: bool = False) -> dict:
     for pair in pairs:
         register = pair.get("register") or "team"
         masked = tn.mask_non_prose(pair["draft"])
-        drafts.append({"id": pair.get("id"), "bucket": tn.register_bucket(register), "masked": masked,
+        drafts.append({"id": pair.get("id"), "bucket": tn.term_bucket(register), "masked": masked,
                        "norm": _norm(masked)})
         if pair["draft"] == pair["final"]:
             continue

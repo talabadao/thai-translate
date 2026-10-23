@@ -371,6 +371,19 @@ def register_bucket(register: str) -> str:
     return "team"
 
 
+def term_bucket(register: str) -> str:
+    """Which glossary policy column a register uses. Terms follow the reader, not the document's
+    formality: business (email, slides, docs, MoM) is still read by people who say deploy and
+    staging, so it uses the team policy; only formal (letters, official documents) switches to
+    formal_policy. Readers outside tech get plain Thai through the SKILL rule, not the glossary.
+    (0.2.0 bench: business→formal made MoM, postmortems and test plans translate team terms.)"""
+    if register == "formal":
+        return "formal"
+    if register in ("casual", "social"):
+        return "casual"
+    return "team"
+
+
 def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
     """Return (policy, rendering) for a glossary row under the active register/config."""
     term = row["term"]
@@ -379,7 +392,7 @@ def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
     translit = row.get("translit", "")
 
     policy = row.get("policy") or "keep_en"
-    bucket = register_bucket(register)
+    bucket = term_bucket(register)
     if bucket == "formal" and row.get("formal_policy"):
         policy = row["formal_policy"]
     elif bucket == "casual" and row.get("casual_policy"):
@@ -739,8 +752,13 @@ def _builtin_checks(name: str, rule: dict, text: str, masked: str, ctx: dict) ->
         for m in rx.finditer(masked):
             hits.append((m.start(), m.end(), "ผู้ใช้ตั้ง particle=%s แต่พบ %s" % (particle, wrong)))
     elif name == "particle_present":
-        for m in re.finditer(r"(ครับ|ค่ะ|คะ|จ้า|จ้ะ)(?![" + THAI_CHAR_CLASS + "])", masked):
-            hits.append((m.start(), m.end(), rule.get("message", "")))
+        # speaker notes are spoken, so particles are fine there (references/genres/slides.md)
+        notes_rx = re.compile(r"^[ \t>*_-]*(?:\*\*)?(?:Notes?|Speaker notes?|โน้ต(?:ผู้พูด)?|บันทึกผู้พูด|สิ่งที่จะพูด)(?:\*\*)?\s*[:：]", re.I)
+        for lm in re.finditer(r"^.*$", masked, re.M):
+            if notes_rx.match(lm.group(0)):
+                continue
+            for m in re.finditer(r"(ครับ|ค่ะ|คะ|จ้า|จ้ะ)(?![" + THAI_CHAR_CLASS + "])", lm.group(0)):
+                hits.append((lm.start() + m.start(), lm.start() + m.end(), rule.get("message", "")))
     elif name == "thai_numerals":
         if cfg.get("numerals", "arabic") == "arabic":
             for m in re.finditer(r"[๐-๙]+", masked):
@@ -1228,7 +1246,7 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
             keep.append(r["term"])
         else:
             write.append("%s→%s" % (r["term"], rendering))
-        if base_reg not in ("formal", "business"):
+        if base_reg != "formal":
             fpol, frender = resolve_term(r, "formal", cfg)
             if frender != rendering:
                 formal.append("%s→%s" % (r["term"], frender))
@@ -1238,7 +1256,7 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
     if write:
         parts.append("write as: " + " · ".join(write))
     if formal:
-        parts.append("formal writing for technical readers (first mention only): " + " · ".join(formal))
+        parts.append("only in formal letters and official documents (first mention): " + " · ".join(formal))
     parts.append("non-technical readers (users, executives, sales): say what it means for them in everyday Thai, "
                  "no English in brackets")
     return "\n".join(parts)
