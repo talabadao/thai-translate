@@ -1,5 +1,12 @@
 # Changelog
 
+## ยังไม่ออกเวอร์ชัน
+
+- การ์ดอ้างอิง `assets/cards.jsonl` สร้างจาก `references/` และ `patterns.json` ด้วย `tools/build_cards.py` (CI ตรวจความสด): core 9 · register 3 · pattern 70 · lint 1 ใบต่อกฎ · example 26
+- prompt hook ส่งการ์ด core ของ genre ครั้งเดียวต่อ session, การ์ด register และการ์ด pattern ตามโครงอังกฤษในต้นฉบับที่จะแปล (`prompt_cards`, ค่าเริ่มต้น on)
+- lint hook แนบ ❌/✅ ของกฎที่เจอไม่เกิน 3 กฎ
+- คำสั่ง `card`, `search`, `examples`, `prep` · ศัพท์อังกฤษรูปผัน (plural, -ed, -ing) ตรงคลังคำ
+
 ## 0.1.0 (2026-10-23)
 
 - skill หลัก `thai-writing`: workflow วิเคราะห์บริบท → วางแผนความหมาย → เขียนไทยโดยตรง → ตรวจ, กฎหลัก 10 ข้อ, ตัวอย่าง ❌/✅

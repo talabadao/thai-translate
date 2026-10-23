@@ -10,6 +10,9 @@ Standard library only (Python 3.8+). Subcommands:
   config    Show or change user/project preferences.
   hook      Entry point for Claude Code hooks (reads hook JSON on stdin).
   check-data  Validate data files (used by CI).
+  learn     Learn from the user's edits to AI drafts, locally (implemented in thai_learn.py).
+  card / search / examples / prep   Retrieval cards: show by ID, search, genre examples, and the
+            pre-translation kit for a source text (implemented in thai_index.py).
 
 Text input: pass text as arguments, `--file PATH`, or pipe via stdin.
 """
@@ -42,6 +45,7 @@ PRESETS_FILE = DATA_DIR / "presets.json"
 PROJECT_DIR_NAME = ".thai-native"          # per-repo team settings: config.json + glossary.csv
 PROJECT_CONFIG_NAME = "config.json"
 USER_GLOSSARY_NAME = "glossary.csv"
+LOCAL_PATTERNS_NAME = "patterns.local.json"  # personal lint rules (thai-learn `learn apply` writes them)
 
 _QUIET = False             # set for `context` (skill injection must never write stderr)
 _PROJECT_START = None     # --project-dir
@@ -65,6 +69,9 @@ CONFIG_SCHEMA = {
     "file_hook": ["warn", "off"],
     "post_hook": ["off", "warn", "block-once"],
     "prompt_hook": ["auto", "always", "off"],
+    "prompt_cards": ["on", "off"],  # prompt hook also pushes retrieval cards (thai_index.py); off = terms only
+    "learn": ["off", "on"],   # thai-learn passive capture (thai_learn.py); off by default for privacy
+    "stop_hook": ["auto", "off"],  # Stop gate (thai_gate.py): one retry for certain errors in the final reply
 }
 
 DEFAULTS = {
@@ -79,6 +86,9 @@ DEFAULTS = {
     "file_hook": "warn",
     "post_hook": "off",
     "prompt_hook": "auto",
+    "prompt_cards": "on",
+    "learn": "off",
+    "stop_hook": "auto",
     "term_overrides": {},
 }
 
@@ -297,9 +307,53 @@ def load_slang(path: Path = SLANG_FILE) -> list:
     return _read_csv_rows(path)
 
 
-def load_patterns() -> list:
+def load_core_patterns() -> list:
     data = _load_json(PATTERNS_FILE)
     return data.get("rules", []) if isinstance(data, dict) else []
+
+
+def local_patterns_path() -> Path:
+    return user_config_dir() / LOCAL_PATTERNS_NAME
+
+
+def load_local_patterns(core_ids=None) -> list:
+    """Personal regex rules from <user config dir>/patterns.local.json (same schema as
+    patterns.json). Loosely validated: entries without an id or pattern, with an id that a core
+    rule already uses, or with a bad regex are skipped silently (`check-data` reports them)."""
+    path = local_patterns_path()
+    if not path.is_file():
+        return []
+    data = _load_json(path)
+    rules = data.get("rules") if isinstance(data, dict) else None
+    if not isinstance(rules, list):
+        return []
+    core_ids = set(core_ids or ())
+    out = []
+    for rule in rules:
+        if not isinstance(rule, dict) or rule.get("type", "regex") != "regex":
+            continue
+        rid, pattern = rule.get("id"), rule.get("pattern")
+        if not isinstance(rid, str) or not rid or rid in core_ids or not isinstance(pattern, str) or not pattern:
+            continue
+        try:
+            re.compile(pattern, re.M | (re.I if "i" in str(rule.get("flags", "")) else 0))
+        except re.error:
+            continue
+        rule = dict(rule)
+        if rule.get("severity") not in SEVERITY_WEIGHT:
+            rule["severity"] = "info"
+        if rule.get("category") not in CATEGORIES:
+            rule["category"] = "ai-ism"
+        rule["source"] = "local"
+        core_ids.add(rid)
+        out.append(rule)
+    return out
+
+
+def load_patterns() -> list:
+    """Core rules + personal rules (patterns.local.json)."""
+    core = load_core_patterns()
+    return core + load_local_patterns(r.get("id") for r in core)
 
 
 def _split_multi(value: str) -> list:
@@ -339,6 +393,9 @@ def resolve_term(row: dict, register: str, cfg: dict) -> tuple[str, str]:
     elif isinstance(override, dict):  # hand-edited config: ignore non-string values
         if override.get("policy") in POLICIES:
             policy = override["policy"]
+        # register-scoped override, e.g. {"team_policy": "keep_en"} (thai-learn writes these)
+        if override.get(bucket + "_policy") in POLICIES:
+            policy = override[bucket + "_policy"]
         if isinstance(override.get("th"), str):
             th = override["th"]
         if isinstance(override.get("translit"), str):
@@ -368,9 +425,14 @@ def _term_regex(rows: list):
             names.setdefault(name.lower(), row)
     if not names:
         return None, {}
-    alts = sorted(names, key=len, reverse=True)
-    pattern = r"(?<![A-Za-z0-9_\-])(" + "|".join(re.escape(a) for a in alts) + r")(?![A-Za-z0-9_])"
-    return re.compile(pattern, re.IGNORECASE), names
+    try:
+        # + English inflections (pushes, uploading, rolled back) generated on the glossary side,
+        # never by stemming the text (docs/research/08 §2.4); BE/PO-style acronyms match in capitals only
+        return _index().term_matcher(names)
+    except Exception:
+        alts = sorted(names, key=len, reverse=True)
+        pattern = r"(?<![A-Za-z0-9_\-])(" + "|".join(re.escape(a) for a in alts) + r")(?![A-Za-z0-9_])"
+        return re.compile(pattern, re.IGNORECASE), names
 
 
 def find_terms(text: str, rows: list, include_thai: bool = True) -> list:
@@ -1001,6 +1063,29 @@ def cmd_lint(args) -> int:
 
 # --------------------------------------------------------------------------- config cmd
 
+def set_term_override(data: dict, term: str, policy: str, rendering: str = "", bucket: str = "") -> dict:
+    """Add a per-term override to a config dict (used by `config set term` and `learn apply`).
+    With bucket (formal/team/casual) only that register group changes: {"team_policy": ...}."""
+    overrides = data.get("term_overrides") or {}
+    key = term.lower()
+    if bucket:
+        old = overrides.get(key)
+        entry = dict(old) if isinstance(old, dict) else ({"policy": old} if isinstance(old, str) and old else {})
+        entry[bucket + "_policy"] = policy
+    else:
+        entry = {"policy": policy}
+    if rendering:
+        entry["translit" if policy == "translit" else "th"] = rendering
+    overrides[key] = entry if (len(entry) > 1 or bucket) else policy
+    data["term_overrides"] = overrides
+    return data
+
+
+def save_config_file(target: Path, data: dict) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def cmd_config(args) -> int:
     target = find_project_config() if args.project else user_config_path()
     if args.project and target is None:
@@ -1032,15 +1117,7 @@ def cmd_config(args) -> int:
             if len(parts) < 2 or parts[1] not in POLICIES:
                 print("usage: config set term \"<term> <%s> [thai rendering]\"" % "|".join(POLICIES), file=sys.stderr)
                 return 2
-            overrides = data.get("term_overrides") or {}
-            entry = {"policy": parts[1]}
-            if len(parts) > 2:
-                if parts[1] == "translit":
-                    entry["translit"] = " ".join(parts[2:])
-                else:
-                    entry["th"] = " ".join(parts[2:])
-            overrides[parts[0].lower()] = entry if len(entry) > 1 else parts[1]
-            data["term_overrides"] = overrides
+            set_term_override(data, parts[0], parts[1], " ".join(parts[2:]))
         else:
             allowed = CONFIG_SCHEMA.get(key)
             if not allowed:
@@ -1057,8 +1134,7 @@ def cmd_config(args) -> int:
             data.pop(args.key, None)
     elif args.action == "reset":
         data = {}
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save_config_file(target, data)
     print("saved %s" % target)
     print(json.dumps(data, ensure_ascii=False))
     return 0
@@ -1162,6 +1238,30 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
     return "\n".join(parts)
 
 
+# --------------------------------------------------------------------------- retrieval cards
+# Cards, search and the prompt router live in thai_index.py (same folder), imported lazily:
+# a problem there must never break context, lint or a hook.
+
+PROMPT_HOOK_MAX_CHARS = 4000  # whole prompt-hook output, terms + cards (Claude Code's cap is 10,000)
+
+
+def _index():
+    sys.modules.setdefault("thai_native", sys.modules[__name__])  # one shared module when run as a script
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    import thai_index
+    thai_index.TN = sys.modules["thai_native"]
+    return thai_index
+
+
+def _cards_note(name: str, *args) -> str:
+    """thai_index note builder by name ('' on any error: hooks must never fail)."""
+    try:
+        return getattr(_index(), name)(*args) or ""
+    except Exception:
+        return ""
+
+
 def cmd_hook(args) -> int:
     try:
         payload = json.loads(sys.stdin.read() or "{}")
@@ -1169,8 +1269,29 @@ def cmd_hook(args) -> int:
         return 0
     cfg, _, _ = load_config()
     event = args.event
+    if event == "post" and cfg.get("learn") == "on":
+        _learn_capture(payload)  # thai-learn snapshot; silent, never fails, independent of file_hook
+    if event == "stop":  # certain errors (ครับ/ค่ะ with a slash, misspelled particles) in the final reply
+        try:
+            if str(SCRIPT_DIR) not in sys.path:
+                sys.path.insert(0, str(SCRIPT_DIR))
+            import thai_gate
+            out = thai_gate.stop_gate(payload, cfg, sys.modules[__name__])
+        except Exception:
+            out = None
+        if out:
+            print(json.dumps(out, ensure_ascii=False))
+        return 0
+    if event == "session-start":  # compaction drops the cards pushed so far: let them come again
+        if payload.get("source", "compact") == "compact":
+            _cards_note("forget_session", payload.get("session_id"))
+        return 0
     if event == "prompt":
-        note = prompt_term_note(payload.get("prompt") or "", cfg)
+        prompt = payload.get("prompt") or ""
+        note = prompt_term_note(prompt, cfg)
+        cards = _cards_note("prompt_cards_note", prompt, cfg, payload.get("session_id"),
+                            PROMPT_HOOK_MAX_CHARS - len(note) - 1)
+        note = "\n".join(x for x in (note, cards) if x)
         if note:
             out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}}
             print(json.dumps(out, ensure_ascii=False))
@@ -1200,6 +1321,9 @@ def cmd_hook(args) -> int:
                        for f in serious[:12])
     note = ("thai-native lint พบ %d จุดในข้อความภาษาไทย (register=%s). แก้ถ้าเห็นด้วย "
             "ถ้าเป็นข้อยกเว้นที่ตั้งใจ (เช่น quote ต้นฉบับ) ข้ามได้:\n%s") % (len(serious), register, report)
+    cards = _cards_note("lint_cards_note", serious)  # ❌/✅ of up to 3 flagged rules
+    if cards:
+        note += "\n" + cards
     if event == "post":
         out = {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}
         print(json.dumps(out, ensure_ascii=False))
@@ -1217,6 +1341,38 @@ def cmd_hook(args) -> int:
     out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": note}}
     print(json.dumps(out, ensure_ascii=False))
     return 0
+
+
+# --------------------------------------------------------------------------- thai-learn bridge
+# The learning loop lives in thai_learn.py (same folder). It is imported lazily, so a problem
+# there can never break context/lint/hook.
+
+def _learn_module():
+    # thai_learn imports this module by name; when this file runs as a script it is __main__,
+    # so register it as thai_native first: both then share one module (config state, --project-dir)
+    sys.modules.setdefault("thai_native", sys.modules[__name__])
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    import thai_learn
+    return thai_learn
+
+
+def _learn_capture(payload: dict) -> None:
+    """learn=on: snapshot the text file Claude just wrote. Must never raise or print: the hook's
+    stdout is parsed as hook JSON."""
+    try:
+        from contextlib import redirect_stdout
+        with redirect_stdout(io.StringIO()):
+            _learn_module().capture_from_hook(payload)
+    except Exception:
+        pass
+
+
+def cmd_learn(args) -> int:
+    argv = list(getattr(args, "learn_args", None) or [])
+    if getattr(args, "learn_data_dir", None):
+        argv = ["--data-dir", args.learn_data_dir] + argv
+    return _learn_module().main(argv)
 
 
 # --------------------------------------------------------------------------- data validation
@@ -1313,8 +1469,8 @@ def cmd_check_data(args) -> int:
                     errors.append("slang.csv:%d bad status %r" % (i, row.get("status")))
                 if row.get("risk") not in ("none", "caution", "blocked"):
                     errors.append("slang.csv:%d bad risk %r" % (i, row.get("risk")))
-    # patterns
-    rules = load_patterns()
+    # patterns (core; personal rules in patterns.local.json are checked below)
+    rules = load_core_patterns()
     ids = set()
     for rule in rules:
         rid = rule.get("id")
@@ -1352,13 +1508,63 @@ def cmd_check_data(args) -> int:
     for gname, g in (presets.get("genres") or {}).items():
         if g.get("register") not in REGISTERS:
             errors.append("presets.json genre %s has bad register" % gname)
+    local_errors, n_local = _check_local_patterns(ids)
+    errors.extend(local_errors)
     if errors:
         print("\n".join(errors))
         print("check-data: %d problem(s)" % len(errors))
         return 1
-    print("check-data: OK (%d glossary terms, %d slang, %d rules)" % (
-        len(load_glossary()), len(load_slang()), len(rules)))
+    print("check-data: OK (%d glossary terms, %d slang, %d rules%s)" % (
+        len(load_glossary()), len(load_slang()), len(rules),
+        (" + %d local in %s" % (n_local, local_patterns_path())) if n_local else ""))
     return 0
+
+
+def _check_local_patterns(core_ids: set) -> tuple:
+    """Validate <user config dir>/patterns.local.json when present: (errors, rule count)."""
+    path = local_patterns_path()
+    if not path.is_file():
+        return [], 0
+    label = LOCAL_PATTERNS_NAME
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return ["%s: cannot parse %s: %s" % (label, path, exc)], 0
+    rules = data.get("rules") if isinstance(data, dict) else None
+    if not isinstance(rules, list):
+        return ["%s: expected {\"rules\": [...]} in %s" % (label, path)], 0
+    errors, ids = [], set()
+    for rule in rules:
+        if not isinstance(rule, dict):
+            errors.append("%s: rule is not an object: %r" % (label, rule))
+            continue
+        rid = rule.get("id")
+        if not rid or rid in ids or rid in core_ids:
+            errors.append("%s duplicate/missing id %r (ids must differ from core rules)" % (label, rid))
+        ids.add(rid)
+        for f in ("severity", "category", "message", "pattern"):
+            if not rule.get(f):
+                errors.append("%s %s missing %s" % (label, rid, f))
+        if rule.get("severity") and rule["severity"] not in SEVERITY_WEIGHT:
+            errors.append("%s %s bad severity" % (label, rid))
+        if rule.get("category") and rule["category"] not in CATEGORIES:
+            errors.append("%s %s bad category %r" % (label, rid, rule["category"]))
+        if rule.get("type", "regex") != "regex":
+            errors.append("%s %s: only regex rules are supported" % (label, rid))
+            continue
+        try:
+            rx = re.compile(rule.get("pattern") or "", re.M | (re.I if "i" in str(rule.get("flags", "")) else 0))
+        except re.error as exc:
+            errors.append("%s %s bad regex: %s" % (label, rid, exc))
+            continue
+        ex = rule.get("examples") or {}
+        for bad in ex.get("bad", []):
+            if not rx.search(mask_non_prose(bad)):
+                errors.append("%s %s: bad example not matched: %s" % (label, rid, bad))
+        for good in ex.get("good", []):
+            if rx.search(mask_non_prose(good)):
+                errors.append("%s %s: good example matched (false positive): %s" % (label, rid, good))
+    return errors, len(rules)
 
 
 # --------------------------------------------------------------------------- cli
@@ -1427,11 +1633,29 @@ def build_parser():
 
     h = add("hook", help="Claude Code hook entry (stdin JSON)")
     h.add_argument("event", choices=["post", "pre", "prompt", "post-tool-use", "pre-tool-use",
-                                    "user-prompt-submit"])
+                                    "user-prompt-submit", "session-start", "stop"])
     h.set_defaults(func=cmd_hook)
 
     d = add("check-data", help="validate data files")
     d.set_defaults(func=cmd_check_data)
+
+    ln = add("learn", help="learn from your edits to AI drafts, locally (thai_learn.py): "
+             "status | add | scan | mine | apply ID… | reject ID… | stats | forget  (learn ACTION -h)")
+    ln.add_argument("--data-dir", dest="learn_data_dir",
+                    help="plugin data dir (skills pass ${CLAUDE_PLUGIN_DATA}; literal placeholders are ignored)")
+    ln.add_argument("learn_args", nargs=argparse.REMAINDER)
+    ln.set_defaults(func=cmd_learn)
+
+    try:  # accuracy checks live in thai_check.py; a problem there must never break context/hook
+        import thai_check
+        thai_check.setup_check_source(add("check-source", help="compare a Thai translation with its source"))
+        thai_check.setup_compare(add("compare", help="keep-or-revert gate: draft vs revised, per paragraph"))
+    except Exception:
+        pass
+    try:  # retrieval cards live in thai_index.py: card, search, examples, prep
+        _index().add_subcommands(add)
+    except Exception:
+        pass
     return p
 
 

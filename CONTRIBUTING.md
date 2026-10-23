@@ -38,6 +38,7 @@ python3 skills/thai-writing/scripts/thai_native.py check-data
 python3 -m unittest discover -s tests
 python3 tools/check_skills.py
 python3 tools/build_exports.py      # ถ้าแก้ rules หรือคลังคำ
+python3 tools/build_cards.py        # ถ้าแก้ references/ หรือ patterns.json (สร้าง assets/cards.jsonl ใหม่)
 claude plugin validate . --strict   # ถ้ามี Claude Code
 ```
 

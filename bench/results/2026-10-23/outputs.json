@@ -89,6 +89,50 @@
    "cost_usd": 0.07892070000000001,
    "turns": 3,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "ผมไม่มีเครื่องมือเชื่อมต่อ Jira ในเซสชันนี้ เลยโพสต์ให้โดยตรงไม่ได้ ข้างล่างเป็นข้อความที่คัดลอกไปวางใน MOB-412 ได้เลย:\n\n---\n\n**แก้ crash ตอนเปิดกล้องบน Android 14 แล้ว**\n\n**สาเหตุ:** แอปเรียก CameraX โดยไม่ได้ขอ camera permission แบบ runtime ก่อน พอรันบน Android 14 ก็ crash ตอนเปิดกล้อง\n\n**การแก้ไข:** เพิ่มขั้นตอนขอ camera permission แบบ runtime ก่อนเริ่ม CameraX\n\n**สถานะ:** deploy ขึ้น staging แล้ว รอ QA test ต่อ\n\n---\n\nถ้าอยากให้ละเอียดขึ้น ผมใส่ PR link, build number บน staging หรือเคสที่ QA ควรเทสได้ เช่น กดอนุญาต กดปฏิเสธ และกดปฏิเสธถาวรแล้วเปิดกล้องอีกครั้ง บอกได้เลยครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 43019,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 624,
+    "output_tokens_details": {
+     "thinking_tokens": 184
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 43019,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 624,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 43019,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 43019
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1786491,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "jira-bug-ticket": {
@@ -180,6 +224,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0780781,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**Title:** Login ด้วย Google บน iOS 18 ค้างที่ spinner ไม่จบ (หลังจาก kill แอปมาก่อน)\n\n**Description**\nเมื่อ login ด้วย Google บน iOS 18 หลังจากที่แอปถูก kill ไปก่อนหน้านี้ หน้าจอจะแสดง spinner ค้างตลอด ไม่เข้าสู่หน้า Home\n\n**Steps to reproduce**\n1. Kill แอป (swipe ปิดจาก app switcher)\n2. เปิดแอปใหม่\n3. กดปุ่ม Login ด้วย Google\n4. เลือกบัญชี Google\n\n**Expected result**\nLogin สำเร็จและเข้าสู่หน้า Home\n\n**Actual result**\nหน้าจอแสดง spinner ค้างไม่จบ ไม่เข้าสู่หน้า Home\n\n**Frequency**\nเกิดประมาณ 3 ใน 5 ครั้ง\n\n**Environment**\n- อุปกรณ์: iPhone 15\n- OS: iOS 18\n- เวอร์ชันแอป: 3.4.1\n\n**Note**\nอาการเกิดเฉพาะกรณีที่แอปถูก kill มาก่อนแล้วเปิดใหม่ (cold start) เท่านั้น",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 42998,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 468,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 42998,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 468,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 42998,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 42998
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1769675,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -273,6 +361,50 @@
    "cost_usd": 0.08213410000000002,
    "turns": 3,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "นี่คือ comment ที่เขียนไว้ให้ครับ:\n\n---\n\nสวัสดีทีม Backend 🙏\n\nตอนนี้ฝั่ง Mobile ต้องใช้ `GET /v2/orders` ใน sprint นี้ แต่ spec ยังไม่ชัด เลยติดอยู่ 2 เรื่อง:\n\n1. **Field `status`**: มีค่าอะไรได้บ้าง รบกวนช่วยระบุ enum ทั้งหมด (เช่น `pending`, `paid`, `shipped`, `cancelled` ฯลฯ) และบอกด้วยว่าค่าไหนเป็น final state\n2. **Pagination**: ใช้แบบ cursor หรือ page-based ถ้าเป็น cursor รบกวนบอกชื่อ param และ field ที่ใช้ดึงหน้าถัดไปด้วย (เช่น `next_cursor`) ถ้าเป็น page ขอ `page` / `limit` และ default กับ max ของ limit\n\nตอนนี้งานฝั่ง Mobile blocked อยู่ ถ้าตอบได้ **ภายในพรุ่งนี้ (24 ต.ค.)** จะช่วยให้ไม่กระทบ sprint มากครับ ถ้ามี Swagger/OpenAPI spec ที่อัปเดตแล้วแปะลิงก์มาได้เลย\n\nขอบคุณครับ\n\n---\n\nผมยังไม่ได้โพสต์ลง Jira ให้ เพราะไม่รู้ ticket key และไม่เห็น Jira tool ในเซสชันนี้ ถ้าบอก ticket key มา ผมจะลองหา connector ให้ หรือคุณจะ copy ไปแปะเองก็ได้ครับ\n\nถ้าอยากให้ tag คนใน backend (@ชื่อ) ก็บอกชื่อมาได้ เดี๋ยวใส่ให้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 43011,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 866,
+    "output_tokens_details": {
+     "thinking_tokens": 168
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 43011,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 866,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 43011,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 43011
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1810554,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "email-client-delay": {
@@ -364,6 +496,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.08269019999999999,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**หัวข้อ:** แจ้งเลื่อนวัน release แอปเวอร์ชัน 2.0 เป็นประมาณวันที่ 5 พ.ย.\n\nเรียน คุณวิภา\n\nทีมขอแจ้งว่าการ release แอปเวอร์ชัน 2.0 จำเป็นต้องเลื่อนออกไปประมาณ 1 สัปดาห์ เพราะ App Store ไม่อนุมัติรอบแรก โดยให้แก้เรื่อง privacy label\n\nตอนนี้ทีมแก้ไขเรียบร้อยแล้ว และส่งเข้า review ใหม่แล้ว คาดว่าจะ release ได้ประมาณวันที่ 5 พ.ย. ทั้งนี้ขึ้นกับเวลา review ของ Apple ซึ่งเราควบคุมไม่ได้ หากมีความคืบหน้าหรือกำหนดการเปลี่ยนแปลง ทีมจะแจ้งให้ทราบทันที\n\nหากทางคุณวิภามีแผนประชาสัมพันธ์หรือแคมเปญที่ผูกกับวัน launch ขอให้ปรับตามกำหนดใหม่นี้ด้วย และถ้าต้องการหารือเพิ่มเติม ยินดีนัดคุยได้ทุกเมื่อ\n\nขออภัยในความไม่สะดวกมา ณ ที่นี้\n\nขอแสดงความนับถือ\n[ชื่อ]\n[ตำแหน่ง / บริษัท]\n\n---\n\nถ้าอยากให้เป็นทางการน้อยลง หรือใส่วัน release เดิมเพื่อให้เห็นชัดว่าเลื่อนจากวันไหน บอกได้ครับ/ค่ะ แก้ให้ทันที",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 43039,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 810,
+    "output_tokens_details": {
+     "thinking_tokens": 152
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 43039,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 810,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 43039,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 43039
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1805361,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -459,6 +635,50 @@
    "cost_usd": 0.1095229,
    "turns": 4,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "# Sprint 24 Review: เนื้อหา 5 หน้า\n\n## Slide 1: สรุปภาพรวม Sprint 24\n**หัวข้อ:** Sprint 24: ส่งมอบ PromptPay และลด crash ได้ตามเป้า\n- ปิด story ได้ **18 จาก 21** (ประมาณ 86%)\n- Feature จ่ายเงินผ่าน **PromptPay เสร็จสมบูรณ์**\n- Crash rate ลดจาก **1.2% เหลือ 0.4%**\n- ความเสี่ยงหลัก: API ของ partner ยังไม่ stable\n\n**Speaker note:** เปิดด้วยข่าวดี 2 เรื่องคือ PromptPay กับ crash rate แล้วบอกตั้งแต่ต้นว่ามีความเสี่ยงที่ต้องการการสนับสนุนจากฝ่าย\n\n## Slide 2: Delivery: ปิดงานได้ 18/21 story\n**หัวข้อ:** ส่งมอบได้ 86% ของ scope ที่วางไว้\n- Done: 18 story\n- ไม่ทัน: 3 story → ยกไป Sprint 25\n- สาเหตุที่ไม่ทัน: *[ใส่ 1 บรรทัด เช่น รอ API partner / scope เพิ่มระหว่าง sprint]*\n- *(แนะนำ: แสดงเป็น progress bar หรือ donut chart 18/21)*\n\n**Speaker note:** บอกชัดว่า 3 story ที่เหลือคืออะไร และกระทบ roadmap หรือไม่\n\n## Slide 3: Highlight: PromptPay และคุณภาพระบบ\n**หัวข้อ:** ผู้ใช้จ่ายเงินผ่าน PromptPay ได้แล้ว และแอปเสถียรขึ้นมาก\n- **PromptPay:** พัฒนาและทดสอบเสร็จ *[ระบุสถานะ release: เปิดใช้จริงแล้ว / รอ rollout]*\n- **Crash rate:** 1.2% → 0.4% (ลดลง **ประมาณ 67%**)\n- ผลที่ได้: ประสบการณ์ผู้ใช้ดีขึ้น และ checkout มีช่องทางจ่ายที่คนไทยใช้บ่อย\n- *(แนะนำ: ใช้ตัวเลข 1.2% → 0.4% เป็น visual ใหญ่กลางหน้า)*\n\n**Speaker note:** ถ้ามีข้อมูล เช่น จำนวนธุรกรรมแรก หรือสาเหตุหลักที่แก้ crash ได้ ให้ใส่เพิ่มตรงนี้\n\n## Slide 4: ความเสี่ยงและสิ่งที่ต้องการ\n**หัวข้อ:** API ของ partner ยังไม่ stable เป็นความเสี่ยงหลัก\n- **ปัญหา:** API ของ partner เปลี่ยนแปลง/ล่มบ่อย *[ระบุอาการจริง]*\n- **ผลกระทบ:** อาจทำให้ PromptPay และงานที่เกี่ยวข้องล่าช้าหรือไม่เสถียร\n- **สิ่งที่ทำอยู่:** *[เช่น retry/fallback, monitoring, ตกลง SLA กับ partner]*\n- **สิ่งที่ขอจากหัวหน้าฝ่าย:** *[เช่น ช่วย escalate กับฝั่ง partner / กำหนด deadline ร่วมกัน]*\n\n**Speaker note:** หน้านี้ควรจบด้วย \"ask\" ที่ชัดเจน ไม่ใช่แค่แจ้งปัญหา\n\n## Slide 5: แผน Sprint 25 มุ่งเน้น Performance\n**หัวข้อ:** Sprint 25: ทำให้แอปเร็วและลื่นขึ้น\n- **เป้าหมายหลัก:** ปรับปรุง performance *[เช่น เวลาเปิดแอป, response time ของ API, หน้า checkout]*\n- **งานที่ยกมา:** 3 story จาก Sprint 24\n- **ตัวชี้วัด:** *[ใส่เป้าชัดๆ เช่น app start < 2 วิ, p95 API < 500 ms]*\n- **ติดตามต่อ:** สถานะ API partner และ crash rate ให้คงที่ที่ ≤ 0.4%\n\n**Speaker note:** ปิดด้วยการสรุปว่า sprint หน้าจะวัดผลอย่างไร เพื่อให้หัวหน้าฝ่ายเห็นว่า success หน้าตาเป็นอย่างไร\n\n---\n\n**หมายเหตุ:**\n- ตัวเลข 86% และ 67% ผมคำนวณจากข้อมูลที่ให้มา ส่วนข้อความใน *[...]* เป็นจุดที่ผมไม่มีข้อมูล ต้องเติมก่อนนำเสนอ\n- ถ้าต้องการ ผมแปลงเป็นไฟล์ .pptx หรือ slide deck ให้ได้ บอกได้เลยว่าต้องการรูปแบบไหน",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 43050,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2032,
+    "output_tokens_details": {
+     "thinking_tokens": 150
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 43050,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2032,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 43050,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 43050
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1928473,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "email-exec-incident": {
@@ -550,6 +770,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0815072,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**หัวข้อ:** สรุป Incident: ระบบ Payment ล่ม 45 นาที (22 ต.ค. 2569)\n\nเรียน คุณ [ชื่อ Director]\n\nขอสรุปเหตุการณ์ระบบ Payment ขัดข้องเมื่อวานนี้ดังนี้ครับ\n\n**เกิดอะไรขึ้น**\nเมื่อวานนี้ (22 ต.ค.) ช่วงเวลา 20:10-20:55 น. ระบบ Payment ใช้งานไม่ได้ รวม 45 นาที\n\n**สาเหตุ**\nCertificate ของ Payment Gateway หมดอายุ\n\n**ผลกระทบ**\nลูกค้าได้รับผลกระทบประมาณ 1,200 คน\n\n**การแก้ไข**\n- ต่ออายุ Certificate เรียบร้อยแล้ว และระบบกลับมาใช้งานได้ตามปกติ\n- ตั้ง Alert แจ้งเตือนล่วงหน้า 30 วันก่อน Certificate หมดอายุแล้ว เพื่อไม่ให้เกิดซ้ำ\n\nหากต้องการรายละเอียดเพิ่มเติม แจ้งได้เลยครับ\n\nขอบคุณครับ\n[ชื่อผู้ส่ง]\n\n---\n\nผมใส่วันที่เป็น 22 ต.ค. ตามที่คำนวณจาก \"เมื่อวาน\" ถ้าไม่ตรงบอกได้เลยครับ ส่วนชื่อ Director กับชื่อผู้ส่งเว้นไว้ให้ใส่เอง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10766,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 701,
+    "output_tokens_details": {
+     "thinking_tokens": 108
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10766,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 701,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10766,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10766
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.053726899999999994,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -645,6 +909,50 @@
    "cost_usd": 0.119527,
    "turns": 4,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "# Outline: เสนอใช้ Maestro แทน Appium สำหรับ Mobile UI Test (5 หน้า)\n\n## หน้า 1: ปัญหาปัจจุบัน และข้อเสนอ\n- **ปัญหาที่เจอกับ Appium:** setup ซับซ้อน, test เขียนยาก, flaky, QA ต้องพึ่ง dev\n- **ข้อเสนอ:** ทำ PoC ด้วย Maestro แล้วตัดสินใจจากผลจริง\n- ใส่ตัวเลขของทีมเองในหน้านี้ เช่น flaky rate, เวลา CI, จำนวน test ที่ต้องมีคนซ่อมต่อสัปดาห์ (ควรเก็บก่อนนำเสนอ)\n\n## หน้า 2: Maestro คืออะไร และเขียน test ง่ายกว่าอย่างไร\n- Flow เป็น YAML อ่านง่าย ไม่ต้องมี boilerplate\n- **ตัวอย่าง:** วาง code เทียบกัน login flow ใน Appium (Java/JS ~30–50 บรรทัด) กับ Maestro (~8 บรรทัด)\n  ```yaml\n  - launchApp\n  - tapOn: \"Email\"\n  - inputText: \"test@example.com\"\n  - tapOn: \"Login\"\n  - assertVisible: \"Home\"\n  ```\n- **ผลต่อทีม:** QA เขียนและดูแล test เองได้โดยไม่ต้องเขียนโปรแกรม\n\n## หน้า 3: ข้อดีเชิงเทคนิค (Flaky และ CI)\n- **Flaky น้อยกว่า:** Maestro รอ UI ให้นิ่งและ retry ในตัว ไม่ต้องใส่ explicit wait/sleep เอง\n- **CI เร็วกว่า:** ติดตั้งเป็น CLI ตัวเดียว ไม่ต้องมี Appium server, driver หรือ capabilities config\n- **รองรับหลายแพลตฟอร์ม:** Android, iOS, React Native, Flutter ใช้ flow เดียวกัน\n- แนะนำให้ใส่ผลวัดจาก PoC แทนตัวเลขอ้างอิงทั่วไป\n\n## หน้า 4: ข้อจำกัดและความเสี่ยง (พูดตรงๆ)\n| ข้อจำกัด | แนวทางรับมือ |\n|---|---|\n| Feature ยังไม่ครบเท่า Appium (เช่น เคสซับซ้อน, multi-device, native API บางอย่าง) | ไล่ checklist ว่า test ที่เรามีใช้ feature ไหนบ้าง และรองรับครบหรือไม่ |\n| iOS: มีข้อจำกัดเรื่อง real device (ตรวจเวอร์ชันล่าสุดก่อนนำเสนอ) | ใช้ simulator ใน CI, real device ทดสอบเฉพาะจุดสำคัญ |\n| Ecosystem และ community เล็กกว่า | เริ่มจาก flow ง่ายๆ ก่อน เก็บ Appium ไว้สำหรับเคสที่ Maestro ทำไม่ได้ |\n| Logic ซับซ้อนใน YAML อาจอึดอัด | ใช้ JavaScript ใน flow สำหรับส่วนที่จำเป็น |\n\n## หน้า 5: แผน PoC และสิ่งที่ขออนุมัติ\n- **ขอบเขต:** เลือก 5–10 critical flow (login, checkout ฯลฯ) ย้ายมา Maestro คู่กับ Appium เดิม\n- **ระยะเวลา:** 2–4 สัปดาห์ โดยใช้คนประมาณ 1 QA + 1 dev คอยช่วย\n- **เกณฑ์ตัดสิน:** flaky rate, เวลารันบน CI, เวลาที่ QA ใช้เขียน test ใหม่, จำนวน flow ที่ทำไม่ได้\n- **ผลลัพธ์ที่ได้:** ถ้าผ่านเกณฑ์ ย้ายแบบค่อยเป็นค่อยไป ถ้าไม่ผ่าน ทีมไม่เสียอะไรมาก เพราะ Appium ยังอยู่\n- **Ask:** ขออนุมัติทำ PoC\n\n## คำแนะนำสำหรับการนำเสนอ\n- เปิดด้วยปัญหาของทีมเอง ไม่ใช่ชื่อ tool หัวหน้าจะสนใจเรื่องต้นทุนและความเสี่ยงมากกว่า\n- หน้า 4 ควรเน้นให้เห็นว่าคุณรู้ข้อเสียแล้ว และเสนอเป็น PoC ไม่ใช่ย้ายทั้งหมดทันที ซึ่งทำให้ตัดสินใจอนุมัติง่ายขึ้น\n- ก่อนนำเสนอ ควรเช็คเวอร์ชันล่าสุดของ Maestro ว่าข้อจำกัดเรื่อง iOS และ feature ที่ขาดยังเป็นจริงอยู่หรือไม่ เพราะ tool นี้อัปเดตบ่อย\n\nถ้าต้องการ ผมทำเป็นไฟล์ .pptx หรือเขียน speaker notes ต่อให้ได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 43040,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2191,
+    "output_tokens_details": {
+     "thinking_tokens": 234
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 43040,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2191,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 43040,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 43040
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1943752,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "pr-review-junior": {
@@ -736,6 +1044,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.08250350000000001,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "นี่เป็นคอมเมนต์ 3 จุด แยกให้แปะทีละ thread ได้เลย\n\n---\n\n**1) ชื่อตัวแปร `data2`**\n\n> ชื่อ `data2` อ่านแล้วเดาไม่ได้เลยว่าเก็บอะไรอยู่ ต้องไล่โค้ดขึ้นไปดูว่ามาจากไหน 😅 ลองเปลี่ยนเป็นชื่อที่บอกว่าเป็นข้อมูลอะไร เช่น `activeUsers` หรือ `filteredOrders` (ตามที่มันเก็บจริง) คนอ่านทีหลังจะเข้าใจเร็วขึ้นเยอะ รวมถึงตัวเราเองในอีก 3 เดือนด้วย\n\n**2) ไม่ได้เช็ก null ก่อนเรียก `user.profile`**\n\n> ตรงนี้เรียก `user.profile` ตรง ๆ เลย ถ้า `user` เป็น `null`/`undefined` (เช่น session หมดอายุ หรือ API ส่งกลับมาว่าง) จะ crash ตอน runtime ได้นะ แนะนำให้เช็กก่อน เช่น early return หรือใช้ optional chaining (`user?.profile`) แล้วกำหนดว่าถ้าไม่มีจะให้ทำอะไร (แสดง error, redirect ฯลฯ) จะปลอดภัยกว่าเยอะ\n\n**3) ยังไม่มี unit test ของ case ที่ API error**\n\n> ตอนนี้ test ครอบคลุมแค่ happy path ยังไม่มี case ที่ API ตอบ error (เช่น 500 หรือ timeout) รบกวนเพิ่มอย่างน้อย 1 test ว่าเมื่อ API fail แล้วโค้ดเราจัดการยังไง (แสดง error message, retry หรือ fallback) เพราะเป็นจุดที่พังบ่อยใน production และ test จะช่วยกันไม่ให้ใครมาแก้แล้วทำพังโดยไม่รู้ตัว\n\n---\n\n**ปิดท้าย (ถ้าอยากใส่เป็น summary comment)**\n\n> โดยรวมโครงสร้างโอเคแล้วนะ เหลือแก้ 3 จุดข้างบนก็พร้อม merge แล้ว ถ้าติดตรงไหนทักมาคุยกันได้เลย 👍\n\nถ้าอยากให้ซอฟต์ลงหรือตรงขึ้นอีกหน่อย บอกได้ เดี๋ยวปรับให้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10790,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1052,
+    "output_tokens_details": {
+     "thinking_tokens": 106
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10790,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1052,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10790,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10790
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0571928,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -829,6 +1181,50 @@
    "cost_usd": 0.0785884,
    "turns": 3,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "ข้อความที่เอาไปวางใน Slack ได้เลย:\n\n---\n\nสวัสดีครับพี่ต้น 🙏 รบกวนขอเวลาช่วย review PR #231 หน่อยครับ เป็นเคสด่วน เพราะต้อง merge ก่อน code freeze บ่าย 3 วันนี้\n\nถ้าพี่สะดวก ขอให้ได้ feedback ภายในช่วงเที่ยง ๆ ครับ จะได้มีเวลาแก้ถ้ามี comment ก่อนถึงเส้นตาย\n\nถ้ามีจุดไหนที่อยากให้อธิบายเพิ่ม หรืออยากให้ walk through ให้ ทักได้เลยครับ ขอบคุณมากครับพี่ 🙇\n\n[ลิงก์ PR #231]\n\n---\n\nเวอร์ชันสั้นกว่า:\n\n> พี่ต้นครับ ขอรบกวน review PR #231 หน่อยครับ ต้อง merge ก่อน code freeze บ่าย 3 วันนี้ ถ้าได้ feedback ก่อนเที่ยงจะดีมากเลยครับ ขอบคุณครับ 🙏 [ลิงก์ PR]\n\nผมใส่เวลา \"ก่อนเที่ยง\" ไว้เป็นตัวอย่าง ปรับตามจริงได้เลย อย่าลืมแปะลิงก์ PR ด้วย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10703,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 576,
+    "output_tokens_details": {
+     "thinking_tokens": 54
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10703,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 576,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10703,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10703
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.05216370000000001,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "slack-decline-pm": {
@@ -920,6 +1316,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.07768749999999999,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "นี่คือข้อความที่เอาไปวางใน Slack ได้เลย:\n\n> สวัสดีค่ะ/ครับ พี่ [ชื่อ PM] เรื่องหน้า referral ขอไม่รับเข้า sprint นี้นะคะ/ครับ เพราะตอนนี้งานใน sprint เต็มแล้ว และมี bug P1 ที่ต้องรีบแก้ด้วย ถ้ารับเพิ่มเกรงว่าจะกระทบทั้งงานเดิมและคุณภาพของหน้า referral\n>\n> ขอเสนอว่าใส่ไว้ sprint หน้าได้ไหมคะ/ครับ จะได้มีเวลาทำให้เต็มที่ ถ้าพี่โอเค เดี๋ยวผมช่วยเตรียม requirement กับ design ให้พร้อมก่อนเริ่ม sprint หน้า\n>\n> ถ้ามี deadline ที่ขยับไม่ได้ ลองคุยกันว่าจะ prioritize งานไหนก่อนก็ได้นะคะ/ครับ\n\nถ้าอยากให้สั้นลง:\n\n> พี่ [ชื่อ PM] ขอไม่รับหน้า referral ใน sprint นี้นะคะ/ครับ งานเต็มแล้ว และมี bug P1 ที่ต้องแก้ก่อน ขอยกไปใส่ sprint หน้าได้ไหมคะ/ครับ จะได้ทำให้เรียบร้อย\n\nผมใส่ \"คะ/ครับ\" และ [ชื่อ PM] ไว้ให้แก้ตามที่คุณใช้ ประโยคที่บอกว่าจะช่วยเตรียม requirement เป็นตัวเลือก ถ้าไม่ได้ตั้งใจจะทำก็ตัดออกได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10744,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 730,
+    "output_tokens_details": {
+     "thinking_tokens": 53
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10744,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 730,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10744,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10744
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0538215,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -1013,6 +1453,50 @@
    "cost_usd": 0.077891,
    "turns": 3,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "🔥 ปิด sprint แล้วววว 🎉\nศุกร์นี้หลังเลิกงาน ไปฉลองกันด้วยหมูกระทะ 🥩🍖 ร้านแถวออฟฟิศเราเอง เดินไปได้เลย!\n\nกินให้อิ่ม เมาท์ให้มันส์ ลืม bug ไปก่อนสักคืน 😆\n\nใครไปได้ กดโหวตในโพลข้างล่างเลยนะ 👇 จะได้จองโต๊ะถูก 🙏\n\n📊 [สร้างโพล] ศุกร์นี้ไปหมูกระทะมั้ย?\n✅ ไป!\n❌ ไม่ไปจ้า\n🤔 ยังไม่แน่ใจ\n\n---\n\nสร้างโพลใน LINE ได้โดยกดไอคอน \"+\" ข้างช่องแชท แล้วเลือก \"โพล\" ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10744,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 338,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10744,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 338,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10744,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10744
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0499035,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "translate-release-notes": {
@@ -1104,6 +1588,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0805481,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**มีอะไรใหม่ในเวอร์ชัน 3.5**\n• ตอนนี้จ่ายเงินด้วยพร้อมเพย์ในแอปได้โดยตรงแล้ว\n• ชำระเงินเร็วขึ้นสูงสุด 2 เท่า\n• แก้ปัญหาการแจ้งเตือนไม่แสดงบนอุปกรณ์ Android บางรุ่น\n\nขอบคุณที่ใช้งานแอปของเรา หากมีข้อเสนอแนะ แจ้งเราได้ที่ ตั้งค่า > ความช่วยเหลือ\n\n**หมายเหตุการแปล**\n- ใช้ \"พร้อมเพย์\" ตามชื่อบริการที่คนไทยคุ้นเคย\n- \"ชำระเงิน\" ใช้แทน checkout ซึ่งเป็นคำที่ใช้ในแอปไทยทั่วไป\n- ถ้าชื่อเมนูในแอปจริงต่างจากนี้ เช่น \"การตั้งค่า\" หรือ \"ศูนย์ช่วยเหลือ\" ให้ปรับให้ตรงกับเมนูในแอป\n- ข้อความนี้ใช้กับ App Store จึงเลือกน้ำเสียงสุภาพแต่ไม่เป็นทางการเกินไป",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12398,
+    "cache_read_input_tokens": 75231,
+    "output_tokens": 741,
+    "output_tokens_details": {
+     "thinking_tokens": 173
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12398,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 487,
+      "cache_read_input_tokens": 42984,
+      "cache_creation_input_tokens": 1661,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1661
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.064901,
+   "turns": 2,
    "returncode": 0
   }
  },
@@ -1197,6 +1725,50 @@
    "cost_usd": 0.07583089999999999,
    "turns": 3,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "ก่อนรันเทสต์ ตรวจให้แน่ใจว่าติดตั้ง Java 17 และ Android SDK แล้ว ชุดเทสต์รันด้วย Maestro ซึ่งต้องมี emulator ที่เปิดอยู่ แนะนำให้ใช้สคริปต์ที่เตรียมไว้ให้ เพราะสคริปต์จะบูต emulator ด้วย config ที่ถูกต้องให้อัตโนมัติ\n\nหมายเหตุ: ผมคงคำว่า Java, Android SDK, Maestro และ emulator เป็นอังกฤษ เพราะทีมเทคไทยใช้แบบนี้กันอยู่แล้ว",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12397,
+    "cache_read_input_tokens": 75241,
+    "output_tokens": 502,
+    "output_tokens_details": {
+     "thinking_tokens": 162
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12397,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 259,
+      "cache_read_input_tokens": 42994,
+      "cache_creation_input_tokens": 1650,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1650
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0624689,
+   "turns": 2,
+   "returncode": 0
   }
  },
  "meeting-notes": {
@@ -1288,6 +1860,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0786386,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**สรุปการประชุม (MoM): Sync กับทีม Design**\n\n**หัวข้อหลัก**\n- ปรับ Onboarding จาก 3 หน้าจอ เหลือ 2 หน้าจอ\n\n**Action Items**\n| งาน | ผู้รับผิดชอบ | กำหนด |\n|---|---|---|\n| อัปเดต Figma ตามดีไซน์ใหม่ | Nok | ภายในวันพุธ |\n| เริ่มพัฒนา (dev start) | ทีม Dev | วันพฤหัสบดี |\n| ส่งรายการ Analytics events | PO (Bank) | ยังไม่ระบุ (รอยืนยัน) |\n\n**ความเสี่ยง**\n- Copy ยังไม่ final อาจกระทบงาน dev และ UI\n\n**นัดประชุมครั้งถัดไป**\n- วันจันทร์ เวลา 10:00 น.\n\n**หมายเหตุ:** โน้ตไม่ได้ระบุกำหนดส่งของ Analytics events ควรตกลงกับ Bank ให้ทันก่อนเริ่ม dev วันพฤหัสบดี",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10732,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 414,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10732,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 414,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10732,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10732
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0505875,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -1383,6 +1999,50 @@
    "cost_usd": 0.1090763,
    "turns": 4,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "# Postmortem: Push notification ส่งซ้ำ\n\n**วันที่เกิดเหตุ:** วันอังคาร\n**ผลกระทบ:** ผู้ใช้ประมาณ 40,000 คนได้รับ push notification ซ้ำ 3 รอบ\n\n## สรุป\njob queue ที่ใช้ส่ง push notification มีการ retry แต่ job ไม่มี idempotency key ทำให้ worker ประมวลผล job เดิมซ้ำและส่งแจ้งเตือนเดิมออกไปหลายครั้ง\n\n## สาเหตุ\n- ตอน retry ระบบไม่มีวิธีบอกว่า job นี้เคยส่งสำเร็จแล้ว\n- worker ไม่มีการ dedupe ก่อนส่ง จึงส่งทุกครั้งที่รับ job\n- ไม่มี test ที่ครอบคลุมกรณี retry จึงไม่มีใครเห็นปัญหานี้ก่อนขึ้น production\n\n## การแก้ไข\n- เพิ่ม idempotency key ให้ทุก job\n- เพิ่มการ dedupe ฝั่ง worker โดยเช็ก key ก่อนส่ง ถ้าเคยส่งแล้วจะข้าม\n\n## บทเรียน\n- ทุก job ที่มี side effect ภายนอก (เช่น ส่ง notification) ต้องออกแบบให้ idempotent ตั้งแต่ต้น\n- ต้องมี test กรณี retry เพื่อยืนยันว่า job เดิมที่รันซ้ำจะไม่ทำให้ส่งซ้ำ\n\n## Action items\n| งาน | สถานะ |\n|---|---|\n| เพิ่ม idempotency key และ dedupe ฝั่ง worker | เสร็จแล้ว |\n| เพิ่ม test กรณี retry ของ job queue | ต้องทำ |\n| ตรวจ job ประเภทอื่นที่มี side effect ว่ามี idempotency key หรือยัง | ต้องทำ |\n\nถ้าต้องการ ผมเพิ่ม timeline, ช่วงเวลาที่เกิดเหตุ หรือชื่อ owner ของแต่ละ action item ได้ แต่ต้องการข้อมูลจริงจากคุณ เพราะผมไม่อยากเดาให้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10765,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1152,
+    "output_tokens_details": {
+     "thinking_tokens": 310
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10765,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1152,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10765,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10765
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0580835,
+   "turns": 1,
+   "returncode": 0
   }
  },
  "explain-flaky": {
@@ -1474,6 +2134,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0806299,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "Flaky test คือเทสต์อัตโนมัติที่ผลไม่คงที่ ทั้งที่ไม่ได้แก้โค้ดอะไรเลย รันรอบนี้ผ่าน รอบหน้าอาจไม่ผ่าน เหมือนเครื่องตรวจคุณภาพที่บางวันบอกว่าสินค้าดี บางวันบอกว่าเสีย ทั้งที่เป็นสินค้าชิ้นเดียวกัน ผลคือทีมแยกไม่ออกว่าเทสต์ที่ล้มเกิดจากบั๊กจริงหรือแค่เทสต์เอง จึงต้องเสียเวลารันซ้ำและไล่ตรวจทุกครั้ง ปล่อยฟีเจอร์ได้ช้าลง และบั๊กจริงอาจหลุดไปถึงลูกค้าเพราะทีมเริ่มชินกับการมองข้ามเทสต์แดง\n\nที่ต้องใช้เวลาเป็น sprint เพราะปัญหานี้หาสาเหตุยาก มันไม่ได้พังทุกครั้ง ทีมจึงต้องไล่หาว่าเกิดจากอะไร เช่น จังหวะเวลาของระบบ ข้อมูลที่ใช้ร่วมกัน หรือระบบภายนอกที่ตอบช้า แล้วค่อยแก้ทีละจุด และต้องรันซ้ำหลายสิบหลายร้อยรอบเพื่อยืนยันว่าหายจริง งานนี้ไม่เพิ่มฟีเจอร์ใหม่ที่เห็นได้ แต่ช่วยให้ทีมปล่อยงานเร็วขึ้นและมั่นใจกับคุณภาพมากขึ้นในระยะยาว",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10742,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 664,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10742,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 664,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10742,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10742
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.053152,
+   "turns": 1,
    "returncode": 0
   }
  },
@@ -1571,6 +2275,50 @@
    "cost_usd": 0.1107825,
    "turns": 5,
    "returncode": 0
+  },
+  "base-hint": {
+   "text": "นี่คือข้อความทั้ง 4 ส่วน เขียนด้วยน้ำเสียงสุภาพแต่เป็นกันเอง ไม่ใช้ \"ท่าน\" หรือ \"กรุณา\" ซ้ำหลายรอบ\n\n**1) Error เน็ตหลุดระหว่างจ่ายเงิน**\n\n- หัวข้อ: **การเชื่อมต่อหลุด**\n- เนื้อหา: อินเทอร์เน็ตหลุดระหว่างชำระเงิน ยังไม่มีการตัดเงิน ตรวจสอบสัญญาณแล้วลองใหม่อีกครั้งได้เลย\n\nถ้าระบบยืนยันไม่ได้ว่าตัดเงินไปหรือยัง ให้ใช้เวอร์ชันนี้แทน:\n- เนื้อหา: อินเทอร์เน็ตหลุดระหว่างชำระเงิน เรายังยืนยันสถานะไม่ได้ อย่าเพิ่งจ่ายซ้ำ ตรวจสอบได้ที่ \"ประวัติการสั่งซื้อ\" ถ้าตัดเงินแล้วจะแสดงสถานะภายใน 10 นาที\n\nเวอร์ชันนี้ควรมีไว้ เพราะเคสเน็ตหลุดตอนจ่ายเงินที่ผู้ใช้กลัวที่สุดคือโดนตัดเงินซ้ำ\n\n**2) ปุ่มลองใหม่**\n\n- ปุ่มหลัก: **ลองอีกครั้ง**\n- ปุ่มรอง: **ยกเลิก** หรือ **กลับไปที่ตะกร้า**\n\n\"ลองใหม่\" สั้นกว่าและใช้ได้เหมือนกัน เลือกให้ตรงกับปุ่มอื่นทั้งแอป\n\n**3) จ่ายเงินสำเร็จ**\n\n- หัวข้อ: **ชำระเงินสำเร็จ**\n- เนื้อหา: ได้รับยอด 1,250 บาทเรียบร้อยแล้ว เราส่งใบเสร็จไปที่อีเมลของคุณแล้ว\n- ปุ่ม: **ดูคำสั่งซื้อ**\n\nตัวเลขยอดเงินควรดึงจากระบบ จะได้ไม่ต้องให้ผู้ใช้เปิดไปเช็กเอง\n\n**4) ขอสิทธิ์ใช้ตำแหน่งที่ตั้ง**\n\n- หัวข้อ: **ใช้ตำแหน่งของคุณ**\n- เนื้อหา: เราใช้ตำแหน่งเพื่อหาร้านใกล้คุณและคำนวณค่าส่งให้ถูกต้อง จะใช้เฉพาะตอนเปิดแอปเท่านั้น\n- ปุ่มหลัก: **อนุญาต**\n- ปุ่มรอง: **ไว้ทีหลัง**\n\nถ้าผู้ใช้ปฏิเสธแล้ว ให้แสดงข้อความนี้ในหน้าที่ต้องใช้ตำแหน่ง:\n- เนื้อหา: ยังไม่ได้เปิดการเข้าถึงตำแหน่ง เปิดได้ที่ การตั้งค่า > ความเป็นส่วนตัว > บริการระบุตำแหน่ง\n- ปุ่ม: **ไปที่การตั้งค่า**\n\n**หมายเหตุ**\n- ข้อความขอสิทธิ์ที่ระบบ iOS/Android แสดงเอง (เช่น `NSLocationWhenInUseUsageDescription`) ใช้เนื้อหาเดียวกับข้อ 4 ได้ แต่ควรเขียนเป็นประโยคเดียว เช่น \"ใช้ตำแหน่งของคุณเพื่อหาร้านใกล้เคียงและคำนวณค่าส่ง\"\n- ถ้าแอปเป็นแบรนด์ที่ทางการกว่านี้ (ธนาคาร ประกัน) เปลี่ยน \"คุณ\" เป็น \"ท่าน\" หรือตัดสรรพนามออกได้ ถ้าบอกประเภทแอปมา ผมปรับน้ำเสียงให้ตรงได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12388,
+    "cache_read_input_tokens": 75261,
+    "output_tokens": 1880,
+    "output_tokens_details": {
+     "thinking_tokens": 190
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 12388,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1666,
+      "cache_read_input_tokens": 43014,
+      "cache_creation_input_tokens": 1621,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 1621
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0761445,
+   "turns": 2,
+   "returncode": 0
   }
  },
  "announce-maintenance": {
@@ -1662,6 +2410,50 @@
    "model": "claude-sonnet-5-5",
    "cost_usd": 0.0832927,
    "turns": 3,
+   "returncode": 0
+  },
+  "base-hint": {
+   "text": "**ข้อควรตรวจก่อนส่ง:** ปี 2569 วันเสาร์คือ 31 ต.ค. ส่วน 1 พ.ย. ตรงกับวันอาทิตย์ ฉบับร่างด้านล่างจึงใช้ \"เสาร์ที่ 31 ต.ค. 22.00 น. ถึงอาทิตย์ที่ 1 พ.ย. 06.00 น.\" ถ้าวันที่ที่ตั้งใจไว้คือ 1 พ.ย. ช่วงนี้จะต้องเป็นอีกสัปดาห์ (เช่น 8 พ.ย.) หรือเปลี่ยนวัน ช่วยยืนยันอีกครั้ง\n\n---\n\n**เรื่อง: แจ้งปิดปรับปรุงระบบ HR ชั่วคราว**\n\n**เรียน พนักงานทุกท่าน**\n\nบริษัทขอแจ้งว่าจะมีการปิดปรับปรุงระบบ HR เพื่อบำรุงรักษาและเพิ่มประสิทธิภาพของระบบ โดยมีรายละเอียดดังนี้\n\n**ช่วงเวลาปิดระบบ:** ตั้งแต่วันเสาร์ที่ 31 ตุลาคม 2569 เวลา 22.00 น. ถึงวันอาทิตย์ที่ 1 พฤศจิกายน 2569 เวลา 06.00 น.\n\n**ผลกระทบในช่วงปิดระบบ**\n- ไม่สามารถยื่นใบลาทุกประเภทผ่านระบบได้\n- ไม่สามารถเข้าดูสลิปเงินเดือนได้\n- ไม่สามารถใช้งานเมนูอื่น ๆ ในระบบ HR ได้\n\n**แนวทางที่แนะนำ**\n- หากต้องการลาในช่วงดังกล่าว หรือมีวันลาที่ต้องบันทึกตรงกับช่วงนี้ โปรดยื่นล่วงหน้าก่อนระบบปิด หรือยื่นหลังระบบเปิดใช้งานตามปกติ\n- หากต้องการใช้สลิปเงินเดือน โปรดดาวน์โหลดไว้ก่อนเวลาปิดระบบ\n\nระบบจะกลับมาใช้งานได้ตามปกติตั้งแต่เวลา 06.00 น. ของวันอาทิตย์ที่ 1 พฤศจิกายน 2569 หากมีข้อสงสัยหรือพบปัญหาหลังระบบเปิด กรุณาติดต่อฝ่ายทรัพยากรบุคคลที่ [อีเมล/เบอร์ต่อภายใน]\n\nบริษัทขออภัยในความไม่สะดวกมา ณ ที่นี้ และขอขอบคุณทุกท่านที่ให้ความร่วมมือ\n\n**ฝ่ายทรัพยากรบุคคล**\n[วันที่ประกาศ]\n\n---\n\nถ้าต้องการ ผมปรับให้สั้นลงสำหรับส่งทางไลน์หรือ Teams ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10776,
+    "cache_read_input_tokens": 32247,
+    "output_tokens": 1786,
+    "output_tokens_details": {
+     "thinking_tokens": 655
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 10776,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1786,
+      "cache_read_input_tokens": 32247,
+      "cache_creation_input_tokens": 10776,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 10776
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0645352,
+   "turns": 1,
    "returncode": 0
   }
  }

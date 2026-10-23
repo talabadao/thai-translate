@@ -25,7 +25,10 @@ Script: `python3 "${CLAUDE_SKILL_DIR}/../thai-writing/scripts/thai_native.py" --
 | `self_check` | auto, lint, checklist | when to run the lint |
 | `file_hook` | warn, off | lint Markdown/text files after Write/Edit |
 | `prompt_hook` | auto, always, off | add how the glossary writes the tech terms in your message (auto = only when the message is about Thai) |
+| `prompt_cards` | on, off | with the glossary note, also add short reference cards for the task (genre rules once per session, register, translation patterns) |
+| `stop_hook` | auto, off | if Claude's final reply has a certain Thai error (ครับ/ค่ะ with a slash, misspelled particle), ask once for a corrected reply |
 | `post_hook` | off, warn, block-once | lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it |
+| `learn` | off, on | thai-learn: keep local copies of Thai files Claude writes so it can learn from your edits (user config only; a project file cannot turn it on) |
 | `term` | `"<term> <policy> [thai]"` | personal override for one term |
 
 Add `--project` to save in `.thai-native/config.json` at the project root (commit it to share with the team). Claude Code users can also set register, particle, term policy and the file hook in `/plugin configure thai-native@thai-native`; the config file wins when both are set.

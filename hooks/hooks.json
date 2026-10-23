@@ -1,5 +1,5 @@
 {
-  "description": "thai-native: (1) when a message is about Thai writing, add how the glossary writes the tech terms it contains (prompt_hook, default auto, silent when no term matches); (2) lint Thai text in Markdown/text files Claude just wrote (file_hook, default warn); (3) if enabled with post_hook, lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it (default off).",
+  "description": "thai-native: (1) when a message is about Thai writing, add how the glossary writes the tech terms it contains, plus short reference cards (genre core card once per session, register card, translation pattern cards; prompt_cards, default on; prompt_hook, default auto, silent when nothing matches); (2) lint Thai text in Markdown/text files Claude just wrote, with ❌/✅ cards of the flagged rules (file_hook, default warn); (3) if enabled with post_hook, lint Thai text before Jira/Confluence/Slack/Linear/Notion MCP tools post it (default off); (4) after compaction, forget which cards this session already got; (5) when Claude's final reply has a certain error in Thai (ครับ/ค่ะ with a slash, a misspelled particle), ask for one corrected reply (stop_hook, default auto; at most once per reply and 3 times per session).",
   "hooks": {
     "PostToolUse": [
       {
@@ -45,6 +45,39 @@
               "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
               "hook",
               "prompt"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
+              "hook",
+              "session-start"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/thai-writing/scripts/thai_native.py",
+              "hook",
+              "stop"
             ],
             "timeout": 10
           }

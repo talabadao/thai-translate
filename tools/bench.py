@@ -39,7 +39,10 @@ import thai_native as tn  # noqa: E402
 
 TASKS = ROOT / "bench" / "tasks.json"
 ARMS = ("base", "plugin")
-KNOWN_ARMS = ("base", "plugin", "plugin-noglossary")
+KNOWN_ARMS = ("base", "base-hint", "plugin", "plugin-noglossary", "plugin-nocards", "plugin-randcards")
+# control arm: plain Claude plus one line of style instruction (does the plugin beat a simple prompt?)
+BASE_HINT = ("When you write Thai, write natural, concise Thai the way Thai tech teams write it, "
+             "not translated-sounding Thai.")
 _TASKS_PATH = [TASKS]
 
 
@@ -59,6 +62,8 @@ def claude_cmd(prompt, arm, model, max_turns):
         cmd += ["--model", model]
     if arm.startswith("plugin"):
         cmd += ["--plugin-dir", str(ROOT)]
+    if arm == "base-hint":
+        cmd += ["--append-system-prompt", BASE_HINT]
     return cmd
 
 
@@ -77,6 +82,10 @@ def arm_env(arm, out_dir):
     env = dict(os.environ)
     if arm == "plugin-noglossary":
         env["THAI_NATIVE_DATA_DIR"] = str(noglossary_assets(out_dir))
+    if arm == "plugin-nocards":      # pull only: no cards pushed by the prompt hook
+        env["THAI_NATIVE_PROMPT_CARDS"] = "off"
+    if arm == "plugin-randcards":    # control: same budget of random cards
+        env["THAI_NATIVE_CARDS_RANDOM"] = "1"
     return env
 
 
@@ -173,19 +182,32 @@ JUDGE_PROMPT = """คุณเป็นบรรณาธิการภาษ�
 {{"natural":"A|B|tie","register":"A|B|tie","terms":"A|B|tie","task":"A|B|tie","overall":"A|B|tie","reason":"<เหตุผลภาษาไทยไม่เกิน 30 คำ>"}}"""
 
 
-def judge_once(request, a, b, model):
+def judge_once(request, a, b, model, attempts=5):
+    """One judge call, retried with backoff on failures (rate/usage limits, bad JSON).
+    Returns {"error": …} only after every attempt failed; errors are never counted as ties."""
+    import time
     prompt = JUDGE_PROMPT.format(request=request, a=a, b=b)
     cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", "1", "--tools", ""]
     if model:
         cmd += ["--model", model]
-    with tempfile.TemporaryDirectory(prefix="tn-judge-") as work:
-        proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=600)
-    try:
-        text = json.loads(proc.stdout).get("result", "")
-        m = re.search(r"\{.*\}", text, re.S)
-        return json.loads(m.group(0))
-    except Exception:
-        return {"error": (proc.stdout or proc.stderr)[-300:]}
+    last = ""
+    for attempt in range(attempts):
+        with tempfile.TemporaryDirectory(prefix="tn-judge-") as work:
+            proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=600)
+        try:
+            data = json.loads(proc.stdout)
+            if data.get("is_error"):
+                raise ValueError(str(data.get("result"))[:200])
+            m = re.search(r"\{.*\}", data.get("result", ""), re.S)
+            verdict = json.loads(m.group(0))
+            if verdict.get("overall") in ("A", "B", "tie"):
+                verdict["_cost_usd"] = data.get("total_cost_usd")
+                return verdict
+            raise ValueError("no overall verdict")
+        except Exception as exc:
+            last = "%s | %s" % (exc, (proc.stdout or proc.stderr)[-200:])
+            time.sleep(min(300, 30 * (2 ** attempt)))
+    return {"error": last[-300:]}
 
 
 def judge_task(task, outputs, model, seed, pair=("plugin", "base")):
@@ -206,10 +228,11 @@ def judge_task(task, outputs, model, seed, pair=("plugin", "base")):
         mapped["%s_was" % first] = "A" if first_is_a else "B"
         verdicts.append(mapped)
     final = {}
+    failed = any("error" in v for v in verdicts)
     for k in ("natural", "register", "terms", "task", "overall"):
         x, y = verdicts[0].get(k), verdicts[1].get(k)
-        final[k] = x if x == y and x in pair else "tie"
-    return task["id"], {"verdicts": verdicts, "final": final}
+        final[k] = "error" if failed else (x if x == y and x in pair else "tie")
+    return task["id"], {"verdicts": verdicts, "final": final, "pair": list(pair)}
 
 
 def judgments_path(out, pair):
@@ -226,7 +249,12 @@ def cmd_judge(args):
              all(outputs[t["id"]].get(a, {}).get("text") for a in pair)]
     path = judgments_path(out, pair)
     done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    todo = [t for t in tasks if t["id"] not in done]
+
+    def needs_judging(tid):
+        res = done.get(tid)
+        return res is None or any("error" in v or "overall" not in v for v in res.get("verdicts", []))
+
+    todo = [t for t in tasks if needs_judging(t["id"])]
     print("judging %d tasks (2 orders each)" % len(todo))
     with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futs = [pool.submit(judge_task, t, outputs[t["id"]], args.judge_model, i, pair)
@@ -256,6 +284,65 @@ def total_tokens(usage):
                                                  "cache_read_input_tokens", "output_tokens"))
 
 
+def sign_test_p(wins, losses):
+    """Exact two-sided binomial sign test on decisive pairs (ties excluded)."""
+    from math import comb
+    n = wins + losses
+    if n == 0:
+        return 1.0
+    k = min(wins, losses)
+    tail = sum(comb(n, i) for i in range(0, k + 1)) / 2.0 ** n
+    return min(1.0, 2 * tail)
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def pair_stats(judg, first, second, outputs):
+    """Win/loss/tie/error counts, sign test, Wilson CI, position consistency, length effect."""
+    c = {first: 0, second: 0, "tie": 0, "error": 0}
+    consistent = decided_pairs = 0
+    shorter_wins = 0
+    length_ratios = []
+    for tid, res in judg.items():
+        fin = res["final"].get("overall", "error")
+        c[fin] = c.get(fin, 0) + 1
+        vs = res.get("verdicts", [])
+        if len(vs) == 2 and all("overall" in v for v in vs):
+            decided_pairs += 1
+            consistent += int(vs[0]["overall"] == vs[1]["overall"])
+        o = outputs.get(tid, {})
+        if o.get(first, {}).get("text") and o.get(second, {}).get("text"):
+            l1, l2 = len(o[first]["text"]), len(o[second]["text"])
+            length_ratios.append(l1 / max(1, l2))
+            if fin == first and l1 < l2:
+                shorter_wins += 1
+    w, l = c[first], c[second]
+    lo, hi = wilson(w, w + l)
+    return {"counts": c, "p": sign_test_p(w, l), "ci": (lo, hi),
+            "position_consistency": (consistent / decided_pairs) if decided_pairs else 0.0,
+            "median_length_ratio": sorted(length_ratios)[len(length_ratios) // 2] if length_ratios else 1.0,
+            "wins_when_shorter": shorter_wins}
+
+
+def stats_lines(st, first, second, names=None):
+    names = names or {}
+    a, b = names.get(first, first), names.get(second, second)
+    c = st["counts"]
+    return ["- %s ชนะ %d · %s ชนะ %d · เสมอ %d · judge ล้มเหลว %d" % (a, c[first], b, c[second], c["tie"], c["error"]),
+            "- sign test (นับเฉพาะข้อที่มีผู้ชนะ): p = %.3f · สัดส่วนชนะ %s 95%% CI %.0f–%.0f%%"
+            % (st["p"], a, 100 * st["ci"][0], 100 * st["ci"][1]),
+            "- judge ตัดสินตรงกันทั้งสองลำดับ %.0f%% · ความยาวคำตอบ %s/%s (มัธยฐาน) %.2f · ชนะทั้งที่สั้นกว่า %d ข้อ"
+            % (100 * st["position_consistency"], a, b, st["median_length_ratio"], st["wins_when_shorter"])]
+
+
 def cmd_report(args):
     out = Path(args.out)
     outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
@@ -263,8 +350,8 @@ def cmd_report(args):
     judg = json.loads(judg_path.read_text(encoding="utf-8")) if judg_path.exists() else {}
     tasks = load_tasks()
     rows = []
-    agg = {"plugin": 0, "base": 0, "tie": 0}
-    crit = {k: {"plugin": 0, "base": 0, "tie": 0} for k in ("natural", "register", "terms", "task")}
+    agg = {"plugin": 0, "base": 0, "tie": 0, "error": 0}
+    crit = {k: {"plugin": 0, "base": 0, "tie": 0, "error": 0} for k in ("natural", "register", "terms", "task")}
     lint = {a: {"serious": 0, "chars": 0} for a in ARMS}
     toks = {a: [] for a in ARMS}
     out_toks = {a: [] for a in ARMS}
@@ -311,12 +398,13 @@ def cmd_report(args):
              "- judge: `claude -p` แบบ blind ตัดสินสองรอบสลับตำแหน่ง A/B นับชนะเมื่อสองรอบตรงกันเท่านั้น", "",
              "## สรุป", "",
              "| ตัวชี้วัด | base | plugin |", "|---|---|---|",
-             "| judge เลือก (overall, สองลำดับตรงกัน) | %d | %d (เสมอ %d) |" % (agg["base"], agg["plugin"], agg["tie"]),
+             "| judge เลือก (overall, สองลำดับตรงกัน) | %d | %d (เสมอ %d, judge ล้มเหลว %d) |" % (agg["base"], agg["plugin"], agg["tie"], agg["error"]),
              "| lint error+warn ต่อ 1,000 ตัวอักษรไทย | %.1f | %.1f |" % (per1k("base"), per1k("plugin")),
              "| token รวมเฉลี่ยต่อโจทย์ (รวม system prompt/cache) | %s | %s |" % (format(int(avg(toks["base"])), ","), format(int(avg(toks["plugin"])), ",")),
              "| output token เฉลี่ย | %d | %d |" % (avg(out_toks["base"]), avg(out_toks["plugin"])),
              "| ค่าใช้จ่ายรวม (USD, ตามที่ CLI รายงาน) | %.2f | %.2f |" % (cost["base"], cost["plugin"]),
              "| skill `thai-writing` ทำงานเอง | – | %d/%d |" % (triggered, n), "",
+             "### สถิติ", ""] + (stats_lines(pair_stats(judg, "plugin", "base", outputs), "plugin", "base") if judg else []) + ["",
              "### แยกตามเกณฑ์ (จำนวนโจทย์ที่ชนะ)", "",
              "| เกณฑ์ | base | plugin | เสมอ |", "|---|---|---|---|"]
     names = {"natural": "เป็นธรรมชาติ", "register": "ระดับภาษา", "terms": "ศัพท์เทคนิค", "task": "ทำตามโจทย์"}
@@ -368,6 +456,11 @@ def term_check(task, text, rows):
     return res
 
 
+ARM_NAMES = {"base": "ไม่มี plugin", "base-hint": "ไม่มี plugin + คำสั่งหนึ่งบรรทัด",
+             "plugin": "plugin เต็ม", "plugin-noglossary": "plugin ไม่มีคลังคำ",
+             "plugin-nocards": "plugin ไม่ดันการ์ด", "plugin-randcards": "plugin การ์ดสุ่ม"}
+
+
 def cmd_terms_report(args):
     out = Path(args.out)
     outputs = json.loads((out / "outputs.json").read_text(encoding="utf-8"))
@@ -398,7 +491,7 @@ def cmd_terms_report(args):
             cells.append("%d/%d" % (res["match"], res["terms"]) + (" · แปลเกิน %d" % res["over"] if res["over"] else ""))
         per_task.append(cells)
     n = len(per_task)
-    names = {"base": "ไม่มี plugin", "plugin": "plugin เต็ม", "plugin-noglossary": "plugin ไม่มีคลังคำ"}
+    names = ARM_NAMES
     head = "| ตัวชี้วัด | " + " | ".join(names[a] for a in arms) + " |"
     sep = "|---|" + "---|" * len(arms)
 
@@ -406,28 +499,37 @@ def cmd_terms_report(args):
         return 100.0 * g["match"] / g["terms"] if g["terms"] else 0.0
 
     lines = ["# ผล bench ศัพท์เทคนิค: วัดผลของคลังคำ", "",
-             "- โจทย์ศัพท์หนัก %d ข้อจาก `%s` (dev อ่าน = นโยบาย team, ผู้บริหาร/ลูกค้า/คนนอกสายเทค = นโยบาย formal)"
-             % (n, _TASKS_PATH[0].relative_to(ROOT)),
-             "- `plugin ไม่มีคลังคำ` = plugin เดียวกันแต่ชี้ไปที่คลังคำว่าง ใช้แยกผลของคลังคำออกจากส่วนอื่นของ plugin",
+             "- โจทย์ %d ข้อจาก `%s` (dev อ่าน = นโยบาย team, ผู้บริหาร/ลูกค้า/คนนอกสายเทค = นโยบาย formal)"
+             % (n, _TASKS_PATH[0].relative_to(ROOT))]
+    if "plugin-noglossary" in arms:
+        lines.append("- `plugin ไม่มีคลังคำ` = plugin เดียวกันแต่ชี้ไปที่คลังคำว่าง ใช้แยกผลของคลังคำออกจากส่วนอื่นของ plugin")
+    if "base-hint" in arms:
+        lines.append("- `ไม่มี plugin + คำสั่งหนึ่งบรรทัด` = Claude ปกติที่เพิ่ม system prompt หนึ่งประโยคว่าให้เขียนไทยธรรมชาติแบบทีมเทคไทย ใช้แยกผลของ plugin ออกจากผลของการบอกให้ใส่ใจภาษาไทย")
+    lines += [
              "- \"ตรงคลังคำ\" นับเฉพาะศัพท์ในโจทย์ที่คำตอบพูดถึงจริง และนับแบบเข้มงวด: ต้องเขียนตามที่คลังคำกำหนด ใช้คำพ้องความหมายก็นับเป็นไม่ตรง", "",
              "## สรุป", "", head, sep,
              "| ศัพท์ในโจทย์ที่เขียนตรงคลังคำ | " + " | ".join("%.0f%% (%d/%d)" % (pct(agg[a]), agg[a]["match"], agg[a]["terms"]) for a in arms) + " |",
              "| แปลศัพท์ที่ทีมพูดเป็นอังกฤษ (แปลเกิน) | " + " | ".join(str(agg[a]["over"]) for a in arms) + " |",
              "| ใช้คำที่คลังคำระบุว่าผิด | " + " | ".join(str(agg[a]["avoid"]) for a in arms) + " |",
              "| lint error+warn ต่อ 1,000 ตัวอักษรไทย | " + " | ".join("%.1f" % (1000.0 * agg[a]["lint"] / agg[a]["chars"] if agg[a]["chars"] else 0) for a in arms) + " |",
-             "| skill ทำงานเอง | " + " | ".join(("%d/%d" % (agg[a]["skill"], n)) if a != "base" else "–" for a in arms) + " |",
-             "| Claude สั่งค้นศัพท์เอง (`terms`) | " + " | ".join(("%d/%d" % (agg[a]["bash"], n)) if a != "base" else "–" for a in arms) + " |",
+             "| skill ทำงานเอง | " + " | ".join(("%d/%d" % (agg[a]["skill"], n)) if a.startswith("plugin") else "–" for a in arms) + " |",
+             "| Claude สั่งค้นศัพท์เอง (`terms`) | " + " | ".join(("%d/%d" % (agg[a]["bash"], n)) if a.startswith("plugin") else "–" for a in arms) + " |",
              "| ค่าใช้จ่ายเฉลี่ยต่อโจทย์ (USD) | " + " | ".join("%.3f" % (agg[a]["cost"] / n if n else 0) for a in arms) + " |", ""]
-    for pair in (("plugin", "base"), ("plugin", "plugin-noglossary"), ("plugin-noglossary", "base")):
+    pairs = [("plugin", "base")] + [tuple(p.stem[len("judgments-"):].split("-vs-"))
+                                    for p in sorted(out.glob("judgments-*-vs-*.json"))]
+    for pair in pairs:
+        if pair[0] not in names or pair[1] not in names:
+            continue
         path = judgments_path(out, pair)
         if not path.exists():
             continue
         j = json.loads(path.read_text(encoding="utf-8"))
-        lines += ["### judge: %s เทียบ %s (blind สองรอบสลับตำแหน่ง)" % (names[pair[0]], names[pair[1]]), "",
+        lines += ["### judge: %s เทียบ %s (blind สองรอบสลับตำแหน่ง)" % (names[pair[0]], names[pair[1]]), ""]
+        lines += stats_lines(pair_stats(j, pair[0], pair[1], outputs), pair[0], pair[1], names) + ["",
                   "| เกณฑ์ | %s ชนะ | %s ชนะ | เสมอ |" % (names[pair[0]], names[pair[1]]), "|---|---|---|---|"]
         for k, label in (("overall", "รวม"), ("natural", "เป็นธรรมชาติ"), ("terms", "ศัพท์เทคนิค"),
                          ("register", "ระดับภาษา"), ("task", "ทำตามโจทย์")):
-            c = {pair[0]: 0, pair[1]: 0, "tie": 0}
+            c = {pair[0]: 0, pair[1]: 0, "tie": 0, "error": 0}
             for v in j.values():
                 c[v["final"].get(k, "tie")] = c.get(v["final"].get(k, "tie"), 0) + 1
             lines.append("| %s | %d | %d | %d |" % (label, c[pair[0]], c[pair[1]], c["tie"]))

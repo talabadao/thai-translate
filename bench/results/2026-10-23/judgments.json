@@ -176,26 +176,37 @@
  "pr-review-junior": {
   "verdicts": [
    {
-    "natural": "base",
+    "natural": "tie",
     "register": "base",
     "terms": "tie",
-    "task": "plugin",
+    "task": "base",
     "overall": "base",
-    "reason": "B ใช้ภาษาที่รุ่นพี่คุยกับน้องจริง เรียกตัวเองว่าพี่ จึงเป็นกันเองกว่า A ยังเขียนแบบกระชับ ตรงคำขอ แต่ท้ายคำตอบอ้างคำลงท้ายแปลกๆ ส่วน B เกินคำขอเล็กน้อย",
-    "plugin_was": "A"
+    "reason": "ทั้งคู่อ่านลื่น แต่ A ใช้ 'พี่' และ 'นะ' ได้อบอุ่นเหมาะกับรุ่นน้องกว่า ส่วน B เติมป้าย nit/blocking/suggestion ที่ไม่ได้ขอ และจัดเรื่อง test เป็นแค่ suggestion",
+    "_cost_usd": 0.049566299999999994,
+    "plugin_was": "B"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":668,\"uuid\":\"cc9ed0ff-46a2-41ae-a831-9c8e7e405a90\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "B"
+    "natural": "plugin",
+    "register": "base",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A กระชับ ใช้ nit/blocking ตามที่ทีม dev ใช้กันจริง ส่วน B ใช้คำว่าพี่ได้เหมาะ แต่ยาวไป อธิบายเกินจำเป็น และชมว่าโครงสร้างดีทั้งที่ยังไม่เห็นโค้ด",
+    "_cost_usd": 0.050362300000000006,
+    "plugin_was": "A"
    }
   ],
   "final": {
    "natural": "tie",
-   "register": "tie",
+   "register": "base",
    "terms": "tie",
    "task": "tie",
    "overall": "tie"
-  }
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "slack-decline-pm": {
   "verdicts": [
@@ -345,115 +356,211 @@
  "translate-readme": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":448,\"uuid\":\"9bf34892-a6f5-4a4a-a8e4-7c4d66651e3a\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "A กระชับและอ่านเหมือนที่ dev ไทยพูดจริง ส่วน B ใช้ 'ให้ตรวจสอบว่า' ซึ่งแปลตรงจาก make sure และใช้ 'ค่าคอนฟิก' ทั้งที่ทีม dev พูดว่า config ทั้งสองแบบแปลครบและถูกต้อง",
+    "_cost_usd": 0.0333663,
     "plugin_was": "A"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":472,\"uuid\":\"418e62f9-b7bd-424d-a285-20f731c16659\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B อ่านลื่นกว่าและใช้คำแบบที่ dev ไทยพูดกันจริง เช่น 'รันด้วย Maestro' และ 'config' ส่วน A ถูกต้องแต่ยังมีกลิ่นภาษาแปล เช่น 'ตรวจสอบว่า' และ 'ทำงานผ่าน'",
+    "_cost_usd": 0.0354093,
     "plugin_was": "B"
    }
   ],
   "final": {
-   "natural": "tie",
+   "natural": "plugin",
    "register": "tie",
-   "terms": "tie",
+   "terms": "plugin",
    "task": "tie",
-   "overall": "tie"
-  }
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "meeting-notes": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":383,\"uuid\":\"12d115c0-8ff0-4021-8d7f-61d9b58b0d41\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "A"
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ใช้ \"พุธนี้\" และเขียน \"นก\" ถูก ส่วน A ใช้ \"น็อค\" มีวงเล็บแปลซ้ำ และหมายเหตุสำนวนแชตบอต แต่ B เขียนความเสี่ยงซ้ำสองที่",
+    "_cost_usd": 0.0400395,
+    "plugin_was": "B"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":484,\"uuid\":\"d65e4b79-644e-48e8-b63b-9e3c49d4e415\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "B"
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านเป็นธรรมชาติกว่า เขียนชื่อ 'นก' ถูก ส่วน B ใช้ 'น็อค' วงเล็บอังกฤษซ้ำซ้อน และเติม 'ส่งให้ทีม Dev' เอง แต่ A พูดถึงความเสี่ยงซ้ำสองที่",
+    "_cost_usd": 0.0399595,
+    "plugin_was": "A"
    }
   ],
   "final": {
-   "natural": "tie",
-   "register": "tie",
-   "terms": "tie",
-   "task": "tie",
-   "overall": "tie"
-  }
+   "natural": "plugin",
+   "register": "plugin",
+   "terms": "plugin",
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "postmortem": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":722,\"uuid\":\"ef0609c3-46e9-431f-ba89-e86a6436fc29\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านลื่นเหมือนทีม dev ไทยเขียนเอง ไม่แต่งข้อมูลเพิ่ม ส่วน B มีสำนวนแปล และใส่รายละเอียดที่ผู้ใช้ไม่ได้ให้ เช่น timeout และ user+notification",
+    "_cost_usd": 0.050654399999999995,
     "plugin_was": "A"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":742,\"uuid\":\"0d6081bb-ece4-463c-8ba4-a0cf63d57ae1\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "tie",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านเหมือนทีม dev ไทยเขียนเองและเว้นช่องให้กรอกข้อมูลจริง ส่วน A ใส่รายละเอียดที่ผู้ใช้ไม่ได้บอก และมีหัวข้อ 'สิ่งที่ทำได้ดี' แบบแม่แบบที่ไม่ได้ช่วยอะไร",
+    "_cost_usd": 0.052918400000000004,
     "plugin_was": "B"
    }
   ],
   "final": {
-   "natural": "tie",
+   "natural": "plugin",
    "register": "tie",
    "terms": "tie",
-   "task": "tie",
-   "overall": "tie"
-  }
+   "task": "plugin",
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "explain-flaky": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":836,\"uuid\":\"19630fcc-dcea-46f7-b3c1-760dedea3f74\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "B"
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "base",
+    "task": "base",
+    "overall": "base",
+    "reason": "A อ่านลื่นกว่า ส่วน B มีขีดยาวและหัวข้อตัวหนาแบบ AI แต่ใช้ศัพท์ที่ผู้จัดการนอกสายเทคเข้าใจง่ายกว่า และอธิบายได้ชัดกว่าว่าทำไมต้องใช้ 1 sprint",
+    "_cost_usd": 0.0484968,
+    "plugin_was": "A"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":381,\"uuid\":\"af2f6e16-8850-4195-86c6-e262bdbf9144\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "A"
+    "natural": "plugin",
+    "register": "tie",
+    "terms": "base",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "B อ่านลื่นเหมือนคนไทยเขียนเองและอธิบายเหตุผลเรื่อง 1 sprint ได้ครบกว่า ส่วน A มีสำนวนแบบ AI แต่เลือกคำที่คนนอกสายเทคเข้าใจได้ดีกว่า B ที่ทับศัพท์ release",
+    "_cost_usd": 0.044448299999999996,
+    "plugin_was": "B"
    }
   ],
   "final": {
-   "natural": "tie",
+   "natural": "plugin",
    "register": "tie",
-   "terms": "tie",
+   "terms": "base",
    "task": "tie",
    "overall": "tie"
-  }
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "ux-microcopy": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":454,\"uuid\":\"4b58472a-5999-4a90-b24d-4590764ad1bd\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "A"
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "plugin",
+    "task": "tie",
+    "overall": "plugin",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ไม่มีคำแปลตรงตัวแบบ \"ของคุณ\" หรือ \"ค่ะ/ครับ\" ข้อความ error ไม่ยืนยันว่ายังไม่ตัดเงิน และใช้คำว่า \"ชำระเงิน\" เหมือนกันทั้งชุด",
+    "_cost_usd": 0.05524389999999999,
+    "plugin_was": "B"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":461,\"uuid\":\"737d6f15-1af5-4382-84a6-c3c3b2d2d046\",\"queued_turn_count\":0,\"result_index\":0}\n",
-    "plugin_was": "B"
+    "natural": "plugin",
+    "register": "plugin",
+    "terms": "base",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A อ่านเป็นธรรมชาติกว่าและเตือนไม่ให้จ่ายซ้ำ ซึ่งปลอดภัยกว่า B ใช้ 'เรา/ของคุณ' สำนวนแปล และข้อความหลักบอกว่ายังไม่ตัดเงิน ซึ่งระบบอาจยืนยันไม่ได้ ส่วน A ปน 'จ่าย' กับ 'ชำระ'",
+    "_cost_usd": 0.0572554,
+    "plugin_was": "A"
    }
   ],
   "final": {
-   "natural": "tie",
-   "register": "tie",
+   "natural": "plugin",
+   "register": "plugin",
    "terms": "tie",
    "task": "tie",
-   "overall": "tie"
-  }
+   "overall": "plugin"
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  },
  "announce-maintenance": {
   "verdicts": [
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":647,\"uuid\":\"1c7b37d8-47fb-45a4-be90-81eb920e4961\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "base",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "plugin",
+    "reason": "A ใช้ภาษาราชการได้ดีกว่า แต่ใส่ปี 2568 ซึ่งเป็นวันที่ผ่านไปแล้วลงในร่าง B อ่านเป็นธรรมชาติกว่า และชี้ปัญหาวันที่ได้ถูกต้องกว่า",
+    "_cost_usd": 0.0510318,
     "plugin_was": "B"
    },
    {
-    "error": ",\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your session limit · resets 6:40am (Asia/Bangkok)\",\"type\":\"result\",\"duration_ms\":357,\"uuid\":\"75fe2662-6822-46f2-b8f7-b731847db27f\",\"queued_turn_count\":0,\"result_index\":0}\n",
+    "natural": "plugin",
+    "register": "base",
+    "terms": "plugin",
+    "task": "plugin",
+    "overall": "base",
+    "reason": "B ใช้ภาษาทางการตามที่ขอ แต่ใส่ปี 2568 ซึ่งผ่านไปแล้ว ส่วน A ภาษาเป็นธรรมชาติ แต่ใช้ 'ถ้า' และ 'รบกวน' ซึ่งไม่เป็นทางการพอสำหรับประกาศ",
+    "_cost_usd": 0.0554303,
     "plugin_was": "A"
    }
   ],
   "final": {
-   "natural": "tie",
-   "register": "tie",
-   "terms": "tie",
-   "task": "tie",
+   "natural": "plugin",
+   "register": "base",
+   "terms": "plugin",
+   "task": "plugin",
    "overall": "tie"
-  }
+  },
+  "pair": [
+   "plugin",
+   "base"
+  ]
  }
 }

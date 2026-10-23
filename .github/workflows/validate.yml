@@ -23,6 +23,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Skill structure (frontmatter, size budget)
         run: python tools/check_skills.py
+      - name: Retrieval cards are up to date (references/ + patterns.json → assets/cards.jsonl)
+        run: python tools/build_cards.py --check
       - name: Exports are up to date
         run: |
           python tools/build_exports.py

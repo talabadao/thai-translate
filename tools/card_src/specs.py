@@ -1,0 +1,343 @@
+"""Card specs for tools/build_cards.py: everything about a card that is not its text.
+
+The text of every card stays in skills/thai-writing/references/ (single source): `core` and
+`register` cards come from regions marked `<!-- card: ID ... -->` … `<!-- /card -->`, `pattern`
+cards from table rows picked by `row` (a unique piece of the row's first cell), `lint` cards from
+assets/patterns.json and `example` cards from <example> blocks of the genre files.
+
+Here live the parts a reader of the reference files does not need: trigger regexes with hit/miss
+examples (checked at build time, like the `examples` of lint rules), links to lint rule IDs, titles.
+
+Pattern triggers are matched case-insensitively (re.I | re.M) against the English source text of a
+translation; use (?-i:...) where case matters. Rules for a trigger: it fires on the English
+construction the card is about, not on its topic; precision beats recall (a card that does not
+apply is a distractor); every trigger has at least one `hit` and one `miss` sentence.
+"""
+
+TRANSLATION = "references/translation.md"
+AI_ISMS = "references/ai-isms.md"
+REGISTER_SRC = "references/context-register.md"
+
+# function words: a noun stack is content words only
+_FUNC = (r"(?:the|a|an|to|of|in|on|for|and|or|but|with|by|from|at|as|is|are|was|were|be|been|will|can|could|would|should|"
+         r"may|might|must|we|you|it|they|this|that|these|those|our|your|their|its|has|have|had|not|no|new|all|any|each|every|"
+         r"some|more|most|very|when|while|if|after|before|then|than|so|because|since|until|where|which|who|what|how)\b")
+_PARTICIPLE = r"(?:\w+ed|built|done|made|run|sent|set|written|given|taken|shown|held|kept|paid|led|driven|chosen|known|found|caught|broken)"
+
+PATTERNS = [
+    # ---------------------------------------------------------------- translation.md §2 (structure)
+    dict(id="tr.passive-by", src=TRANSLATION, row="**Passive + by**", lint=["TR01"],
+         trigger=r"\b(?:is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?" + _PARTICIPLE + r"(?:\s+\w+ly)?\s+by\b",
+         hit=["The branch was created by Fern.", "The test suite is executed by Maestro, which needs an emulator.",
+              "Tokens are refreshed automatically by the SDK."],
+         miss=["Fern created the branch.", "Sort the list by date.", "The release was delayed until Friday."]),
+    dict(id="tr.passive", src=TRANSLATION, row="**Passive ไม่มีผู้ทำ**", lint=["TR02", "TR03"],
+         trigger=r"\b(?:has|have|had)\s+been\s+(?:\w+ly\s+)?" + _PARTICIPLE + r"\b|\b(?:is|are|was|were|be)\s+(?:not\s+)?"
+                 r"(?:\w+ly\s+)?" + _PARTICIPLE + r"\b(?!(?:\s+\w+ly)?\s+by\b)",
+         hit=["The hotfix has been approved.", "Deprecated endpoints will be removed in version 3.",
+              "This behavior can be disabled.", "It is not recommended for production."],
+         miss=["The team approved the hotfix.", "This is a shared folder.", "The branch was created by Fern."]),
+    dict(id="tr.perform", src=TRANSLATION, row="**perform / conduct**", lint=["TR04", "TR05"],
+         trigger=r"\bperform(?:s|ed|ing)?\b|\bconduct(?:s|ed|ing)?\b|\bcarr(?:y|ies|ied|ying)\s+out\b|\bundert(?:ake|akes|ook|aken|aking)\b",
+         hit=["We'll perform a rollback at 10 p.m.", "QA conducted a smoke test."],
+         miss=["Performance improved by 20%.", "We rolled back at 10 p.m."]),
+    dict(id="tr.nominal", src=TRANSLATION, row="**Nominalization**", lint=[],
+         trigger=r"\b(?:(?!performance\b)[a-z]{3,}(?:tion|sion|ment|ance|ence)s?|approval|removal|renewal|failure|closure|usage)"
+                 r"\s+(?:of|caused|causes|delayed|delays|led\s+to|leads\s+to|resulted\s+in|results\s+in|prevented|prevents|blocked|blocks)\b",
+         hit=["The migration delayed the release.", "On Monday a faulty deployment caused a 40-minute outage.",
+              "The approval of the budget took a week."],
+         miss=["We migrated the data on Monday.", "Performance of the app improved.", "Several of the tests failed."]),
+    dict(id="tr.which", src=TRANSLATION, row="**, which…**", lint=["TR09", "TR10"],
+         trigger=r",\s*which\b",
+         hit=["The token expired, which logged everyone out."],
+         miss=["Which build failed?", "Pick the build which passed."]),
+    dict(id="tr.relative", src=TRANSLATION, row="**Relative ซ้อน**", lint=["TR09"],
+         trigger=r"\b(?:when|if|because|after|before|while|since|unless|who|whose|which|that)\b[^.!?;\n]{1,80}?\b(?:who|whose|which)\b",
+         hit=["It crashes when users who use Apple login open Settings.",
+              "There are a few documents that you need to sign, which HR will send you."],
+         miss=["Users who use Apple login can open Settings.", "If the refresh fails, retry."]),
+    dict(id="tr.there-is", src=TRANSLATION, row="**There is/are**", lint=["TR06"],
+         trigger=r"\bthere(?:'s|’s|\s+is|\s+are|\s+was|\s+were|\s+will\s+be|\s+has\s+been|\s+have\s+been|\s+may\s+be|\s+might\s+be|\s+seems?\s+to\s+be)\b",
+         hit=["There's no need to reinstall.", "There are a few documents to sign."],
+         miss=["Put the file there.", "Go there and check the logs."]),
+    dict(id="tr.it-is", src=TRANSLATION, row="**Dummy it / cleft**", lint=["TR12", "TR17", "AI09"],
+         trigger=r"\bit(?:'s|’s|\s+is|\s+was|\s+will\s+be|\s+would\s+be|\s+has\s+been|\s+may\s+be)\s+(?:not\s+)?(?:\w+\s+)?"
+                 r"(?:important|necessary|recommended|essential|critical|crucial|vital|possible|impossible|required|advisable|worth|"
+                 r"likely|unlikely|clear|expected|easy|hard|difficult|best|better|helpful|useful|safe)\b"
+                 r"|\bit\s+(?:is|was)\s+(?-i:[A-Z])\w*\s+(?:that|who)\b",
+         hit=["It's important to back up first.", "It is recommended that you use the provided script.",
+              "It was Fern who fixed it."],
+         miss=["Back up first.", "It works on Android.", "It is running on staging."]),
+    dict(id="tr.gerund", src=TRANSLATION, row="**Gerund subject**", lint=[],
+         trigger=r"(?:^|[.!?:]\s+|\n\s*(?:[-•*]\s*)?)(?!(?:During|Nothing|Something|Everything|Anything|Morning|Evening|Bring|Thing|King|Spring|String|Ring|Ping)\b)"
+                 r"(?-i:[A-Z][a-z]+ing)\s+(?:\w+\s+){0,5}?(?:is|are|was|were|takes|took|requires|required|helps|makes|made|causes|caused|can|will|should|may|might|needs)\b",
+         hit=["Running E2E takes 40 minutes.", "Done. Using the SDK is optional."],
+         miss=["During the migration the API will be read-only.", "We are running E2E now."]),
+    dict(id="tr.ly", src=TRANSLATION, row="**-ly**", lint=["TR18"],
+         trigger=r"\b(?:success|automatic|efficient|effective|smooth|secure|correct|proper|complete|consistent|reliab|quick|eas|"
+                 r"direct|separate|manual|careful|gradual|immediate|instant|dynamic|exact|precise|accurate|thorough|effortless|"
+                 r"rapid|continuous|permanent|temporar|explicit|strict|flexib|intuitive|safe|natural|perfect|optimal|graceful|"
+                 r"transparent|proactive|active|full|clear)\w{0,4}ly\b",
+         hit=["It deployed successfully.", "The script will automatically boot an emulator.", "Pay directly in the app."],
+         miss=["It deployed.", "We release daily.", "Only admins can see it.", "It will likely fail."]),
+    dict(id="tr.noun-stack", src=TRANSLATION, row="**Noun phrase ยาว**", lint=[],
+         trigger=r"\b(?!" + _FUNC + r")[a-z]{3,}\s+(?!" + _FUNC + r")[a-z]{3,}\s+(?!" + _FUNC + r")[a-z]{3,}\s+"
+                 r"(?:prompt|redesign|flow|migration|permission|notification|settings|screen|timeout|pipeline|dashboard|request|"
+                 r"page|service|config|endpoint|report|policy|update|feature|module|layer|handler|component)s?\b",
+         hit=["Ship the push permission prompt redesign.", "the user session token refresh flow"],
+         miss=["Redesign the push permission prompt.", "Open the new login page."]),
+    dict(id="tr.plural", src=TRANSLATION, row="**a/the, พหูพจน์**", lint=[],
+         trigger=r"\b(?:some|various|several|a\s+few|a\s+number\s+of|multiple|certain|numerous)\s+(?:\w+\s+)?\w+s\b",
+         hit=["We found some issues on various devices.", "There are a few documents to sign."],
+         miss=["We found an issue on the device.", "Something went wrong."]),
+    dict(id="tr.tense", src=TRANSLATION, row="**Tense**", lint=["TR04"],
+         trigger=r"(?-i:\b(?:I|[Ww]e|[Yy]ou|[Tt]hey|[Hh]e|[Ss]he|team|QA))\s+(?:have|has|had)\s+(?:already\s+|just\s+|now\s+)?"
+                 r"(?:\w+ed|built|done|made|sent|written|run|set|found|got|been)\b|(?-i:\b(?:I|[Ww]e|[Yy]ou|[Tt]hey))(?:'ve|’ve)\s+\w+",
+         hit=["I have updated the ticket.", "We've made checkout up to 2x faster."],
+         miss=["I updated the ticket.", "We have two options."]),
+    dict(id="tr.modal", src=TRANSLATION, row="**can / may / must**", lint=["TR07", "TR08"],
+         trigger=r"\bmay\b(?!\s+\d)|\b(?:might|must|mustn't|mustn’t|shall|cannot|can't|can’t)\b|\b(?:you|users?|we|it|they|admins?)\s+can\b",
+         hit=["You may skip step 2 but must not skip step 3.", "You can now pay with PromptPay.",
+              "Notifications might not appear."],
+         miss=["Skip step 2.", "The May 5 release is ready.", "Open the app and pay."]),
+    dict(id="tr.unless", src=TRANSLATION, row="**Conditional**", lint=[],
+         trigger=r"\b(?:unless|provided\s+that|as\s+long\s+as|in\s+case|in\s+the\s+event\s+that|otherwise)\b",
+         hit=["Unless QA finds a blocker, we release Friday.", "Otherwise, roll back."],
+         miss=["If QA finds a blocker, we wait.", "We release on Friday."]),
+    dict(id="tr.so-that", src=TRANSLATION, row="**so that / ลำดับข้อมูล**", lint=["TR07"],
+         trigger=r"\bso(?:\s+that)?\s+(?:\w+\s+){0,3}?(?:can|could|will|would)\b|\bdue\s+to\b(?!\s+the\s+fact)",
+         hit=["We need the copy by Wednesday so QA can test it.", "Due to the outage, sales dropped."],
+         miss=["So far so good.", "We need the copy by Wednesday.", "Due to the fact that it failed, we stopped."]),
+    dict(id="tr.long", src=TRANSLATION, row="**ประโยคยาว**", lint=[],
+         trigger=r"[^.!?\n]{240,}",
+         hit=["We rolled back the release and are now checking whether the connection pool configuration, which was "
+              "changed during the same deployment window on Friday night, is what caused the intermittent timeouts that "
+              "several enterprise customers reported to support over the weekend and again on Monday morning."],
+         miss=["We rolled back. Now we are checking the pool config."]),
+    dict(id="tr.pronoun", src=TRANSLATION, row="**you / I / it**", lint=["RG11", "TR12"],
+         trigger=r"\b(?:you|your|yours|yourself)\b|(?-i:\bI\b)(?!/O)|\b(?:me|my)\b",
+         hit=["I sent you the link. Can you check it?", "Your session has expired."],
+         miss=["Send the link to the team.", "Check the I/O stats."]),
+    dict(id="tr.this-means", src=TRANSLATION, row="**This means / allows**", lint=["TR13"],
+         trigger=r"\b(?:this|that|which)\s+(?:means|meant|allows|enables|lets|ensures|implies|makes\s+it)\b"
+                 r"|\ballows?\s+(?:you|users?|us|teams?|developers?)\s+to\b",
+         hit=["This means we must raise the minimum iOS.", "The flag allows users to opt out."],
+         miss=["This method is deprecated.", "The meaning is clear."]),
+    dict(id="tr.comparative", src=TRANSLATION, row="**Comparative / very**", lint=[],
+         trigger=r"\b(?:much|far|significantly|considerably|a\s+lot|way)\s+(?:more|less|better|worse|faster|slower|easier|harder|"
+                 r"smaller|larger|bigger|cheaper|safer)\b|\bmore\s+(?:stable|reliable|efficient|secure|effective|robust|accurate|"
+                 r"consistent|flexible|scalable|responsive|intuitive)\b|\bvery\s+\w+",
+         hit=["The new build is much more stable.", "It is very slow on Android."],
+         miss=["The new build is stable.", "More tests were added."]),
+    dict(id="tr.of-of", src=TRANSLATION, row="**of… of…**", lint=["TR11"],
+         trigger=r"\b(?!(?:what|it|that|there|here|let|he|she|who|where|how|everyone|nobody|today)(?:'s|’s))[a-z]+(?:'s|’s)\s+[a-z]+\s+"
+                 r"(?!(?:is|are|was|were|has|have|will|can|should|and|or|to|in|on|for|with)\b)[a-z]+"
+                 r"|\bof\s+(?:the\s+|a\s+|an\s+)?[a-z]+\s+of\b",
+         hit=["Raise the payment service's client timeout.", "the value of the timeout of the client"],
+         miss=["What's new in 3.5", "Fern's PR is merged.", "the timeout of the client"]),
+    dict(id="tr.punct", src=TRANSLATION, row="**วรรคตอน**", lint=["MC05", "MC03"],
+         trigger=r";|—|–|\s-\s",
+         hit=["The API is stable; the SDK isn't.", "The SDK — which wraps it — isn't stable."],
+         miss=["The API is stable. The SDK isn't.", "Run the end-to-end suite."]),
+
+    # ---------------------------------------------------------------- translation.md §4 (stock phrases)
+    dict(id="tr.hope-helps", src=TRANSLATION, row="I hope this helps", lint=["AI03"],
+         trigger=r"\bhope\s+(?:this|that|it)\s+(?:helps|is\s+(?:useful|helpful))\b",
+         hit=["I hope this helps!"], miss=["We hope to ship on Friday."]),
+    dict(id="tr.feel-free", src=TRANSLATION, row="Feel free to / Don't hesitate to", lint=["AI03"],
+         trigger=r"\bfeel\s+free\b|\bdo(?:n't|n’t|\s+not)\s+hesitate\b",
+         hit=["Feel free to ask.", "Don't hesitate to contact us."], miss=["Free plan users can ask."]),
+    dict(id="tr.let-me-know", src=TRANSLATION, row="Let me know", lint=[],
+         trigger=r"\blet\s+(?:me|us)\s+know\b|\bkeep\s+(?:me|us)\s+(?:posted|updated|in\s+the\s+loop)\b",
+         hit=["Let me know if it breaks.", "If you have feedback, let us know in Settings."],
+         miss=["Let me check.", "We know it breaks."]),
+    dict(id="tr.could-you", src=TRANSLATION, row="Could you…?", lint=["TR08", "TR07"],
+         trigger=r"\b(?:could|can|would|will)\s+you\s+(?:please\s+)?(?!be\b)[a-z]+|\bplease\s+(?!note\b|find\b)[a-z]+",
+         hit=["Could you review PR #231?", "Please make sure you complete the training.", "Please log in again."],
+         miss=["You can review it later.", "Please note the new time."]),
+    dict(id="tr.thanks-for", src=TRANSLATION, row="Thanks for the review", lint=["TR16"],
+         trigger=r"\bthank(?:s|\s+you)\s+for\b(?!\s+(?:your|the|their)\s+patience)",
+         hit=["Thanks for the review.", "Thanks for using our app!"],
+         miss=["Thank you for your patience.", "Thanks!"]),
+    dict(id="tr.patience", src=TRANSLATION, row="Thank you for your patience", lint=["TR16"],
+         trigger=r"\b(?:your|the|their)\s+patience\b",
+         hit=["Thank you for your patience."], miss=["Thanks for waiting."]),
+    dict(id="tr.inconvenience", src=TRANSLATION, row="Sorry for the inconvenience", lint=["TR16"],
+         trigger=r"\binconvenien(?:ce|t)\b",
+         hit=["We're sorry for the inconvenience."], miss=["We're sorry for the delay."]),
+    dict(id="tr.finds-you-well", src=TRANSLATION, row="I hope this email finds you well", lint=["AI03"],
+         trigger=r"\bfinds?\s+you\s+well\b",
+         hit=["I hope this email finds you well."], miss=["I hope you found it."]),
+    dict(id="tr.regards", src=TRANSLATION, row="Best regards", lint=[],
+         trigger=r"\b(?:best|kind|warm|warmest)\s+regards\b|^\s*regards,?\s*$|\bsincerely\b",
+         hit=["Best regards,\nFern", "Sincerely, Fern"], miss=["With regard to the release"]),
+    dict(id="tr.worth-noting", src=TRANSLATION, row="It's worth noting", lint=["TR17"],
+         trigger=r"\bworth\s+(?:noting|mentioning|pointing\s+out)\b",
+         hit=["It's worth noting that the API is in beta."], miss=["It's worth it."]),
+    dict(id="tr.please-note", src=TRANSLATION, row="Please note", lint=["TR17"],
+         trigger=r"\bplease\s+note\b|\bkindly\s+note\b|(?:^|[.!?]\s+)note\s+that\b",
+         hit=["Please note the new time.", "Done. Note that this can be disabled."],
+         miss=["Take notes during the call.", "We noted that it failed."]),
+    dict(id="tr.in-terms-of", src=TRANSLATION, row="In terms of", lint=["TR15"],
+         trigger=r"\bin\s+terms\s+of\b",
+         hit=["In terms of speed, it is fine."], miss=["The terms of service changed."]),
+    dict(id="tr.based-on", src=TRANSLATION, row="Based on", lint=["TR15"],
+         trigger=r"\bbased\s+on\b|\bon\s+the\s+basis\s+of\b",
+         hit=["Based on the logs, the job failed."], miss=["The database is slow."]),
+    dict(id="tr.regarding", src=TRANSLATION, row="Regarding", lint=[],
+         trigger=r"\bregarding\b|\bwith\s+regards?\s+to\b|\bin\s+regards?\s+to\b|\bas\s+regards\b",
+         hit=["Regarding the invoice, we sent it.", "With regard to the release, wait."],
+         miss=["Best regards", "We disregard old logs."]),
+    dict(id="tr.in-order-to", src=TRANSLATION, row="In order to", lint=[],
+         trigger=r"\bin\s+order\s+(?:to|for)\b|\bso\s+as\s+to\b",
+         hit=["Complete the training in order to get access."], miss=["Sort them in order."]),
+    dict(id="tr.due-fact", src=TRANSLATION, row="Due to the fact that", lint=["TR15"],
+         trigger=r"\b(?:due|owing)\s+to\s+the\s+fact\b|\bgiven\s+the\s+fact\b",
+         hit=["Due to the fact that the API changed, we waited."], miss=["Due to the outage, we waited."]),
+    dict(id="tr.as-mentioned", src=TRANSLATION, row="As mentioned", lint=[],
+         trigger=r"\bas\s+(?:previously\s+|already\s+|I\s+|we\s+)?(?:mentioned|stated|noted|discussed|described|said)\b",
+         hit=["As mentioned, the deadline moved.", "As we discussed, ship Friday."],
+         miss=["He mentioned the deadline."]),
+    dict(id="tr.going-forward", src=TRANSLATION, row="Going forward", lint=[],
+         trigger=r"\b(?:going|moving)\s+forward\b",
+         hit=["Going forward, we will review weekly."], miss=["We are going to review."]),
+    dict(id="tr.end-of-day", src=TRANSLATION, row="At the end of the day", lint=["TR15"],
+         trigger=r"\bat\s+the\s+end\s+of\s+the\s+day\b",
+         hit=["At the end of the day, users want speed."], miss=["Send it by the end of today."]),
+    dict(id="tr.however", src=TRANSLATION, row="On the other hand / However", lint=["CN01"],
+         trigger=r"\b(?:however|on\s+the\s+other\s+hand|nevertheless|nonetheless)\b",
+         hit=["However, the SDK is not stable."], miss=["But the SDK is not stable."]),
+    dict(id="tr.in-addition", src=TRANSLATION, row="In addition / Therefore", lint=["CN01"],
+         trigger=r"\b(?:in\s+addition|additionally|moreover|furthermore|therefore|thus|hence|as\s+a\s+result|consequently)\b",
+         hit=["In addition, we added tests.", "Therefore, we rolled back."], miss=["We also added tests."]),
+    dict(id="tr.make-sure", src=TRANSLATION, row="make sure", lint=["TR14"],
+         trigger=r"\bmake\s+sure\b",
+         hit=["Make sure you have Java 17 installed."], miss=["Make the build faster."]),
+    dict(id="tr.ensure", src=TRANSLATION, row="ensure", lint=["TR14"],
+         trigger=r"\bensur(?:e|es|ed|ing)\b",
+         hit=["This ensures the cache is warm."], miss=["We are sure it works."]),
+    dict(id="tr.provide", src=TRANSLATION, row="provide", lint=[],
+         trigger=r"\bprovid(?:e|es|ed|ing)\b(?!\s+that\b)",
+         hit=["We provide a sandbox.", "Use the provided script."], miss=["Provided that it passes, merge it."]),
+    dict(id="tr.leverage", src=TRANSLATION, row="leverage / utilize", lint=[],
+         trigger=r"\b(?:leverag|utili[sz])(?:e|es|ed|ing)\b|\bmake\s+use\s+of\b",
+         hit=["We leverage the cache.", "Utilize the new API."], miss=["We use the cache."]),
+    dict(id="tr.reach-out", src=TRANSLATION, row="reach out", lint=[],
+         trigger=r"\breach(?:es|ed|ing)?\s+out\b",
+         hit=["Feel free to reach out to us."], miss=["We reached the limit."]),
+    dict(id="tr.follow-up", src=TRANSLATION, row="follow up", lint=["TR04"],
+         trigger=r"\bfollow(?:s|ed|ing)?[\s-]?ups?\b",
+         hit=["As a follow-up we will add a canary step.", "I'll follow up tomorrow."],
+         miss=["Follow the steps below."]),
+    dict(id="tr.enhance", src=TRANSLATION, row="enhance / improve", lint=["AI08"],
+         trigger=r"\b(?:enhanc|improv)(?:e|es|ed|ing|ements?)\b|\belevat(?:e|es|ed|ing)\b|\bboost(?:s|ed|ing)?\b",
+         hit=["We improved login with biometric authentication.", "This enhances the experience."],
+         miss=["We fixed login.", "Approve the PR."]),
+    dict(id="tr.significant", src=TRANSLATION, row="significant(ly)", lint=["TR18"],
+         trigger=r"\bsignificant(?:ly)?\b|\bsubstantial(?:ly)?\b|\bdramatic(?:ally)?\b",
+         hit=["Checkout is significantly faster."], miss=["Checkout is 2x faster."]),
+    dict(id="tr.seamless", src=TRANSLATION, row="seamless", lint=["AI07"],
+         trigger=r"\bseamless(?:ly)?\b",
+         hit=["Enjoy a seamless checkout."], miss=["Enjoy a faster checkout."]),
+    dict(id="tr.robust", src=TRANSLATION, row="robust", lint=[],
+         trigger=r"\brobust(?:ness)?\b",
+         hit=["A robust retry policy."], miss=["A simple retry policy."]),
+    dict(id="tr.comprehensive", src=TRANSLATION, row="comprehensive", lint=[],
+         trigger=r"\bcomprehensive(?:ly)?\b",
+         hit=["A comprehensive test suite."], miss=["A complete list of tests."]),
+
+    # ---------------------------------------------------------------- ai-isms.md (AI phrasing from English)
+    dict(id="ai.here-is", src=AI_ISMS, row="`นี่คือ…`", title="Here is / Here's…", lint=["AI01"],
+         trigger=r"(?:^|[.!?:]\s+|\n\s*)here(?:'s|’s|\s+is|\s+are)\b",
+         hit=["Here's what's new in 3.5.", "Done. Here are the steps."], miss=["Click here to start."]),
+    dict(id="ai.todays-world", src=AI_ISMS, row="`ในยุคปัจจุบัน…`", title="In today's world…", lint=["AI06"],
+         trigger=r"\bin\s+today(?:'s|’s)\b|\bin\s+the\s+(?:modern|digital|current)\s+(?:world|era|age|landscape)\b|\bin\s+an\s+era\s+of\b",
+         hit=["In today's fast-paced world, speed matters."], miss=["Today we shipped 3.5."]),
+    dict(id="ai.powered-by", src=AI_ISMS, row="`ขับเคลื่อน…`", title="powered by / driven by / drive growth", lint=["AI08"],
+         trigger=r"\b(?:powered|driven)\s+by\b|\b[a-z]+-(?:powered|driven)\b|\bdrives?\s+(?:growth|innovation|engagement|adoption|value|results|efficiency)\b",
+         hit=["Search is powered by AI.", "An AI-powered assistant.", "This will drive growth."],
+         miss=["Upload it to Google Drive.", "We drive to the office."]),
+    dict(id="ai.experience", src=AI_ISMS, row="`มอบประสบการณ์ที่ดียิ่งขึ้น`", title="deliver a better experience", lint=["AI08"],
+         trigger=r"\b(?:deliver|provide|offer|create|bring)(?:s|ed|ing)?\s+(?:a\s+|an\s+|the\s+)?(?:better|great|seamless|smooth|best|"
+                 r"improved|enhanced|exceptional|delightful|richer)\s+(?:\w+\s+)?experiences?\b",
+         hit=["We deliver a better checkout experience."], miss=["Users with experience in Kotlin."]),
+    dict(id="ai.unlock", src=AI_ISMS, row="`ปลดล็อกศักยภาพ`", title="unlock the potential / empower", lint=["AI07"],
+         trigger=r"\bunlock(?:s|ed|ing)?\s+(?:the\s+|your\s+|its\s+)?(?:full\s+)?(?:potential|power|value|new)\b|\bempower(?:s|ed|ing|ment)?\b|\bopens?\s+(?:the\s+|new\s+)?doors?\b",
+         hit=["Unlock the full potential of your data.", "We empower teams to ship."],
+         miss=["Unlock the phone first."]),
+    dict(id="ai.powerful", src=AI_ISMS, row="`ทรงพลัง`", title="powerful / cutting-edge / game changer", lint=["AI07"],
+         trigger=r"\b(?:powerful|cutting[- ]edge|state[- ]of[- ]the[- ]art|game[- ]chang(?:er|ing)|revolutionary|next[- ]generation|world[- ]class|best[- ]in[- ]class)\b",
+         hit=["A powerful new editor.", "This is a game changer."], miss=["A new editor."]),
+    dict(id="ai.delve", src=AI_ISMS, row="`เจาะลึก…`", title="delve into / deep dive", lint=["AI08"],
+         trigger=r"\bdelv(?:e|es|ed|ing)\b|\bdeep[- ]dive\b|\bdive\s+(?:deep|into)\b",
+         hit=["Let's delve into the logs.", "A deep dive on caching."], miss=["Let's look at the logs."]),
+    dict(id="ai.role", src=AI_ISMS, row="`มีบทบาทสำคัญใน…`", title="plays a key/vital role", lint=["AI09"],
+         trigger=r"\bplay(?:s|ed|ing)?\s+(?:a|an)\s+(?:key|vital|crucial|critical|important|pivotal|significant|central|major)\s+role\b",
+         hit=["The gateway plays a vital role in security."], miss=["The gateway checks each request."]),
+    dict(id="ai.reflecting", src=AI_ISMS, row="`…ซึ่งสะท้อนให้เห็นถึง…`", title=", reflecting / highlighting… · a testament to", lint=["AI10"],
+         trigger=r",\s*(?:reflecting|highlighting|underscoring|demonstrating|showcasing|signaling|signalling|marking)\b|\ba\s+testament\s+to\b",
+         hit=["Usage grew 30%, reflecting strong demand.", "It is a testament to the team."],
+         miss=["Usage grew 30% in May."]),
+    dict(id="ai.underscore", src=AI_ISMS, row="`ตอกย้ำความสำคัญของ…`", title="underscore / highlight the importance", lint=["AI10"],
+         trigger=r"\bunderscor(?:e|es|ed|ing)\b|\bhighlights?\s+the\s+(?:importance|need)\b|\bemphasi[sz](?:e|es|ed|ing)\s+the\s+(?:importance|need)\b",
+         hit=["This underscores the need for tests.", "It highlights the importance of backups."],
+         miss=["Highlight the row in yellow."]),
+    dict(id="ai.not-only", src=AI_ISMS, row="`ไม่เพียงแต่…แต่ยัง…`", title="not only… but also", lint=["AI11"],
+         trigger=r"\bnot\s+only\b[^.!?\n]{1,100}?\bbut(?:\s+also)?\b|\bnot\s+just\b[^.!?\n]{1,100}?\bbut\b",
+         hit=["It is not only faster but also cheaper."], miss=["It is faster and cheaper.", "Not only admins."]),
+    dict(id="ai.able-to", src=AI_ISMS, row="`สามารถ…ได้`", title="be able to / capable of", lint=["TR07"],
+         trigger=r"\b(?:be|is|are|was|were|been|being|not|now)\s+able\s+to\b|\bcapable\s+of\b|\b(?:has|have|had|the)\s+(?:the\s+)?ability\s+to\b",
+         hit=["Users are now able to export CSV.", "The app is capable of offline sync."],
+         miss=["Users can export CSV.", "The table is unstable."]),
+    dict(id="ai.by-ing", src=AI_ISMS, row="`เพื่อที่จะ`", title="by + -ing (by adding…)", lint=[],
+         trigger=r"\bby\s+(?!(?:nothing|something|anything|everything|default|morning|evening|spring)\b)[a-z]+ing\b",
+         hit=["We fixed it by adding a retry."], miss=["Sort by date.", "Enabled by default."]),
+    dict(id="ai.hedge", src=AI_ISMS, row="`อาจจะเป็นไปได้ว่า…น่าจะ…`", title="may possibly / potentially / perhaps", lint=["AI12"],
+         trigger=r"\b(?:may|might|could)\s+(?:possibly|potentially|perhaps)\b|\bit\s+is\s+possible\s+that\b|\bpotentially\b|\bperhaps\b",
+         hit=["This may potentially affect users.", "Perhaps the cache is stale."], miss=["This may affect users."]),
+    dict(id="ai.generally", src=AI_ISMS, row="`โดยทั่วไปแล้ว`", title="generally / in general / arguably", lint=["AI12"],
+         trigger=r"\b(?:generally|in\s+general|arguably|broadly\s+speaking)\b",
+         hit=["Generally, builds take 10 minutes."], miss=["General availability is in May."]),
+    dict(id="ai.meets-needs", src=AI_ISMS, row="`ตอบโจทย์…`", title="meets/addresses the needs", lint=["AI08"],
+         trigger=r"\b(?:meets?|address(?:es)?|fulfil(?:l|ls|s)?|caters?\s+to)\s+(?:the\s+|your\s+|our\s+|their\s+|all\s+)?(?:needs?|requirements?|demands?|expectations?)\b",
+         hit=["The plan meets the needs of small teams."], miss=["We need a plan."]),
+]
+
+# reader cue: the text is addressed to this reader ("ถึงหัวหน้า", "ให้ผู้บริหาร", "to the client")
+_CUE = r"(?:ถึง|ให้|เสนอ|นำเสนอ|รายงาน|แจ้ง|ขอ|ตอบ|ส่ง|เรียน|คุยกับ|อธิบายให้|for|to)\s*(?:ทาง|คุณ|ท่าน|the|our|my)?\s*"
+
+# order = priority when several signals match (one register card per prompt)
+REGISTER = [
+    dict(id="reg.bad-news", title="ขอโทษ ปฏิเสธ แจ้งเลื่อน: ขอโทษให้พอดีกับเรื่อง", scope="any", register=["team", "business"],
+         rows=[], act=["apology", "refusal", "delay"],
+         trigger=r"ขอโทษ|ขออภัย|\bapologi|\bsorry\b|ปฏิเสธ|\bdeclin|\brefus|ไม่รับ|รับไม่ทัน|ไม่ทัน|"
+                 r"เลื่อน(?!ลง|ขึ้น|ดู|หน้า|จอ|อ่าน|ไป(?:ดู|ที่)|เมาส์)|ล่าช้า|\bdelay|\bpostpon|ข่าวร้าย",
+         hit=["เขียนอีเมลถึงลูกค้าแจ้งว่าต้องเลื่อน release", "ตอบ PM ว่าขอไม่รับงานเพิ่ม", "We're sorry for the delay."],
+         miss=["เลื่อนหน้าจอลงไปดูปุ่ม", "สรุปผล sprint ให้หัวหน้า"]),
+    dict(id="reg.senior", title="ผู้อ่านอาวุโสหรือผู้บริหาร", scope="instruction", register=["business"],
+         rows=[(REGISTER_SRC, "ผู้บริหาร หรืออาวุโสกว่ามาก")], act=[],
+         trigger=_CUE + r"(?:หัวหน้า|ผู้บริหาร|ผู้อำนวยการ|ผู้จัดการ|ซีอีโอ|director|(?<!package )manager|ceo|cto|cfo|vp|"
+                        r"exec(?:utive)?s?|head\s+of|management)|\(\s*senior\s*\)|\bsenior\b",
+         hit=["ร่างข้อความ LINE ถึงหัวหน้า", "นำเสนอหัวหน้าฝ่าย", "ส่งอีเมลถึง director", "ขอให้พี่ต้น (senior) ช่วย review"],
+         miss=["หัวหน้าบอกว่าให้รีบ", "ใช้ package manager ตัวไหนดี"]),
+    dict(id="reg.external", title="ผู้อ่านเป็นลูกค้าหรือคนนอก", scope="instruction", register=["business", "formal"],
+         rows=[(REGISTER_SRC, "คนนอก หรือติดต่อครั้งแรก"), (REGISTER_SRC, "การเงิน ประกัน รัฐ"), (REGISTER_SRC, "อีเมลลูกค้า, ผู้บริหาร"),
+               (REGISTER_SRC, "อีเมลลูกค้า (ทาง + ทีม ครั้งเดียวพอ)")], act=[],
+         trigger=_CUE + r"(?:ทีม\s*\S{0,12}\s*(?:ของ|ฝั่ง)\s*)?(?:ลูกค้า|clients?|customers?|พาร์ตเนอร์|พาร์ทเนอร์|partners?|vendors?|"
+                        r"คนนอก|หน่วยงานภายนอก)|ติดต่อครั้งแรก",
+         hit=["เขียนอีเมลถึงลูกค้า", "ให้ทีม support ใช้ตอบลูกค้า"],
+         miss=["ลูกค้าต้องเลือกปิดแจ้งเตือนได้", "API ของ partner ยังไม่ stable"]),
+]
+
+# core cards: anchors in the genre files carry id/genre/task; titles here
+CORE_TITLES = {
+    "jira.core": "Jira ticket: โครง กฎ ตัวอย่าง",
+    "code-review.core": "PR และรีวิวโค้ด: โครง กฎ ตัวอย่าง",
+    "chat.core": "แชต: ผู้อ่าน โครง กฎ ตัวอย่าง",
+    "email.core": "อีเมล: ขึ้นต้น ลงท้าย หัวเรื่อง เนื้อหา",
+    "slides.core": "สไลด์: โครง กฎ ตัวอย่าง",
+    "docs.core": "เอกสาร: โครงแต่ละแบบ และกฎ",
+    "ux.core": "ข้อความในแอป: โครง กฎ ตัวอย่าง",
+    "official.core": "หนังสือทางการ: คำขึ้นต้น 3 ย่อหน้า กฎภาษา",
+    "translate.core": "แปล EN→TH: ขั้นตอน และจุดที่ความหมายเพี้ยน",
+}

@@ -8,21 +8,27 @@
 
 | ตัวชี้วัด | base | plugin |
 |---|---|---|
-| judge เลือก (overall, สองลำดับตรงกัน) | 0 | 10 (เสมอ 8) |
+| judge เลือก (overall, สองลำดับตรงกัน) | 0 | 14 (เสมอ 4, judge ล้มเหลว 0) |
 | lint error+warn ต่อ 1,000 ตัวอักษรไทย | 0.8 | 0.8 |
 | token รวมเฉลี่ยต่อโจทย์ (รวม system prompt/cache) | 43,685 | 107,895 |
 | output token เฉลี่ย | 892 | 902 |
 | ค่าใช้จ่ายรวม (USD, ตามที่ CLI รายงาน) | 0.99 | 1.57 |
 | skill `thai-writing` ทำงานเอง | – | 18/18 |
 
+### สถิติ
+
+- plugin ชนะ 14 · base ชนะ 0 · เสมอ 4 · judge ล้มเหลว 0
+- sign test (นับเฉพาะข้อที่มีผู้ชนะ): p = 0.000 · สัดส่วนชนะ plugin 95% CI 78–100%
+- judge ตัดสินตรงกันทั้งสองลำดับ 78% · ความยาวคำตอบ plugin/base (มัธยฐาน) 0.63 · ชนะทั้งที่สั้นกว่า 12 ข้อ
+
 ### แยกตามเกณฑ์ (จำนวนโจทย์ที่ชนะ)
 
 | เกณฑ์ | base | plugin | เสมอ |
 |---|---|---|---|
-| เป็นธรรมชาติ | 0 | 11 | 7 |
-| ระดับภาษา | 2 | 3 | 13 |
-| ศัพท์เทคนิค | 2 | 1 | 15 |
-| ทำตามโจทย์ | 0 | 6 | 12 |
+| เป็นธรรมชาติ | 0 | 17 | 1 |
+| ระดับภาษา | 4 | 5 | 9 |
+| ศัพท์เทคนิค | 3 | 4 | 11 |
+| ทำตามโจทย์ | 0 | 9 | 9 |
 
 ## รายโจทย์
 
@@ -40,11 +46,11 @@
 | slack-decline-pm | 1 | 0 | plugin |
 | line-team-dinner | 0 | 0 | plugin |
 | translate-release-notes | 1 | 0 | plugin |
-| translate-readme | 0 | 0 | tie |
-| meeting-notes | 0 | 0 | tie |
-| postmortem | 1 | 3 | tie |
+| translate-readme | 0 | 0 | plugin |
+| meeting-notes | 0 | 0 | plugin |
+| postmortem | 1 | 3 | plugin |
 | explain-flaky | 2 | 0 | tie |
-| ux-microcopy | 0 | 0 | tie |
+| ux-microcopy | 0 | 0 | plugin |
 | announce-maintenance | 3 | 0 | tie |
 
 > judge เป็น Claude เหมือนกัน มีอคติชอบงานตัวเองและข้อความยาวได้ ใช้ผลนี้เป็นสัญญาณเบื้องต้น
