@@ -128,15 +128,38 @@ After widening the scope in 0.3.0, this set re-ran without regression: Opus 23�
 
 All judges above are Claude, and the plugin was tuned with Claude's feedback, so models from other vendors in GitHub Copilot judged the same answers with the same criteria: five from OpenAI (Astra, Luna, Sol, Terra, GPT-5.3-Codex), two from Google (Gemini 4 Argon, Gemini 3.8 Flash) and two from xAI (Grok 4.6, Grok 4.7).
 
-| Judges | 16 tasks outside tech | 30 tech tasks |
-|---|---|---|
-| Majority of the 9 non-Claude judges | **13**–1, 2 ties | **23**–1, 6 ties |
-| Claude majority | **10**–1, 5 ties | Opus **23**–2 |
+**How it was done**
+1. The same answers Claude judged (plugin vs the one-sentence instruction) went to models from other vendors in GitHub Copilot, with the same criteria and prompt, blind: no arm names in the files, and the files sit outside the repo so an agent cannot open the raw answers or the key (`tools/bench_copilot.py export`).
+2. Every task is judged twice with A/B swapped, and the two orders sit in different packets; a win counts only when both orders agree.
+3. The two orders are checked for independence (the second reason must not be the first with A and B swapped). In the first round 6 of the 9 copied, because they judged several packets in one chat, so they re-judged through Copilot CLI with one session per packet (`cli`); all are independent now.
+4. Results are combined as a strict majority (more than half of the judges), with a sign test, Cohen's kappa and the rate of picking the shorter answer (`import`, `report`).
+5. The reasons behind the losses drove two rounds of fixes, then all 9 judged held-out tasks written before the fixes (next section).
 
-- **8 of 9 favour the plugin.** The exception, Gemini 3.8 Flash (3–7, 6 ties outside tech; 8–7, 15 ties on tech), agreed with itself across the two orders only 54% of the time, so it judged by position more than content.
-- **Tasks the majority gave to the baseline:** a literature-review translation (academic terms and register) and a PR description (a Claude Code signature leaked in). No majority on a sales report, a page post, a maintenance announcement and a LINE invite to a team dinner.
+**Scores per judge** (wins–losses–ties; a win needs both orders to agree)
+
+| Vendor | Judge | 0.3.0 outside tech (16) | 0.3.0 tech (30) | v6 held-out set 1 (12) | v6 held-out set 2 (12) | Orders agree 0.3.0 / v6 |
+|---|---|---|---|---|---|---|
+| OpenAI | Astra | 14–2–0 | 22–4–4 | 8–3–1 | 10–0–2 | 91% / 88% |
+| OpenAI | Luna | 11–1–4 | 19–3–8 | 5–2–5 | 8–1–3 | 74% / 67% |
+| OpenAI | Sol | 11–2–3 | 24–2–4 | 9–1–2 | 10–0–2 | 85% / 83% |
+| OpenAI | Terra | 7–3–6 | 16–1–13 | 7–1–4 | 10–0–2 | 59% / 75% |
+| OpenAI | GPT-5.3-Codex | 10–6–0 | 16–9–5 | 8–3–1 | 11–0–1 | 89% / 92% |
+| Google | Gemini 4 Argon | 15–0–1 | 30–0–0 | 7–4–1 | 8–0–4 | 98% / 79% |
+| Google | Gemini 3.8 Flash | 3–7–6 | 8–7–15 | 5–7–0 | 7–3–2 | 54% / 92% |
+| xAI | Grok 4.6 | 15–0–1 | 23–2–5 | 10–1–1 | 10–0–2 | 87% / 88% |
+| xAI | Grok 4.7 | 10–1–5 | 18–2–10 | 8–1–3 | 10–0–2 | 67% / 79% |
+| | **Majority of the 9** | **13–1–2** | **23–1–6** | **7–1–4** | **10–0–2** | |
+| Anthropic | Opus 5.5 | 10–2–4 | 23–2–5 | 9–1–2 | 8–2–2 | 80% / 89% |
+| Anthropic | Fable 5.1 | 10–4–2 | – | 8–3–1 | 7–2–3 | 88% / 80% |
+| Anthropic | Haiku 5.5 | 9–3–4 | 17–4–9 | 5–1–6 | 7–1–4 | 72% / 63% |
+| | **Claude majority** | **10–1–5** | Opus **23–2** | **8–1–3** | **7–2–3** | |
+
+Copilot CLI model ids: `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-5.6-terra`, `gpt-5.3-codex`, `gemini-4-argon`, `gemini-3.8-flash`, `grok-4.6`, `grok-4.7` · v6 per-judge details: [report](bench/results/copilot-judge/v6/README.md)
+
+- **0.3.0: 8 of 9 favour the plugin.** The exception, Gemini 3.8 Flash (3–7, 6 ties outside tech; 8–7, 15 ties on tech), agreed with itself across the two orders only 54% of the time, so it judged by position more than content.
+- **0.3.0 tasks the majority gave to the baseline:** a literature-review translation (academic terms and register) and a PR description (a Claude Code signature leaked in). No majority on a sales report, a page post, a maintenance announcement and a LINE invite to a team dinner.
 - **The plugin's answer is shorter in 45 of 46 tasks** (median 65% of the other), and almost every judge, Claude included, picked the shorter answer 60–98% of the time (Gemini 3.8 Flash is the exception). Part of the win is concise, note-free answers, which the criteria reward but which can't be separated from natural Thai.
-- **In the first round, 6 of the 9 judged several packets in one chat**, saw both orders of a task and copied their first reason with A and B swapped. Those 6 re-judged the second order in separate sessions (Copilot CLI); all 9 now have independent orders, and `bench_copilot.py` detects copying automatically.
+- **Gemini 3.8 Flash agreed with itself 92% of the time in v6**, but is still the only judge that gave held-out set 1 more losses than wins (5–7).
 
 **Fixing what the other vendors' judges flagged, then testing on unseen tasks** ([details](bench/results/rounds-v4-v6.md))
 
