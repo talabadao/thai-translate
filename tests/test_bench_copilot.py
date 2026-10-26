@@ -86,6 +86,38 @@ class CopilotJudgeTests(unittest.TestCase):
             encoding="utf-8")
         self.assertEqual(self.run_cmd(["import", "--from", str(self.judge)]), 1)
 
+    def test_import_can_select_one_model(self):
+        self.run_cmd(["export", "--out", str(self.judge)])
+        key = json.loads(bc.KEY_PATH.read_text(encoding="utf-8"))
+        selected = self.judge / "verdicts" / "sol"
+        selected.mkdir(parents=True)
+        for packet, items in key["packets"].items():
+            (selected / (packet + ".jsonl")).write_text(
+                "\n".join(json.dumps({"item": item, "overall": "A"}) for item in items), encoding="utf-8")
+        (self.judge / "verdicts" / "other").mkdir()
+
+        self.assertEqual(self.run_cmd(["import", "--from", str(self.judge), "--models", "sol"]), 0)
+        for _g, folder, _t in bc.SETS:
+            self.assertTrue((self.repo / folder / "judgments-plugin-krap-vs-base-hint@copilot-sol.json").is_file())
+            self.assertFalse((self.repo / folder / "judgments-plugin-krap-vs-base-hint@copilot-other.json").exists())
+
+    def test_plan_lists_models_and_marks_existing_packets(self):
+        (self.judge / "packets").mkdir(parents=True)
+        for packet in ("g1", "t1"):
+            (self.judge / "packets" / (packet + ".md")).write_text("# packet\n", encoding="utf-8")
+        existing = self.judge / "verdicts" / "gpt-6"
+        existing.mkdir(parents=True)
+        (existing / "g1.jsonl").write_text("{}\n", encoding="utf-8")
+
+        self.assertEqual(self.run_cmd([
+            "plan", "--from", str(self.judge), "--models", "gpt-6,luna",
+        ]), 0)
+        text = (self.judge / "RUN-ALL.md").read_text(encoding="utf-8")
+        self.assertIn("- [x] `/thai-judge packet=g1 model=gpt-6`", text)
+        self.assertIn("- [ ] `/thai-judge packet=t1 model=gpt-6`", text)
+        self.assertIn("- [ ] `/thai-judge packet=g1 model=luna`", text)
+        self.assertIn("สถานะตอนสร้างไฟล์: 1/4 commands มีไฟล์ verdict แล้ว", text)
+
     def test_parse_ignores_chatter_and_bad_lines(self):
         got = bc.parse_verdicts('ok\n{"item":"t1-01","overall":"B"}\n{"item":"t1-02","overall":"maybe"}\nnot json {')
         self.assertEqual(list(got), ["t1-01"])

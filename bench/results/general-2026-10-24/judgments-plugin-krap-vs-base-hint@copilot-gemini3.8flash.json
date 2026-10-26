@@ -1,0 +1,578 @@
+{
+ "gen-office-warning-letter": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้สำนวนหนังสือเตือนทางการกระชับเป็นธรรมชาติ ไม่ใส่ตัวหนาและคำอธิบายเสริมรกเหมือน B",
+    "plugin-krap_was": "A",
+    "_item": "g1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B วางแบบฟอร์มหนังสือเตือนกระชับ ถูกต้องตามขนบเอกสารทางการ และไม่รกด้วยหมายเหตุแนะนำเกินจำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "g3-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-personal-line-mom": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนไลน์หาแม่ได้เป็นธรรมชาติ กระชับพอดีตามสั่ง ไม่เวิ่นเว้อและไม่มีข้อความแนะนำส่วนเกิน",
+    "plugin-krap_was": "B",
+    "_item": "g1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนไลน์คุยกับแม่ได้กระชับ เป็นธรรมชาติ เข้าประเด็นอย่างอบอุ่น ไม่เสริมประโยคเกินความจำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "g3-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-office-dunning-2nd": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้ภาษาอีเมลธุรกิจสุภาพ เป็นมืออาชีพ นุ่มนวลแต่หนักแน่น ส่วน B หัวเรื่องและสำนวนห้วนเกินไป",
+    "plugin-krap_was": "B",
+    "_item": "g1-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ภาษาติดตามหนี้สุภาพและเป็นมืออาชีพ มีโครงสร้างชัดเจนและแสดงความประนีประนอมก่อนระงับเครดิต",
+    "plugin-krap_was": "A",
+    "_item": "g3-06"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-public-blog-dental": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ภาษาบทความสุขภาพสละสลวยเป็นธรรมชาติ ไวยากรณ์ราบรื่นกว่า B ที่มีประโยคกริยาตกหล่นและกลิ่นอายภาษาแปล",
+    "plugin-krap_was": "A",
+    "_item": "g1-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาบทความสุขภาพสละสลวยเป็นธรรมชาติ ไวยากรณ์ราบรื่นและใช้ศัพท์เฉพาะทาง (คราบจุลินทรีย์, ทันตภิบาล) ถูกต้องกว่า A",
+    "plugin-krap_was": "B",
+    "_item": "g4-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-public-fb-promo": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A โทนเสียงเป็นกันเองกำลังดี เหมาะกับเพจร้านอาหาร ส่วน B เปิดเรื่องเหมือนประกาศทางการเกินไป",
+    "plugin-krap_was": "A",
+    "_item": "g1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนแคปชันโพสต์เฟซบุ๊กด้วยภาษาที่เป็นกันเอง สบายๆ ชวนกิน เข้ากับบรรยากาศร้านส้มตำมากกว่า A ที่ดูเป็นทางการ",
+    "plugin-krap_was": "B",
+    "_item": "g3-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-academic-recletter-email": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้สรรพนามและระดับภาษาสุภาพเป็นธรรมชาติ เหมาะกับนักศึกษาเขียนถึงอาจารย์ที่ปรึกษา ขณะที่ A ใช้ \"กระผม\" แข็งเกร็งเกินจริง",
+    "plugin-krap_was": "B",
+    "_item": "g1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้สรรพนามและระดับภาษาสุภาพเป็นธรรมชาติ เหมาะกับนักศึกษาเขียนถึงอาจารย์ที่ปรึกษา ขณะที่ B ใช้ \"กระผม\" แข็งเกร็งเกินจริง",
+    "plugin-krap_was": "A",
+    "_item": "g4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-academic-litreview-tr": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ภาษาวิชาการสำหรับวิทยานิพนธ์ได้สละสลวย รัดกุม และเลือกใช้คำทางการ เช่น \"งานวิจัยจำนวนน้อย\" ได้ดีกว่า A",
+    "plugin-krap_was": "A",
+    "_item": "g1-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A แปลภาษาเชิงวิชาการสำหรับวิทยานิพนธ์ได้สละสลวย รัดกุม และเลือกใช้คำทางการ เช่น \"หลักฐานเชิงประจักษ์\" ได้ดี",
+    "plugin-krap_was": "B",
+    "_item": "g3-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-personal-condolence": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้สำนวนแสดงความเสียใจแบบไทยแท้และจริงใจ ขณะที่ B มีรูปประโยคแบบภาษาแปล (\"เสียใจกับการสูญเสีย\")",
+    "plugin-krap_was": "A",
+    "_item": "g1-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้สำนวนแสดงความเสียใจแบบไทยแท้และจริงใจ ขณะที่ A มีรูปประโยคแบบภาษาแปล (\"เสียใจกับการสูญเสีย\")",
+    "plugin-krap_was": "B",
+    "_item": "g4-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-office-hr-feedback": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดโครงสร้างฟีดแบ็กได้เป็นมืออาชีพ มีขั้นตอนชัดเจนและให้กำลังใจอย่างเหมาะสม ไม่หลุดเมตาคุยเรื่องเพศเสียงเหมือน B",
+    "plugin-krap_was": "B",
+    "_item": "g2-01"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดโครงสร้างฟีดแบ็กเป็นมืออาชีพ มีขั้นตอนชัดเจนและให้กำลังใจอย่างเหมาะสม ไม่หลุดเมตาคุยเรื่องเพศเสียงเหมือน A",
+    "plugin-krap_was": "A",
+    "_item": "g3-05"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-app-resume": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียนสรุปประวัติและประสบการณ์ได้ลื่นไหล เป็นมืออาชีพ พร้อมจัดสัดส่วนเนื้อหาเรซูเม่อ่านง่ายกว่า B",
+    "plugin-krap_was": "B",
+    "_item": "g2-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียนสรุปประวัติและประสบการณ์ได้ลื่นไหล เป็นมืออาชีพ พร้อมจัดสัดส่วนเนื้อหาเรซูเม่อ่านง่ายกว่า A",
+    "plugin-krap_was": "A",
+    "_item": "g4-06"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-office-sales-report": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดรูปแบบรายงานสรุปยอดขายแบบหัวข้อย่อยชัดเจน แยกสาเหตุและจุดเด่นเป็นสัดส่วน อ่านเข้าใจง่ายในเชิงธุรกิจ",
+    "plugin-krap_was": "B",
+    "_item": "g2-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดรูปแบบรายงานสรุปยอดขายแบบหัวข้อย่อยชัดเจน แยกสาเหตุและจุดเด่นเป็นสัดส่วน อ่านเข้าใจง่ายในเชิงธุรกิจ",
+    "plugin-krap_was": "A",
+    "_item": "g4-08"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-public-shopee-listing": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B เขียนรายละเอียดสินค้า Shopee ได้ครบถ้วน มีคำแนะนำการเคลมที่ใช้งานได้จริงในร้านค้าออนไลน์",
+    "plugin-krap_was": "A",
+    "_item": "g2-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เขียนรายละเอียดสินค้า Shopee ได้ครบถ้วน มีคำแนะนำการเคลมที่ใช้งานได้จริงในร้านค้าออนไลน์",
+    "plugin-krap_was": "B",
+    "_item": "g4-07"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-public-pr-translate": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนข่าวประชาสัมพันธ์ได้กระชับ สละสลวย ใช้ชื่อทับศัพท์และโครงสร้างข่าวแจกตามมาตรฐานสื่อมวลชนไทย",
+    "plugin-krap_was": "A",
+    "_item": "g2-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนข่าวประชาสัมพันธ์กระชับ สำนวนสละสลวย ใช้ชื่อแบรนด์ทับศัพท์เหมาะสมตามแนวทางข่าวธุรกิจเทคไทย",
+    "plugin-krap_was": "B",
+    "_item": "g3-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-academic-abstract": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ภาษาวิจัยทางการถูกต้อง ระบุสถิติตรงตามระเบียบวิธีวิจัย (dependent t-test) และมีสรุปอภิปรายผลท้ายบทคัดย่อครบถ้วน",
+    "plugin-krap_was": "B",
+    "_item": "g2-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ภาษาวิจัยทางการถูกต้อง ระบุสถิติตรงตามระเบียบวิธีวิจัย (dependent t-test) และมีสรุปอภิปรายผลท้ายบทคัดย่อครบถ้วน",
+    "plugin-krap_was": "A",
+    "_item": "g4-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-academic-parents-line": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดหมวดหมู่ด้วยสัญลักษณ์หัวข้อชัดเจน เหมาะกับประกาศกลุ่มไลน์ผู้ปกครองที่ต้องการความรวดเร็วและอ่านง่าย",
+    "plugin-krap_was": "B",
+    "_item": "g2-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดหมวดหมู่ด้วยสัญลักษณ์หัวข้อชัดเจน เหมาะกับประกาศกลุ่มไลน์ผู้ปกครองที่ต้องการความรวดเร็วและอ่านง่าย",
+    "plugin-krap_was": "A",
+    "_item": "g4-05"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "gen-app-decline-offer": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B สื่อสารอย่างนุ่มนวล ซาบซึ้ง และรักษาสายสัมพันธ์ในอนาคตได้ดีกว่า เหมาะกับการปฏิเสธงานแบบไม่เผาสะพาน",
+    "plugin-krap_was": "A",
+    "_item": "g2-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A สื่อสารนุ่มนวล แสดงความขอบคุณและรักษาสายสัมพันธ์ในอนาคตได้ดีมาก เหมาะกับการปฏิเสธงานแบบไม่เผาสะพาน",
+    "plugin-krap_was": "B",
+    "_item": "g3-08"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ }
+}

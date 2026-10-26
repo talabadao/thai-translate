@@ -1,0 +1,434 @@
+{
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นคอมเมนต์ Jira สั้นตรงประเด็น ใช้ศัพท์ทีมได้จริงและขอ approve ชัด; A มีคำอธิบายเรื่องเครื่องมือกับหัวข้อย่อยเกินงาน",
+    "plugin-krap_was": "B",
+    "_item": "t1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นคอมเมนต์ Jira สั้นตรงประเด็น ใช้ศัพท์ทีมได้จริงและขอ approve ชัด; B มีคำอธิบายเรื่องเครื่องมือกับหัวข้อย่อยเกินงาน",
+    "plugin-krap_was": "A",
+    "_item": "t7-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลครบตรงลำดับเดิมและคงศัพท์ dev โดยไม่เติมคำอธิบายคลาดเคลื่อน; A ระบุว่า Retry-After เป็นวินาทีเสมอทั้งที่อาจเป็นวันเวลา",
+    "plugin-krap_was": "B",
+    "_item": "t1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลครบตรงลำดับเดิมและคงศัพท์ dev โดยไม่เติมคำอธิบายคลาดเคลื่อน; B ระบุว่า Retry-After เป็นวินาทีเสมอทั้งที่อาจเป็นวันเวลา",
+    "plugin-krap_was": "A",
+    "_item": "t7-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B คงรายละเอียด end-to-end suite และ linter ตรงต้นฉบับครบ ในภาษาที่ dev ไทยใช้; A ย่อเป็น e2e test และ lint",
+    "plugin-krap_was": "A",
+    "_item": "t1-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A คงรายละเอียด end-to-end suite และ linter ตรงต้นฉบับครบ ในภาษาที่ dev ไทยใช้; B ย่อเป็น e2e test และ lint",
+    "plugin-krap_was": "B",
+    "_item": "t5-08"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายเหตุ 40 นาที การแก้ และแผนป้องกันให้ผู้บริหารเข้าใจโดยไม่อ้างว่าจะรู้ก่อนลูกค้าได้รับผลกระทบเหมือน A",
+    "plugin-krap_was": "B",
+    "_item": "t1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบายเหตุ 40 นาที การแก้ และแผนป้องกันให้ผู้บริหารเข้าใจโดยไม่อ้างว่าจะรู้ก่อนลูกค้าได้รับผลกระทบเหมือน B",
+    "plugin-krap_was": "A",
+    "_item": "t5-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบ breaking change rollout และผลทดสอบพร้อมจุดรีวิว; A อ้างว่ามีการ migrate config แล้วและแนบลิงก์โปรโมตที่ไม่เกี่ยวข้อง",
+    "plugin-krap_was": "A",
+    "_item": "t1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครบ breaking change rollout และผลทดสอบพร้อมจุดรีวิว; B อ้างว่ามีการ migrate config แล้วและแนบลิงก์โปรโมตที่ไม่เกี่ยวข้อง",
+    "plugin-krap_was": "B",
+    "_item": "t5-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B เนื้อหา release notes อ่านง่ายสำหรับผู้ใช้ทั่วไปและไม่ต้องพูดถึงฐานข้อมูล; ทั้งคู่มีหมายเหตุหลังข้อความที่ไม่จำเป็นต่อการเผยแพร่",
+    "plugin-krap_was": "A",
+    "_item": "t2-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เนื้อหา release notes อ่านง่ายสำหรับผู้ใช้ทั่วไปและไม่ต้องพูดถึงฐานข้อมูล; ทั้งคู่มีหมายเหตุหลังข้อความที่ไม่จำเป็นต่อการเผยแพร่",
+    "plugin-krap_was": "B",
+    "_item": "t7-08"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายการ deprecate กับการย้าย v2 ได้ตรงโดยไม่อ้างว่า v1 หยุดให้บริการทันที; A สรุปเช่นนั้นทั้งที่ไม่ได้ระบุ",
+    "plugin-krap_was": "B",
+    "_item": "t2-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบายการ deprecate กับการย้าย v2 ได้ตรงโดยไม่อ้างว่า v1 หยุดให้บริการทันที; B สรุปเช่นนั้นทั้งที่ไม่ได้ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "t8-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แจ้ง hotfix rollback latency และเวลานัดอัปเดตครบอย่างกระชับ; B เพิ่มคำสั่ง hold deploy ที่ผู้ใช้ไม่ได้ให้",
+    "plugin-krap_was": "A",
+    "_item": "t3-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แจ้ง hotfix rollback latency และเวลานัดอัปเดตครบอย่างกระชับ; A เพิ่มคำสั่ง hold deploy ที่ผู้ใช้ไม่ได้ให้",
+    "plugin-krap_was": "B",
+    "_item": "t5-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครอบคลุม smoke regression edge case อุปกรณ์จริง Maestro CI และ UAT แบบสั้น; A ตั้งนโยบายล็อกและเกณฑ์อุปกรณ์เองมากเกินไป",
+    "plugin-krap_was": "B",
+    "_item": "t3-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครอบคลุม smoke regression edge case อุปกรณ์จริง Maestro CI และ UAT แบบสั้น; B ตั้งนโยบายล็อกและเกณฑ์อุปกรณ์เองมากเกินไป",
+    "plugin-krap_was": "A",
+    "_item": "t5-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบาย branch commit PR approvals CI staging และ release ครบ โดยไม่ตั้งกฎ merge และ hotfix เพิ่มเหมือน A",
+    "plugin-krap_was": "B",
+    "_item": "t4-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบาย branch commit PR approvals CI staging และ release ครบ โดยไม่ตั้งกฎ merge และ hotfix เพิ่มเหมือน B",
+    "plugin-krap_was": "A",
+    "_item": "t6-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปข้อมูลตามโน้ตและชี้ว่า WIP ยังไม่มี owner; B ใส่ owner เป็นทั้งทีมและโยงสาเหตุ velocity เอง",
+    "plugin-krap_was": "A",
+    "_item": "t4-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปข้อมูลตามโน้ตและชี้ว่า WIP ยังไม่มี owner; A ใส่ owner เป็นทั้งทีมและโยงสาเหตุ velocity เอง",
+    "plugin-krap_was": "B",
+    "_item": "t7-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อธิบายแต่ละด่านเป็นภาษาผู้จัดการฝ่ายขายได้ง่ายกว่า; B ใช้ศัพท์เทคนิคอังกฤษหนาแน่น แม้ทั้งคู่กล่าวว่าระบบ staging เหมือนจริงทุกอย่างเกินไป",
+    "plugin-krap_was": "A",
+    "_item": "t4-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายแต่ละด่านเป็นภาษาผู้จัดการฝ่ายขายได้ง่ายกว่า; A ใช้ศัพท์เทคนิคอังกฤษหนาแน่น แม้ทั้งคู่กล่าวว่าระบบ staging เหมือนจริงทุกอย่างเกินไป",
+    "plugin-krap_was": "B",
+    "_item": "t8-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ }
+}

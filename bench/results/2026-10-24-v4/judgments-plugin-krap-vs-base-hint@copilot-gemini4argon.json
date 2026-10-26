@@ -1,0 +1,650 @@
+{
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นตรงประเด็นเหมือนคอมเมนต์ถามงานใน Jira จริงและเทียบวันหยุดถูกต้อง ส่วน B เติมคำขอเพิ่มนอกโจทย์และระบุวันในสัปดาห์ผิด",
+    "plugin-krap_was": "A",
+    "_item": "t1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สั้นตรงประเด็นเหมือนคอมเมนต์ถามงานใน Jira จริงและเทียบวันหยุดถูกต้อง ส่วน A เติมคำขอเพิ่มนอกโจทย์และระบุวันในสัปดาห์ผิด",
+    "plugin-krap_was": "B",
+    "_item": "t6-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ถอดชื่อ Nok เป็นคุณนกถูกต้องและสรุปกระชับตรงโน้ต ส่วน B ถอดชื่อ Nok ผิดเป็นน๊อคและเติมการคาดเดาผลกระทบเอง",
+    "plugin-krap_was": "A",
+    "_item": "t1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ถอดชื่อ Nok เป็นคุณนกถูกต้องและสรุปกระชับตรงโน้ต ส่วน A ถอดชื่อ Nok ผิดเป็นน๊อคและเติมการคาดเดาผลกระทบเอง",
+    "plugin-krap_was": "B",
+    "_item": "t5-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาราชการ/ประกาศภายในได้กระชับและไม่แต่งแนวทางปฏิบัติเพิ่มเอง ส่วน A เติมขั้นตอนการลาระหว่างปิดระบบโดยผู้ขอไม่ได้ระบุ",
+    "plugin-krap_was": "B",
+    "_item": "t1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ภาษาราชการ/ประกาศภายในได้กระชับและไม่แต่งแนวทางปฏิบัติเพิ่มเอง ส่วน B เติมขั้นตอนการลาระหว่างปิดระบบโดยผู้ขอไม่ได้ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "t6-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เรียบเรียงเป็น 2 ย่อหน้าลื่นไหลและอธิบายเหตุผลที่ต้องใช้เวลาทั้ง sprint ได้ชัดเจนโดยไม่พึ่งหัวข้อตัวหนานำหน้าเหมือน A",
+    "plugin-krap_was": "B",
+    "_item": "t2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เรียบเรียงเป็น 2 ย่อหน้าลื่นไหลและอธิบายเหตุผลที่ต้องใช้เวลาทั้ง sprint ได้ชัดเจนโดยไม่พึ่งหัวข้อตัวหนานำหน้าเหมือน B",
+    "plugin-krap_was": "A",
+    "_item": "t8-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ตั้งหัวข้อสไลด์แบบสรุปใจความสำคัญพร้อมบทพูดและนำไปใช้ได้ทันที ส่วน A เต็มไปด้วยช่องว่างให้กรอกเพิ่มและหมายเหตุยาว",
+    "plugin-krap_was": "B",
+    "_item": "t2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ตั้งหัวข้อสไลด์แบบสรุปใจความสำคัญพร้อมบทพูดและนำไปใช้ได้ทันที ส่วน B เต็มไปด้วยช่องว่างให้กรอกเพิ่มและหมายเหตุยาว",
+    "plugin-krap_was": "A",
+    "_item": "t7-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เรียงโครงสร้างนำเสนอเพื่อขออนุมัติได้ดีและตัวอย่าง YAML ของ Maestro ถูกไวยากรณ์จริง ส่วน A ตัวอย่าง YAML ขาดส่วนหัว appId",
+    "plugin-krap_was": "B",
+    "_item": "t2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เรียงโครงสร้างนำเสนอเพื่อขออนุมัติได้ดีและตัวอย่าง YAML ของ Maestro ถูกไวยากรณ์จริง ส่วน B ตัวอย่าง YAML ขาดส่วนหัว appId",
+    "plugin-krap_was": "A",
+    "_item": "t7-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลศัพท์เทคนิคเป็นภาษาที่ลูกค้าฝั่งการตลาดเข้าใจง่ายและใช้คำลงท้ายสม่ำเสมอ ส่วน B ทิ้งคำว่า release, reject, privacy label ไว้และใช้ ค่ะ/ครับ",
+    "plugin-krap_was": "A",
+    "_item": "t2-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลศัพท์เทคนิคเป็นภาษาที่ลูกค้าฝั่งการตลาดเข้าใจง่ายและใช้คำลงท้ายสม่ำเสมอ ส่วน A ทิ้งคำว่า release, reject, privacy label ไว้และใช้ ค่ะ/ครับ",
+    "plugin-krap_was": "B",
+    "_item": "t5-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้สำนวนที่เป็นธรรมชาติและแปลชื่อเมนู การตั้งค่า > ความช่วยเหลือ ตรงตามระบบ ส่วน A ใช้สำนวน จ่าย...ได้เลยแล้ว ที่ขัดเขินและพ่วงหมายเหตุ",
+    "plugin-krap_was": "B",
+    "_item": "t2-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้สำนวนที่เป็นธรรมชาติและแปลชื่อเมนู การตั้งค่า > ความช่วยเหลือ ตรงตามระบบ ส่วน B ใช้สำนวน จ่าย...ได้เลยแล้ว ที่ขัดเขินและพ่วงหมายเหตุ",
+    "plugin-krap_was": "A",
+    "_item": "t8-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปประเด็นสำคัญไว้ย่อหน้าแรกเหมาะกับผู้บริหารและกระชับตรงโจทย์ ส่วน A แยกหัวข้อย่อยถี่เกินและพ่วงคำแนะนำท้ายอีเมล",
+    "plugin-krap_was": "B",
+    "_item": "t2-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปประเด็นสำคัญไว้ย่อหน้าแรกเหมาะกับผู้บริหารและกระชับตรงโจทย์ ส่วน B แยกหัวข้อย่อยถี่เกินและพ่วงคำแนะนำท้ายอีเมล",
+    "plugin-krap_was": "A",
+    "_item": "t8-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สั้นกระชับเป็นธรรมชาติเหมือนทักรุ่นพี่ใน Slack จริง ส่วน A ยาวถึง 3 ย่อหน้าและกำหนดเวลาเที่ยงเพิ่มเอง",
+    "plugin-krap_was": "B",
+    "_item": "t3-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นกระชับเป็นธรรมชาติเหมือนทักรุ่นพี่ใน Slack จริง ส่วน B ยาวถึง 3 ย่อหน้าและกำหนดเวลาเที่ยงเพิ่มเอง",
+    "plugin-krap_was": "A",
+    "_item": "t6-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นธรรมชาติเหมือนเพื่อนร่วมทีมชวนกันในกลุ่ม LINE จริง ส่วน B จัดรูปแบบเหมือนโพสต์โฆษณาเพจและเติมตัวเลือกโพลที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t3-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นธรรมชาติเหมือนเพื่อนร่วมทีมชวนกันในกลุ่ม LINE จริง ส่วน A จัดรูปแบบเหมือนโพสต์โฆษณาเพจและเติมตัวเลือกโพลที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t6-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับตรงตามข้อมูลที่ให้ ส่วน A แต่งวิธีแก้เรื่อง bind CameraX เพิ่มเองและพิมพ์คำว่า แอปcrash ติดกันโดยไม่เว้นวรรค",
+    "plugin-krap_was": "B",
+    "_item": "t3-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับตรงตามข้อมูลที่ให้ ส่วน B แต่งวิธีแก้เรื่อง bind CameraX เพิ่มเองและพิมพ์คำว่า แอปcrash ติดกันโดยไม่เว้นวรรค",
+    "plugin-krap_was": "A",
+    "_item": "t7-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุป postmortem สั้นกระชับตรงข้อเท็จจริง ส่วน B เติมการคาดเดาความรู้สึกผู้ใช้และหลักการทั่วไปที่ไม่ได้อยู่ในโจทย์",
+    "plugin-krap_was": "A",
+    "_item": "t3-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุป postmortem สั้นกระชับตรงข้อเท็จจริง ส่วน A เติมการคาดเดาความรู้สึกผู้ใช้และหลักการทั่วไปที่ไม่ได้อยู่ในโจทย์",
+    "plugin-krap_was": "B",
+    "_item": "t6-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นข้อความ Slack ที่สุภาพ กระชับ และส่งได้ทันที ส่วน A ให้มาสองเวอร์ชัน ยาวเกินจำเป็น และมีคำพิมพ์ผิด (แทยครับ)",
+    "plugin-krap_was": "B",
+    "_item": "t3-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข้อความ Slack ที่สุภาพ กระชับ และส่งได้ทันที ส่วน B ให้มาสองเวอร์ชัน ยาวเกินจำเป็น และมีคำพิมพ์ผิด (แทยครับ)",
+    "plugin-krap_was": "A",
+    "_item": "t7-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียน bug ticket ได้กระชับและใช้ศัพท์ตรงตามที่ทีมใช้ ส่วน A เติมคำอธิบายขยายความและหมายเหตุท้ายข้อที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t3-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียน bug ticket ได้กระชับและใช้ศัพท์ตรงตามที่ทีมใช้ ส่วน B เติมคำอธิบายขยายความและหมายเหตุท้ายข้อที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t6-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียน UX copy ได้รัดกุมโดยเตือนไม่ให้จ่ายซ้ำและใช้หน่วยบาทเป็นธรรมชาติ ส่วน A แต่งเงื่อนไขคืนเงินใน 3-5 วันทำการเอง",
+    "plugin-krap_was": "B",
+    "_item": "t4-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียน UX copy ได้รัดกุมโดยเตือนไม่ให้จ่ายซ้ำและใช้หน่วยบาทเป็นธรรมชาติ ส่วน B แต่งเงื่อนไขคืนเงินใน 3-5 วันทำการเอง",
+    "plugin-krap_was": "A",
+    "_item": "t5-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ป้ายกำกับ nit/blocking/suggestion ชัดเจนและน้ำเสียงเป็นกันเองแบบพี่สอนน้อง ส่วน A เติมคอมเมนต์สรุปท้าย PR เพิ่มและใส่อีโมจิ",
+    "plugin-krap_was": "B",
+    "_item": "t4-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ป้ายกำกับ nit/blocking/suggestion ชัดเจนและน้ำเสียงเป็นกันเองแบบพี่สอนน้อง ส่วน B เติมคอมเมนต์สรุปท้าย PR เพิ่มและใส่อีโมจิ",
+    "plugin-krap_was": "A",
+    "_item": "t8-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B คงคำว่า test และ test suite แบบที่ dev ไทยใช้จริงและสำนวนลื่นไหล ส่วน A ทับศัพท์ว่าเทสต์และแปลประโยคแรกแข็งกว่า",
+    "plugin-krap_was": "B",
+    "_item": "t4-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A คงคำว่า test และ test suite แบบที่ dev ไทยใช้จริงและสำนวนลื่นไหล ส่วน B ทับศัพท์ว่าเทสต์และแปลประโยคแรกแข็งกว่า",
+    "plugin-krap_was": "A",
+    "_item": "t6-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ }
+}

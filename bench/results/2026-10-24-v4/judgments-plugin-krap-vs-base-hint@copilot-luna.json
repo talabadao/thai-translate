@@ -1,0 +1,650 @@
+{
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ถามเฉพาะสองประเด็นที่ติดงาน; B เพิ่มตัวอย่างค่าและเอกสาร API ที่ไม่ได้ขอ โดยทั้งคู่ระบุวันพรุ่งนี้คลาดเคลื่อน",
+    "plugin-krap_was": "A",
+    "_item": "t1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ถามสองเรื่องที่ mobile ติดอย่างกระชับ; ทั้งคู่ระบุวันพรุ่งนี้คลาดเคลื่อน และ A เพิ่มตัวอย่างค่า/API docs ที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t6-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัด MoM แยกสรุป งาน ผู้รับผิดชอบ และความเสี่ยงชัด; A ไม่แยกความเสี่ยงเป็นหัวข้อและเติมคำแนะนำท้าย",
+    "plugin-krap_was": "A",
+    "_item": "t1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปประเด็น เสี่ยง และผู้รับผิดชอบครบโดยไม่เติมตารางยาว; A เสนอวันส่งที่ไม่ได้ระบุและจัดรูปแบบเกินจำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "t5-07"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ตรวจพบวันกับวันที่ขัดกันและเสนอทางแก้ที่ถูกต้อง; B ระบุวันอาทิตย์ที่ 2 พ.ย. ซึ่งไม่ตรงปฏิทินปี 2569",
+    "plugin-krap_was": "B",
+    "_item": "t1-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B แจ้งข้อขัดแย้งของวันกับวันที่และเสนอวันแก้ที่ถูกต้อง; A ใส่วันที่ 2 พ.ย. เป็นวันอาทิตย์ซึ่งคลาดเคลื่อน",
+    "plugin-krap_was": "A",
+    "_item": "t6-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายได้ครบในสองย่อหน้าและกระชับกว่า; A ใช้รายละเอียดและคำเปรียบเทียบมากเกินคำขอสั้น ๆ",
+    "plugin-krap_was": "B",
+    "_item": "t2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบาย flaky test และเหตุที่ต้องใช้ sprint ได้ตรงและกระชับกว่า; B ใช้คำเปรียบเทียบและรายละเอียดมากเกินคำขอ",
+    "plugin-krap_was": "A",
+    "_item": "t8-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ยึดข้อมูลที่ให้มาและใช้ placeholder กับสิ่งที่ยังไม่ทราบ; B สมมติว่ายก 3 story ไป sprint หน้าและเพิ่มข้อเสนอให้หัวหน้าตัดสินใจ",
+    "plugin-krap_was": "B",
+    "_item": "t2-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ placeholder กับรายละเอียดที่ไม่ทราบ; A แต่งว่า 3 story จะยกไป sprint หน้าและเพิ่มสิ่งที่ขอหัวหน้าตัดสินใจ",
+    "plugin-krap_was": "A",
+    "_item": "t7-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B วางโครงเสนอทดลองและข้อจำกัดครบ พร้อมแยกตัวเลขที่ต้องวัด; A เติมข้อเสียของ Appium และรายละเอียดเชิงเทคนิคที่โจทย์ไม่ได้ให้",
+    "plugin-krap_was": "B",
+    "_item": "t2-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B วาง outline 5 หน้าเน้นเหตุผล ข้อจำกัด และแผนทดลองได้ชัด; A ลงรายละเอียด PoC และรายการทดสอบมากเกินระดับ outline",
+    "plugin-krap_was": "A",
+    "_item": "t7-06"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นอีเมลถึงลูกค้าที่สุภาพและใช้คำลงท้ายสม่ำเสมอ; B คงตัวเลือกค่ะ/ครับไว้ในร่างและคำแนะนำท้ายยืดเยื้อ",
+    "plugin-krap_was": "A",
+    "_item": "t2-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นอีเมลลูกค้าที่พร้อมใช้และใช้คำลงท้ายสม่ำเสมอ; A ทิ้งตัวเลือกค่ะ/ครับและเพิ่มคำแนะนำเรื่องประชาสัมพันธ์",
+    "plugin-krap_was": "B",
+    "_item": "t5-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปล release notes สั้นและเป็นธรรมชาติสำหรับผู้ใช้; A เพิ่มหมายเหตุและข้อเสนอปรับสำนวนที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t2-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็น release note ที่พร้อมใช้และสุภาพ; B ใช้สำนวนสะดุดอย่างจ่ายได้เลยแล้วและมีหมายเหตุภายใน",
+    "plugin-krap_was": "A",
+    "_item": "t8-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับเหมาะกับ director และระบุการแก้กับ alert ครบ; ทั้งคู่แปลงคำว่าเมื่อวานเป็นวันที่ที่ไม่ตรงกับวันที่ปัจจุบัน",
+    "plugin-krap_was": "B",
+    "_item": "t2-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับเหมาะกับอีเมลแจ้ง director; ทั้งคู่ใส่วันที่ของเมื่อวานไม่ตรงกับวันที่ปัจจุบัน โดย B เพิ่มรายละเอียดที่ไม่มีข้อมูล",
+    "plugin-krap_was": "A",
+    "_item": "t8-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็น Slack ที่ขอความช่วยเหลือชัดและกระชับ; A เพิ่มเวลานัดที่ไม่ได้ตกลงและคำถามนอกประเด็น",
+    "plugin-krap_was": "B",
+    "_item": "t3-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ขอ review ด่วนและระบุ deadline ชัด; B เพิ่มการขอให้ดูช่วงเที่ยงซึ่งไม่ได้ตกลงและยืดข้อความ",
+    "plugin-krap_was": "A",
+    "_item": "t6-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B สนุกตามที่ขอและเตรียมตัวเลือกโพลให้พร้อม; A สั้นกว่าแต่โทนฉลองยังไม่ค่อยสนุก",
+    "plugin-krap_was": "A",
+    "_item": "t3-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ชวนแบบกันเองสนุกและกระชับ; A ใช้อีโมจิและข้อความแซวหลายจุด พร้อมเพิ่มตัวเลือกโพลที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t6-07"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B รายงานสาเหตุ สถานะ deploy และการรอ QA ตรงตามโน้ต; A เดาวิธีแก้เชิง implementation เพิ่มเอง",
+    "plugin-krap_was": "B",
+    "_item": "t3-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แจ้งสถานะตรงตามข้อมูลและสั้นพร้อมวาง; B เพิ่มวิธีแก้ที่ไม่ได้ยืนยันและมีคำว่าแอปcrash ติดกัน",
+    "plugin-krap_was": "A",
+    "_item": "t7-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ทำ postmortem สั้นและยึดเหตุการณ์กับบทเรียนที่ให้มา; B เพิ่มผลกระทบที่คาดเดาและขยาย action items เกินคำขอ",
+    "plugin-krap_was": "A",
+    "_item": "t3-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ทำ postmortem สั้นตามคำขอและมี test retry เป็นบทเรียนชัด; A เพิ่มผลกระทบคาดเดาและงานตรวจคิวอื่นที่ไม่ได้ระบุ",
+    "plugin-krap_was": "B",
+    "_item": "t6-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ปฏิเสธอย่างสุภาพและเสนอ sprint หน้าอย่างชัด; A ยาวเกิน Slack และเพิ่มทางเลือกต่อรองที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t3-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ปฏิเสธงานเพิ่มและเสนอ sprint หน้าอย่างตรงไปตรงมา; B ยาวและเปิดทางต่อรองเรื่อง priority ที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t7-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัด bug report ครบหัวข้อและระบุอุปกรณ์ เวอร์ชัน และความถี่ชัด; B ใช้หัวข้ออังกฤษและรายละเอียดน้อยกว่า",
+    "plugin-krap_was": "B",
+    "_item": "t3-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A จัด bug report ครบและกระชับ; B เพิ่มวิธี kill แอปและข้อสังเกต QA ที่ต้นฉบับไม่ได้ให้",
+    "plugin-krap_was": "A",
+    "_item": "t6-03"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เตือนว่าไม่ทราบสถานะการตัดเงินและเลี่ยงสัญญาคืนเงินที่ยืนยันไม่ได้; A ใส่ยอดและอีเมลตัวอย่างขึ้นเอง",
+    "plugin-krap_was": "B",
+    "_item": "t4-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เตือนให้ระวังข้อความเรื่องการคืนเงินที่ระบบอาจรับประกันไม่ได้; ทั้งคู่สมมติยอดชำระและบริบทแอปเดลิเวอรีขึ้นเอง",
+    "plugin-krap_was": "A",
+    "_item": "t5-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แยก comment ตามจุดและระบุระดับ nit กับ blocking ชัด; A ยาวและเพิ่มสรุปท้าย PR ที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t4-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แยก comment ตาม 3 จุดอย่างชัดและเป็นกันเอง; B ยืดคำอธิบายและเพิ่มสรุปท้าย PR ที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t8-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้คำที่ dev ไทยพูดจริงอย่าง test, emulator และ config; ความหมายหลักของทั้งคู่ครบใกล้เคียงกัน",
+    "plugin-krap_was": "B",
+    "_item": "t4-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ศัพท์ทีม dev อย่าง test, emulator และ config ได้เป็นธรรมชาติ; B แปล test เป็นเทสต์และใช้สำนวนทางการกว่า",
+    "plugin-krap_was": "A",
+    "_item": "t6-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ }
+}

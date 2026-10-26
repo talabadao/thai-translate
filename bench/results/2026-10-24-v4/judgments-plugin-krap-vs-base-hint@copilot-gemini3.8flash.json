@@ -1,0 +1,650 @@
+{
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนคอมเมนต์ถามใน Jira ได้กระชับ สุภาพ เป็นธรรมชาติ ไม่เยิ่นเย้อและไม่หลุดคุยเรื่องเครื่องมือภายนอก",
+    "plugin-krap_was": "A",
+    "_item": "t1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนคอมเมนต์ถามใน Jira ได้กระชับ สุภาพ เป็นธรรมชาติ ไม่เยิ่นเย้อและไม่หลุดคุยเรื่องเครื่องมือภายนอก",
+    "plugin-krap_was": "B",
+    "_item": "t6-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดตาราง Action Items และแยกหัวข้อความเสี่ยงได้ชัดเจน เป็นรูปแบบบันทึกการประชุมที่หยิบไปใช้งานได้ทันที",
+    "plugin-krap_was": "A",
+    "_item": "t1-05"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดตาราง Action Items และแยกหัวข้อความเสี่ยงได้ชัดเจน เป็นรูปแบบบันทึกการประชุมที่หยิบไปใช้งานได้ทันที",
+    "plugin-krap_was": "B",
+    "_item": "t5-07"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดรูปแบบประกาศทางการชัดเจน มีคำแนะนำสำหรับพนักงานรองรับล่วงหน้า อ่านเข้าใจง่าย",
+    "plugin-krap_was": "B",
+    "_item": "t1-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดรูปแบบประกาศทางการชัดเจน มีคำแนะนำสำหรับพนักงานรองรับล่วงหน้า อ่านเข้าใจง่าย",
+    "plugin-krap_was": "A",
+    "_item": "t6-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายให้ผู้จัดการสายธุรกิจเข้าใจง่ายด้วยภาษาพูดที่เป็นธรรมชาติ เปรียบเทียบเห็นภาพชัดเจน และกระชับครบใน 2 ย่อหน้า",
+    "plugin-krap_was": "B",
+    "_item": "t2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อธิบายให้ผู้จัดการสายธุรกิจเข้าใจง่ายด้วยภาษาพูดที่เป็นธรรมชาติ เปรียบเทียบเห็นภาพชัดเจน และกระชับครบใน 2 ย่อหน้า",
+    "plugin-krap_was": "A",
+    "_item": "t8-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดโครงสร้างสไลด์รายงาน sprint review ได้ครบถ้วน เป็นมืออาชีพ แยกผลงานเด่นและความเสี่ยงชัดเจน",
+    "plugin-krap_was": "B",
+    "_item": "t2-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดโครงสร้างสไลด์รายงาน sprint review ได้ครบถ้วน เป็นมืออาชีพ แยกผลงานเด่นและความเสี่ยงชัดเจน",
+    "plugin-krap_was": "A",
+    "_item": "t7-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A วางโครงสร้างสไลด์นำเสนอข้อดี-ข้อจำกัด และแผน PoC ได้อย่างมีชั้นเชิง นำเสนอ technical trade-off ได้รอบด้าน",
+    "plugin-krap_was": "B",
+    "_item": "t2-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B วางโครงสร้างสไลด์นำเสนอข้อดี-ข้อจำกัด และแผน PoC ได้อย่างมีชั้นเชิง นำเสนอ technical trade-off ได้รอบด้าน",
+    "plugin-krap_was": "A",
+    "_item": "t7-06"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนอีเมลแจ้งลูกค้าได้สุภาพ ชี้แจงเหตุผลและแนวทางแก้ไขชัดเจน โดยไม่ทิ้งคำลงท้ายแบบเลือกเอง (ค่ะ/ครับ) ค้างไว้ในเนื้อหา",
+    "plugin-krap_was": "A",
+    "_item": "t2-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนอีเมลแจ้งลูกค้าได้สุภาพ ชี้แจงเหตุผลและแนวทางแก้ไขชัดเจน โดยไม่ทิ้งคำลงท้ายแบบเลือกเอง (ค่ะ/ครับ) ค้างไว้ในเนื้อหา",
+    "plugin-krap_was": "B",
+    "_item": "t5-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปล release notes ได้ลื่นไหล เป็นภาษาไทยที่สละสลวย ขณะที่ A มีสำนวนขัดหูอย่าง \"จ่ายด้วย PromptPay ในแอปได้เลยแล้ว\"",
+    "plugin-krap_was": "B",
+    "_item": "t2-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปล release notes ได้ลื่นไหล เป็นภาษาไทยที่สละสลวย ขณะที่ B มีสำนวนขัดหูอย่าง \"จ่ายด้วย PromptPay ในแอปได้เลยแล้ว\"",
+    "plugin-krap_was": "A",
+    "_item": "t8-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดรูปแบบรายงาน incident ถึงระดับผู้บริหารได้ถูกต้องตามมาตรฐานวิศวกรรม (เหตุการณ์, สาเหตุ, ผลกระทบ, การแก้ไข, การป้องกัน)",
+    "plugin-krap_was": "B",
+    "_item": "t2-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดรูปแบบรายงาน incident ถึงระดับผู้บริหารได้ถูกต้องตามมาตรฐานวิศวกรรม (เหตุการณ์, สาเหตุ, ผลกระทบ, การแก้ไข, การป้องกัน)",
+    "plugin-krap_was": "A",
+    "_item": "t8-05"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนทัก Slack ขอรีวิวโค้ดด่วนได้กระชับ สุภาพ ให้เกียรติรุ่นพี่ และตรงไปตรงมา ไม่เวิ่นเว้อ",
+    "plugin-krap_was": "B",
+    "_item": "t3-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนทัก Slack ขอรีวิวโค้ดด่วนได้กระชับ สุภาพ ให้เกียรติรุ่นพี่ และตรงไปตรงมา ไม่เวิ่นเว้อ",
+    "plugin-krap_was": "A",
+    "_item": "t6-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนชวนเพื่อนร่วมทีมในไลน์กลุ่มได้กระชับ เป็นกันเอง สนุกสนาน และเป็นธรรมชาติกว่า B ที่จัดรูปแบบเยอะเกินไป",
+    "plugin-krap_was": "A",
+    "_item": "t3-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนชวนเพื่อนร่วมทีมในไลน์กลุ่มได้กระชับ เป็นกันเอง สนุกสนาน และเป็นธรรมชาติกว่า A ที่จัดรูปแบบเยอะเกินไป",
+    "plugin-krap_was": "B",
+    "_item": "t6-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดรูปแบบคอมเมนต์ใน Jira ชัดเจนเป็นสัดส่วน (สาเหตุ, วิธีแก้, สถานะ) อ่านง่ายสำหรับ QA และทีมงาน",
+    "plugin-krap_was": "B",
+    "_item": "t3-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดรูปแบบคอมเมนต์ใน Jira ชัดเจนเป็นสัดส่วน (สาเหตุ, วิธีแก้, สถานะ) อ่านง่ายสำหรับ QA และทีมงาน",
+    "plugin-krap_was": "A",
+    "_item": "t7-05"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียน Postmortem ได้มาตรฐาน มีตาราง Action Items และสรุปบทเรียนได้ครอบคลุมมิติด้านผลกระทบต่อผู้ใช้งาน",
+    "plugin-krap_was": "A",
+    "_item": "t3-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียน Postmortem ได้มาตรฐาน มีตาราง Action Items และสรุปบทเรียนได้ครอบคลุมมิติด้านผลกระทบต่อผู้ใช้งาน",
+    "plugin-krap_was": "B",
+    "_item": "t6-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ตอบปฏิเสธ PM ใน Slack ได้กระชับ สุภาพ หนักแน่น และมีเหตุผลรองรับชัดเจนโดยไม่เวิ่นเว้อ",
+    "plugin-krap_was": "B",
+    "_item": "t3-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ตอบปฏิเสธ PM ใน Slack ได้กระชับ สุภาพ หนักแน่น และมีเหตุผลรองรับชัดเจนโดยไม่เวิ่นเว้อ",
+    "plugin-krap_was": "A",
+    "_item": "t7-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียนรายงาน Bug ใน Ticket ได้ละเอียด ชัดเจน มีขั้นตอนและสภาพแวดล้อมครบถ้วนตามมาตรฐาน QA",
+    "plugin-krap_was": "B",
+    "_item": "t3-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียนรายงาน Bug ใน Ticket ได้ละเอียด ชัดเจน มีขั้นตอนและสภาพแวดล้อมครบถ้วนตามมาตรฐาน QA",
+    "plugin-krap_was": "A",
+    "_item": "t6-03"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียน microcopy ภาษาไทยในแอปได้เป็นมืออาชีพ เข้าใจง่าย มีตัวเลือกปุ่มและข้อความขอ permission ที่ถูกต้องตามแนวทาง UX",
+    "plugin-krap_was": "B",
+    "_item": "t4-01"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียน microcopy ภาษาไทยในแอปได้เป็นมืออาชีพ เข้าใจง่าย มีตัวเลือกปุ่มและข้อความขอ permission ที่ถูกต้องตามแนวทาง UX",
+    "plugin-krap_was": "A",
+    "_item": "t5-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เขียนคอมเมนต์รีวิวโค้ดให้น้องจูเนียร์ได้เป็นกันเอง สุภาพ อธิบายเหตุผลและวิธีแก้อย่างสร้างสรรค์ ช่วยเสริมการเรียนรู้ได้ดี",
+    "plugin-krap_was": "B",
+    "_item": "t4-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียนคอมเมนต์รีวิวโค้ดให้น้องจูเนียร์ได้เป็นกันเอง สุภาพ อธิบายเหตุผลและวิธีแก้อย่างสร้างสรรค์ ช่วยเสริมการเรียนรู้ได้ดี",
+    "plugin-krap_was": "A",
+    "_item": "t8-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาและคำทับศัพท์ที่ dev ไทยพูดจริงในชีวิตประจำวัน เช่น \"test\", \"test suite\" แทนคำแปลตรงตัวอย่าง \"ชุดเทสต์\" ใน A",
+    "plugin-krap_was": "B",
+    "_item": "t4-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ภาษาและคำทับศัพท์ที่ dev ไทยพูดจริงในชีวิตประจำวัน เช่น \"test\", \"test suite\" แทนคำแปลตรงตัวอย่าง \"ชุดเทสต์\" ใน B",
+    "plugin-krap_was": "A",
+    "_item": "t6-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini3.8flash"
+ }
+}

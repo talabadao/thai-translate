@@ -1,0 +1,578 @@
+{
+ "gen-office-warning-letter": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่เริ่มนับอายุคำเตือนไม่ตรงกับวันทำผิด; A กระชับกว่า ส่วน B เพิ่มเรื่องเลิกจ้างและให้คำอธิบายกฎหมายขัดกับร่าง",
+    "plugin-krap_was": "A",
+    "_item": "g1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เป็นหนังสือเตือนที่กระชับกว่า; ทั้งคู่ใช้อายุคำเตือนผิดจุดเริ่มต้น และ A ยังเพิ่มโทษเลิกจ้างพร้อมหมายเหตุกฎหมายที่ขัดกับร่าง",
+    "plugin-krap_was": "B",
+    "_item": "g3-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-personal-line-mom": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อบอุ่นและครบข้อมูลในข้อความไลน์สั้น ๆ; A เพิ่มหน้าที่เตรียมของให้แม่และมีคำอธิบายท้ายร่างเกินจำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "g1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A คงข้อมูลทำบุญ เงิน และวันกลับครบในไลน์ที่อบอุ่น; B เพิ่มงานเตรียมของให้แม่และคำอธิบายหลังข้อความ",
+    "plugin-krap_was": "A",
+    "_item": "g3-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-office-dunning-2nd": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ขอวันโอนและแจ้งระงับเครดิตครบ ใช้ครับสม่ำเสมอ; A กำหนดวันตอบกลับเองและเหลือผม/ดิฉันให้เลือก",
+    "plugin-krap_was": "B",
+    "_item": "g1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สุภาพตรงประเด็น ขอวันโอนชัดและคงเงื่อนไขเครดิต; B ตั้งเส้นตายตอบกลับเองและยังมีคำเรียกกับคำลงท้ายให้เลือก",
+    "plugin-krap_was": "A",
+    "_item": "g3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-public-blog-dental": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ตอบคำถามตั้งแต่ต้นและอธิบายโรคปริทันต์ชัดกว่า; ทั้งคู่มีข้อมูลหลักครบ แต่เหมารวมว่าหกเดือนยังไม่ทันเหงือกอักเสบ",
+    "plugin-krap_was": "A",
+    "_item": "g1-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เปิดด้วยคำตอบตรงเรื่องและอธิบายโรคปริทันต์ชัด; ทั้งคู่คงข้อมูลที่ขอ แต่กล่าวเหมารวมว่าหกเดือนยังไม่ทันเหงือกอักเสบ",
+    "plugin-krap_was": "B",
+    "_item": "g4-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-public-fb-promo": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้เสียงเพจสม่ำเสมอและแจ้งข้อมูลครบ; A มีคำนำสลับผมกับค่ะ และเพิ่มบริการเลือกระดับความเผ็ดที่ไม่ได้ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "g1-05"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แจ้งเวลา เมนู ราคา และช่องทางครบในเสียงเพจเดียวกัน; B สลับผมกับค่ะในคำนำและเพิ่มว่าเลือกระดับความเผ็ดได้",
+    "plugin-krap_was": "B",
+    "_item": "g3-02"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-academic-recletter-email": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B สุภาพเป็นธรรมชาติกับอาจารย์ที่รู้จักและครบข้อมูล; ทั้งคู่เติมความพร้อมนัดหมายเอง ส่วน A ใช้กระผมซ้ำและขอโทษยืดยาว",
+    "plugin-krap_was": "B",
+    "_item": "g1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ผมกับครับสุภาพเป็นธรรมชาติและแจ้งข้อมูลครบ; ทั้งคู่เติมความพร้อมนัดหมายเอง ส่วน B ใช้กระผมซ้ำและขอโทษยืดยาว",
+    "plugin-krap_was": "A",
+    "_item": "g4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-academic-litreview-tr": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ความเข้าใจในการอ่านตรงศัพท์และเหมาะกับวิทยานิพนธ์กว่า; ทั้งคู่คงอ้างอิง แต่ห้องเรียนขนาดใหญ่อาจสื่อผิดจากจำนวนนักเรียนมาก",
+    "plugin-krap_was": "A",
+    "_item": "g1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้ความเข้าใจในการอ่านได้ตรงกว่าและรักษาน้ำเสียงวิชาการ; ทั้งคู่คงอ้างอิง แต่แปลขนาดชั้นเรียนจนเสี่ยงสื่อถึงพื้นที่ห้อง",
+    "plugin-krap_was": "B",
+    "_item": "g3-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-personal-condolence": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แสดงความเสียใจอย่างพอดี พร้อมวันไปฟังสวด ข้อเสนอช่วยงาน และป้ายครบ; B เพิ่มคำขอให้เข้มแข็งและตัวเลือกเกินจำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "g1-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แสดงความเสียใจอย่างพอดี มีวันไปฟังสวด ข้อเสนอช่วยงาน และป้ายครบ; A เพิ่มคำขอให้เข้มแข็งและหลายตัวเลือก",
+    "plugin-krap_was": "B",
+    "_item": "g4-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-office-hr-feedback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แจ้งผลงาน เป้าหมาย วิธีช่วย และวันติดตามครบโดยไม่ยืดเยื้อ แม้คำนำเรื่องค่าระบบไม่เกี่ยวข้อง; A มีคำเกริ่นและคำให้กำลังใจซ้ำ",
+    "plugin-krap_was": "B",
+    "_item": "g2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบทั้งคำชม ปัญหา เป้าหมาย และนัดติดตามโดยไม่เยิ่นเย้อ แม้มีคำนำเรื่องระบบเกินจำเป็น; B ซ้ำคำให้กำลังใจ",
+    "plugin-krap_was": "A",
+    "_item": "g3-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-app-resume": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับเหมาะกับเรซูเม่และคงตัวเลขครบ; A เพิ่มข้ออ้างว่าประสานงานกับพนักงานทุกระดับได้ดีโดยไม่มีข้อมูลรองรับ",
+    "plugin-krap_was": "B",
+    "_item": "g2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปหน้าที่และตัวเลขตรงข้อมูลโดยไม่ขยายความสามารถ; B เพิ่มว่าประสานงานกับพนักงานทุกระดับได้ดีและคำแนะนำยาว",
+    "plugin-krap_was": "A",
+    "_item": "g4-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-office-sales-report": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ระบุว่าได้ 84% ของเป้าชัด; A เขียนชวนเข้าใจว่าต่ำกว่าเป้า 84% แต่ B ยังยืนยันยอดเดือนตุลาคมแน่นอนเกินไป",
+    "plugin-krap_was": "B",
+    "_item": "g2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ระบุยอดได้ 84% ของเป้าชัดกว่า; B เขียนคล้ายต่ำกว่าเป้า 84% และเพิ่มวัตถุประสงค์งบเอง ส่วน A ยังยืนยันยอดตุลาคมเกินไป",
+    "plugin-krap_was": "A",
+    "_item": "g4-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-public-shopee-listing": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A คงข้อมูลและเงื่อนไขเปลี่ยนสินค้าตามโจทย์; B อ่านลื่นกว่าแต่เพิ่มวันเริ่มนับสิทธิ์และคำแนะนำเรื่องวิดีโอเอง",
+    "plugin-krap_was": "A",
+    "_item": "g2-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B คงสเปกและเงื่อนไขเปลี่ยนสินค้าตามคำขอ; A อ่านลื่นกว่าแต่เพิ่มจุดเริ่มนับเจ็ดวันและคำแนะนำหลักฐานวิดีโอเอง",
+    "plugin-krap_was": "B",
+    "_item": "g4-07"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-public-pr-translate": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข่าวที่กระชับและคงสาระหลัก; ทั้งคู่เติมบริการทุกวันและเดาชื่อไทย ส่วน B มีหมายเหตุยืดยาวและยกตัวอย่างชื่อซ้ำ",
+    "plugin-krap_was": "A",
+    "_item": "g2-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ถ่ายทอดข่าวกระชับและตัวเลขครบ; ทั้งคู่เติมทุกวันโดยต้นฉบับไม่ระบุ ส่วน A มีหมายเหตุยาวและตัวอย่างชื่อไทยซ้ำกัน",
+    "plugin-krap_was": "B",
+    "_item": "g3-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-academic-abstract": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B รายงานตัวเลขและนัยสำคัญครบโดยไม่ขยายข้อสรุป; A อ้างผลพัฒนาทักษะกว้างเกินกลุ่มตัวอย่างและเพิ่มคำสำคัญการเรียนรู้เชิงรุก",
+    "plugin-krap_was": "B",
+    "_item": "g2-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A คงวิธีวิจัยและตัวเลขครบ พร้อมแจ้งเกณฑ์แปลผลที่สมมติ; B เพิ่มข้อสรุปกว้างเกินกลุ่มตัวอย่างและคำสำคัญที่ไม่มีในโน้ต",
+    "plugin-krap_was": "A",
+    "_item": "g4-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-academic-parents-line": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สุภาพและสื่อกำหนดสอบ สิ่งที่ต้องเตรียม และผลของการไม่ส่งงานครบ เหมาะกับไลน์; A มีคำแนะนำหลังร่างเกินจำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "g2-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แจ้งผู้ปกครองสุภาพและครบทุกกำหนดในข้อความกระชับ; B มีคำชี้แจงหลังร่างหลายข้อเกินงานแจ้งในไลน์",
+    "plugin-krap_was": "A",
+    "_item": "g4-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ },
+ "gen-app-decline-offer": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่เรียกคุณพิมพ์ชนกผิดเป็นคุณชนก; A ปฏิเสธและรักษาความสัมพันธ์พอดี ส่วน B ขอโทษซ้ำและกล่าวว่าทำให้เสียเวลาเกินจำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "g2-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ปฏิเสธสุภาพโดยไม่ขอโทษเกินเหตุ; ทั้งสองฉบับเรียกคุณพิมพ์ชนกผิดเป็นคุณชนก จึงยังส่งจริงไม่ได้ทันที",
+    "plugin-krap_was": "B",
+    "_item": "g3-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-astra"
+ }
+}

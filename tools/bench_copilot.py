@@ -7,6 +7,9 @@ OpenAI, Google or other models in Copilot judge the same answer pairs with the s
   python3 tools/bench_copilot.py export --out ~/thai-native-judge
       # writes blind packets + a /thai-judge prompt file to a folder OUTSIDE the repo
       # (the judge must not be able to open outputs.json or the key)
+  python3 tools/bench_copilot.py plan --from ~/thai-native-judge \
+      --models gpt-5.3-codex,luna
+      # writes one checklist of /thai-judge commands for every model × packet
   # open ~/thai-native-judge in VS Code, pick a model, and for each packet start a NEW chat:
   #     /thai-judge packet=g1 model=gpt-6
   python3 tools/bench_copilot.py import --from ~/thai-native-judge
@@ -81,7 +84,8 @@ def collect_items():
 
 def cmd_export(args) -> int:
     out = Path(args.out).expanduser().resolve()
-    if ROOT in out.parents or out == ROOT:
+    repo_root = ROOT.resolve()
+    if repo_root in out.parents or out == repo_root:
         print("--out must be outside the repo: an agent in VS Code could otherwise open outputs.json "
               "or the key and stop being blind", file=sys.stderr)
         return 2
@@ -129,6 +133,70 @@ def cmd_export(args) -> int:
     return 0
 
 
+def _packet_sort_key(name: str):
+    return (name[0], int(name[1:]))
+
+
+def cmd_plan(args) -> int:
+    """Write a checklist for every requested Copilot model and blind packet."""
+    src = Path(args.src).expanduser().resolve()
+    packets_dir = src / "packets"
+    packets = sorted((p.stem for p in packets_dir.glob("*.md")), key=_packet_sort_key)
+    models = []
+    for raw in args.models.split(","):
+        model = raw.strip()
+        if model and model not in models:
+            models.append(model)
+    if not packets:
+        print("no packets/*.md files in %s" % src, file=sys.stderr)
+        return 2
+    if not models:
+        print("--models must contain at least one model name", file=sys.stderr)
+        return 2
+
+    lines = [
+        "# รัน thai-judge ครบทุก model",
+        "",
+        "รายการนี้สร้างจาก packet ที่มีอยู่ในโฟลเดอร์นี้ และไม่เลือก model ให้แทน Copilot",
+        "เพราะ model picker อยู่ใน VS Code การตัดสินยังต้องเปิดแชตใหม่ต่อหนึ่ง packet",
+        "",
+        "## วิธีใช้",
+        "",
+        "1. เลือก model ตามหัวข้อ แล้วเปิดแชตใหม่ในแต่ละ packet",
+        "2. รันคำสั่งในรายการให้ครบ โดยใช้ชื่อ model เดิมตลอดชุด",
+        "3. เมื่อเสร็จแล้วกลับไปที่ repo แล้วรัน `import` และ `report` ด้านล่าง",
+        "",
+        "## คำสั่ง",
+        "",
+    ]
+    done = 0
+    total = len(models) * len(packets)
+    for model in models:
+        lines += ["### %s" % model, ""]
+        model_dir = src / "verdicts" / model
+        for packet in packets:
+            exists = any(model_dir.glob(packet + ".*"))
+            marker = "x" if exists else " "
+            if exists:
+                done += 1
+            lines.append("- [%s] `/thai-judge packet=%s model=%s`" % (marker, packet, model))
+        lines.append("")
+    lines += [
+        "## รวมผล",
+        "",
+        "```bash",
+        "python3 tools/bench_copilot.py import --from %s" % src,
+        "python3 tools/bench_copilot.py report",
+        "```",
+        "",
+        "สถานะตอนสร้างไฟล์: %d/%d commands มีไฟล์ verdict แล้ว" % (done, total),
+    ]
+    out = Path(args.out).expanduser().resolve() if args.out else src / "RUN-ALL.md"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("wrote %d commands (%d already have verdicts) to %s" % (total, done, out))
+    return 0
+
+
 PROMPT_TEMPLATE = """---
 name: thai-judge
 description: ตัดสินคำตอบภาษาไทยหนึ่งชุดแบบ blind (thai-native bench)
@@ -160,6 +228,14 @@ GUIDE_TEMPLATE = """# ตัดสิน thai-native bench ด้วย Copilot
    `/thai-judge packet=g1 model=<ชื่อ model>`
 4. ตรวจว่ามีไฟล์ `verdicts/<ชื่อ model>/g1.jsonl` แล้วไปชุดถัดไป
 5. ใช้ชื่อ model เดิมทุกชุดของ model เดียวกัน เช่น `gpt-6` หรือ `gemini-4-argon`
+
+ถ้าจะเตรียมรายการคำสั่งให้หลาย model พร้อมกัน ให้รันจาก repo:
+
+```bash
+python3 tools/bench_copilot.py plan --from <path ของโฟลเดอร์นี้> --models <model-1>,<model-2>
+```
+
+คำสั่งนี้สร้าง `RUN-ALL.md` ครบทุก model × packet และทำเครื่องหมาย packet ที่มี verdict แล้ว
 
 ทั้งหมด {n} ชุด
 - งานนอกสายเทค: {g}
@@ -199,6 +275,9 @@ def cmd_import(args) -> int:
     pair = tuple(key["pair"])
     vdir = src / "verdicts"
     models = sorted(p for p in vdir.iterdir() if p.is_dir()) if vdir.is_dir() else []
+    if args.models:
+        selected = set(args.models.split(","))
+        models = [p for p in models if p.name in selected]
     if not models:
         print("no verdicts/<model>/ folders in %s" % src, file=sys.stderr)
         return 2
@@ -299,8 +378,14 @@ def main(argv=None) -> int:
     e.add_argument("--out", required=True)
     e.add_argument("--batch", type=int, default=8, help="items per packet (default 8)")
     e.set_defaults(func=cmd_export)
+    p = sub.add_parser("plan", help="write a model × packet checklist for Copilot Chat")
+    p.add_argument("--from", dest="src", required=True, help="judge folder containing packets/")
+    p.add_argument("--models", required=True, help="comma-separated model names from Copilot")
+    p.add_argument("--out", help="checklist path (default: <judge folder>/RUN-ALL.md)")
+    p.set_defaults(func=cmd_plan)
     i = sub.add_parser("import", help="read verdicts/<model>/*.jsonl into judgments@copilot-<model>.json")
     i.add_argument("--from", dest="src", required=True)
+    i.add_argument("--models", help="comma-separated model names to import (default: all)")
     i.set_defaults(func=cmd_import)
     r = sub.add_parser("report", help="all judges side by side -> bench/results/copilot-judge/README.md")
     r.add_argument("--batch", type=int, default=8)

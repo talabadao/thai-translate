@@ -1,0 +1,434 @@
+{
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นคอมเมนต์จิราที่ทีมเขียนจริง ครบเหตุผลและผลเทส A ยาวเป็นรายงานและเดาอาการพังเพิ่ม",
+    "plugin-krap_was": "B",
+    "_item": "t1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นคอมเมนต์จิราที่ทีมเขียนจริง ครบเหตุผลและผลเทส B ยาวเป็นรายงานและเดาอาการพังเพิ่ม",
+    "plugin-krap_was": "A",
+    "_item": "t7-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลครบ ศัพท์ที่ทีมใช้คงอังกฤษไว้ A เติมว่า Retry-After เป็นวินาทีซึ่งต้นฉบับไม่ได้บอก",
+    "plugin-krap_was": "B",
+    "_item": "t1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลครบ ศัพท์ที่ทีมใช้คงอังกฤษไว้ B เติมว่า Retry-After เป็นวินาทีซึ่งต้นฉบับไม่ได้บอก",
+    "plugin-krap_was": "A",
+    "_item": "t7-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B แปล commit ทีละน้อยตรงต้นฉบับ และคงศัพท์ที่ทีมใช้ A เปลี่ยนเป็น commit บ่อยซึ่งไม่ได้บอก",
+    "plugin-krap_was": "A",
+    "_item": "t1-04"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แปล commit ทีละน้อยตรงต้นฉบับ และคงศัพท์ที่ทีมใช้ B เปลี่ยนเป็น commit บ่อยซึ่งไม่ได้บอก",
+    "plugin-krap_was": "B",
+    "_item": "t5-08"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งคู่อธิบายให้ผู้บริหารที่ไม่ใช่สายเทคเข้าใจครบ โดยไม่ทิ้งศัพท์ deployment หรือ canary",
+    "plugin-krap_was": "B",
+    "_item": "t1-07"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งคู่อธิบายให้ผู้บริหารที่ไม่ใช่สายเทคเข้าใจครบ โดยไม่ทิ้งศัพท์ deployment หรือ canary",
+    "plugin-krap_was": "A",
+    "_item": "t5-02"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบประเด็นและเป็นภาษาพีอาร์ของทีม A ท้ายข้อความมีลายเซ็นเครื่องมือที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครบประเด็นและเป็นภาษาพีอาร์ของทีม B ท้ายข้อความมีลายเซ็นเครื่องมือที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t5-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งคู่เป็นโน้ตสำหรับผู้ใช้ทั่วไป ตัดศัพท์เทคนิค และคงผลที่ผู้ใช้รู้สึกได้ครบ",
+    "plugin-krap_was": "A",
+    "_item": "t2-02"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งคู่เป็นโน้ตสำหรับผู้ใช้ทั่วไป ตัดศัพท์เทคนิค และคงผลที่ผู้ใช้รู้สึกได้ครบ",
+    "plugin-krap_was": "B",
+    "_item": "t7-08"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B คงคำว่า deprecate และศัพท์ที่ทีมไอทีธนาคารใช้ ครบทุกจุด A เขียนว่ายกเลิกซึ่งแรงกว่าที่บอก",
+    "plugin-krap_was": "B",
+    "_item": "t2-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A คงคำว่า deprecate และศัพท์ที่ทีมไอทีธนาคารใช้ ครบทุกจุด B เขียนว่ายกเลิกซึ่งแรงกว่าที่บอก",
+    "plugin-krap_was": "A",
+    "_item": "t8-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แจ้งครบ สั้น เป็นสแล็กทีม B สั่งให้หยุด deploy เพิ่มซึ่งไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t3-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แจ้งครบ สั้น เป็นสแล็กทีม A สั่งให้หยุด deploy เพิ่มซึ่งไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "t5-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครอบคลุมหัวข้อที่ขอและสั้นกว่า โดยไม่สมมติผลล็อกตามสเปกที่ยังไม่มี A ยาวและเติมกฎเอง",
+    "plugin-krap_was": "B",
+    "_item": "t3-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครอบคลุมหัวข้อที่ขอและสั้นกว่า โดยไม่สมมติผลล็อกตามสเปกที่ยังไม่มี B ยาวและเติมกฎเอง",
+    "plugin-krap_was": "A",
+    "_item": "t5-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครบขั้นตอนที่บอก โดยไม่ตั้งกฎห้าม approve ตัวเองหรือห้ามเข้า main A เติมกฎเอง",
+    "plugin-krap_was": "B",
+    "_item": "t4-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบขั้นตอนที่บอก โดยไม่ตั้งกฎห้าม approve ตัวเองหรือห้ามเข้า main B เติมกฎเอง",
+    "plugin-krap_was": "A",
+    "_item": "t6-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A บันทึกตามโน้ตและไม่ใส่เจ้าของให้ข้อจำกัด WIP B เขียนว่าทั้งทีมซึ่งไม่ได้ตกลง",
+    "plugin-krap_was": "A",
+    "_item": "t4-04"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B บันทึกตามโน้ตและไม่ใส่เจ้าของให้ข้อจำกัด WIP A เขียนว่าทั้งทีมซึ่งไม่ได้ตกลง",
+    "plugin-krap_was": "B",
+    "_item": "t7-03"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B อธิบายครบในสองย่อหน้า และผูกชื่อ staging กับ feature flag ให้ฝ่ายขายจำได้",
+    "plugin-krap_was": "A",
+    "_item": "t4-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A อธิบายครบในสองย่อหน้า และผูกชื่อ staging กับ feature flag ให้ฝ่ายขายจำได้",
+    "plugin-krap_was": "B",
+    "_item": "t8-02"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ }
+}

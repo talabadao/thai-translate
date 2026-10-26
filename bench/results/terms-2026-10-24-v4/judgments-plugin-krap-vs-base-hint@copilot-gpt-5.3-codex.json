@@ -1,0 +1,434 @@
+{
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นคอมเมนต์ Jira กระชับ ครบประเด็น และขอ approve ชัดเจนโดยไม่เยิ่นเย้อ",
+    "plugin-krap_was": "B",
+    "_item": "t1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและครบข้อมูล technical update สำหรับคอมเมนต์ Jira มากกว่า",
+    "plugin-krap_was": "A",
+    "_item": "t7-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลตรง อ่านเร็ว และคงศัพท์เทคนิคที่ทีม mobile ใช้จริงครบ",
+    "plugin-krap_was": "B",
+    "_item": "t1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลตรงรวดเร็ว เหมาะกับ dev mobile ที่ต้องอ่านสเปกใช้งานทันที",
+    "plugin-krap_was": "A",
+    "_item": "t7-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งสองแปลถูกครบ ความหมายและระดับภาษาใกล้เคียงกันมาก",
+    "plugin-krap_was": "A",
+    "_item": "t1-04"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งสองแปลความหมายถูกครบ และใช้ภาษาที่เหมาะกับคู่มือ dev พอๆ กัน",
+    "plugin-krap_was": "B",
+    "_item": "t5-08"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แปลให้ผู้บริหารเข้าใจง่ายและรักษาโครงเหตุการณ์ แผนแก้ และป้องกันครบ",
+    "plugin-krap_was": "B",
+    "_item": "t1-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดรูปแบบสื่อผู้บริหารอ่านง่ายและครอบคลุมเหตุ ผลกระทบ แผนป้องกันครบ",
+    "plugin-krap_was": "A",
+    "_item": "t5-02"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B โครง PR description ชัดกว่า และไม่มีข้อความท้ายที่ไม่เกี่ยวกับเนื้อหา PR",
+    "plugin-krap_was": "A",
+    "_item": "t1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A โครง PR description ครบและสะอาดกว่า ไม่มีส่วนท้ายที่ไม่เกี่ยวกับรีวิวโค้ด",
+    "plugin-krap_was": "B",
+    "_item": "t5-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นสำนวน release note ผู้ใช้ทั่วไปชัดเจน และแปลคำเทคนิคเป็นภาษาง่ายได้ดี",
+    "plugin-krap_was": "A",
+    "_item": "t2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ภาษา release note เป็นธรรมชาติกว่าและพร้อมใช้กับผู้ใช้ปลายทางทันที",
+    "plugin-krap_was": "B",
+    "_item": "t7-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครบสาระ migration สำหรับทีม IT ธนาคาร พร้อมข้อเปลี่ยนและขั้นตอนทดสอบชัดเจน",
+    "plugin-krap_was": "B",
+    "_item": "t2-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบรายละเอียด migration ที่ทีม IT ธนาคารต้องใช้วางแผนย้ายจาก v1 ไป v2",
+    "plugin-krap_was": "A",
+    "_item": "t8-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แจ้ง incident ครบข้อมูลหลักใน Slack แบบสั้นชัดตามที่ขอ",
+    "plugin-krap_was": "A",
+    "_item": "t3-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แจ้งสถานะ incident สั้นชัดทันใช้ใน Slack ตามคำขอ",
+    "plugin-krap_was": "B",
+    "_item": "t5-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครอบคลุม smoke regression edge CI Maestro และ UAT ครบถ้วนกว่า",
+    "plugin-krap_was": "B",
+    "_item": "t3-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครอบคลุมข้อกำหนดการทดสอบละเอียดกว่า โดยเฉพาะ CI และ UAT",
+    "plugin-krap_was": "A",
+    "_item": "t5-06"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบาย workflow ครบขั้นตอนและเงื่อนไขทีมชัด เหมาะใช้เป็น onboarding section",
+    "plugin-krap_was": "B",
+    "_item": "t4-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบ workflow dev onboarding ละเอียดและใช้งานเป็นมาตรฐานทีมได้ทันที",
+    "plugin-krap_was": "A",
+    "_item": "t6-06"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุป retro กระชับตรงโน้ต และไม่ตีความเกินข้อมูลที่ให้มา",
+    "plugin-krap_was": "A",
+    "_item": "t4-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุป retro ตรงโน้ตและไม่เพิ่มการตีความเกินจำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "t7-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบาย CI CD กับมุมฝ่ายขายได้จับต้องง่ายและเชื่อมผลลัพธ์ธุรกิจชัด",
+    "plugin-krap_was": "A",
+    "_item": "t4-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบาย CI CD ให้ฝ่ายขายเห็นภาพธุรกิจชัดและผูกกับผลลด downtime ได้ดี",
+    "plugin-krap_was": "B",
+    "_item": "t8-02"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gpt-5.3-codex"
+ }
+}

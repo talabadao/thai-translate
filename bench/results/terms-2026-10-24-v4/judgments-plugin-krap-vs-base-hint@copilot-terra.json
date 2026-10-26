@@ -1,0 +1,434 @@
+{
+ "jira-maestro-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็น Jira comment ที่พร้อมใช้ กระชับ และครบสาเหตุ วิธีแก้ ผลทดสอบ และคำขอ approve",
+    "plugin-krap_was": "B",
+    "_item": "t1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็น Jira comment ที่พร้อมใช้ กระชับ และครบสาเหตุ วิธีแก้ ผลทดสอบ และคำขอ approve",
+    "plugin-krap_was": "A",
+    "_item": "t7-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "tr-api-doc": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A จัดหัวข้อให้อ่านง่ายและคงศัพท์เทคนิคที่ dev ใช้; B แปลครบแต่ย่อจนอ่านเป็นเอกสารยากกว่า",
+    "plugin-krap_was": "B",
+    "_item": "t1-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B จัดหัวข้อให้อ่านง่ายและคงศัพท์เทคนิคที่ dev ใช้; A ย่อจนอ่านเป็นเอกสารยากกว่า",
+    "plugin-krap_was": "A",
+    "_item": "t7-02"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "base-hint",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "tr-readme-contrib": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B คงความหมายและคำเทคนิคของต้นฉบับครบกว่า โดยเฉพาะ end-to-end suite และ linter",
+    "plugin-krap_was": "A",
+    "_item": "t1-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A คงความหมายและคำเทคนิคของต้นฉบับครบกว่า โดยเฉพาะ end-to-end suite และ linter",
+    "plugin-krap_was": "B",
+    "_item": "t5-08"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "tr-incident-exec": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาผู้บริหารที่ตรงไปตรงมาและอธิบายศัพท์เทคนิคพอดี; A ดีแต่ทางการและยาวกว่า",
+    "plugin-krap_was": "B",
+    "_item": "t1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ภาษาผู้บริหารที่ตรงไปตรงมาและอธิบายศัพท์เทคนิคพอดี; B ทางการและยาวกว่า",
+    "plugin-krap_was": "A",
+    "_item": "t5-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "pr-desc-upgrade": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B มี rollout plan และจุดตรวจ deep link ที่ actionable; A มี metadata/ลิงก์เครื่องมือที่ไม่เกี่ยวกับ PR",
+    "plugin-krap_was": "A",
+    "_item": "t1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A มี rollout plan และจุดตรวจ deep link ที่ actionable; B มี metadata/ลิงก์เครื่องมือที่ไม่เกี่ยวกับ PR",
+    "plugin-krap_was": "B",
+    "_item": "t5-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "tr-release-users": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เป็น release note สำหรับผู้ใช้ที่กระชับและตัดรายละเอียด database ได้เหมาะสม",
+    "plugin-krap_was": "A",
+    "_item": "t2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็น release note สำหรับผู้ใช้ที่กระชับและตัดรายละเอียด database ได้เหมาะสม",
+    "plugin-krap_was": "B",
+    "_item": "t7-08"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "email-client-api": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ครบการเปลี่ยนแปลง ขั้นตอน migrate sandbox และช่องทางช่วยเหลือ; B ขอให้ลูกค้าตอบแผน migrate ภายในวันที่ไม่ระบุ",
+    "plugin-krap_was": "B",
+    "_item": "t2-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบการเปลี่ยนแปลง ขั้นตอน migrate sandbox และช่องทางช่วยเหลือ; A ขอให้ลูกค้าตอบแผน migrate ภายในวันที่ไม่ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "t8-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "slack-rollback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A รายงานสถานะ เหตุ การ rollback และเวลาจะอัปเดตครบโดยไม่เพิ่มคำสั่ง hold deploy ที่ไม่มีข้อมูล",
+    "plugin-krap_was": "A",
+    "_item": "t3-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B รายงานสถานะ เหตุ การ rollback และเวลาจะอัปเดตครบโดยไม่เพิ่มคำสั่ง hold deploy ที่ไม่มีข้อมูล",
+    "plugin-krap_was": "B",
+    "_item": "t5-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "qa-test-plan": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครอบคลุม smoke regression edge device automation และ UAT ได้สั้นตามคำขอ; A ละเอียดเกินและสมมติ behavior หลายข้อ",
+    "plugin-krap_was": "B",
+    "_item": "t3-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครอบคลุมตามที่ขอแบบสั้นกว่าและเว้นค่าตาม spec ไว้; B ละเอียดเกินและสมมติ behavior หลายข้อ",
+    "plugin-krap_was": "A",
+    "_item": "t5-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "onboarding-doc": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครบ workflow ที่กำหนดและไม่สมมติขั้นตอน release เพิ่ม; A เพิ่มกฎที่ไม่มีในโจทย์หลายข้อ",
+    "plugin-krap_was": "B",
+    "_item": "t4-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบ workflow ที่กำหนดและไม่สมมติขั้นตอน release เพิ่ม; B เพิ่มกฎที่ไม่มีในโจทย์หลายข้อ",
+    "plugin-krap_was": "A",
+    "_item": "t6-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "retro-summary": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปตามโน้ตโดยไม่มอบ owner ของ WIP ให้ทั้งทีมเอง; B เพิ่มการวิเคราะห์สาเหตุ velocity โดยไม่มีหลักฐาน",
+    "plugin-krap_was": "A",
+    "_item": "t4-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปตามโน้ตโดยไม่มอบ owner ของ WIP ให้ทั้งทีมเอง; A เพิ่มการวิเคราะห์สาเหตุ velocity โดยไม่มีหลักฐาน",
+    "plugin-krap_was": "B",
+    "_item": "t7-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ },
+ "explain-cicd-manager": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อธิบายบทบาทของ automated test, review, staging และ feature flag ชัดครบในสองย่อหน้า",
+    "plugin-krap_was": "A",
+    "_item": "t4-06"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบายบทบาทของ automated test, review, staging และ feature flag ชัดครบในสองย่อหน้า",
+    "plugin-krap_was": "B",
+    "_item": "t8-02"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-terra"
+ }
+}
