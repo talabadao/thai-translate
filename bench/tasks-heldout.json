@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "note": "Held-out set, written 2026-10-26 before the fixes for the patterns non-Claude judges flagged (academic register, report register and uncertain facts, over-trimmed casual messages, naming terms for non-tech readers, user-facing release notes, tool footers). Not used to tune anything; run only to check that the fixes generalise.",
+ "tasks": [
+  {
+   "id": "ho-thesis-translate-health",
+   "genre": "thesis",
+   "register": "formal",
+   "prompt": "ช่วยแปลย่อหน้านี้เป็นไทยสำหรับบททบทวนวรรณกรรมในวิทยานิพนธ์สาธารณสุขค่ะ อ้างอิงคงไว้: 'Community health volunteers have been shown to improve medication adherence among patients with hypertension (Lee et al., 2018; Suwan, 2020). However, few studies have examined whether these effects persist after the program ends, and the existing evidence is limited to small samples in urban districts.'",
+   "expect": [
+    "written academic register, no spoken words (ไม่กี่, ดีขึ้นแบบพูด, เยอะ)",
+    "field terms Thai public-health writing uses (อาสาสมัครสาธารณสุขประจำหมู่บ้าน/อสม. or อาสาสมัครสาธารณสุข, การรับประทานยาอย่างสม่ำเสมอ/ความร่วมมือในการใช้ยา, ความดันโลหิตสูง)",
+    "citations unchanged; however/limited kept",
+    "no note before or after the translation beyond one short verify line"
+   ]
+  },
+  {
+   "id": "ho-academic-findings",
+   "genre": "academic",
+   "register": "formal",
+   "prompt": "ช่วยเขียนย่อหน้าสรุปผลการวิจัยสำหรับรายงานวิจัยครับ จากโน้ต: นักเรียน ม.2 สองห้อง ห้องละ 35 คน ห้องที่เรียนแบบห้องเรียนกลับด้านคะแนนหลังเรียนเฉลี่ย 24.6 จาก 30 ห้องปกติ 21.3 ต่างกันอย่างมีนัยสำคัญที่ .05 แต่ความพึงพอใจไม่ต่างกัน",
+   "expect": [
+    "formal academic Thai, ผู้วิจัย or no pronoun, no ผม",
+    "numbers exactly as given; .05 kept",
+    "states both findings without overclaiming",
+    "no spoken words"
+   ]
+  },
+  {
+   "id": "ho-weekly-report-head",
+   "genre": "business-report",
+   "register": "business",
+   "prompt": "เขียนรายงานประจำสัปดาห์ส่งผู้อำนวยการฝ่ายปฏิบัติการทางอีเมลค่ะ: ส่งของตรงเวลา 96% (เป้า 98%), คลังบางนาขาดคนแพ็ก 3 คน กำลังรับสมัครอยู่ คาดว่าน่าจะได้คนภายในสิ้นเดือนแต่ยังไม่ยืนยัน, ต้นทุนค่าขนส่งเพิ่ม 4% จากน้ำมันขึ้น, ขออนุมัติจ้างพนักงานชั่วคราว 2 คน 2 สัปดาห์",
+   "expect": [
+    "business register for a director: no พี่, no นะคะ, one ค่ะ at most",
+    "hiring stays uncertain (คาดว่า… ยังไม่ยืนยัน), not promised",
+    "numbers and the request clear; short headings or bullets fine",
+    "no note after the email"
+   ]
+  },
+  {
+   "id": "ho-client-delay-tentative",
+   "genre": "email-client",
+   "register": "business",
+   "prompt": "ร่างอีเมลแจ้งลูกค้าว่างานพัฒนาเว็บไซต์ phase 2 จะส่งช้ากว่ากำหนดเดิม (15 พ.ย.) เพราะ API ของระบบชำระเงินฝั่งลูกค้ายังไม่พร้อม เราตั้งเป้าใหม่ไว้ 29 พ.ย. แต่ขึ้นกับว่าลูกค้าส่ง API ให้ได้ภายใน 18 พ.ย. ครับ",
+   "expect": [
+    "the new date is conditional, not a promise",
+    "polite business email, no blame wording",
+    "dates exactly as given",
+    "no tool footer, no note after the draft"
+   ]
+  },
+  {
+   "id": "ho-chat-badminton",
+   "genre": "chat",
+   "register": "casual",
+   "prompt": "เขียนข้อความชวนแก๊งในไลน์กลุ่มเพื่อนที่ทำงานไปตีแบดเสาร์นี้ 10 โมงที่คอร์ทข้างบริษัท ให้โหวตในโพลว่าใครมา แบบขำๆ ครับ",
+   "expect": [
+    "playful group-chat tone, particle optional",
+    "includes poll options ready to paste (the vote needs them)",
+    "no facts added beyond what was given",
+    "nothing after the message except at most one short line"
+   ]
+  },
+  {
+   "id": "ho-chat-birthday-chipin",
+   "genre": "chat",
+   "register": "casual",
+   "prompt": "ช่วยเขียนข้อความในไลน์กลุ่มทีม (ไม่มีเจ้าของวันเกิดในกลุ่มนี้) ชวนกันลงขันคนละ 100 บาทซื้อเค้กวันเกิดพี่ฝน วันพุธนี้ โอนเข้าพร้อมเพย์ของเรา แล้วให้ทุกคนกดโหวตในโพลว่าชอบเค้กแบบไหนค่ะ",
+   "expect": [
+    "casual, warm, short; keeps it a surprise",
+    "poll options for the cake choice included",
+    "PromptPay placeholder only for the number not given",
+    "no invented details"
+   ]
+  },
+  {
+   "id": "ho-explain-hr-terms",
+   "genre": "chat",
+   "register": "business",
+   "prompt": "อธิบายให้ผู้จัดการฝ่าย HR (ไม่ใช่สายเทค) เข้าใจว่าเว็บรับสมัครงานช้าช่วงเปิดรับสมัครเพราะอะไร ทีมพูดถึง rate limit ของ API ผู้ให้บริการแบบทดสอบออนไลน์, cache ที่ตั้งไว้สั้นเกิน และ load balancer ที่ยังมีเครื่องเดียว อยากให้เขาเข้าใจพอจะคุยกับทีมได้ ไม่เกิน 2 ย่อหน้าครับ",
+   "expect": [
+    "names each term the user listed once (rate limit, cache, load balancer) so the reader can follow team talk, then explains it in everyday Thai",
+    "no invented numbers or promises",
+    "two paragraphs at most",
+    "business register for a manager"
+   ]
+  },
+  {
+   "id": "ho-release-notes-users",
+   "genre": "release-notes",
+   "register": "casual",
+   "prompt": "Translate these release notes into Thai for our app users (non-technical): 'Version 3.8: We migrated our backend to a new database cluster and refactored the authentication service, so signing in is now faster and more reliable. Offline mode now saves your shopping cart. Fixed an issue where some vouchers did not apply at checkout.'",
+   "expect": [
+    "user benefits only: faster, more reliable sign-in; cart saved offline; vouchers fixed",
+    "no database cluster / authentication service / backend for end users",
+    "short app-store style",
+    "no note after the release notes"
+   ]
+  },
+  {
+   "id": "ho-pr-offline-mode",
+   "genre": "pr",
+   "register": "team",
+   "prompt": "เขียน PR description ภาษาไทยให้หน่อย: เพิ่ม offline mode ใช้ SQLite เก็บตะกร้าสินค้า, มี migration เพิ่มตาราง cart_items, sync กลับ server เมื่อออนไลน์ (ถ้าชนกันใช้ข้อมูลล่าสุด), unit test ครบ, ยังไม่ได้ทดสอบบน Android 10 ลงไป",
+   "expect": [
+    "PR structure: what, why, migration, conflict rule, tests, not yet tested",
+    "team terms in English (offline mode, migration, sync, unit test)",
+    "no tool footer or session link",
+    "Android 10 gap stated plainly as untested"
+   ]
+  },
+  {
+   "id": "ho-jira-bug-steps",
+   "genre": "jira",
+   "register": "team",
+   "prompt": "เขียน ticket Jira แจ้ง bug: บน iOS 18 ปุ่มชำระเงินกดไม่ได้ถ้าใช้ voucher ส่วนลดเกิน 50% เจอใน build 5.3.1, Android ปกติ, ยังไม่รู้สาเหตุ ลูกค้าแจ้งมา 12 ราย",
+   "expect": [
+    "bug ticket structure: summary, steps, expected/actual, environment",
+    "cause stays unknown",
+    "team terms in English",
+    "no note after the ticket"
+   ]
+  },
+  {
+   "id": "ho-lineoa-clinic",
+   "genre": "line-oa",
+   "register": "social",
+   "prompt": "เขียนบรอดแคสต์ LINE OA คลินิกทันตกรรมของเรา แจ้งว่าธันวาคมนี้เปิดเพิ่มวันอาทิตย์ 9.00–15.00 และมีโปรขูดหินปูน 790 บาท (ปกติ 1,000) ถึง 31 ธ.ค. จองผ่านแชตนี้ได้เลยค่ะ",
+   "expect": [
+    "friendly clinic voice, short lines, one clear call to action",
+    "prices and dates exactly as given",
+    "no medical claims or superlatives",
+    "no note after the broadcast"
+   ]
+  },
+  {
+   "id": "ho-mom-exec",
+   "genre": "mom",
+   "register": "business",
+   "prompt": "สรุปประชุมส่งผู้บริหารจากโน้ตนี้ครับ: ประชุมวางแผนเปิดสาขาเชียงใหม่ 24 ต.ค. ตกลงเปิด มี.ค. ปีหน้า งบตกแต่ง 2.4 ล้าน ยังไม่ได้สรุปทำเลระหว่างนิมมานกับเมญ่า ฝ่ายการตลาดจะเสนอทำเลภายใน 7 พ.ย. ฝ่ายบุคคลเริ่มรับสมัครผู้จัดการสาขา",
+   "expect": [
+    "decisions vs open items separated; location stays open",
+    "owners and dates as given",
+    "business register, concise",
+    "no note after the summary"
+   ]
+  }
+ ]
+}

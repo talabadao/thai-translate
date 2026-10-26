@@ -515,6 +515,8 @@ def majority_votes(copilot, independent):
         groups.append(("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว, สองลำดับ" % len(independent), independent, "both"))
     groups.append(("Claude (opus, fable, haiku), สองลำดับ", [j for j in ("opus", "fable", "haiku")], "both"))
     rows, losses = [], []
+    # tasks not won: by the independent judges over both orders when there are enough of them
+    loss_judges, loss_mode = (independent, "both") if len(independent) >= 3 else (copilot, "first")
     for label, judges, mode in groups:
         res = {"g": [0, 0, 0], "t": [0, 0, 0]}
         for group, folder, _t in SETS:
@@ -530,7 +532,7 @@ def majority_votes(copilot, independent):
                 pa, pb = votes.count(a), votes.count(b)
                 need = len(votes) // 2 + 1          # more than half of the judges, ties count as votes
                 res[group][0 if pa >= need else 1 if pb >= need else 2] += 1
-                if mode == "first" and judges is copilot and pa < need:
+                if judges is loss_judges and mode == loss_mode and pa < need:
                     losses.append((task, "แพ้" if pb >= need else "ไม่มีเสียงข้างมาก", pa, pb))
         rows.append((label, res))
     return {"rows": rows, "losses": losses}
@@ -593,7 +595,9 @@ def cmd_report(args) -> int:
         parts.append("| %s | %s (p = %.3f) | %s (p = %.3f) |" % (
             label, _wlt(res["g"]), sign_p(res["g"][0], res["g"][1]), _wlt(res["t"]), sign_p(res["t"][0], res["t"][1])))
     if majority["losses"]:
-        parts += ["", "เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ judge ค่ายอื่นทั้ง %d ตัว (ลำดับแรก) ไม่ได้ให้ชนะ:" % len(copilot), ""]
+        who = ("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว (สองลำดับ)" % len(independent)) if len(independent) >= 3 \
+            else ("judge ค่ายอื่นทั้ง %d ตัว (ลำดับแรก)" % len(copilot))
+        parts += ["", "เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ %s ไม่ได้ให้ชนะ:" % who, ""]
         parts += ["- `%s` %s (plugin %d · อีกฝั่ง %d)" % (t, res, a, b) for t, res, a, b in majority["losses"]]
     parts.append("")
     tmp = REPORT_PATH.parent / "_stats.md"

@@ -36,15 +36,18 @@ judge ที่สองลำดับเป็นอิสระต่อก�
 | judge ค่ายอื่นที่สองลำดับเป็นอิสระ 9 ตัว, สองลำดับ | 13-1-2 (p = 0.002) | 23-1-6 (p = 0.000) |
 | Claude (opus, fable, haiku), สองลำดับ | 10-1-5 (p = 0.012) | 15-1-14 (p = 0.001) |
 
-เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ judge ค่ายอื่นทั้ง 9 ตัว (ลำดับแรก) ไม่ได้ให้ชนะ:
+เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ judge ค่ายอื่นที่สองลำดับเป็นอิสระ 9 ตัว (สองลำดับ) ไม่ได้ให้ชนะ:
 
-- `gen-academic-litreview-tr` แพ้ (plugin 1 · อีกฝั่ง 8)
-- `gen-office-sales-report` แพ้ (plugin 3 · อีกฝั่ง 6)
-- `gen-public-fb-promo` แพ้ (plugin 4 · อีกฝั่ง 5)
-- `announce-maintenance` แพ้ (plugin 1 · อีกฝั่ง 7)
-- `pr-desc-upgrade` แพ้ (plugin 1 · อีกฝั่ง 8)
-- `tr-readme-contrib` ไม่มีเสียงข้างมาก (plugin 4 · อีกฝั่ง 4)
-- `tr-release-users` ไม่มีเสียงข้างมาก (plugin 4 · อีกฝั่ง 4)
+- `gen-academic-litreview-tr` แพ้ (plugin 0 · อีกฝั่ง 6)
+- `gen-office-sales-report` ไม่มีเสียงข้างมาก (plugin 3 · อีกฝั่ง 3)
+- `gen-public-fb-promo` ไม่มีเสียงข้างมาก (plugin 3 · อีกฝั่ง 4)
+- `announce-maintenance` ไม่มีเสียงข้างมาก (plugin 1 · อีกฝั่ง 3)
+- `line-team-dinner` ไม่มีเสียงข้างมาก (plugin 2 · อีกฝั่ง 1)
+- `slides-proposal` ไม่มีเสียงข้างมาก (plugin 3 · อีกฝั่ง 0)
+- `explain-cicd-manager` ไม่มีเสียงข้างมาก (plugin 2 · อีกฝั่ง 2)
+- `pr-desc-upgrade` แพ้ (plugin 1 · อีกฝั่ง 7)
+- `tr-readme-contrib` ไม่มีเสียงข้างมาก (plugin 4 · อีกฝั่ง 2)
+- `tr-release-users` ไม่มีเสียงข้างมาก (plugin 3 · อีกฝั่ง 0)
 
 ## งานนอกสายเทค: รายละเอียดสองลำดับ
 

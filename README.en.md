@@ -130,14 +130,13 @@ All judges above are Claude, and the plugin was tuned with Claude's feedback, so
 
 | Judges | 16 tasks outside tech | 30 tech tasks |
 |---|---|---|
-| Majority of the 9 non-Claude judges | **13**–3 | **26**–2, 2 ties |
-| The 3 non-Claude judges whose two orders were independent | **13**–2, 1 tie | **21**–3, 6 ties |
+| Majority of the 9 non-Claude judges | **13**–1, 2 ties | **23**–1, 6 ties |
 | Claude majority | **10**–1, 5 ties | Opus **23**–2 |
 
-- **8 of 9 favour the plugin.** The exception, Gemini 3.8 Flash (19–27), picked the longer answer almost every time.
-- **The tasks they mostly gave to the baseline match Claude's:** a literature-review translation, a sales report, a page post, a maintenance announcement and a PR description.
+- **8 of 9 favour the plugin.** The exception, Gemini 3.8 Flash (3–7, 6 ties outside tech; 8–7, 15 ties on tech), agreed with itself across the two orders only 54% of the time, so it judged by position more than content.
+- **Tasks the majority gave to the baseline:** a literature-review translation (academic terms and register) and a PR description (a Claude Code signature leaked in). No majority on a sales report, a page post, a maintenance announcement and a LINE invite to a team dinner.
 - **The plugin's answer is shorter in 45 of 46 tasks** (median 65% of the other), and almost every judge, Claude included, picked the shorter answer 60–98% of the time (Gemini 3.8 Flash is the exception). Part of the win is concise, note-free answers, which the criteria reward but which can't be separated from natural Thai.
-- **6 of the 9 judged several packets in one chat**, saw both orders of a task and copied their first reason with A and B swapped. For those judges the table uses only the first verdict; `bench_copilot.py` now detects this.
+- **In the first round, 6 of the 9 judged several packets in one chat**, saw both orders of a task and copied their first reason with A and B swapped. Those 6 re-judged the second order in separate sessions (Copilot CLI); all 9 now have independent orders, and `bench_copilot.py` detects copying automatically.
 
 0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
 - the hook's formal renderings leaked into team documents;
