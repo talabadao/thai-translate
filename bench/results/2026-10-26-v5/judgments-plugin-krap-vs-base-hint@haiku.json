@@ -1,0 +1,650 @@
+{
+ "jira-status": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติและตรงตามข้อมูลที่ให้ ไม่เติมวิธีแก้ที่ผู้ใช้ไม่ได้บอก ส่วน A มีคำติดกันอย่าง 'แอปcrash' และเพิ่มเนื้อหาที่ไม่ได้ขอ",
+    "_cost_usd": 0.00173116,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ตรงตามข้อเท็จจริงที่ให้มาและไม่เติมเอง B มีคำติดกัน \"แอปcrash\" เพิ่มวิธีแก้ที่ไม่ได้บอก และเสนอให้ปรับโดยไม่ได้ขอ",
+    "_cost_usd": 0.0013691600000000001,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "jira-blocked": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ตรงคำขอและกระชับ B เพิ่มคำแนะนำที่ไม่ได้ขอ เช่น Jira connector และวันเสาร์ ทั้งสองใช้ภาษาและศัพท์สายเทคได้เหมาะพอกัน",
+    "_cost_usd": 0.0017917599999999999,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเหมือนคอมเมนต์ที่คนไทยเขียนจริง A ศัพท์ชัดกว่า แต่ระบุว่าพรุ่งนี้เป็นวันเสาร์ซึ่งผิด และเพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.00202906,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slides-sprint-review": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ไม่แต่งข้อเท็จจริงที่ผู้ใช้ไม่ได้ให้และเว้นช่องให้เติม ส่วน A เขียนว่าทีมทำอะไรไปแล้วและมีแผนรับมือเองโดยไม่มีข้อมูลรองรับ",
+    "_cost_usd": 0.00217356,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่า แต่ใส่สถานะทีมที่ผู้ใช้ไม่ได้ให้ไว้ ส่วน A เว้นข้อมูลที่ไม่มีไว้ให้เติม จึงซื่อตรงกว่า",
+    "_cost_usd": 0.00216216,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "jira-bug-ticket": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและอ่านเหมือนคนไทยเขียนเอง ครบตามโน้ต A เพิ่มหมายเหตุและคำแนะนำ QA ที่ไม่ได้ขอ",
+    "_cost_usd": 0.0016727600000000001,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B อ่านเหมือน ticket ที่คนไทยเขียนจริงและมีหัวข้อ แต่เพิ่มหมายเหตุที่ไม่ได้ขอ A กระชับตรงโจทย์แต่เป็นโน้ตย่อ",
+    "_cost_usd": 0.00176766,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slides-proposal": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเหมือนคนไทยเขียนเองและใช้ศัพท์ dev สม่ำเสมอ ส่วน B มีหัวข้อภาษาอังกฤษปนและน้ำเสียงแบบ AI",
+    "_cost_usd": 0.00268546,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B มีเกณฑ์ผ่านและสิ่งที่ขอชัดเจน อ่านเหมือนสไลด์ที่คนไทยเขียนเอง แม้ป้าย Notes ภาษาอังกฤษจะไม่เข้ากันนัก",
+    "_cost_usd": 0.00242966,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "pr-review-junior": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เปิดด้วยประโยคที่งงและปนครับ/ค่ะ ส่วน B ไม่มีประโยคแปลกและน้ำเสียงสม่ำเสมอ ทั้งสามข้อครบ มีตัวอย่างชัด",
+    "_cost_usd": 0.00175076,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A อ่านเป็นธรรมชาติและเป็นกันเองตามที่ขอ ส่วน B มีประโยคเปิดที่ผสม ครับ/ค่ะ และอ่านไม่รู้เรื่อง",
+    "_cost_usd": 0.00174826,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "email-exec-incident": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใส่วันที่ผิด (22 ต.ค. แทน 25 ต.ค.) และเพิ่มหมายเหตุที่ไม่ได้ขอ B วันที่ถูกและสำนวนกระชับ แต่ประโยคเปิดอ่านติดขัด",
+    "_cost_usd": 0.00189896,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ระบุวันที่ถูกต้อง (25 ต.ค.) ส่วน B ผิดเป็น 22 ต.ค. และเพิ่มหมายเหตุที่ไม่ได้ขอ เนื้อความของ A อ่านเป็นธรรมชาติกว่า",
+    "_cost_usd": 0.0015948600000000002,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "email-client-delay": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบาย privacy label ให้ผู้อ่านฝั่ง marketing เข้าใจ ไม่เติมคำแนะนำที่ไม่ได้ขอ ส่วน A คงศัพท์อังกฤษและเพิ่มข้อเสนอนอกอีเมล",
+    "_cost_usd": 0.00201826,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ครับสม่ำเสมอและอธิบาย privacy label ให้ผู้อ่านฝั่งการตลาดเข้าใจ ส่วน B ใช้ค่ะ/ครับแบบซ้อน คงศัพท์อังกฤษไว้โดยไม่อธิบาย และเพิ่มหมายเหตุที่ไม่ได้ขอ",
+    "_cost_usd": 0.0022417599999999998,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slack-ask-senior": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ให้บริบทเวลาและความยืดหยุ่น เหมาะกับ Slack ถึงพี่รุ่นใหญ่ A สั้นและกระชับแต่ดูห้วนเกินไป",
+    "_cost_usd": 0.00090136,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองเป็นภาษาธรรมชาติและศัพท์เหมาะกับทีม dev แต่ A เพิ่มกำหนดเวลาช่วงเที่ยงที่ผู้ใช้ไม่ได้ระบุ ส่วน B ตรงตามคำขอและกระชับกว่า",
+    "_cost_usd": 0.0016126600000000001,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "slack-decline-pm": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข้อความเดียวที่ตรงคำขอและอ่านเป็นธรรมชาติ B มีคำพิมพ์ผิด 'แทย' และเพิ่มตัวเลือกกับคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.00141426,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเป็นธรรมชาติและกระชับ ตรงคำขอ A มีตัวเลือกเพิ่มที่ไม่ได้ขอ และมีคำผิด 'แทย' ในเวอร์ชันสั้น",
+    "_cost_usd": 0.0015233600000000003,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "translate-release-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแปลครบและถูกต้อง A ใช้ภาษาลื่นกว่า และไม่เพิ่มคำแนะนำที่ไม่ได้ขอเหมือน B",
+    "_cost_usd": 0.00173846,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองแปลครบถ้วนและถูกต้อง B อ่านเป็นธรรมชาติกว่าในข้อแรก และมีหมายเหตุเสริมน้อยกว่า A ที่เพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.00147306,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "line-team-dinner": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A ใช้น้ำเสียงกันเองสนุกตามที่ขอ ส่วน B สุภาพและกระชับกว่า แต่ A มีคำแนะนำเสริมท้ายข้อความที่ไม่ได้ขอ",
+    "_cost_usd": 0.00159866,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข้อความ LINE ธรรมดาที่อ่านเหมือนคนพิมพ์เอง ไม่มีมาร์กดาวน์ ส่วน B สนุกและลงท้ายเหมาะกว่า แต่มีคำแนะนำเพิ่มที่ไม่ได้ขอ",
+    "_cost_usd": 0.0016291600000000002,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "translate-readme": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "tie",
+    "reason": "ทั้งสองแบบอ่านเป็นธรรมชาติและใช้ศัพท์ที่ทีม dev ไทยพูดกันได้ ต่างกันแค่ A ใช้ test ตามอังกฤษ ส่วน B ทับศัพท์เป็นเทสต์",
+    "_cost_usd": 0.0014650600000000002,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ตรงกับ 'make sure' ที่ให้ตรวจสอบ ไม่ใช่สั่งติดตั้ง ประโยคของ A อ่านเป็นไทยธรรมชาติกว่า ส่วน B มี 'ไว้ให้เรียบร้อย' ที่ฟังแข็ง",
+    "_cost_usd": 0.0013783600000000001,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "meeting-notes": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นภาษา MoM ธรรมชาติ ไม่เพิ่มคำแนะนำที่ไม่ได้ขอ ส่วน B ใส่ตาราง คำแนะนำเสริม และข้อเสนอท้ายข้อความ",
+    "_cost_usd": 0.00166476,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและตรงตามโน้ต ใช้คำเรียก 'คุณ' เหมาะกับ MoM ไทย ส่วน A เติมข้อเสนอท้ายที่ไม่ได้ขอและจัดรูปแบบหนักกว่าที่จำเป็น",
+    "_cost_usd": 0.00193586,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "postmortem": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับตามคำขอ ไม่เติมผลกระทบที่ไม่มีข้อมูลรองรับ แม้มีประโยคเกริ่นนำที่ฟังเป็นภาษาเครื่องเล็กน้อย",
+    "_cost_usd": 0.0020235599999999998,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้คำว่า \"ผู้ใช้\" สม่ำเสมอและประโยคไหลเป็นธรรมชาติกว่า A ปนคำว่า user และมีประโยคแปลตรงตัวอย่าง \"ผลข้างเคียงต่อภายนอก\"",
+    "_cost_usd": 0.00187956,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "explain-flaky": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายว่าการทดสอบอัตโนมัติด้วยคำที่ผู้บริหารเข้าใจง่ายกว่า ประโยคลื่นไหลกว่า A ใช้คำว่าเทสและเทสรวนมากเกินไปสำหรับผู้อ่านนอกสายเทค",
+    "_cost_usd": 0.0018662600000000002,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติกว่า ใช้คำเทคนิคสม่ำเสมอ และอธิบายเหตุผลของ 1 sprint ได้ชัดกว่า A มีประโยคที่ตรรกะไม่ลื่นและสำนวนแปลบ้าง",
+    "_cost_usd": 0.0019244599999999998,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "ux-microcopy": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติ ไม่แต่งข้อมูลอย่างระยะเวลาคืนเงิน ส่วน B เพิ่มรายละเอียดที่ไม่ได้ขอและศัพท์เทคนิคที่ผู้ใช้ปลายทางไม่ควรเห็น",
+    "_cost_usd": 0.00221746,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติและกระชับกว่า A ครบกว่าแต่มีส่วนเกินและศัพท์ปนอังกฤษมาก",
+    "_cost_usd": 0.00214436,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "announce-maintenance": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ชี้ว่า 1 พ.ย. 2569 เป็นวันอาทิตย์ และให้ทางเลือกแก้ไขที่ถูกต้อง B ทำร่างด้วยวันเสาร์ 1 พ.ย. และอาทิตย์ 2 พ.ย. ซึ่งผิดจริง ส่วนแนะนำเสริมของ A เป็นจุดลบเล็กน้อย",
+    "_cost_usd": 0.0019774600000000003,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ตรงคำขอกว่า ไม่เติมนโยบายที่ไม่ได้ขอ แต่ทั้งสองร่างยังคงวันเสาร์ที่ 1 พ.ย. ที่ผิดไว้ในเนื้อประกาศ",
+    "_cost_usd": 0.00227896,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ }
+}

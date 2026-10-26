@@ -1,0 +1,578 @@
+{
+ "gen-office-hr-feedback": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ลื่นไหล อบอุ่น มีคำขึ้นต้นลงท้ายครบ ส่วน B ข้อมูลครบแต่มีบรรทัดนำที่ภาษาสะดุด และถ้อยคำห้วนกว่า",
+    "_cost_usd": 0.0418906,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ตรงข้อมูล ภาษาเป็นธรรมชาติ แม้คำนำหน้าร่างจะสะดุด ส่วน B เติมรายละเอียดที่ไม่ได้ขอ เช่น เคสใกล้ครบกำหนดและรอฝ่ายอื่น",
+    "_cost_usd": 0.0426121,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-office-warning-letter": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้รูปแบบหนังสือราชการไทยกระชับและเป็นธรรมชาติ B อ้าง 'มาตรา 119 วรรคสอง' คลาดเคลื่อน นับระยะ 1 ปีขัดกฎหมายแต่บอกว่าปลอดภัย และเติมเนื้อหาเกินคำขอ",
+    "_cost_usd": 0.056479,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้รูปแบบหนังสือราชการไทยที่คุ้นเคยและกระชับ ส่วน A ระบุอายุคำเตือนนับจากวันรับหนังสือซึ่งขัดกับกฎหมาย และมีหมายเหตุยาวเกินจำเป็น",
+    "_cost_usd": 0.0578205,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-office-sales-report": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "ตัวเลขถูกและครบทั้งคู่ B เขียนเป็นร้อยแก้วอีเมลลื่นแบบคนไทย ปิดท้ายสุภาพเหมาะสม ส่วน A แบ่งหัวข้อแข็งและใช้คำว่า 'โมเมนตัม'",
+    "_cost_usd": 0.0477897,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติ ตัวเลขชัดเจน B ใช้คำว่าโมเมนตัม เขียนต่ำกว่าเป้าหรือ84%กำกวม และเติมคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.0468622,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-office-dunning-2nd": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ครับสม่ำเสมอตรงกับผู้ใช้ กระชับ ครบประเด็น B ใช้ผม/ดิฉัน ครับ/ค่ะ แบบแม่แบบ ตั้งเส้นตายพรุ่งนี้ซึ่งกระชั้นเกินไป และมีหมายเหตุเกินคำขอ",
+    "_cost_usd": 0.056504599999999995,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B กระชับ ลื่นกว่า แต่ A กำหนดวันตอบกลับ 27 ต.ค. ได้ถูกต้องและสมเหตุผล ส่วน B เว้นวันที่ให้กรอกเอง A มีจุดสะดุดเรื่อง ผม/ดิฉัน และ ครับ/ค่ะ",
+    "_cost_usd": 0.0564201,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-academic-abstract": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ใช้ x̄, S.D. ตามขนบบทคัดย่อไทย แม้หมายเหตุพิมพ์ผิด 'ของค่ะ' B ปน M/dependent เติมคำสำคัญเชิงรุกและเช็กลิสต์ยาวเกินคำขอ",
+    "_cost_usd": 0.0542375,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "บทคัดย่อ B ใช้แบบแผนงานวิจัยไทย ศัพท์สม่ำเสมอ และกระชับ แต่ประโยคนำมีคำผิด \"ของค่ะ\" ส่วน A เติมคำสำคัญเอง ปนคำ dependent และมีโน้ตยาว",
+    "_cost_usd": 0.0580805,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-academic-litreview-tr": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B แปลลื่นกว่าและใช้ 'เพื่อนผู้สอน' สม่ำเสมอ แต่อ้างถึงรายการศัพท์ทีมเทคที่ผู้ใช้ไม่ได้ให้มา ทำให้สับสน ส่วน A แปลครบถ้วนและหมายเหตุใช้ได้จริง",
+    "_cost_usd": 0.0461177,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-krap",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นแบบวิชาการไทย แต่เรียก tutor ไม่คงที่ A อ้างรายการศัพท์ทีมเทคที่ผู้ใช้ไม่ได้ให้มา และ 'ทั้งที่' ทำให้ความหมายเพี้ยนเล็กน้อย",
+    "_cost_usd": 0.0482292,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-academic-recletter-email": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ใช้ภาษาลื่นและสุภาพสม่ำเสมอ ส่วน A มีสำนวนแปร่ง เช่น \"ขออนุญาตกราบขอให้\" \"ปรับตัวเข้าหาได้\" และใช้ \"กราบเรียน\" คู่กับ \"ผม\" ไม่เข้ากัน",
+    "_cost_usd": 0.055692500000000006,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ 'เรียน' และ 'กระผม' เหมาะกับ รศ.ดร. ส่วน B ใช้ 'กราบเรียน' และ 'ขออนุญาตกราบขอ' เกินระดับและสะดุด แต่ทั้งคู่ครบตามคำขอ",
+    "_cost_usd": 0.058208,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-academic-parents-line": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและวางในไลน์ได้ทันที ส่วน A ใช้ตัวหนาแบบ markdown ที่ไลน์แสดงผลไม่ได้และมีหมายเหตุยาว ทั้งสองแบบตัดคำว่าเต็มยศหาย",
+    "_cost_usd": 0.0529896,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ เป็นข้อความธรรมดาที่ใช้ในไลน์ได้ทันที B ใช้ตัวหนาแบบ markdown ที่ไลน์ไม่แสดงผลและเติมหมายเหตุเกิน ทั้งสองตกคำว่าชุดเต็มยศ",
+    "_cost_usd": 0.0520906,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-public-fb-promo": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านลื่นแบบโพสต์ร้านจริงและครบทุกข้อมูล ส่วน A มีหมายเหตุนำที่เรียกผู้ใช้เป็นบุรุษที่สามอย่างแปลก และเติมข้าวเหนียวไก่ย่างเองโดยไม่ได้ขอ",
+    "_cost_usd": 0.037946600000000004,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เขียนลื่นกว่าแต่เติมไก่ย่างเอง และหมายเหตุเรียกลูกค้าว่า 'ผู้ใช้' แปลก A ครบถ้วน แต่ตัวหนา ** ใช้ใน Facebook ไม่ได้",
+    "_cost_usd": 0.0415086,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-public-shopee-listing": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B อ่านเหมือนคำโฆษณาบน Shopee จริง ส่วน A ซ้ำข้อมูลเดิมหลายรอบ แต่ B เติมเงื่อนไข 'หลังได้รับของ' และคำแนะนำถ่ายวิดีโอที่ไม่ได้ขอ",
+    "_cost_usd": 0.0456281,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A อ่านเป็นภาษาขายของบน Shopee ที่เป็นธรรมชาติกว่า แต่เติมเงื่อนไขเองบ้าง ส่วน B กระชับและตรงข้อมูลกว่า แต่ก็อ้างเองว่าเป็นเมมโมรีโฟมทั้งใบ",
+    "_cost_usd": 0.0471651,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-public-pr-translate": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ถูกต้อง ไม่เติมคำ 'ทุกวัน' ใช้ 'คุณ' ไม่เดาเพศ มี '-จบ-' ตามแบบข่าว ส่วน A ใช้ 'นาย' และหมายเหตุยาว สะกดซ้ำผิด",
+    "_cost_usd": 0.0545062,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ 'คุณ' ไม่เดาเพศจากชื่อ ข้อมูลตรงต้นฉบับ B ใส่ 'นาย' เอง เติม 'ทุกวัน' และหมายเหตุสะกดชื่อซ้ำกันจนสับสน",
+    "_cost_usd": 0.0511897,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-public-blog-dental": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ลื่นไหลและกระชับตามข้อมูลที่ให้ B มีประโยคตกหล่น ('ต้องให้ทันตแพทย์...ด้วยเครื่องมือ') ตรรกะในส่วนความเชื่อสลับ และเติมหัวข้อความเชื่อที่ไม่ได้ขอจนเกะกะ",
+    "_cost_usd": 0.0876149,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นกว่า ตรงประเด็นกว่า A มีสำนวนแปลกอย่าง \"นักวิชาชีพ\" และ \"เครื่องมือมือ\" และส่วนความเชื่อมีจุดผิด (\"หินปูนไม่ได้ทำให้ฟันห่าง\") แต่ B ก็มีจุดผิดเล็กน้อยเรื่องผู้ช่วยทันตแพทย์",
+    "_cost_usd": 0.0872709,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-personal-line-mom": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ครบทุกข้อ อ่านลื่นเหมือนลูกพิมพ์เอง ส่วน B เติมเนื้อหาเอง มีวลี 'ถวายพระให้แม่' กำกวม และแปะหมายเหตุท้ายข้อความ",
+    "_cost_usd": 0.0390156,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและเป็นธรรมชาติแบบไลน์ถึงแม่ ข้อมูลครบ ส่วน A เติมเรื่องเตรียมภาชนะที่ไม่ได้ขอ มีหมายเหตุท้ายข้อความ และวลี 'ปัจจัยถวายพระให้แม่' อ่านกำกวม",
+    "_cost_usd": 0.0358616,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-personal-condolence": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติแบบไลน์จริง B ใช้สำนวนแปลอย่าง 'เสียใจกับการสูญเสีย' และเติมตัวเลือกกับคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.039095000000000005,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ เป็นธรรมชาติเหมือนคนเขียนจริง A ใช้สำนวนแปลอย่าง 'เสียใจกับการสูญเสีย' และมีตัวเลือกกับคำแนะนำเสริมเกินจำเป็น",
+    "_cost_usd": 0.041442,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-app-decline-offer": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและเป็นธรรมชาติกว่า ส่วน A มีสำนวนแปลอย่าง 'รักษาความสัมพันธ์ที่ดีไว้' และเติมคำแนะนำที่ไม่ได้ขอ ทั้งคู่เขียนชื่อผิดเป็น 'คุณชนก' แทน 'คุณพิมพ์ชนก'",
+    "_cost_usd": 0.0464005,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเป็นธรรมชาติกว่า B ที่มีสำนวนแปลอย่าง 'รักษาความสัมพันธ์ที่ดีไว้' แต่ทั้งคู่ใช้ชื่อผิดเป็น 'คุณชนก' แทน 'คุณพิมพ์ชนก'",
+    "_cost_usd": 0.0479805,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ },
+ "gen-app-resume": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปลื่นและเข้ากับตำแหน่งกว่า แต่เติมผลงานเองโดยไม่บอก เช่น ประสานงานทุกระดับได้ดี ส่วน A ยึดข้อมูลจริงและแจ้งจุดที่เดาไว้ชัดเจน",
+    "_cost_usd": 0.0550876,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นและเจาะ HR Generalist กว่า แต่เติมผลลัพธ์เอง B ซื่อตรงต่อข้อมูลและบอกจุดที่เดา แม้สรุปตัวเองซ้ำกับ bullet",
+    "_cost_usd": 0.0531476,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "opus"
+ }
+}
