@@ -16,6 +16,7 @@ task, so single tasks flip on their own; the totals are what to read.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -25,6 +26,45 @@ from bench_copilot import GROUP_NAMES, PAIR, ROUNDS  # noqa: E402
 from bench_stats import load, sign_p  # noqa: E402
 
 NAMES = {"win": "ชนะ", "loss": "แพ้", "none": "ไม่มีเสียงข้างมาก"}
+
+# notes to the user around a draft, measured on the answer text (approximate on purpose, equal for both arms):
+# a first paragraph that talks about the draft, and a last paragraph that does (slide speaker notes and
+# drafts that end in a code fence are not counted)
+LEAD_RX = re.compile(r"ร่างนี้|ร่างไว้|ผมใช้|ผมแปล|ผมเขียน|ผมนับ|ผมไม่|ฉันใช้|ฉันแปล|ฉันเติม|ฉันรวม|ไม่ได้ใส่|ให้มา|"
+                     r"ใส่เอง|ใส่เพิ่ม|เติม|เช็ก|ตรวจ|ปรับได้|บอกได้|แจ้งได้|ถ้าอยาก|ควรเทียบ|เทียบกับ|ข้อสังเกต|"
+                     r"หมายเหตุ|ก่อนส่ง|ก่อนใช้|ระบบแนบ")
+DRAFT_START = ("**หัว", "หัวเรื่อง", "เรื่อง", "#", "เรียน")
+TAIL_RX = re.compile(r"^\(?(?:\*\*)?(?:หมายเหตุ|ข้อสังเกต|ก่อนส่ง|ก่อนใช้|ร่างนี้|ผม|ฉัน|ดิฉัน|"
+                     r"ถ้า(?:อยาก|ต้องการ|มี|แอป|ร้าน|บริษัท|งาน|เกณฑ์|ทีม)|ประโยค|ช่อง|โน้ต|ปล\.)")
+
+
+def note_flags(text):
+    """(lead, tail) for one answer."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", (text or "").strip()) if p.strip()]
+    if len(paras) < 2:
+        return False, False
+    lead = bool(LEAD_RX.search(paras[0])) and not paras[0].startswith(DRAFT_START)
+    tail = (not text.rstrip().endswith("```")) and bool(TAIL_RX.search(paras[-1]))
+    return lead, tail
+
+
+def note_counts(name, groups):
+    """{arm: (answers, lead, tail)} over the tasks of a round in the given groups."""
+    import json
+    out = {}
+    for g, folder, _t in ROUNDS[name]["sets"]:
+        if g not in groups:
+            continue
+        outputs = json.loads((ROOT / folder / "outputs.json").read_text(encoding="utf-8"))
+        for o in outputs.values():
+            for arm in PAIR:
+                text = (o.get(arm) or {}).get("text")
+                if not text:
+                    continue
+                lead, tail = note_flags(text)
+                n, a, b = out.get(arm, (0, 0, 0))
+                out[arm] = (n + 1, a + lead, b + tail)
+    return out
 
 
 def outcome(votes):
@@ -114,6 +154,24 @@ def main(argv=None) -> int:
                      "common": "เสียงข้างมาก (%s ซึ่งตัดสินครบทุกรอบ)" % ", ".join(common)}.get(label_key, label_key)
             lines.append("| %s | %s |" % (label, " | ".join(cells)))
         lines.append("")
+    lines += ["## หมายเหตุรอบร่าง", "",
+              "คำตอบที่ย่อหน้าแรกพูดถึงตัวร่าง (บรรทัดนำ) และที่ย่อหน้าสุดท้ายเป็นหมายเหตุถึงผู้ใช้ นับด้วย regex ใน "
+              "`note_flags()` แบบหยาบเท่ากันทั้งสองฝั่ง บรรทัดนำที่บอกวันที่ที่ดูผิดก็นับด้วย", "",
+              "| รอบ | %s บรรทัดนำ | %s หมายเหตุท้าย | %s บรรทัดนำ | %s หมายเหตุท้าย |" % (PAIR[0], PAIR[0], PAIR[1], PAIR[1]),
+              "|---|---|---|---|---|"]
+    dev = [g for g in ("g", "t") if g in groups]
+    for label_groups in [dev] + [[g] for g in groups if g not in dev]:
+        for r in rounds:
+            c = note_counts(r, label_groups)
+            if not c:
+                continue
+            cells = []
+            for arm in PAIR:
+                n_, lead, tail = c.get(arm, (0, 0, 0))
+                cells += ["%d/%d" % (lead, n_), "%d/%d" % (tail, n_)]
+            lines.append("| %s %s | %s |" % (r, " + ".join(GROUP_NAMES.get(g, g) for g in label_groups),
+                                              " | ".join(cells)))
+    lines.append("")
     for prev, cur in zip(rounds, rounds[1:]):
         changed = []
         for key in sorted(set(data[prev]) & set(data[cur])):

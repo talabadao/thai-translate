@@ -84,6 +84,26 @@ python3 tools/bench_copilot.py cli --from ../thai-native-judge --models gpt-6-as
 - **เปิดเฉพาะโฟลเดอร์ชุดคำถามใน VS Code:** agent ที่เข้าถึงโฟลเดอร์แม่หรือ repo จะเห็นผลเก่าหรือคำตอบดิบ
 - **ผล:** เขียนเป็น `judgments-…@copilot-<model>.json` ข้างผลของ Claude judge แล้ว `report` เรียก `bench_stats.py` วางทุก judge เทียบกันพร้อม Cohen's kappa
 
+**รอบ:** `--round` เลือกชุดคำตอบ (`v4` ค่าเริ่มต้น = 0.3.0, `v5` และ `v6` = หลังแก้แต่ละรอบ) แต่ละรอบมี key และรายงานของตัวเองใน `results/copilot-judge/<รอบ>/` รอบ v5 และ v6 มีกลุ่ม held-out (`h1`–`h4`, `n1`–`n4`) และรายงานเทียบเสียงข้างมากรายโจทย์กับรอบก่อน
+
+```bash
+python3 tools/bench_copilot.py --round v6 export --out ../thai-native-judge-v6
+python3 tools/bench_copilot.py --round v6 cli --from ../thai-native-judge-v6 --packets h1,h2,h3,h4,n1,n2,n3,n4 --models gpt-6-astra=astra
+python3 tools/bench_copilot.py --round v6 import --from ../thai-native-judge-v6
+python3 tools/bench_copilot.py --round v6 report
+```
+
+## held-out และการเทียบรอบ
+
+โจทย์ที่ใช้ตัดสินใจว่าจะแก้อะไรจะผูกกับการตัดสินใจนั้นไปแล้ว ก่อนแก้แต่ละรอบจึงเขียนโจทย์ held-out ไว้ (`tasks-heldout.json`, `tasks-heldout2.json` ชุดละ 12 ข้อ) ไม่อ่านคำตอบรายข้อระหว่างปรับ และเลิกใช้ชุดที่ถูกเปิดอ่านแล้ว
+
+```bash
+python3 tools/bench.py run   --tasks bench/tasks-heldout2.json --out bench/results/<โฟลเดอร์> --arms base-hint,plugin-krap
+python3 tools/bench_rounds.py --rounds v4,v5,v6 --judges opus,haiku,fable --out bench/results/rounds-v4-v6.md
+```
+
+`bench_rounds.py` วางผลของแต่ละ judge และเสียงข้างมากทุกรอบ เทียบรายโจทย์ด้วย judge ชุดเดียวกัน (sign test) และนับบรรทัดนำกับหมายเหตุท้ายร่าง ทุกรอบใช้คำตอบ `base-hint` ชุดเดิมจาก v4 แต่คำตอบ plugin สุ่มใหม่ทุกรอบ ผลรายโจทย์จึงพลิกเองได้
+
 ## ให้คนไทยช่วยตัดสิน
 
 ผลจาก LLM judge เป็นแค่สัญญาณเบื้องต้น เพราะ judge เป็น Claude เหมือนกัน และงานวิจัยพบว่า LLM judge ชอบข้อความยาวกับ format เยอะ ซึ่งตรงข้ามกับสิ่งที่เราพยายามแก้
@@ -98,6 +118,7 @@ python3 tools/bench_copilot.py cli --from ../thai-native-judge --models gpt-6-as
 
 ## ผลล่าสุด
 
+- [`results/rounds-v4-v6.md`](results/rounds-v4-v6.md): หลังแก้ตามเหตุผลที่ judge ค่ายอื่นให้แพ้ (v5: `*-2026-10-26-v5`, `heldout-2026-10-26`) และแก้บรรทัดก่อนร่าง (v6: `*-2026-10-26-v6`, `heldout2-2026-10-26`) ตัดสินโดย Opus, Fable, Haiku · key ของ Copilot อยู่ใน `results/copilot-judge/v5/` และ `v6/`
 - [`results/copilot-judge/`](results/copilot-judge/README.md): judge ค่ายอื่น 9 ตัวผ่าน GitHub Copilot ตัดสินคำตอบชุด 0.3.0 (`general-2026-10-24`, `2026-10-24-v4`, `terms-2026-10-24-v4`) พร้อมตรวจว่าสองลำดับเป็นอิสระจริงและอัตราที่เลือกคำตอบที่สั้นกว่า
 - [`results/general-2026-10-24/`](results/general-2026-10-24/README.md): 0.3.0 งานนอกสายเทค 16 โจทย์ (`-fix`, `-fix2`, `-fix3` คือรอบรันซ้ำหลังแก้คำลงท้ายที่ตั้งไม่ตรงกับคนพิมพ์) และงานเทคหลังขยายขอบเขต (`2026-10-24-v4`, `terms-2026-10-24-v4`)
 - [`results/v3-verification-2026-10-23.md`](results/v3-verification-2026-10-23.md): 0.2.2 ตามเกณฑ์ของ Fable (`2026-10-23-v3/`, `terms-2026-10-23-v3/`, `session-2026-10-23-v3/` · คำตอบ base-hint ใช้ชุดเดิมจาก `-v2-r3`)

@@ -158,6 +158,8 @@
 - **หลาย judge หลายค่าย:** Opus, Fable, Haiku และ model ค่ายอื่น 9 ตัวผ่าน GitHub Copilot (OpenAI 5, Google 2, xAI 2 · `tools/bench_copilot.py`) แล้วรายงานว่าเห็นตรงกันแค่ไหน (Cohen's kappa) งานวิจัยพบว่า judge ภาษาอื่นนอกจากอังกฤษนิ่งน้อยกว่า และคณะ judge หลายตัวเชื่อได้กว่าตัวเดียว ผล: เสียงข้างมากของค่ายอื่นให้ชนะ 13–1 (นอกสายเทค) และ 23–1 (ทีมเทค) ทิศทางเดียวกับ Claude ([รายงาน](../bench/results/copilot-judge/README.md))
 - **ตรวจว่าสองลำดับเป็นอิสระจริง:** ถ้าเหตุผลของการตัดสินครั้งที่สองคือครั้งแรกแค่สลับ A กับ B แปลว่า judge เห็นคำตัดสินเดิม (เกิดกับ 6 ใน 9 ตัวในรอบแรกที่ตัดสินหลายชุดในแชตเดียว จึงตัดสินใหม่ใน session แยก) `import` เตือนเมื่อเจอ และ `cli` เรียก Copilot CLI ใน session ใหม่ทุกครั้งเพื่อกันปัญหานี้
 - **ความยาวเป็นตัวแปรกวน:** คำตอบของ plugin สั้นกว่าใน 45 จาก 46 โจทย์ และ judge เกือบทุกตัวเลือกคำตอบที่สั้นกว่า 60–98% ของครั้ง รายงานจึงแสดงอัตรานี้ของทุก judge ไว้คู่กับผลชนะ
+- **held-out กัน overfit:** โจทย์ที่ใช้ตัดสินใจว่าจะแก้อะไรผูกกับการตัดสินใจนั้นไปแล้ว คะแนนบนชุดนั้นจึงขึ้นได้โดยที่ความเก่งจริงไม่ขึ้น (Dwork et al. 2015, The reusable holdout) ก่อนแก้แต่ละรอบจึงเขียนโจทย์ held-out 12 ข้อ ไม่อ่านคำตอบรายข้อระหว่างปรับ และเลิกใช้ชุดที่ถูกเปิดอ่านแล้ว (`bench/tasks-heldout.json` ถูกอ่านตอนวิเคราะห์รอบ v5 จึงเขียน `tasks-heldout2.json` แทน) ผล: held-out 24 ข้อชนะ 15–3 ใกล้เคียงโจทย์เดิม ([รายงาน](../bench/results/rounds-v4-v6.md))
+- **เทียบรอบโดยคุมฝั่งเทียบ:** ทุกรอบใช้คำตอบ `base-hint` ชุดเดิม และเทียบรายโจทย์ด้วย judge ชุดเดียวกัน (`bench_rounds.py`) แต่คำตอบ plugin สุ่มใหม่ทุกรอบ ผลรายโจทย์จึงพลิกเองได้ ต้องดูผลรวมและ sign test (0.3.0 → v6: ดีขึ้น 8 แย่ลง 10 ไม่ต่างอย่างมีนัยสำคัญ)
 - **สถิติ:** หน่วยวิเคราะห์คือโจทย์ (เฉลี่ยทุกรอบของโจทย์เดียวกันก่อน), sign test แบบ exact, Wilson CI, bootstrap CI ระดับโจทย์ และนับโจทย์ที่ผลพลิกระหว่างรอบ
 - **ตัวชี้วัดที่ script วัดได้แน่นอน:** lint ต่อ 1,000 ตัวอักษรไทย, ศัพท์ตรงคลังคำ, คำลงท้ายแบบมีทับ, หมายเหตุท้ายร่าง, placeholder (`bench_checks.py`) และความเพี้ยนจากต้นไปท้ายของข้อความยาว (`bench_long.py`)
 - **คนตัดสินคือมาตรฐานสูงสุด:** ใบให้คะแนนแบบ Error Span Annotation ย่อ (ขีดช่วงที่ "คนไทยไม่เขียนแบบนี้" แล้วเลือก 1/2/=) ยังรอคนไทยช่วยตัดสิน
@@ -289,5 +291,6 @@
 - Fu et al. 2025, How Reliable is Multilingual LLM-as-a-Judge? (EMNLP Findings): https://arxiv.org/abs/2505.12201
 - Kocmi et al. 2024, Error Span Annotation (WMT): https://aclanthology.org/2024.wmt-1.131
 - Miller 2024, Adding Error Bars to Evals: https://arxiv.org/abs/2411.00640
+- Dwork et al. 2015, The reusable holdout: Preserving validity in adaptive data analysis (Science): https://arxiv.org/abs/1506.02629
 - Gao et al. 2024, Aligning LLM Agents by Learning Latent Preference from User Edits (PRELUDE/CIPHER, NeurIPS): https://arxiv.org/abs/2404.15269
 - WangchanThaiInstruct (EMNLP 2025): https://arxiv.org/abs/2508.15239

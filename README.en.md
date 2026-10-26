@@ -138,6 +138,20 @@ All judges above are Claude, and the plugin was tuned with Claude's feedback, so
 - **The plugin's answer is shorter in 45 of 46 tasks** (median 65% of the other), and almost every judge, Claude included, picked the shorter answer 60–98% of the time (Gemini 3.8 Flash is the exception). Part of the win is concise, note-free answers, which the criteria reward but which can't be separated from natural Thai.
 - **In the first round, 6 of the 9 judged several packets in one chat**, saw both orders of a task and copied their first reason with A and B swapped. Those 6 re-judged the second order in separate sessions (Copilot CLI); all 9 now have independent orders, and `bench_copilot.py` detects copying automatically.
 
+**Fixing what the other vendors' judges flagged, then testing on unseen tasks** ([details](bench/results/rounds-v4-v6.md))
+
+Two rounds of fixes after 0.3.0. The first followed the reasons the non-Claude judges gave for the losses (register in reports to executives, academic terms, poll options, naming the terms a user asks to have explained, user-facing release notes, tool signatures). The second targeted the line before a draft that explained the particle, the settings or placeholders. Before each round, 12 held-out tasks were written and never used for tuning; the first set was read while analysing round one, so a second set replaced it before round two.
+
+| Task set (majority of Opus, Fable, Haiku) | Wins | Losses | Ties |
+|---|---|---|---|
+| 16 outside tech | **12** (0.3.0: 10) | 1 | 3 |
+| 30 tech | **22** | 2 | 6 |
+| 24 held-out (two sets) | **15** | 3 | 6 |
+
+- **Unseen tasks are won too:** 15–3 (p = 0.008), close to the original tasks, so the plugin is not only good at the tasks it was tuned on.
+- **Claude judges see no significant change from 0.3.0:** task by task with the same judges, 8 better and 10 worse (p = 0.82). Each round draws new plugin answers while the baseline answers stay fixed, so single tasks flip on their own.
+- **What a script measures exactly:** answers with a lead line before the draft fell from 27 to 12 of 46, but trailing notes rose from 5 to 10; some notes moved from the top to the bottom, which still needs work.
+
 0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
 - the hook's formal renderings leaked into team documents;
 - the model copied reference examples verbatim;
