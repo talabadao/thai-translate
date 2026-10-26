@@ -24,6 +24,7 @@ agree (as in bench.py judge).
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import random
@@ -212,6 +213,7 @@ agent: agent
 กติกา:
 - ตัดสินทีละข้อแยกกัน ไม่เทียบข้ามข้อ คำตอบ A กับ B ไม่ได้มาจากคนเดิมทุกข้อ
 - อ่านเฉพาะไฟล์ชุดนี้ ห้ามเปิดไฟล์ชุดอื่นหรือโฟลเดอร์ verdicts ห้ามรันคำสั่งใน terminal ห้ามค้นเว็บ
+- ถ้าในแชตนี้เคยตัดสินชุดอื่นไปแล้ว ให้หยุด แล้วบอกผู้ใช้ให้เปิดแชตใหม่ เพราะแต่ละโจทย์อยู่ในสองชุดโดยสลับ A/B และต้องตัดสินแยกกัน
 - เขียนผลลงไฟล์ `verdicts/${{input:model}}/${{input:packet}}.jsonl` หนึ่งบรรทัดต่อหนึ่งข้อ ครบทุกข้อตามลำดับในไฟล์ แต่ละบรรทัดเป็น JSON แบบนี้เท่านั้น:
   {{"item":"<รหัสข้อ เช่น g1-01>","natural":"A|B|tie","register":"A|B|tie","terms":"A|B|tie","task":"A|B|tie","overall":"A|B|tie","reason":"<เหตุผลภาษาไทยไม่เกิน 30 คำ>"}}
 - ถ้าเขียนไฟล์ไม่ได้ ให้ตอบเป็นบรรทัด JSON เหล่านั้นใน code block เดียวแทน
@@ -224,7 +226,7 @@ GUIDE_TEMPLATE = """# ตัดสิน thai-native bench ด้วย Copilot
 
 1. เปิดโฟลเดอร์นี้ใน VS Code (File → Open Folder) ไม่ใช่โฟลเดอร์ repo
 2. เปิด Copilot Chat เลือกโหมด Agent แล้วเลือก model ที่จะใช้เป็น judge
-3. ทำทีละชุด **เปิดแชตใหม่ทุกชุด** (ปุ่ม + หรือ New Chat) แล้วพิมพ์:
+3. ทำทีละชุด **เปิดแชตใหม่ทุกชุด** (ปุ่ม + หรือ New Chat) ห้ามสั่งให้ทำหลายชุดในแชตเดียว เพราะโจทย์เดียวกันอยู่ในสองชุดโดยสลับ A/B ถ้าเห็นทั้งสองชุดในแชตเดียว judge จะลอกคำตัดสินเดิม แล้วพิมพ์:
    `/thai-judge packet=g1 model=<ชื่อ model>`
 4. ตรวจว่ามีไฟล์ `verdicts/<ชื่อ model>/g1.jsonl` แล้วไปชุดถัดไป
 5. ใช้ชื่อ model เดิมทุกชุดของ model เดียวกัน เช่น `gpt-6` หรือ `gemini-4-argon`
@@ -294,6 +296,7 @@ def cmd_import(args) -> int:
             per_task.setdefault((info["folder"], info["task"]), {})[info["order"]] = (item, info)
         written = {}
         incomplete = 0
+        copies = 0
         for (folder, task), orders in per_task.items():
             if not all(o in orders and orders[o][0] in got for o in (1, 2)):
                 incomplete += 1
@@ -315,6 +318,7 @@ def cmd_import(args) -> int:
             for k in FIELDS:
                 x, y = verdicts[0][k], verdicts[1][k]
                 final[k] = x if x == y and x in pair else "tie"
+            copies += mirrored(verdicts[0]["reason"], verdicts[1]["reason"])
             written.setdefault(folder, {})[task] = {"verdicts": verdicts, "final": final,
                                                     "pair": list(pair), "judge": judge}
         for folder, data in written.items():
@@ -323,6 +327,10 @@ def cmd_import(args) -> int:
         n = sum(len(d) for d in written.values())
         print("%-28s %3d tasks judged in both orders · %d incomplete · %d items missing%s" % (
             judge, n, incomplete, len(missing), (" · %d unknown items" % len(unknown)) if unknown else ""))
+        if n and copies > 0.1 * n:
+            print("   warning: %d of %d second-order reasons copy the first one with A/B swapped; the judge saw "
+                  "its earlier verdict (several packets in one chat?), so its two orders are not independent. "
+                  "Use one new chat per packet." % (copies, n))
         if missing:
             packets = sorted({m.rsplit("-", 1)[0] for m in missing}, key=lambda p: (p[0], int(p[1:])))
             print("   packets still to do or incomplete: %s" % " ".join(packets))
@@ -342,16 +350,157 @@ def available_judges():
     return claude + sorted(j for j in judges if j not in claude)
 
 
+_LETTER_RX = re.compile(r"(?<![A-Za-z])([AB])(?![A-Za-z])")
+
+
+def mirrored(first: str, second: str) -> bool:
+    """True when the second order's reason is the first one with A and B swapped: the judge saw
+    its earlier verdict (same chat, or the verdict file) instead of judging the swap afresh."""
+    if not first or not second:
+        return False
+    swapped = _LETTER_RX.sub(lambda m: "B" if m.group(1) == "A" else "A", first)
+    return difflib.SequenceMatcher(None, swapped, second).ratio() >= 0.85
+
+
+def judge_checks(judges):
+    """Per judge, over all tasks: both-order and first-order results per group, how often the two
+    orders agree, how often the second reason mirrors the first, and how often the shorter answer wins."""
+    from bench_stats import load
+    a, b = PAIR
+    rows = {}
+    for j in judges:
+        r = {"both": {"g": [0, 0, 0], "t": [0, 0, 0]}, "first": {"g": [0, 0, 0], "t": [0, 0, 0]},
+             "tasks": 0, "agree": 0, "mirror": 0, "short": 0, "decisive": 0}
+        for group, folder, _t in SETS:
+            data = load(ROOT / folder, PAIR, j)
+            if not data:
+                continue
+            outputs = json.loads((ROOT / folder / "outputs.json").read_text(encoding="utf-8"))
+            for task, v in data.items():
+                fin = (v.get("final") or {}).get("overall")
+                vs = v.get("verdicts") or []
+                if fin == "error" or len(vs) != 2:
+                    continue
+                r["tasks"] += 1
+                r["both"][group][0 if fin == a else 1 if fin == b else 2] += 1
+                first = vs[0].get("overall")
+                r["first"][group][0 if first == a else 1 if first == b else 2] += 1
+                r["agree"] += vs[0].get("overall") == vs[1].get("overall") and vs[0].get("overall") in PAIR
+                r["mirror"] += mirrored(str(vs[0].get("reason", "")), str(vs[1].get("reason", "")))
+                lens = {arm: len((outputs.get(task, {}).get(arm) or {}).get("text") or "") for arm in PAIR}
+                for x in vs:
+                    pick = x.get("overall")
+                    if pick in PAIR and lens[a] != lens[b]:
+                        r["decisive"] += 1
+                        r["short"] += lens[pick] < lens[b if pick == a else a]
+        if r["tasks"]:
+            rows[j] = r
+    return rows
+
+
+def length_summary():
+    shorter, ratios = 0, []
+    for _g, folder, _t in SETS:
+        outputs = json.loads((ROOT / folder / "outputs.json").read_text(encoding="utf-8"))
+        for o in outputs.values():
+            if all((o.get(x) or {}).get("text") for x in PAIR):
+                la, lb = len(o[PAIR[0]]["text"]), len(o[PAIR[1]]["text"])
+                shorter += la < lb
+                ratios.append(la / float(lb))
+    ratios.sort()
+    return shorter, len(ratios), ratios[len(ratios) // 2] if ratios else 0.0
+
+
+def majority_votes(copilot, independent):
+    """Per-task majority of several judges -> win/loss/tie per group, plus the tasks Copilot judges lose."""
+    from bench_stats import load
+    a, b = PAIR
+    groups = [("judge ค่ายอื่นทั้งหมด %d ตัว, ลำดับแรก" % len(copilot), copilot, "first")]
+    if independent:
+        groups.append(("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว, สองลำดับ" % len(independent), independent, "both"))
+    groups.append(("Claude (opus, fable, haiku), สองลำดับ", [j for j in ("opus", "fable", "haiku")], "both"))
+    rows, losses = [], []
+    for label, judges, mode in groups:
+        res = {"g": [0, 0, 0], "t": [0, 0, 0]}
+        for group, folder, _t in SETS:
+            data = {j: load(ROOT / folder, PAIR, j) for j in judges}
+            data = {j: d for j, d in data.items() if d}
+            tasks = sorted({t for d in data.values() for t in d})
+            for task in tasks:
+                votes = []
+                for d in data.values():
+                    v = d.get(task)
+                    if v and len(v.get("verdicts") or []) == 2:
+                        votes.append(v["verdicts"][0].get("overall") if mode == "first" else v["final"].get("overall"))
+                pa, pb = votes.count(a), votes.count(b)
+                need = len(votes) // 2 + 1          # more than half of the judges, ties count as votes
+                res[group][0 if pa >= need else 1 if pb >= need else 2] += 1
+                if mode == "first" and judges is copilot and pa < need:
+                    losses.append((task, "แพ้" if pb >= need else "ไม่มีเสียงข้างมาก", pa, pb))
+        rows.append((label, res))
+    return {"rows": rows, "losses": losses}
+
+
+def _wlt(x):
+    return "%d-%d-%d" % tuple(x)
+
+
 def cmd_report(args) -> int:
+    from bench_stats import sign_p
     judges = available_judges()
     copilot = [j for j in judges if j.startswith("copilot-")]
     if not copilot:
         print("no Copilot judgments yet: run export, judge in VS Code, then import", file=sys.stderr)
         return 2
+    rows = judge_checks(judges)
+    shorter, n_pairs, median_ratio = length_summary()
     parts = ["# judge จากค่ายอื่น (GitHub Copilot)", "",
-             "judge ทุกตัวอ่านคำตอบชุดเดียวกัน (%s เทียบ %s) ด้วยเกณฑ์เดียวกับ `bench.py judge` "
-             "สลับตำแหน่ง A/B สองรอบ นับชนะเมื่อสองรอบตรงกัน ตัวที่ขึ้นต้นด้วย `copilot-` ตัดสินผ่าน Copilot Chat "
-             "ใน VS Code (`tools/bench_copilot.py`) ทีละชุด ชุดละไม่เกิน %d ข้อ แชตใหม่ทุกชุด" % (PAIR[0], PAIR[1], args.batch), ""]
+             "judge ทุกตัวอ่านคำตอบชุดเดียวกัน (%s เทียบ %s) ด้วยเกณฑ์เดียวกับ `bench.py judge` ตัวที่ขึ้นต้นด้วย "
+             "`copilot-` ตัดสินผ่าน Copilot Chat ใน VS Code (`tools/bench_copilot.py`) ชุดละไม่เกิน %d ข้อ "
+             "ทุกโจทย์ถูกตัดสินสองครั้งโดยสลับตำแหน่ง A/B" % (PAIR[0], PAIR[1], args.batch), "",
+             "## สรุปทุก judge", "",
+             "- **สองลำดับ:** นับชนะเมื่อการตัดสินทั้งสองครั้งตรงกัน ไม่ตรงนับเสมอ",
+             "- **ลำดับแรก:** ใช้แค่การตัดสินในชุดลำดับแรกของแต่ละโจทย์ (g1–g2, t1–t4 · Claude: การเรียกครั้งแรก) "
+             "ตำแหน่ง A/B สุ่มไว้แล้ว อคติเรื่องตำแหน่งจึงทำให้ผลแกว่ง แต่ไม่เอียงไปฝั่งใด",
+             "- **เหตุผลลอก:** สัดส่วนโจทย์ที่เหตุผลครั้งที่สองคือเหตุผลครั้งแรกแค่สลับ A กับ B "
+             "แปลว่า judge เห็นคำตัดสินเดิมของตัวเอง สองลำดับจึงไม่เป็นอิสระต่อกัน",
+             "- **เลือกตัวที่สั้นกว่า:** สัดส่วนคำตัดสินที่เลือกคำตอบที่สั้นกว่า", "",
+             "| judge | นอกสายเทค สองลำดับ | ทีมเทค สองลำดับ | ลำดับแรก ทั้งหมด (ชนะ-แพ้-เสมอ) | sign test ลำดับแรก | สองลำดับตรงกัน | เหตุผลลอก | เลือกตัวที่สั้นกว่า |",
+             "|---|---|---|---|---|---|---|---|"]
+    for j in judges:
+        r = rows.get(j)
+        if not r:
+            continue
+        first = [r["first"]["g"][k] + r["first"]["t"][k] for k in range(3)]
+        g_both = _wlt(r["both"]["g"]) if sum(r["both"]["g"]) else "–"
+        t_both = _wlt(r["both"]["t"]) if sum(r["both"]["t"]) else "–"
+        parts.append("| %s | %s | %s | %s | p = %.3f | %.0f%% | %.0f%% | %.0f%% |" % (
+            j, g_both, t_both, _wlt(first), sign_p(first[0], first[1]),
+            100.0 * r["agree"] / r["tasks"], 100.0 * r["mirror"] / r["tasks"],
+            100.0 * r["short"] / r["decisive"] if r["decisive"] else 0))
+    independent = [j for j in copilot if j in rows and rows[j]["mirror"] <= 0.1 * rows[j]["tasks"]]
+    copied = [j for j in copilot if j in rows and j not in independent]
+    majority = majority_votes(copilot, independent)
+    parts += ["",
+              "**ความยาว:** คำตอบของ %s สั้นกว่าใน %d จาก %d โจทย์ (ความยาวมัธยฐาน %.0f%% ของอีกฝั่ง) "
+              "judge ที่ชอบคำตอบกระชับจึงเลือก plugin เกือบทุกข้อ ผลของ plugin ส่วนหนึ่งจึงมาจากการตอบสั้นและไม่มีหมายเหตุท้ายร่าง "
+              "ซึ่งเกณฑ์ตัดสินนับว่าดี (\"ไม่เติมสิ่งที่ไม่ได้ขอจนเกะกะ\") แต่แยกออกจากความเป็นธรรมชาติของภาษาไม่ได้"
+              % (PAIR[0], shorter, n_pairs, 100 * median_ratio), ""]
+    if copied:
+        parts += ["**สองลำดับไม่เป็นอิสระ:** %s ให้เหตุผลครั้งที่สองแบบลอกครั้งแรกเกิน 10%% ของโจทย์ "
+                  "(ตัดสินหลายชุดในแชตเดียว หรือเปิดไฟล์ผลของชุดก่อน) ผลสองลำดับของ judge เหล่านี้จึงสูงเกินจริง "
+                  "ให้ดูผลลำดับแรกแทน" % ", ".join("`%s`" % j for j in copied), ""]
+    if independent:
+        parts += ["judge ที่สองลำดับเป็นอิสระต่อกัน: %s" % ", ".join("`%s`" % j for j in independent), ""]
+    parts += ["## เสียงข้างมาก", "",
+              "| กลุ่ม judge | นอกสายเทค (ชนะ-แพ้-เสมอ) | ทีมเทค |", "|---|---|---|"]
+    for label, res in majority["rows"]:
+        parts.append("| %s | %s (p = %.3f) | %s (p = %.3f) |" % (
+            label, _wlt(res["g"]), sign_p(res["g"][0], res["g"][1]), _wlt(res["t"]), sign_p(res["t"][0], res["t"][1])))
+    if majority["losses"]:
+        parts += ["", "เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ judge ค่ายอื่นทั้ง %d ตัว (ลำดับแรก) ไม่ได้ให้ชนะ:" % len(copilot), ""]
+        parts += ["- `%s` %s (plugin %d · อีกฝั่ง %d)" % (t, res, a, b) for t, res, a, b in majority["losses"]]
+    parts.append("")
     tmp = REPORT_PATH.parent / "_stats.md"
     for group in ("g", "t"):
         folders = [f for g, f, _ in SETS if g == group]
@@ -364,7 +513,9 @@ def cmd_report(args) -> int:
             print(proc.stderr[-800:], file=sys.stderr)
             return 1
         body = tmp.read_text(encoding="utf-8").split("\n", 1)[1].strip().replace("\n## ", "\n### ")
-        parts += ["## %s" % GROUP_NAMES[group], "", body, ""]
+        parts += ["## %s: รายละเอียดสองลำดับ" % GROUP_NAMES[group], "",
+                  "<details><summary>ตาราง judge, kappa ทุกคู่ และรายโจทย์ (จาก bench_stats.py)</summary>", "",
+                  body, "", "</details>", ""]
         tmp.unlink()
     REPORT_PATH.write_text("\n".join(parts).rstrip() + "\n", encoding="utf-8")
     print("wrote", REPORT_PATH)

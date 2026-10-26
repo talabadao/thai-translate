@@ -118,6 +118,30 @@ class CopilotJudgeTests(unittest.TestCase):
         self.assertIn("- [ ] `/thai-judge packet=g1 model=luna`", text)
         self.assertIn("สถานะตอนสร้างไฟล์: 1/4 commands มีไฟล์ verdict แล้ว", text)
 
+    def test_mirrored_reason_means_the_orders_were_not_independent(self):
+        first = "A กระชับตรงตามข้อมูล ส่วน B แต่งวิธีแก้เพิ่มเอง"
+        self.assertTrue(bc.mirrored(first, "B กระชับตรงตามข้อมูล ส่วน A แต่งวิธีแก้เพิ่มเอง"))
+        self.assertFalse(bc.mirrored(first, "B แจ้งสาเหตุและสถานะครบ ส่วน A เดาวิธีแก้ที่ไม่ได้ยืนยัน"))
+        self.assertFalse(bc.mirrored("", "B"))
+
+    def test_import_warns_when_the_second_order_copies_the_first(self):
+        self.run_cmd(["export", "--out", str(self.judge)])
+        key = json.loads(bc.KEY_PATH.read_text(encoding="utf-8"))
+        out = self.judge / "verdicts" / "copycat"
+        out.mkdir(parents=True)
+        for packet, items in key["packets"].items():
+            lines = []
+            for i in items:
+                letter = key["items"][i]["plugin_is"]
+                other = "B" if letter == "A" else "A"
+                lines.append(json.dumps({"item": i, "overall": letter, "reason": "%s สั้นกว่าและตรงโจทย์ ส่วน %s เติมหมายเหตุ"
+                                         % (letter, other)}, ensure_ascii=False))
+            (out / ("%s.jsonl" % packet)).write_text("\n".join(lines), encoding="utf-8")
+        buf = io.StringIO()
+        with redirect_stdout(buf), redirect_stderr(io.StringIO()):
+            bc.main(["import", "--from", str(self.judge)])
+        self.assertIn("not independent", buf.getvalue())
+
     def test_parse_ignores_chatter_and_bad_lines(self):
         got = bc.parse_verdicts('ok\n{"item":"t1-01","overall":"B"}\n{"item":"t1-02","overall":"maybe"}\nnot json {')
         self.assertEqual(list(got), ["t1-01"])

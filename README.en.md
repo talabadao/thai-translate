@@ -96,7 +96,7 @@ The bench has two task sets:
 - **16 tasks outside tech**: four each for office, academic, public content and personal life.
 - **9 long tasks**: answers around 2,500 Thai characters.
 
-Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, Haiku 5.5) compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. There are two baselines:
+Answers come from Claude Code + Sonnet 5.5. Three judges (Fable 5.1, Opus 5.5, Haiku 5.5) compare two answers blind, twice with A/B swapped, and a win counts only when both orders agree. Nine models from other vendors then judged the same pairs through GitHub Copilot. There are two baselines:
 - plain Claude;
 - Claude with a one-sentence system prompt ("write natural Thai the way Thai tech teams write"). This one separates the plugin's effect from simply asking for good Thai.
 
@@ -123,6 +123,21 @@ After widening the scope in 0.3.0, this set re-ran without regression: Opus 23�
 - **By script:** lint 0.24 vs 0.87; answers ending in a note or unasked offer: 2/16 vs 10/16.
 - **Clear wins:** office, academic and personal (a LINE message to mum about a merit-making ceremony, condolences).
 - **Still close:** social posts, product listings and press releases.
+
+**Nine judges from other vendors agree** ([details](bench/results/copilot-judge/README.md))
+
+All judges above are Claude, and the plugin was tuned with Claude's feedback, so models from other vendors in GitHub Copilot judged the same answers with the same criteria: five from OpenAI (Astra, Luna, Sol, Terra, GPT-5.3-Codex), two from Google (Gemini 4 Argon, Gemini 3.8 Flash) and two from xAI (Grok 4.6, Grok 4.7).
+
+| Judges | 16 tasks outside tech | 30 tech tasks |
+|---|---|---|
+| Majority of the 9 non-Claude judges | **13**–3 | **26**–2, 2 ties |
+| The 3 non-Claude judges whose two orders were independent | **13**–2, 1 tie | **21**–3, 6 ties |
+| Claude majority | **10**–1, 5 ties | Opus **23**–2 |
+
+- **8 of 9 favour the plugin.** The exception, Gemini 3.8 Flash (19–27), picked the longer answer almost every time.
+- **The tasks they mostly gave to the baseline match Claude's:** a literature-review translation, a sales report, a page post, a maintenance announcement and a PR description.
+- **The plugin's answer is shorter in 45 of 46 tasks** (median 65% of the other), and almost every judge, Claude included, picked the shorter answer 60–98% of the time (Gemini 3.8 Flash is the exception). Part of the win is concise, note-free answers, which the criteria reward but which can't be separated from natural Thai.
+- **6 of the 9 judged several packets in one chat**, saw both orders of a task and copied their first reason with A and B swapped. For those judges the table uses only the first verdict; `bench_copilot.py` now detects this.
 
 0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
 - the hook's formal renderings leaked into team documents;
@@ -163,7 +178,7 @@ After widening the scope in 0.3.0, this set re-ran without regression: Opus 23�
 | Wall-clock per session | 44 s | 45 s | 47 s (+7%) |
 
 **Read with care:**
-- **The judges are not fully independent.** Fable chose the fixes and Opus made them. Haiku did neither and agrees on direction, but judges still agree on only 60–87% of verdicts.
+- **The judges are not fully independent.** Fable chose the fixes and Opus made them. Haiku and the non-Claude judges did neither and agree on direction, but any two judges agree only weakly (most kappas below 0.4).
 - **0.2.2 was measured in one run.** The gap is larger than the run-to-run swings seen before.
 - **Some earlier numbers were off.**
   - The 0.2.0 numbers first published as "judged by Opus" were judged by Sonnet 5.5.
