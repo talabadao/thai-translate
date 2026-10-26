@@ -1,0 +1,434 @@
+{
+ "ho-thesis-translate-health": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ศัพท์วิชาการมาตรฐาน (ความร่วมมือในการใช้ยา) แปลตรงไม่เติมคำ หมายเหตุกระชับ ส่วน A เติม \"ส่วนใหญ่\" และหมายเหตุอ้างอิงสับสน",
+    "_cost_usd": 0.12145135,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ศัพท์วิชาการมาตรฐาน \"ความร่วมมือในการใช้ยา\" เหมาะกับวิทยานิพนธ์ กระชับ B แปลเป็นภาษาชาวบ้าน เติม \"ส่วนใหญ่\" และหมายเหตุยาวเกะกะ ข้ออ้างอิงสับสน",
+    "_cost_usd": 0.11853035,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-weekly-report-head": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ ขออนุมัติขึ้นต้น ภาษาเหมือนคนไทยเขียน ส่วน A มี 'จุดเปอร์เซ็นต์' กลิ่นแปล เติมเหตุผลและคำแนะนำท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.11410174999999999,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ อ่านลื่นเหมือนคนไทยเขียน เอาเรื่องขออนุมัติขึ้นก่อน B ใช้ 'จุดเปอร์เซ็นต์' แข็ง เติมเหตุผลที่ผู้ใช้ไม่ได้ให้ และมีคำแนะนำท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.13716525000000002,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-academic-findings": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ย่อหน้าอ่านลื่นแบบรายงานวิจัยไทย B มีประโยค \"เกี่ยวข้องกับผลสัมฤทธิ์ที่สูงกว่า\" กลิ่นภาษาแปล และหมายเหตุยาวเกินที่ขอ",
+    "_cost_usd": 0.12635074999999998,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "ย่อหน้า A ไหลลื่นกว่า B แทรกขนาดกลุ่มตัวอย่างกลางประโยคจนสะดุด และ B สรุปเหตุผลเกินข้อมูล ส่วน A มีหัวข้อและโน้ตเกินที่ขอ",
+    "_cost_usd": 0.14381175,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-chat-badminton": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข้อความเดียววางได้เลย มุกไทยแท้ (ซ้อมในฝัน, ไม่โหวตถือว่ามา) ส่วน B ให้สองแบบ เติมเดดไลน์และคำเสนอเพิ่มที่ไม่ได้ขอ",
+    "_cost_usd": 0.09881315000000002,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนเหมือนคนในแก๊งพิมพ์เองพร้อมวางได้เลย มุกคนไทยจริง A ให้สองแบบพร้อมคำอธิบายเกะกะ โทน 'ประกาศ' แข็งกว่า",
+    "_cost_usd": 0.07539064999999999,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-client-delay-tentative": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านลื่นกว่าแต่แต่งข้อมูลว่างานส่วนอื่นตามแผนและเพิ่มนัดคุยเอง A ตรงคำขอและทักเรื่องวันตรงกับวันอาทิตย์ได้ถูกต้อง แม้สำนวนช่วงเปิดจะแข็งไปหน่อย",
+    "_cost_usd": 0.15338355,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อ่านลื่นเป็นภาษาคนไทยเขียน B มีคำเกริ่นแปลกๆ ประโยคขัด และเติมเส้นตาย 'ภายในวันนี้' ที่ไม่ได้ขอ",
+    "_cost_usd": 0.16444355,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-chat-birthday-chipin": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ อ่านเหมือนคนพิมพ์ในไลน์จริง ครบทุกข้อที่ขอ A เติมวันที่ ตัวเลือกเค้ก อีโมจิ และคำแนะนำท้ายที่ไม่ได้ขอจนเกะกะ",
+    "_cost_usd": 0.11152084999999999,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "reason": "A กระชับเหมือนคนไทยพิมพ์ในไลน์จริง B เติมวันที่ ชนิดเค้ก และคำแนะนำท้ายที่ไม่ได้ขอ ทำให้เกะกะ ทั้งสองระดับภาษาและคำลงท้ายเหมาะสม",
+    "overall": "plugin-krap",
+    "_cost_usd": 0.07434085,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-explain-hr-terms": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ผูกศัพท์กับสิ่งที่ทีมพูดจริง ใช้ 'เพดาน' สม่ำเสมอ ตีความ load balancer เครื่องเดียวสมเหตุสมผลกว่า A ส่วน A กระชับดีแต่อธิบายผลของ load balancer คลาดเล็กน้อย",
+    "_cost_usd": 0.16288585000000003,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบาย rate limit เป็นเพดานพร้อมโยงคำที่ทีมใช้ ชัดกว่า และคำถามท้ายตรงปัญหา (เพิ่มเครื่องที่สอง) ส่วน B เติมคำแนะนำจัดลำดับที่ไม่ได้ขอ",
+    "_cost_usd": 0.13706585,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-release-notes-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ใช้ \"ผม\" เป็นธรรมชาติ B ใช้ \"ฉัน\" ดูเป็นภาษา AI และเติมคำอธิบายยาวเกินที่ขอ ตัวแปลทั้งคู่ใกล้เคียงกัน",
+    "_cost_usd": 0.08964404999999999,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ตัวแปลของ A ลื่นกว่า โดยเฉพาะ \"ใช้ไม่ได้ตอนชำระเงิน\" และยังเก็บเหตุผลไว้แบบไม่ใช้ศัพท์เทค แต่ใช้ \"ฉัน\" ดูไม่เหมาะกับที่ทำงาน B ตัดเหตุผลทิ้งและเรียงคำข้อสุดท้ายแปร่ง",
+    "_cost_usd": 0.12972505,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-pr-offline-mode": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ตรงคำขอ ภาษาเหมือนคนไทยในทีมเขียนจริง B เติมส่วน review/หมายเหตุที่ไม่ได้ขอ แต่งรายละเอียด test เอง และมีลายเซ็น AI ท้ายข้อความ",
+    "_cost_usd": 0.11952605000000001,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ ตรงคำขอ น้ำเสียงเหมือนทีมไทยเขียนจริง ส่วน A เติมรายละเอียด test และ review ที่ไม่ได้ให้มา และมี footer Claude ติดมาในเนื้อ PR",
+    "_cost_usd": 0.12481454999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-jira-bug-steps": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "B ภาษาลื่นและใช้ศัพท์สม่ำเสมอกว่า มีฟิลด์ Jira ครบ แต่เติม Investigation/Acceptance เกินขอ A กระชับตรงคำขอแต่ประโยคเปิดแข็งและสลับ ทำซ้ำ/reproduce",
+    "_cost_usd": 0.17101865000000002,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้หัวข้อและศัพท์แบบที่ทีม dev ไทยเขียนใน Jira จริง ครบ Priority/Labels B แปลหัวข้อเป็นไทยปนอังกฤษไม่สม่ำเสมอ และขาด Priority",
+    "_cost_usd": 0.15236814999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-mom-exec": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "ทั้งคู่ถูกต้องครบ A มีบรรทัดสรุปซ้ำกับมติ B ใช้รูปแบบบันทึกเสนอผู้บริหารกระชับกว่า แต่เติมความเห็นเรื่องทำเลเล็กน้อย",
+    "_cost_usd": 0.12600125,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B มีสรุปบรรทัดเดียวให้ผู้บริหารอ่านเร็ว ไม่เติมความเห็นเอง ส่วน A ใส่ข้อสรุปเพิ่มและข้อเสนอท้ายที่ไม่ได้ขอ",
+    "_cost_usd": 0.10261225,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ },
+ "ho-lineoa-clinic": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B มีประโยค 'สะดวกมาหลังสุดสัปดาห์ก็จองได้' แปลกและซ้ำข้อมูลโปรสองรอบ A เรียบเรียงลื่น อ่านเป็นบรอดแคสต์คลินิกจริง",
+    "_cost_usd": 0.10339355,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A มีประโยค 'สะดวกมาหลังสุดสัปดาห์' แปลกและย้ำโปรซ้ำสองรอบ B ภาษาไหลลื่นกว่า แต่เติมเวอร์ชันสำรองและ markdown เกินจำเป็น",
+    "_cost_usd": 0.051171549999999996,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "fable"
+ }
+}
