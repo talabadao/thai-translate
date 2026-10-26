@@ -142,15 +142,20 @@ All judges above are Claude, and the plugin was tuned with Claude's feedback, so
 
 Two rounds of fixes after 0.3.0. The first followed the reasons the non-Claude judges gave for the losses (register in reports to executives, academic terms, poll options, naming the terms a user asks to have explained, user-facing release notes, tool signatures). The second targeted the line before a draft that explained the particle, the settings or placeholders. Before each round, 12 held-out tasks were written and never used for tuning; the first set was read while analysing round one, so a second set replaced it before round two.
 
-| Task set (majority of Opus, Fable, Haiku) | Wins | Losses | Ties |
-|---|---|---|---|
-| 16 outside tech | **12** (0.3.0: 10) | 1 | 3 |
-| 30 tech | **22** | 2 | 6 |
-| 24 held-out (two sets) | **15** | 3 | 6 |
+| Task set | 3 Claude judges (Opus, Fable, Haiku) | 9 non-Claude judges |
+|---|---|---|
+| 16 outside tech | **12**–1, 3 ties (0.3.0: 10–1) | not judged this round |
+| 30 tech | **22**–2, 6 ties | not judged this round |
+| Held-out set 1 (12) | **8**–1, 3 ties | **7**–1, 4 ties |
+| Held-out set 2 (12, answers never read while fixing) | **7**–2, 3 ties | **10**–0, 2 ties |
 
-- **Unseen tasks are won too:** 15–3 (p = 0.008), close to the original tasks, so the plugin is not only good at the tasks it was tuned on.
+Majority, wins–losses; a win counts only when both orders agree ([non-Claude results](bench/results/copilot-judge/v6/README.md)).
+
+- **Unseen tasks are won too:** on the 24 held-out tasks Claude judges give 15–3 (p = 0.008) and the non-Claude judges 17–1 (p < 0.001), close to the original tasks, so the plugin is not only good at the tasks it was tuned on. On held-out set 2, 8 of the 9 non-Claude judges gave the plugin no loss at all (Gemini 3.8 Flash: 7–3).
+- **Held-out tasks not yet won:** meeting minutes for executives (a loss: notes added beyond the minutes) and a client email about a tentative delivery date (no majority: it pressed the client to reply).
 - **Claude judges see no significant change from 0.3.0:** task by task with the same judges, 8 better and 10 worse (p = 0.82). Each round draws new plugin answers while the baseline answers stay fixed, so single tasks flip on their own.
 - **What a script measures exactly:** answers with a lead line before the draft fell from 27 to 12 of 46, but trailing notes rose from 5 to 10; some notes moved from the top to the bottom, which still needs work.
+- **Claude Code signature:** the attribution setting beat the skill's rule in 3 PR descriptions, so the final-reply gate now catches that line.
 
 0.2.1 lost on register and terms. Fable traced the causes in the raw answers ([decisions](docs/review/fable-decisions-2026-10-23.md)):
 - the hook's formal renderings leaked into team documents;

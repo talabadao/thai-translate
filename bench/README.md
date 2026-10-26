@@ -118,7 +118,7 @@ python3 tools/bench_rounds.py --rounds v4,v5,v6 --judges opus,haiku,fable --out 
 
 ## ผลล่าสุด
 
-- [`results/rounds-v4-v6.md`](results/rounds-v4-v6.md): หลังแก้ตามเหตุผลที่ judge ค่ายอื่นให้แพ้ (v5: `*-2026-10-26-v5`, `heldout-2026-10-26`) และแก้บรรทัดก่อนร่าง (v6: `*-2026-10-26-v6`, `heldout2-2026-10-26`) ตัดสินโดย Opus, Fable, Haiku · key ของ Copilot อยู่ใน `results/copilot-judge/v5/` และ `v6/`
+- [`results/rounds-v4-v6.md`](results/rounds-v4-v6.md): หลังแก้ตามเหตุผลที่ judge ค่ายอื่นให้แพ้ (v5: `*-2026-10-26-v5`, `heldout-2026-10-26`) และแก้บรรทัดก่อนร่าง (v6: `*-2026-10-26-v6`, `heldout2-2026-10-26`) ตัดสินโดย Opus, Fable, Haiku · judge ค่ายอื่น 9 ตัวตัดสิน held-out ของ v6 ใน [`results/copilot-judge/v6/`](results/copilot-judge/v6/README.md) (key ของ v5 อยู่ใน `results/copilot-judge/v5/` ยังไม่ได้ตัดสิน)
 - [`results/copilot-judge/`](results/copilot-judge/README.md): judge ค่ายอื่น 9 ตัวผ่าน GitHub Copilot ตัดสินคำตอบชุด 0.3.0 (`general-2026-10-24`, `2026-10-24-v4`, `terms-2026-10-24-v4`) พร้อมตรวจว่าสองลำดับเป็นอิสระจริงและอัตราที่เลือกคำตอบที่สั้นกว่า
 - [`results/general-2026-10-24/`](results/general-2026-10-24/README.md): 0.3.0 งานนอกสายเทค 16 โจทย์ (`-fix`, `-fix2`, `-fix3` คือรอบรันซ้ำหลังแก้คำลงท้ายที่ตั้งไม่ตรงกับคนพิมพ์) และงานเทคหลังขยายขอบเขต (`2026-10-24-v4`, `terms-2026-10-24-v4`)
 - [`results/v3-verification-2026-10-23.md`](results/v3-verification-2026-10-23.md): 0.2.2 ตามเกณฑ์ของ Fable (`2026-10-23-v3/`, `terms-2026-10-23-v3/`, `session-2026-10-23-v3/` · คำตอบ base-hint ใช้ชุดเดิมจาก `-v2-r3`)
