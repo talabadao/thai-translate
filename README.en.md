@@ -172,9 +172,19 @@ After widening the scope in 0.3.0, this set re-ran without regression: Opus 23�
 
 All answers, judge reasons and blind rating sheets are in [`bench/`](bench/) ([0.2.2 vs Fable's criteria](bench/results/v3-verification-2026-10-23.md)). 3–5 Thai developers rating blind will settle more than any model can.
 
-## Design
+## Design and research
 
-[`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,700 tokens by the Thai ratio measured on Claude (SKILL.md, settings, core terms; `claude plugin details` estimates ~5,600); a genre file adds about 1,000–2,100; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
+Each rule has a source: ten research notes in [`docs/research/`](docs/research/) label every finding as backed by research or official sources, as common practice, or as the researcher's judgement, and the result is measured with blind A/B runs.
+
+- **Write from meaning, not word by word:** translation theory (Skopos, Interpretive Theory) and research on translationese in LLMs.
+- **Register, particles, apologies and refusals:** Thai textbooks, the government correspondence regulation, and Thai pragmatics research.
+- **Grammar, connectors, spelling:** Royal Institute rules and Thai linguistics research.
+- **Per-term vocabulary:** Royal Institute transliteration rules and the terms Thai dev teams actually use.
+- **Index and knowledge cards:** BM25 over Thai character 3-grams (no word segmentation) with reciprocal rank fusion.
+- **Lint and gates:** lessons from LanguageTool and Vale, and research on LLM self-refinement.
+- **Evaluation:** research on LLM-as-judge bias, Error Span Annotation, and statistics for evals.
+
+[`docs/TECHNIQUES.md`](docs/TECHNIQUES.md) (Thai) maps each technique to its research, the code that implements it, how strong the evidence is, what was tried and dropped, and the key sources. [`docs/DESIGN.md`](docs/DESIGN.md) (Thai) explains the architecture. Measured on Claude: the same content costs about 2.1× more tokens in Thai than in English, so procedural instructions in the skill are English while voice, examples and checklists are Thai. The first Thai task in a session loads about 3,700 tokens by the Thai ratio measured on Claude (SKILL.md, settings, core terms; `claude plugin details` estimates ~5,600); a genre file adds about 1,000–2,100; the term note on a Thai message is ~140 tokens at the median and at most ~300 for a long message (40 terms max). Most of the extra cost in the bench comes from one or two extra tool round trips, which a long session pays only once.
 
 ## Privacy
 

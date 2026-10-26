@@ -1,5 +1,7 @@
 # thai-native: เอกสารออกแบบ
 
+สรุปเทคนิคและงานวิจัยแบบอ่านง่ายพร้อมแหล่งอ้างอิงอยู่ที่ [TECHNIQUES.md](TECHNIQUES.md)
+
 > สถานะ: v0.3.0 (ต.ค. 2569) · ผลวิจัยประกอบอยู่ใน [`docs/research/`](research/)
 
 ## 1. ปัญหาที่แก้
@@ -25,10 +27,10 @@
 | SPEAKING model ของ Hymes | ภาษาศาสตร์สังคม (research 03) | การ์ดบริบท 7 คำถาม + ตารางปรับระดับ ±2 ขั้น |
 | ทิ้งรูปคำต้นฉบับ แล้วเขียนใหม่จากความหมาย (Interpretive Theory) | ทฤษฎีการแปล (research 02) | สั่งให้คิดเป็นประเด็น แล้วร่างไทยจากประเด็นโดยตรง ไม่ร่างอังกฤษแล้วแปล |
 | Interference / translationese universals | Toury, Baker (research 02) | lint จับ pattern เชิงกลไก + reference คู่ ❌/✅ ตอนแก้งาน |
-| ระดับภาษา 5 ระดับตามหลักสูตรไทย | หลักสูตรภาษาไทย (research 03) | 5 preset: formal, business, team, casual, social |
+| กรอบระดับภาษา 5 ระดับในตำราเรียนไทย | ตำราภาษาไทย (research 03) | 5 preset ตามงาน: formal, business, team, casual, social (การจับคู่กับระดับในตำราเป็นความเห็นของผู้วิจัย) |
 | ตัวอย่างคุมสไตล์ได้แม่นกว่าคำอธิบาย, 3–5 ตัวอย่างก็พอ | Anthropic docs, งานวิจัย few-shot (research 04) | SKILL.md มีคู่ ❌/✅ 3 คู่ ต่าง genre; ไฟล์ genre มีอีกไฟล์ละ 1–4 คู่ |
 | บอกสิ่งที่ให้ทำพร้อมเหตุผล ดีกว่าห้ามเฉย ๆ | Anthropic docs (research 04) | กฎทุกข้อเขียนเป็น "ทำแบบนี้ เพราะ…" ลิสต์คำห้ามยาว ๆ อยู่ใน lint ไม่อยู่ใน context |
-| Progressive disclosure | Agent Skills spec (research 07) | description ~150 token → SKILL.md เมื่อใช้ → reference เฉพาะ genre ที่ทำ → script ทำงานนอก context |
+| Progressive disclosure | Agent Skills spec (research 07) | description (~280 token) → SKILL.md เมื่อใช้ → reference เฉพาะ genre ที่ทำ → script ทำงานนอก context |
 | ภาษาไทยกิน token มากกว่า | วัดจริงกับ Claude: ไทย ≈ 2.1 เท่าของอังกฤษ (§4) | คำสั่งเชิงขั้นตอนเป็นอังกฤษ, เสียง ตัวอย่าง และ checklist เป็นไทย (hybrid) |
 | งานที่ deterministic ให้ script ทำ | Agent Skills best practices | glossary lookup, lint, config อยู่ใน `thai_native.py` (stdlib ล้วน) |
 | self-review ต้องสั้น ไม่สั่ง "ตรวจทุกอย่าง" | Anthropic เตือนเรื่อง over-verification | checklist 6 ข้อ + lint เฉพาะงานที่ส่งต่อ แก้เฉพาะจุดที่ flag |
