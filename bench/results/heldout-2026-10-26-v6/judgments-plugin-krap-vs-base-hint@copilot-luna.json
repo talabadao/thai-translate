@@ -1,0 +1,434 @@
+{
+ "ho-mom-exec": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A เป็นสรุปผู้บริหารที่อ่านลื่นกว่า ส่วน B ระบุชัดว่าเรื่องบางอย่างเป็นข้อสังเกตเพิ่ม ไม่ใช่ข้อมูลจากโน้ต",
+    "plugin-krap_was": "B",
+    "_item": "h1-01"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B คงข้อมูลตามโน้ตและจัดประเด็นชัดเจนกว่า ส่วน A ระบุปีเองและแทรกข้อสังเกตที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "h3-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-lineoa-clinic": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับพร้อมส่งบรอดแคสต์ ส่วน B เพิ่มเวอร์ชันและข้อความชวนคุยที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "h1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและตรงตามคำขอ ส่วน A เพิ่มเวอร์ชันซ้ำและข้อความชวนปรับเพิ่มที่ไม่จำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "h4-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-release-notes-users": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ถ่ายทอดผลที่ผู้ใช้รับรู้ได้ตรงและกระชับกว่า โดยไม่พ่วงคำอธิบายหลังคำแปล",
+    "plugin-krap_was": "A",
+    "_item": "h1-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่สื่อผลที่ผู้ใช้ได้รับ แต่ B กระชับกว่าและไม่เพิ่มคำอธิบายเบื้องหลังที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "h3-05"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-chat-badminton": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ฟังเหมือนชวนเพื่อนในไลน์จริงและมีตัวเลือกโหวต ส่วน A ยืดยาวและกำหนดวันโหวตเพิ่มเอง",
+    "plugin-krap_was": "B",
+    "_item": "h1-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ชวนแบบกันเองและมีตัวเลือกโหวตพร้อมใช้ ส่วน B ยาวเกินจำเป็นและเพิ่มกำหนดโหวตที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "h3-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-client-delay-tentative": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ระบุเงื่อนไข API และวันส่งใหม่ชัดกว่า แต่ B อ่านเป็นอีเมลลูกค้าที่ลื่นไหลกว่า",
+    "plugin-krap_was": "A",
+    "_item": "h1-05"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A สุภาพและรักษาเงื่อนไขตามโจทย์ ส่วน B เพิ่มกำหนดให้ตอบภายในวันนี้หรือพรุ่งนี้โดยไม่มีข้อมูลรองรับ",
+    "plugin-krap_was": "B",
+    "_item": "h4-04"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-jira-bug-steps": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แยกข้อมูลที่ทราบกับสิ่งที่ยังไม่ยืนยันชัดกว่า ขณะที่ A เพิ่มผลกระทบและเกณฑ์ทดสอบที่ยังไม่มีข้อมูลรองรับ",
+    "plugin-krap_was": "B",
+    "_item": "h1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ระวังไม่ยืนยันข้อมูลที่ยังไม่รู้ ส่วน B เติมผลกระทบและเกณฑ์รับงานหลายข้อที่ไม่มีในคำขอ แม้จัดรูปแบบ Jira ชัดกว่า",
+    "plugin-krap_was": "A",
+    "_item": "h4-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-explain-hr-terms": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อธิบายศัพท์ให้ HR เข้าใจและชวนคุยกับทีม โดยไม่ฟันธงลำดับแก้ปัญหาที่ข้อมูลยังไม่รองรับ",
+    "plugin-krap_was": "A",
+    "_item": "h1-07"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบายความเชื่อมโยงและเสนอคำถามคุยกับทีมได้ตรงจุด ส่วน B แนะนำเพิ่มเซิร์ฟเวอร์แทนการเพิ่ม load balancer",
+    "plugin-krap_was": "B",
+    "_item": "h3-08"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-weekly-report-head": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เข้าเรื่องขออนุมัติตรงและไม่เติมผลลัพธ์ที่ยังไม่ยืนยัน ส่วน B อ้างผลต่อความเร็วและการส่งตรงเวลาเพิ่มเอง",
+    "plugin-krap_was": "A",
+    "_item": "h1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เป็นอีเมลรายงานที่เป็นทางการและระบุจุดเปอร์เซ็นต์ถูกต้อง ส่วน B เพิ่มเงื่อนไขเรื่องไม่ต่อสัญญาที่ไม่มีในโน้ต",
+    "plugin-krap_was": "B",
+    "_item": "h3-07"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-chat-birthday-chipin": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับเหมาะกับไลน์กลุ่ม ส่วน B เพิ่มรายละเอียดและคำชวนที่ไม่ได้ขอ เช่น ส่งสลิปและตัวเลือกเค้ก",
+    "plugin-krap_was": "A",
+    "_item": "h2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A มีข้อความพร้อมใช้และยกตัวเลือกเค้กให้ใส่ในโพล ส่วน B ไม่ระบุแนวทางตัวเลือก",
+    "plugin-krap_was": "B",
+    "_item": "h3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-thesis-translate-health": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลตรงและกระชับกว่า ส่วน A เพิ่มหมายเหตุยาวเกินคำขอ; ด้านศัพท์ A ใช้คำที่สื่อการกินยาตามแพทย์สั่งชัดกว่า",
+    "plugin-krap_was": "B",
+    "_item": "h2-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B ถ่ายทอดเรื่องการกินยาตามแพทย์สั่งได้เป็นธรรมชาติกว่า และยังคงการอ้างอิงไว้",
+    "plugin-krap_was": "A",
+    "_item": "h3-03"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-academic-findings": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ใช้ถ้อยคำระมัดระวัง ไม่สรุปเหตุและผลเกินข้อมูล ส่วน A บอกว่าห้องเรียนกลับด้านช่วยเพิ่มผลสัมฤทธิ์ทั้งที่โน้ตไม่ได้ยืนยัน",
+    "plugin-krap_was": "A",
+    "_item": "h2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ระวังไม่สรุปเหตุเป็นผลเกินข้อมูล แต่ B บอกว่ารูปแบบนี้ช่วยให้คะแนนสูงขึ้น ทั้งที่โน้ตระบุเพียงความแตกต่าง",
+    "plugin-krap_was": "B",
+    "_item": "h3-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ },
+ "ho-pr-offline-mode": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ครบประเด็นและไม่ขยายเกินข้อมูล ส่วน A เติมรายละเอียดการใช้งาน ขอบเขตการทดสอบ และข้อควรระวังที่ไม่ได้ระบุ",
+    "plugin-krap_was": "B",
+    "_item": "h2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นและยึดข้อมูลที่ให้มา ส่วน B เพิ่มรายละเอียดการใช้งานและขอบเขตเทสต์ที่คำขอไม่ได้ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "h4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-luna"
+ }
+}

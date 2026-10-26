@@ -7,6 +7,9 @@ once, with a short reason, only for errors that are wrong in every context:
 - ครับ/ค่ะ written with a slash (the draft cannot be pasted as is)
 - misspelled particles (RG03-RG05), impossible tone marks (SP04), and any other rule in GATE_RULES
   (never on quote or table lines, quoted spans, or lines that discuss particles or spelling)
+- a tool footer ("🤖 Generated with Claude Code", plus the session link) in a draft the user pastes:
+  the attribution setting is for PRs and commits Claude creates, and in the bench it overrode the
+  skill's rule in 3 of 70 answers (lint AI20 only warns)
 
 Style warnings are never gated: a false positive here costs the user a second reply.
 Silent (prints nothing) when the reply has little Thai, when the stop is already a retry
@@ -195,6 +198,23 @@ def slash_findings(text: str, masked: str) -> list:
     return out
 
 
+# the attribution footer Claude Code adds to PRs it creates; quoted from the user's message: fine
+FOOTER_RX = re.compile(r"^[ \t]*(?:🤖[ \t]*)?Generated with \[?Claude Code\b", re.M)
+
+
+def footer_findings(text: str, view: str, user_text: str = "") -> list:
+    """(line_no, excerpt) for a tool footer line in the reply (not when the user's message has one)."""
+    if FOOTER_RX.search(user_text or ""):
+        return []
+    lines_raw = text.split("\n")
+    out = []
+    for i, line in enumerate(view.split("\n")):
+        if FOOTER_RX.search(line):
+            raw = lines_raw[i] if i < len(lines_raw) else line
+            out.append((i + 1, raw.strip()[:60]))
+    return out
+
+
 def _state_dir() -> Path:
     data_dir = os.environ.get("CLAUDE_PLUGIN_DATA") or ""
     if "${" in data_dir:
@@ -252,6 +272,9 @@ def gate_findings(text: str, cfg: dict, tn, user_text: str = "") -> list:
         reports.append("- บรรทัด %d «%s»: ครับ/ค่ะ แบบมีทับ เอาไปวางใช้ไม่ได้ → ใช้คำเดียวตามที่ผู้ใช้ใช้ "
                        "ถ้ายังไม่รู้ ให้ตัดคำลงท้ายออกแล้วสุภาพด้วยคำอื่น (รบกวน…หน่อย, ขอบคุณมาก)"
                        % (line_no, excerpt))
+    for line_no, excerpt in footer_findings(text, view, user_text):
+        reports.append("- บรรทัด %d «%s»: ลายเซ็นของเครื่องมือในร่างที่ผู้ใช้จะเอาไปวางเอง → ตัดบรรทัดนี้และลิงก์ session "
+                       "ที่ตามมาออก (ใส่เฉพาะ PR หรือ commit ที่ Claude สร้างเองด้วยเครื่องมือ)" % (line_no, excerpt))
     try:
         register = tn._effective_register(cfg, "")
         findings, _ = tn.lint_text(view, cfg, register, "")

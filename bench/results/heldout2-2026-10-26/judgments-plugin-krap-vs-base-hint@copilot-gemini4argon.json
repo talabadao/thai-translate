@@ -1,0 +1,434 @@
+{
+ "ho2-condolence-colleague": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นธรรมชาติเหมือนแชตไลน์จริง สั้นกระชับและตรงประเด็น ส่วน A มีประโยคท้ายของ AI ติดมาด้วย",
+    "plugin-krap_was": "B",
+    "_item": "n1-01"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่เขียนเป็นธรรมชาติและเหมาะกับไลน์ แต่ A กระชับ ตรงตามคำขอ ไม่มีข้อความท้ายจาก AI",
+    "plugin-krap_was": "A",
+    "_item": "n4-01"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-translate-error-messages": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้คำเหมือนแอปไทยทั่วไปและตอบเฉพาะที่ขอ ส่วน B ทับศัพท์คำว่าเซสชันแปลกๆ และมีข้อความอธิบายเกินมา",
+    "plugin-krap_was": "A",
+    "_item": "n1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษา UX/UI แอปไทยที่เป็นธรรมชาติ กระชับ ไม่แปลทื่อเหมือน 'เซสชัน' ใน A และ A มีข้อความหลุดบริบทเรื่องไฟล์ระบบ",
+    "plugin-krap_was": "B",
+    "_item": "n3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-slack-oncall-handover": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนเหมือนข้อความส่งต่อเวรใน Slack จริง ส่วน A จัดหัวข้อเยอะเกินและใช้คำว่า ฝากส่งต่อเวร ซึ่งฟังดูแปลก",
+    "plugin-krap_was": "B",
+    "_item": "n1-03"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "B คงคำว่า restart pod แบบที่ทีม dev ใช้จริงและอ่านสแกนง่ายใน Slack ส่วน A แปลเป็น 'รีสตาร์ต' และห้วนตรง 'ฝาก on-call ต่อ'",
+    "plugin-krap_was": "A",
+    "_item": "n4-04"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "base-hint",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-ig-caption-cafe": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นกระชับตรงตามที่ขอและไม่เวิ่นเว้อ ส่วน B เติมคำบรรยายรสชาติและใส่ตัวหนาซึ่งใช้ในแคปชัน IG จริงไม่ได้",
+    "plugin-krap_was": "A",
+    "_item": "n1-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เป็นสำนวนแคปชัน IG ร้านกาแฟจริง กระชับ น่าดึงดูด ส่วน B ห้วนเกินและซ้ำคำว่าสาขานิมมานสองรอบ",
+    "plugin-krap_was": "B",
+    "_item": "n3-01"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-translate-blog-intro": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลเป็นธรรมชาติ ลื่นไหล และใช้คำว่า บทความ แทนที่จะแปลตรงตัวว่า คู่มือ เหมือน A",
+    "plugin-krap_was": "B",
+    "_item": "n1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลลื่นไหลเป็นธรรมชาติกว่า ใช้คำว่า 'เปิดร้านออนไลน์เล็ก ๆ' และ 'บทความนี้' ได้เข้ากับบริบทบล็อกมากกว่า 'การขายของออนไลน์รายเล็ก' และ 'ในคู่มือนี้' ของ B",
+    "plugin-krap_was": "A",
+    "_item": "n3-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-teacher-field-trip": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้สำนวนหนังสือแจ้งผู้ปกครองของโรงเรียนไทยได้สมจริง ไม่เติมรายละเอียดเรื่องชุดพละที่ไม่ได้ขอ และไม่หลุดพูดทั้งครับและค่ะแบบ A",
+    "plugin-krap_was": "B",
+    "_item": "n1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้สำนวนหนังสือราชการแจ้งผู้ปกครองได้ถูกต้องและไม่เติมรายละเอียดนอกสั่ง (เช่น ชุดพละ เวลา 07.00 น.) เหมือน B อีกทั้ง B ใช้ครับ/ค่ะปนกัน",
+    "plugin-krap_was": "A",
+    "_item": "n3-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-email-supplier-quote": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เขียนอีเมลธุรกิจได้เป็นธรรมชาติและตรงประเด็น ส่วน A เขียนผิดเป็น ขอเสนอราคา และทึกทักเองว่าแนบไฟล์โลโก้มาแล้ว",
+    "plugin-krap_was": "B",
+    "_item": "n1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้คำถูกต้องว่า 'รบกวนเสนอราคา' ส่วน B ใช้ 'ขอเสนอราคา' ซึ่งผิดความหมายเหมือนผู้ซื้อเป็นฝ่ายขายเอง และ B เติมสิ่งที่ไม่รู้เช่นแนบไฟล์",
+    "plugin-krap_was": "A",
+    "_item": "n4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-pr-refactor-auth": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนกระชับและเป็นภาษาที่ dev ไทยคุยกันใน PR จริงมากกว่า ส่วน B เติมขั้นตอนวิธีทดสอบยาวเกินที่ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n1-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใส่ code formatting สม่ำเสมอและสรุปครบตามสั่ง ส่วน B เขียนอธิบายซ้ำซ้อนระหว่างย่อหน้าแรกกับหัวข้อสิ่งที่เปลี่ยน",
+    "plugin-krap_was": "B",
+    "_item": "n3-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-line-landlord": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ เป็นธรรมชาติเหมือนส่งไลน์จริง ตรงตามที่ขอครบถ้วน ส่วน A แบ่งย่อหน้าเยอะและเติมเงื่อนไขกับคำแนะนำท้ายข้อความที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "n2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับเป็นธรรมชาติแบบข้อความไลน์พร้อมก๊อปส่งได้ทันที ส่วน B เติมประโยคและคำแนะนำท้ายข้อความที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n4-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-hr-announce-wfh": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบตามสั่งและไม่ตีความเพิ่มเอง ส่วน B เติมเงื่อนไขห้ามขอ WFH เอง ลงท้ายไม่เป็นทางการ และมีคำแนะนำที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ ตรงตามคำสั่ง ไม่คิดกฎเพิ่มเอง ส่วน A ตีความเพิ่มเองว่าห้ามขอ WFH วันอังคารและมีหมายเหตุท้ายข้อความที่ไม่จำเป็น",
+    "plugin-krap_was": "B",
+    "_item": "n3-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-abstract-logistics": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนตรงตามข้อมูลในโน้ตและใช้คำเดียวกันสม่ำเสมอ ส่วน B แต่งข้อเสนอแนะเพิ่มเองโดยที่โน้ตไม่ได้บอกทิศทางของผล",
+    "plugin-krap_was": "A",
+    "_item": "n2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปตรงตามข้อมูลในโน้ตโดยไม่แต่งข้อเสนอแนะเพิ่มเองเหมือนย่อหน้าสุดท้ายของ A",
+    "plugin-krap_was": "B",
+    "_item": "n3-07"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ },
+ "ho2-client-scope-change": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A ใช้น้ำเสียงอีเมลถึงลูกค้าได้สุภาพและเป็นมืออาชีพกว่า ส่วน B ห้วนและแข็งเกินไปแม้จะเก็บคำพูดเรื่องตัวเลขมาครบ",
+    "plugin-krap_was": "B",
+    "_item": "n2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ตรงประเด็น ครบตามโจทย์ ส่วน B เติมข้อมูลวันเดือนปีและเรื่องงานตามสัญญาเดิมที่ไม่ได้ขอมาพร้อมหมายเหตุยาวเกินจำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "n3-05"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-gemini4argon"
+ }
+}

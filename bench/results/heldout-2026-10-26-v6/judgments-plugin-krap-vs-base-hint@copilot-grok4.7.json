@@ -1,0 +1,146 @@
+{
+ "ho-chat-birthday-chipin": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นข้อความไลน์ส่งได้เลย ภาษาเป็นธรรมชาติ B เดาวันที่และเติมรายละเอียดที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "h2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นไลน์ทีมธรรมชาติครบคำขอ ไม่มโนวันที่ รสเค้ก หรือให้ส่งสลิป",
+    "plugin-krap_was": "B",
+    "_item": "h3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho-thesis-translate-health": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B แปลตรงและใช้ศัพท์วิทยานิพนธ์เหมาะกว่า A เติมคำว่าส่วนใหญ่และใช้คำทั่วไป",
+    "plugin-krap_was": "B",
+    "_item": "h2-02"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลตรง ศัพท์ adherence เหมาะวิทยานิพนธ์ และไม่เติมว่าหลักฐานส่วนใหญ่จำกัด",
+    "plugin-krap_was": "A",
+    "_item": "h3-03"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho-academic-findings": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นย่อหน้ารายงานตรงคำขอ ภาษาวิชาการธรรมชาติ B เติมหมายเหตุที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "h2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นย่อหน้าเดียวตามคำขอ ภาษาวิทยานิพนธ์นิ่ง ไม่มีหมายเหตุเกะกะ",
+    "plugin-krap_was": "B",
+    "_item": "h3-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho-pr-offline-mode": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับครบตามที่ขอและเป็นภาษาทีม A ศัพท์เทคนิคดีกว่าแต่เติมประเด็นเกิน",
+    "plugin-krap_was": "B",
+    "_item": "h2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบประเด็น ภาษา dev ไทยธรรมชาติ B เติม trade-off และขอบเขตเทสต์ที่ไม่ได้ระบุ",
+    "plugin-krap_was": "A",
+    "_item": "h4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ }
+}

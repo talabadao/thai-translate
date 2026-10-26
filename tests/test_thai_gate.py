@@ -57,6 +57,20 @@ class StopGateTests(GateBase):
                 "ไม่ต้องใส่ทุกประโยค ตัวอย่างเช่นข้อความถึงหัวหน้า")
         self.assertIsNone(self.gate(text))
 
+    def test_tool_footer_in_a_draft_blocks(self):
+        text = ("## สิ่งที่เปลี่ยน\n- เพิ่ม offline mode เก็บตะกร้าสินค้าใน SQLite และ sync กลับ server เมื่อออนไลน์\n"
+                "- unit test ครบแล้ว ยังไม่ได้ทดสอบบน Android 10 ลงไป\n\n"
+                "🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n"
+                "https://claude.ai/code/session_0123456789")
+        out = self.gate(text)
+        self.assertEqual(out["decision"], "block")
+        self.assertIn("ลายเซ็นของเครื่องมือ", out["reason"])
+        # the user pasted a PR that already has the footer: not the reply's doing
+        self.assertEqual(gate.footer_findings(text, text, "แปล PR นี้\n\n🤖 Generated with [Claude Code](x)"), [])
+        # talking about the footer in a sentence is fine
+        self.assertIsNone(self.gate("บรรทัด Generated with Claude Code ใส่เฉพาะ PR ที่ Claude สร้างเอง "
+                                    "ส่วนร่างที่ผู้ใช้เอาไปวางเองไม่ต้องมี เพราะทีมจะเห็นว่าเป็นข้อความอัตโนมัติ"))
+
     def test_code_and_tables_are_ignored(self):
         text = ("ตัวอย่างโค้ดนี้แสดงข้อความภาษาไทย\n```\nprint('ขอบคุณครับ/ค่ะ')\n```\n"
                 "| persona | ขอบคุณครับ/ค่ะ |\nเอาไปใช้ได้เลยครับ ขอให้สนุกกับการเขียนโปรแกรมนะครับ ทุกคน")

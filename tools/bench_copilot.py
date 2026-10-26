@@ -696,7 +696,8 @@ def cmd_report(args) -> int:
               "|---|%s" % ("---|" * len(groups))]
     for label, res in majority["rows"]:
         parts.append("| %s | %s |" % (label, " | ".join(
-            "%s (p = %.3f)" % (_wlt(res[g]), sign_p(res[g][0], res[g][1])) for g in groups)))
+            "%s (p = %.3f)" % (_wlt(res[g]), sign_p(res[g][0], res[g][1])) if sum(res[g]) else "–"
+            for g in groups)))
     if majority["losses"]:
         who = ("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว (สองลำดับ)" % len(independent)) if len(independent) >= 3 \
             else ("judge ค่ายอื่นทั้ง %d ตัว (ลำดับแรก)" % len(copilot))

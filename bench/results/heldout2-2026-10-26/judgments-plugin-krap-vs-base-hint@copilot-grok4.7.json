@@ -1,0 +1,434 @@
+{
+ "ho2-condolence-colleague": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นไลน์ส่วนตัวพร้อมส่ง ไม่มีท้ายข้อความชวนปรับโทน",
+    "plugin-krap_was": "B",
+    "_item": "n1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นไลน์ส่วนตัวธรรมชาติและตรงคำขอ B ทางการกว่า เติมว่าทีมช่วย และชวนปรับโทนที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n4-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-translate-error-messages": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นชัดสำหรับผู้ใช้แอป ไม่ใช้เซสชันและไม่มีโน้ตเกะกะ",
+    "plugin-krap_was": "A",
+    "_item": "n1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สั้นตรงข้อความแอป ไม่มีโน้ตอธิบายศัพท์และข้อจำกัดเครื่องมือแบบ A",
+    "plugin-krap_was": "B",
+    "_item": "n3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-slack-oncall-handover": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เป็นข้อความ Slack ที่ dev พิมพ์จริง ไม่จัดเป็นเอกสาร",
+    "plugin-krap_was": "B",
+    "_item": "n1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่ครบ ศัพท์ตรง แต่ A เป็นแชทส่งเวรแบบ dev พิมพ์จริง ไม่จัดเป็นเทมเพลต",
+    "plugin-krap_was": "A",
+    "_item": "n4-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-ig-caption-cafe": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นครบตามที่ขอ ไม่แต่งรสชาติที่ไม่ได้ให้มา",
+    "plugin-krap_was": "A",
+    "_item": "n1-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A เป็นแคปชัน IG จริง จังหวะขายของเป็นธรรมชาติ B แบนและลงท้ายครับไม่เข้าช่องทาง",
+    "plugin-krap_was": "B",
+    "_item": "n3-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-translate-blog-intro": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ลื่นเป็นภาษาเจ้าของร้าน ไม่ติดโครงคือต้องแบบแปล",
+    "plugin-krap_was": "B",
+    "_item": "n1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A เลี่ยงโครงแปลคือและคงภาพสวมทุกตำแหน่ง B ติดโครงประโยคแปลตรง",
+    "plugin-krap_was": "A",
+    "_item": "n3-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-teacher-field-trip": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นแบบหนังสือจริง ไม่เติมชุดพละและเวลามาถึงเอง",
+    "plugin-krap_was": "B",
+    "_item": "n1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ไม่ใส่เวลามาถึง ชุดพละ และข้อมูลสุขภาพที่ไม่ได้ขอ B เติมเองหลายจุด",
+    "plugin-krap_was": "A",
+    "_item": "n3-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-email-supplier-quote": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เขียนขอเสนอราคาผิดความหมาย และสมมติว่าแนบโลโก้แล้ว",
+    "plugin-krap_was": "B",
+    "_item": "n1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ขอราคาถูกฝ่ายและไม่แต่งข้อมูล B เขียนเหมือนตัวเองเสนอราคา และอ้างว่าแนบโลโก้แล้ว",
+    "plugin-krap_was": "A",
+    "_item": "n4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-pr-refactor-auth": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุป PR ครบกระชับ ไม่เพิ่มวิธีทดสอบที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n1-08"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบาย ViewModel ถูกและไม่เดาว่าผู้ใช้จะถูกเด้ง B พูดซ้ำและตีความเกิน",
+    "plugin-krap_was": "B",
+    "_item": "n3-02"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-line-landlord": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สั้นเหมือนไลน์จริง ครบประเด็น ไม่มีคำแนะนำส่วนเกิน",
+    "plugin-krap_was": "B",
+    "_item": "n2-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สั้นถูกระดับกับป้า ครบทุกจุด B เติมคำขอนัดล่วงหน้าและคำแนะนำที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n4-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-hr-announce-wfh": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นประกาศจริง ครบ ไม่ตีความห้ามเอง และไม่มีโน้ตเกิน",
+    "plugin-krap_was": "A",
+    "_item": "n2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ตรงประกาศ ไม่ตีความห้าม WFH เอง และไม่มีโน้ตส่วนเกินแบบ A",
+    "plugin-krap_was": "B",
+    "_item": "n3-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-abstract-logistics": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ยึดโน้ต ไม่แต่งข้อเสนอแนะ B เติมข้อเสนอที่ข้อมูลไม่มี",
+    "plugin-krap_was": "A",
+    "_item": "n2-03"
+   },
+   {
+    "natural": "tie",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ไม่เติมข้อเสนอแนะและคำสำคัญที่โน้ตไม่มี A เขียนเกินขอบเขตบทคัดย่อ",
+    "plugin-krap_was": "B",
+    "_item": "n3-07"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ },
+ "ho2-client-scope-change": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ไม่ใส่วันที่เองและย้ำว่ายังไม่มีตัวเลข A เติมความที่ไม่ได้ขอมากกว่า",
+    "plugin-krap_was": "B",
+    "_item": "n2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ไม่ล็อกวันที่พุธหน้าเองและไม่รับรองงานเดิมไม่กระทบ B เติมข้อเท็จจริงที่ไม่ได้ให้",
+    "plugin-krap_was": "A",
+    "_item": "n3-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-grok4.7"
+ }
+}

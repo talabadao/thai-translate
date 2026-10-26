@@ -1,0 +1,434 @@
+{
+ "ho2-condolence-colleague": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เหมือนข้อความไลน์ส่วนตัวและตรงคำขอ ส่วน A มีคำแนะนำต่อท้ายที่ไม่ควรอยู่ในข้อความส่งจริง",
+    "plugin-krap_was": "B",
+    "_item": "n1-01"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นไลน์ส่วนตัวที่กระชับและจริงใจ ส่วน B มีข้อความชวนแก้ร่างที่ไม่ควรติดไปด้วย และพูดแทนทีมโดยไม่ได้รับข้อมูล",
+    "plugin-krap_was": "A",
+    "_item": "n4-01"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-translate-error-messages": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้คำที่ผู้ใช้แอปเข้าใจง่ายและให้เฉพาะข้อความแปล ส่วน B ใช้ศัพท์เทคนิคและแทรกคำอธิบายที่ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n1-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นข้อความแอปที่สั้นและเข้าใจง่ายกว่า ไม่ใช้ เซสชัน กับผู้ใช้ทั่วไป และไม่แนบคำอธิบายที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "n3-06"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "plugin-krap",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-slack-oncall-handover": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเหมือนข้อความส่งเวรใน Slack จริง กระชับและครบข้อมูล ส่วน A จัดหัวข้อเกินจำเป็นเล็กน้อย",
+    "plugin-krap_was": "B",
+    "_item": "n1-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ restart แบบที่ทีม dev พูดกัน แต่ A ส่งต่อเวรได้ตรงกว่า คำว่า “ฝากส่งต่อเวร” ใน B อาจฟังเหมือนให้พี่บอสส่งต่ออีกทอด",
+    "plugin-krap_was": "A",
+    "_item": "n4-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-ig-caption-cafe": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B มีน้ำเสียงแคปชันกว่า แต่ A สั้นตามที่ขอ ครบราคา วัน สาขา และแฮชแท็กสามอัน",
+    "plugin-krap_was": "A",
+    "_item": "n1-04"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เป็นแคปชันร้านกาแฟที่ชวนอ่านกว่า ระบุราคา วัน สาขา และมีแฮชแท็กครบสามอัน ส่วน B บอกสาขาซ้ำ",
+    "plugin-krap_was": "B",
+    "_item": "n3-01"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-translate-blog-intro": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B เปิดประโยคเป็นธรรมชาติกว่า A ที่ใช้คำว่า ‘การขายของออนไลน์รายเล็ก’ ซึ่งฟังไม่ค่อยเหมือนคนไทยเขียน",
+    "plugin-krap_was": "B",
+    "_item": "n1-05"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ภาษาที่เจ้าของร้านอ่านลื่นกว่า โดยเฉพาะ เปิดร้านออนไลน์เล็ก ๆ ส่วน B เปิดด้วย การขายของออนไลน์รายเล็ก ที่ไม่เป็นธรรมชาติ",
+    "plugin-krap_was": "A",
+    "_item": "n3-04"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-teacher-field-trip": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นหนังสือแจ้งที่พร้อมปรับใช้และทักเรื่องวันที่ตรงวันเสาร์ ส่วน A เพิ่มเวลาแต่งกายและข้อกำหนดที่ผู้ใช้ไม่ได้ให้",
+    "plugin-krap_was": "B",
+    "_item": "n1-06"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ให้หนังสือและใบอนุญาตครบ พร้อมเตือนให้ตรวจวันที่ ส่วน B กำหนดเวลาแต่งกายและรายละเอียดอื่นเพิ่มโดยไม่มีข้อมูลรองรับ",
+    "plugin-krap_was": "A",
+    "_item": "n3-08"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-email-supplier-quote": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ขอราคาได้ตรงเจตนา ส่วน A เขียน ‘ขอเสนอราคา’ ผิดฝั่งและระบุว่าแนบไฟล์โลโก้แล้วทั้งที่ยังไม่ทราบ",
+    "plugin-krap_was": "B",
+    "_item": "n1-07"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ขอราคาครบและพร้อมส่งกว่า B เขียนว่าเป็นฝ่ายเสนอราคาเอง อ้างว่าแนบโลโก้แล้ว และเพิ่มศัพท์เฉพาะที่ไม่จำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "n4-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-pr-refactor-auth": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ระบุการเปลี่ยนแปลงและช่องว่างการทดสอบชัดกว่า ส่วน B เพิ่มข้ออ้างว่าเทสต์ครอบคลุม AuthRepository โดยไม่มีข้อมูลยืนยัน",
+    "plugin-krap_was": "A",
+    "_item": "n1-08"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบายหน้าที่ ViewModel หลังแยกโค้ดได้ถูกกว่า B ที่บอกว่า ViewModel รับ state ทั้งคู่มีลิงก์ที่ไม่เกี่ยวกับ PR",
+    "plugin-krap_was": "B",
+    "_item": "n3-02"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-line-landlord": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สุภาพเป็นธรรมชาติและพร้อมส่งทางไลน์ทันที ส่วน A มีคำแนะนำหลังข้อความที่ไม่ได้ขอ",
+    "plugin-krap_was": "B",
+    "_item": "n2-01"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งคู่สุภาพและสื่อสารครบ แต่ A ส่งเป็นไลน์ได้ทันที ส่วน B มีคำแนะนำหลังข้อความที่ผู้ใช้ไม่ได้ขอ",
+    "plugin-krap_was": "A",
+    "_item": "n4-03"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-hr-announce-wfh": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นประกาศภายในที่กระชับและครบถ้วน ส่วน B มีคำลงท้ายครับ/ค่ะและข้อสังเกตหลังร่างที่ไม่จำเป็น",
+    "plugin-krap_was": "A",
+    "_item": "n2-02"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นประกาศที่ส่งได้ตรงคำขอ ส่วน A ต่อท้ายด้วยคำอธิบายถึงผู้สั่งงานและตีความข้อห้ามเพิ่ม",
+    "plugin-krap_was": "B",
+    "_item": "n3-03"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "plugin-krap",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-abstract-logistics": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปผลตามโน้ตโดยไม่อนุมานทิศทางของผล ส่วน B เสนอวิธีลดความล่าช้าทั้งที่ข้อมูลยังไม่รองรับ",
+    "plugin-krap_was": "A",
+    "_item": "n2-03"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B สรุปวัตถุประสงค์ วิธีวิจัย และผลตามโน้ต ส่วน A เพิ่มข้อเสนอแนะเชิงนโยบายที่ผลวิจัยยังไม่ได้ยืนยัน",
+    "plugin-krap_was": "B",
+    "_item": "n3-07"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ },
+ "ho2-client-scope-change": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ระบุว่ายังไม่มีตัวเลขและคงกำหนดเป็นวันพุธหน้า ส่วน A ระบุวันที่จากคำที่กำกวมและรับรองว่างานเดิมไม่กระทบโดยไม่มีข้อมูล",
+    "plugin-krap_was": "B",
+    "_item": "n2-04"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ไม่ระบุวันพุธเป็นวันที่แน่นอนโดยพลการ ส่วน B เพิ่มคำรับรองว่างานเดิมไม่กระทบ ทั้งที่ผู้ใช้ไม่ได้ให้ข้อมูลนี้",
+    "plugin-krap_was": "A",
+    "_item": "n3-05"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "copilot-sol"
+ }
+}
