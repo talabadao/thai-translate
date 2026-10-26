@@ -85,36 +85,52 @@ def main(argv=None) -> int:
         lines += ["## %s" % GROUP_NAMES.get(g, g), "",
                   "| judge | %s |" % " | ".join("%s (%d โจทย์)" % (r, n[r]) for r in present),
                   "|---|%s" % ("---|" * len(present))]
-        for j in judges + ["majority"]:
+        judged = {r: {j for k, v in data[r].items() if k[0] == g for j in v} for r in present}
+        common = [j for j in judges if all(j in judged[r] for r in present)]
+        rows_spec = [(j, [j]) for j in judges] + [("majority", judges)]
+        if common != judges and len(common) >= 2:
+            rows_spec.append(("common", common))
+        for label_key, use in rows_spec:
             cells = []
             for r in present:
                 rows = []
                 for key, verdicts in data[r].items():
                     if key[0] != g:
                         continue
-                    if j == "majority":
-                        rows.append(outcome([v["final"]["overall"] for v in verdicts.values()]))
-                    elif j in verdicts:
-                        f = verdicts[j]["final"]["overall"]
-                        rows.append("win" if f == a else "loss" if f == PAIR[1] else "none")
+                    picks = [verdicts[j]["final"]["overall"] for j in use if j in verdicts]
+                    if not picks:
+                        continue
+                    if label_key in ("majority", "common"):
+                        rows.append(outcome(picks))
+                    else:
+                        rows.append("win" if picks[0] == a else "loss" if picks[0] == PAIR[1] else "none")
                 if not rows:
                     cells.append("–")
                     continue
                 c = tally(rows)
-                cells.append("%s (p = %.3f)" % (wlt(c), sign_p(c[0], c[1])) if j == "majority" else wlt(c))
-            label = "เสียงข้างมาก (%s)" % ", ".join(judges) if j == "majority" else j
+                cells.append("%s (p = %.3f)" % (wlt(c), sign_p(c[0], c[1]))
+                             if label_key in ("majority", "common") else wlt(c))
+            label = {"majority": "เสียงข้างมาก (judge ที่ตัดสินรอบนั้น)",
+                     "common": "เสียงข้างมาก (%s ซึ่งตัดสินครบทุกรอบ)" % ", ".join(common)}.get(label_key, label_key)
             lines.append("| %s | %s |" % (label, " | ".join(cells)))
         lines.append("")
     for prev, cur in zip(rounds, rounds[1:]):
         changed = []
         for key in sorted(set(data[prev]) & set(data[cur])):
-            o1 = outcome([v["final"]["overall"] for v in data[prev][key].values()])
-            o2 = outcome([v["final"]["overall"] for v in data[cur][key].values()])
+            both = [j for j in judges if j in data[prev][key] and j in data[cur][key]]   # same judges both rounds
+            o1 = outcome([data[prev][key][j]["final"]["overall"] for j in both])
+            o2 = outcome([data[cur][key][j]["final"]["overall"] for j in both])
             if o1 != o2:
                 changed.append((key, o1, o2))
         if not changed:
             continue
-        lines += ["## โจทย์ที่เสียงข้างมากเปลี่ยน %s → %s" % (prev, cur), ""]
+        rank = {"loss": 0, "none": 1, "win": 2}
+        up = sum(rank[o2] > rank[o1] for _k, o1, o2 in changed)
+        down = len(changed) - up
+        lines += ["## โจทย์ที่เสียงข้างมากเปลี่ยน %s → %s" % (prev, cur), "",
+                  "เสียงข้างมากของ judge ที่ตัดสินโจทย์นั้นทั้งสองรอบ: ดีขึ้น %d โจทย์ แย่ลง %d โจทย์ "
+                  "(sign test p = %.3f) จากโจทย์ที่มีทั้งสองรอบ %d โจทย์"
+                  % (up, down, sign_p(up, down), len(set(data[prev]) & set(data[cur]))), ""]
         for (g, task), o1, o2 in changed:
             lines.append("- `%s` (%s) %s → **%s**" % (task, GROUP_NAMES.get(g, g), NAMES[o1], NAMES[o2]))
             for j, v in data[cur][(g, task)].items():
