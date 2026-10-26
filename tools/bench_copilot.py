@@ -343,9 +343,11 @@ def cmd_cli(args) -> int:
                 continue
             expected = set((json.loads(KEY_PATH.read_text(encoding="utf-8"))["packets"].get(packet)) or [])
             # an empty working directory: no workspace files, no repo instructions, nothing to copy from
+            print("run   %-18s %s (model %s, usually 1-2 min)..." % (folder, packet, cli_id), flush=True)
             with tempfile.TemporaryDirectory(prefix="tn-copilot-") as work:
                 try:
-                    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=args.timeout)
+                    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=args.timeout,
+                                          stdin=subprocess.DEVNULL)   # never wait for input that nobody sees
                     stdout, err = proc.stdout, proc.stderr
                 except subprocess.TimeoutExpired:
                     stdout, err = "", "timeout after %ds" % args.timeout
