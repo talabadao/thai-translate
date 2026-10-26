@@ -12,6 +12,8 @@ OpenAI, Google or other models in Copilot judge the same answer pairs with the s
       # writes one checklist of /thai-judge commands for every model × packet
   # open ~/thai-native-judge in VS Code, pick a model, and for each packet start a NEW chat:
   #     /thai-judge packet=g1 model=gpt-6
+  python3 tools/bench_copilot.py cli --from ~/thai-native-judge --models gpt-6-astra,gemini-4-argon
+      # or, from the terminal: Copilot CLI, one fresh session per model x packet (no chat needed)
   python3 tools/bench_copilot.py import --from ~/thai-native-judge
       # verdicts/<model>/<packet>.jsonl -> judgments-…@copilot-<model>.json in each result folder
   python3 tools/bench_copilot.py report
@@ -274,6 +276,92 @@ def parse_verdicts(text: str) -> dict:
         if isinstance(v, dict) and v.get("item") and v.get("overall") in ("A", "B", "tie"):
             out[str(v["item"]).strip()] = v
     return out
+
+
+CLI_PROMPT = """{persona}
+
+ด้านล่างคือชุดคำถามหนึ่งชุด แต่ละข้อมีคำขอของผู้ใช้หนึ่งข้อและคำตอบสองแบบ (A และ B) ทุกข้อแยกจากกัน
+
+{criteria}
+
+กติกา:
+- ตัดสินทีละข้อแยกกัน ไม่เทียบข้ามข้อ คำตอบ A กับ B ไม่ได้มาจากคนเดิมทุกข้อ
+- ไม่ต้องใช้เครื่องมือ ไม่ต้องอ่านหรือเขียนไฟล์ ตอบในข้อความเท่านั้น
+- ตอบเป็น JSON หนึ่งบรรทัดต่อหนึ่งข้อ ครบทุกข้อตามลำดับ ไม่มีข้อความอื่น:
+  {{"item":"<รหัสข้อ เช่น g1-01>","natural":"A|B|tie","register":"A|B|tie","terms":"A|B|tie","task":"A|B|tie","overall":"A|B|tie","reason":"<เหตุผลภาษาไทยไม่เกิน 30 คำ>"}}
+
+{packet}
+"""
+
+
+def _model_specs(text: str) -> list:
+    """'gpt-6-astra=astra,gemini-4-argon' -> [(cli model id, verdict folder name)]."""
+    out = []
+    for raw in text.split(","):
+        raw = raw.strip()
+        if not raw:
+            continue
+        cli_id, _, folder = raw.partition("=")
+        out.append((cli_id.strip(), (folder or cli_id).strip()))
+    return out
+
+
+def cmd_cli(args) -> int:
+    """Judge packets with Copilot CLI: one fresh non-interactive session per model x packet, so the
+    two orders of a task are always judged independently. Packets already judged are skipped."""
+    import shutil
+    import tempfile
+    src = Path(args.src).expanduser().resolve()
+    packets = sorted((p.stem for p in (src / "packets").glob("*.md")), key=_packet_sort_key)
+    if args.packets:
+        wanted = [x.strip() for x in args.packets.split(",") if x.strip()]
+        packets = [p for p in packets if p in wanted]
+    specs = _model_specs(args.models)
+    if not packets or not specs:
+        print("no packets or no --models", file=sys.stderr)
+        return 2
+    exe = args.copilot or shutil.which("copilot")
+    if not exe and not args.dry_run:
+        print("copilot not found: npm install -g @github/copilot (or brew install --cask copilot-cli), "
+              "then run copilot once and /login", file=sys.stderr)
+        return 2
+    persona, criteria = judge_prompt_parts()
+    failures = 0
+    for cli_id, folder in specs:
+        out_dir = src / "verdicts" / folder
+        for packet in packets:
+            target = out_dir / ("%s.jsonl" % packet)
+            if target.exists() and not args.force:
+                print("skip  %-18s %s (already judged)" % (folder, packet))
+                continue
+            text = (src / "packets" / ("%s.md" % packet)).read_text(encoding="utf-8")
+            prompt = CLI_PROMPT.format(persona=persona, criteria=criteria, packet=text)
+            cmd = [exe or "copilot", "-p", prompt, "-s", "--model", cli_id] + (args.extra or [])
+            if args.dry_run:
+                print("would run: copilot -p <prompt %d chars + %s> -s --model %s %s -> %s" % (
+                    len(prompt) - len(text), packet, cli_id, " ".join(args.extra or []), target))
+                continue
+            expected = set((json.loads(KEY_PATH.read_text(encoding="utf-8"))["packets"].get(packet)) or [])
+            # an empty working directory: no workspace files, no repo instructions, nothing to copy from
+            with tempfile.TemporaryDirectory(prefix="tn-copilot-") as work:
+                try:
+                    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=args.timeout)
+                    stdout, err = proc.stdout, proc.stderr
+                except subprocess.TimeoutExpired:
+                    stdout, err = "", "timeout after %ds" % args.timeout
+            got = parse_verdicts(stdout)
+            if not got:
+                failures += 1
+                print("FAIL  %-18s %s: no verdict lines · %s" % (folder, packet, (err or stdout).strip()[-300:]))
+                continue
+            out_dir.mkdir(parents=True, exist_ok=True)
+            target.write_text("\n".join(json.dumps(got[i], ensure_ascii=False) for i in got) + "\n", encoding="utf-8")
+            missing = sorted(expected - set(got)) if expected else []
+            print("ok    %-18s %s: %d lines%s" % (folder, packet, len(got),
+                                                  (" · missing %s" % ", ".join(missing)) if missing else ""))
+            if missing:
+                failures += 1
+    return 1 if failures else 0
 
 
 def cmd_import(args) -> int:
@@ -539,6 +627,17 @@ def main(argv=None) -> int:
     p.add_argument("--models", required=True, help="comma-separated model names from Copilot")
     p.add_argument("--out", help="checklist path (default: <judge folder>/RUN-ALL.md)")
     p.set_defaults(func=cmd_plan)
+    c = sub.add_parser("cli", help="judge packets with Copilot CLI, one fresh session per model x packet")
+    c.add_argument("--from", dest="src", required=True, help="judge folder containing packets/")
+    c.add_argument("--models", required=True,
+                   help="Copilot CLI model ids, optionally =folder name: gpt-6-astra=astra,gemini-4-argon")
+    c.add_argument("--packets", help="comma-separated packets (default: all)")
+    c.add_argument("--force", action="store_true", help="judge again even if a verdict file exists")
+    c.add_argument("--timeout", type=int, default=900)
+    c.add_argument("--copilot", help="path to the copilot executable")
+    c.add_argument("--dry-run", action="store_true")
+    c.add_argument("extra", nargs="*", help="extra copilot flags after --, e.g. -- --deny-tool shell")
+    c.set_defaults(func=cmd_cli)
     i = sub.add_parser("import", help="read verdicts/<model>/*.jsonl into judgments@copilot-<model>.json")
     i.add_argument("--from", dest="src", required=True)
     i.add_argument("--models", help="comma-separated model names to import (default: all)")

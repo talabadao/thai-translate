@@ -68,6 +68,15 @@ python3 tools/bench_copilot.py import --from ../thai-native-judge
 python3 tools/bench_copilot.py report                              # → results/copilot-judge/README.md
 ```
 
+**ทางลัดผ่าน terminal (Copilot CLI):** ไม่ต้องเปิดแชตเอง `cli` เรียก `copilot -p` หนึ่งครั้งต่อ model × ชุด ใน session ใหม่และโฟลเดอร์ว่างทุกครั้ง สองลำดับจึงเป็นอิสระต่อกันเสมอ ชุดที่มีผลแล้วจะข้าม
+
+```bash
+npm install -g @github/copilot        # หรือ brew install --cask copilot-cli แล้วรัน copilot หนึ่งครั้งเพื่อ /login
+python3 tools/bench_copilot.py cli --from ../thai-native-judge --models gpt-6-astra=astra,gemini-4-argon
+```
+
+ชื่อ model ของ CLI ดูได้จาก `/model` ใน `copilot` ส่วนหลัง `=` คือชื่อโฟลเดอร์ผล (ใช้เมื่ออยากรวมกับผลเดิมที่ตั้งชื่อไว้แล้ว)
+
 - **blind:** ชุดคำถามอยู่นอก repo agent จึงเปิด `outputs.json` หรือ key ไม่ได้ ในไฟล์ไม่มีชื่อ arm
 - **สองลำดับ:** แต่ละโจทย์ถูกตัดสินสองครั้ง สลับ A/B และสองครั้งนั้นอยู่คนละชุด judge จึงไม่เห็นคู่เดิมซ้ำในแชตเดียว นับชนะเมื่อสองลำดับตรงกัน เหมือน `bench.py judge`
 - **ขนาด:** 12 ชุด ชุดละไม่เกิน 8 ข้อ (นอกสายเทค g1–g4, ทีมเทค t1–t8) หนึ่งชุดใช้หนึ่ง request ของ Copilot `plan --models a,b` สร้าง checklist คำสั่งของทุก model

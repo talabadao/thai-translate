@@ -142,6 +142,28 @@ class CopilotJudgeTests(unittest.TestCase):
             bc.main(["import", "--from", str(self.judge)])
         self.assertIn("not independent", buf.getvalue())
 
+    def test_cli_runs_one_fresh_session_per_packet_and_skips_done(self):
+        self.run_cmd(["export", "--out", str(self.judge)])
+        fake = Path(self.tmp.name) / "copilot"
+        fake.write_text(
+            "#!/usr/bin/env python3\n"
+            "import sys, re, json, os\n"
+            "a = sys.argv[1:]\n"
+            "assert os.listdir('.') == []\n"
+            "for i in re.findall(r'^## ข้อ (\\S+)', a[a.index('-p') + 1], re.M):\n"
+            "    print(json.dumps({'item': i, 'overall': 'A', 'reason': a[a.index('--model') + 1]}))\n",
+            encoding="utf-8")
+        fake.chmod(0o755)
+        argv = ["cli", "--from", str(self.judge), "--models", "gpt-6-astra=astra", "--packets", "g1,g3",
+                "--copilot", str(fake)]
+        self.assertEqual(self.run_cmd(argv), 0)
+        g1 = bc.parse_verdicts((self.judge / "verdicts" / "astra" / "g1.jsonl").read_text(encoding="utf-8"))
+        self.assertTrue(g1)
+        self.assertEqual({v["reason"] for v in g1.values()}, {"gpt-6-astra"})
+        (self.judge / "verdicts" / "astra" / "g3.jsonl").write_text("kept\n", encoding="utf-8")
+        self.assertEqual(self.run_cmd(argv), 0)    # both exist now: nothing re-judged
+        self.assertEqual((self.judge / "verdicts" / "astra" / "g3.jsonl").read_text(encoding="utf-8"), "kept\n")
+
     def test_parse_ignores_chatter_and_bad_lines(self):
         got = bc.parse_verdicts('ok\n{"item":"t1-01","overall":"B"}\n{"item":"t1-02","overall":"maybe"}\nnot json {')
         self.assertEqual(list(got), ["t1-01"])
