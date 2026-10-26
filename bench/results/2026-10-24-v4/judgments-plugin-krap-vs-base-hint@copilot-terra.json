@@ -15,9 +15,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B ถามเฉพาะข้อมูลจำเป็นและแจ้ง blocker ชัด; A ขอรายละเอียด speculative เพิ่มเกินคำขอ",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ถามรายละเอียดที่จำเป็นต่อการทำงานครบกว่า แม้มีข้อความนอก Jira เกินมา",
     "plugin-krap_was": "B",
     "_item": "t6-02"
    }
@@ -26,8 +26,8 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -48,22 +48,22 @@
     "_item": "t1-05"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
     "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "A จัด MoM เป็น action items ตาราง และความเสี่ยงชัดเจน; B ใช้ชื่อผู้รับผิดชอบถูกต้องกว่าแต่โครงสร้างอ่านยากกว่า",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็น MoM กระชับ อ่านเป็นธรรมชาติ และไม่เติมคำแนะนำหรือรูปแบบเกินจำเป็นมากเกินไป",
     "plugin-krap_was": "B",
     "_item": "t5-07"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -84,22 +84,22 @@
     "_item": "t1-06"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
     "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B ชี้ความขัดแย้งของวันกับวันที่และเสนอวิธีแก้โดยไม่แก้วันเอง; A ยังระบุวันและวันที่ที่ไม่ตรงกัน",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สุภาพเป็นทางการและชี้ความคลาดเคลื่อนของวันอย่างเหมาะสม โดยไม่เติมนโยบายที่ไม่ได้ระบุ",
     "plugin-krap_was": "A",
     "_item": "t6-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -123,9 +123,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "base-hint",
     "overall": "plugin-krap",
-    "reason": "A อธิบายผลกระทบและเหตุผลของเวลาแก้ได้ชัดในสองย่อหน้า; B ใช้อุปมาแต่ยาวกว่า",
+    "reason": "A กระชับ เป็นธรรมชาติ และเหมาะกับผู้จัดการกว่า แม้ B อธิบายเหตุผลการใช้หนึ่งสปรินต์ละเอียดกว่า",
     "plugin-krap_was": "A",
     "_item": "t8-03"
    }
@@ -134,7 +134,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -156,22 +156,22 @@
     "_item": "t2-03"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B แบ่ง 5 หน้าได้ครบตามข้อมูลและไม่สมมติแผนรับมือ; A เติม action ขอประสานและแผนสำรองเอง",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เป็นเนื้อหาสไลด์ครบ 5 หน้าและเล่าเรื่องต่อเนื่อง ส่วน B มีช่องว่างและข้อสันนิษฐานให้ผู้ใช้เติมมากเกินไป",
     "plugin-krap_was": "A",
     "_item": "t7-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -192,22 +192,22 @@
     "_item": "t2-04"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "A เป็นข้อเสนอที่นำไปตัดสินใจได้ มี pilot เกณฑ์ และข้อจำกัด/ทางรับมือชัด; B มีข้ออ้างทางเทคนิคเกินข้อมูลและยาวกว่า",
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B เป็น outline สไลด์ชัดเจน สมดุลข้อดีข้อจำกัด และไม่ใส่รายละเอียดเชิงเทคนิคยาวเกินจำเป็น",
     "plugin-krap_was": "A",
     "_item": "t7-06"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -230,10 +230,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B สุภาพ โปร่งใสเรื่อง privacy label และชี้ว่าวันใหม่เป็นเพียงคาดการณ์; A ใช้คำว่า reject แข็งกว่า",
+    "reason": "B สุภาพ กระชับ เหมาะส่งลูกค้า และอธิบาย privacy label เป็นภาษาที่ลูกค้าเข้าใจได้",
     "plugin-krap_was": "B",
     "_item": "t5-05"
    }
@@ -266,10 +266,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A แปล release note ครบ กระชับ และใช้คำไทยธรรมชาติ; B มีหมายเหตุหลังชิ้นงานเกินจำเป็น",
+    "reason": "A แปลลื่นและถูกต้องกว่า B มีประโยค “ได้เลยแล้ว” ที่ผิดธรรมชาติและใส่หมายเหตุเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t8-06"
    }
@@ -300,22 +300,22 @@
     "_item": "t2-08"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
     "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B มีโครง incident report สำหรับ director ครบผลกระทบ สาเหตุ การแก้ และการป้องกัน; A ระบุวันที่เองต่างจากข้อมูลที่ให้",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับ ตรงข้อมูล และเหมาะส่งผู้บริหารกว่า แม้ทั้งคู่เดาวันที่เมื่อวานผิด",
     "plugin-krap_was": "A",
     "_item": "t8-05"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -341,7 +341,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A สั้นตรงกับ Slack และสื่อความเร่งด่วนครบ; B ยาวเกินสำหรับคำขอ review ด่วน",
+    "reason": "A กระชับ ตรงประเด็น และสุภาพพอดีกับข้อความ Slack ขอรีวิวงานด่วน",
     "plugin-krap_was": "A",
     "_item": "t6-05"
    }
@@ -372,22 +372,22 @@
     "_item": "t3-02"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "natural": "base-hint",
+    "register": "base-hint",
     "terms": "tie",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B กันเองสนุกและกระชับตรงกับคำขอ; A ยาวและใช้ emoji มากเกินจำเป็น",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A กันเองสนุก มีข้อความพร้อมตัวเลือกโพลครบตามที่ขอ ส่วน B ไม่มีตัวเลือกโพล",
     "plugin-krap_was": "B",
     "_item": "t6-07"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -413,7 +413,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็น Jira comment ที่พร้อมใช้และระบุข้อเท็จจริงครบ; B เพิ่มวิธีแก้เชิง implementation ที่ไม่ได้ระบุ",
+    "reason": "A ตรงตามข้อมูลที่ขอและพร้อมวางใน Jira ส่วน B เติมรายละเอียดวิธีแก้ที่ผู้ใช้ไม่ได้ระบุ",
     "plugin-krap_was": "A",
     "_item": "t7-05"
    }
@@ -449,7 +449,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B สั้น กระชับ และไม่คาดเดาผลกระทบต่อพฤติกรรมผู้ใช้; A เติมความเสี่ยงถอนติดตั้งที่ไม่มีข้อมูล",
+    "reason": "B กระชับตามที่ขอและไม่แทรกคำอธิบายนอกเอกสารหรือคาดการณ์ผลกระทบเกินข้อมูล",
     "plugin-krap_was": "B",
     "_item": "t6-01"
    }
@@ -482,10 +482,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ตรงประเด็นและสุภาพสำหรับ Slack; B ยาวเกินและมีตัวเลือกหลังข้อความ",
+    "reason": "A กระชับ สุภาพ และสื่อเหตุผลกับทางเลือก sprint หน้าได้ครบ เหมาะกับข้อความ Slack",
     "plugin-krap_was": "A",
     "_item": "t7-07"
    }
@@ -518,10 +518,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็น bug ticket ที่ครบและกระชับ; B มีหมายเหตุวินิจฉัยเพิ่มจากข้อมูลที่ให้",
+    "reason": "A เป็นบั๊กทิกเก็ตที่กระชับ ใช้ศัพท์ทีม dev เป็นธรรมชาติ และไม่เพิ่มข้อสังเกตเกินโน้ต",
     "plugin-krap_was": "A",
     "_item": "t6-03"
    }
@@ -554,10 +554,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ระวังสถานะรายการเมื่อเน็ตหลุดและไม่รับปากคืนเงินโดยไม่มีเงื่อนไขระบบ",
+    "reason": "A ระวังไม่ยืนยันสถานะตัดเงินหรือคืนเงินโดยไม่มีข้อมูลระบบ และให้ข้อความใช้งานได้ครบกว่า",
     "plugin-krap_was": "A",
     "_item": "t5-04"
    }
@@ -590,10 +590,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ใช้ระดับ nit/blocking/suggestion ชัดและน้ำเสียงเหมาะกับ review; B ยาวและเพิ่มคำตัดสินเรื่อง production",
+    "reason": "A เป็นคอมเมนต์ที่กระชับ ชัดเจน และตรงสามประเด็น ส่วน B เติมข้อความสรุปและคำอธิบายเกินจำเป็น",
     "plugin-krap_was": "A",
     "_item": "t8-04"
    }
@@ -624,12 +624,12 @@
     "_item": "t4-05"
    },
    {
-    "natural": "tie",
+    "natural": "base-hint",
     "register": "tie",
-    "terms": "tie",
+    "terms": "base-hint",
     "task": "tie",
-    "overall": "tie",
-    "reason": "ทั้งคู่แปลถูกต้อง ครบ และใช้ศัพท์ที่เหมาะกับ dev",
+    "overall": "base-hint",
+    "reason": "B ใช้คำว่าเทสต์และค่า config ที่ทีม dev ไทยใช้จริงกว่า ขณะที่ความหมายครบเท่ากัน",
     "plugin-krap_was": "A",
     "_item": "t6-08"
    }

@@ -14,10 +14,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็นคอมเมนต์ Jira จริง ครบอาการแก้และ PR B แบ่งหัวข้อยาวและมีครับหรือค่ะเกะกะ",
+    "reason": "A โทนคอมเมนต์ Jira จริง ครบ กระชับ ไม่แบ่งหัวหรือเติมรายละเอียดเกิน",
     "plugin-krap_was": "A",
     "_item": "t7-01"
    }
@@ -51,9 +51,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "plugin-krap",
-    "task": "tie",
+    "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A แปลแบบที่เดฟมือถือไทยอ่านจริง คง bearer cursor webhook B อธิบายเกินจนเป็นคู่มือ",
+    "reason": "A แปลครบ ศัพท์แบบ dev มือถือพูดจริง ไม่มีหัวข้ออังกฤษหรือคำแนะนำเกิน",
     "plugin-krap_was": "A",
     "_item": "t7-02"
    }
@@ -89,7 +89,7 @@
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B ใช้ e2e lint แบบทีมเดฟไทยพูด A คง end-to-end suite กับ linter แบบแปลตรง",
+    "reason": "B ใช้ศัพท์ที่ dev ไทยพูดจริง แตก branch e2e lint ไม่แปลตรงตัวแบบ end-to-end suite",
     "plugin-krap_was": "B",
     "_item": "t5-08"
    }
@@ -121,18 +121,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "plugin-krap",
-    "task": "tie",
+    "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบายให้ผู้บริหารเข้าใจโดยไม่ทับศัพท์เกิน B ยังใกล้รายงานเทคนิคกว่าเล็กน้อย",
+    "reason": "A อธิบายให้ผู้บริหารเข้าใจโดยไม่ยัดคำว่าตารางล็อก และไม่ขยายว่าแจ้งเตือนก่อนลูกค้าเจอปัญหา",
     "plugin-krap_was": "A",
     "_item": "t5-02"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "plugin-krap",
    "task": "tie",
    "overall": "plugin-krap"
@@ -161,7 +161,7 @@
     "terms": "tie",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A เป็น PR description ครบ breaking change และ rollout B มีลายเซ็นเครื่องมือที่ไม่เกี่ยวกับงาน",
+    "reason": "A เป็น PR ใช้ได้ ครบ breaking change กับเทส B มีลายน้ำ Claude และลิงก์เซสชันเกะกะ",
     "plugin-krap_was": "B",
     "_item": "t5-01"
    }
@@ -192,22 +192,22 @@
     "_item": "t2-02"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
     "terms": "base-hint",
-    "task": "tie",
-    "overall": "base-hint",
-    "reason": "A โน้ตผู้ใช้ทั่วไปไม่พูดเรื่องฐานข้อมูล บอกแค่ค้นหาเร็วขึ้น B ยังโผล่ระบบจัดเก็บข้อมูล",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ภาษาผู้ใช้จริง เด้งออก กระชับครบ A เลี่ยง database ได้ดีแต่มีหมายเหตุเกิน",
     "plugin-krap_was": "B",
     "_item": "t7-08"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "base-hint",
    "task": "tie",
-   "overall": "base-hint"
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -230,10 +230,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "plugin-krap",
+    "terms": "base-hint",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เมลถึงไอทีธนาคารสั้น ครบ OAuth เรทลิมิต webhook B ใช้ท่านและขั้นตอนยาวเกิน",
+    "reason": "A เหมือนเมลคนเขียน ครบประเด็น ไม่ยัดขั้นตอนและท่านเกิน B โครงหัวข้อแบบบอท แต่ศัพท์ rate limit ชัดกว่า",
     "plugin-krap_was": "A",
     "_item": "t8-01"
    }
@@ -241,7 +241,7 @@
   "final": {
    "natural": "plugin-krap",
    "register": "plugin-krap",
-   "terms": "plugin-krap",
+   "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
   },
@@ -269,7 +269,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B แจ้งทีมสแล็กตรงเรื่อง latency รอลแบ็กและบ่ายสาม A เติมโฮลด์ดีพลอยกับแม่แบบเหตุการณ์เกิน",
+    "reason": "B โทนสแล็กทีมธรรมชาติและครบข้อ A เป็นเทมเพลต incident แถมให้ hol deploy ที่ไม่ได้ขอ",
     "plugin-krap_was": "B",
     "_item": "t5-03"
    }
@@ -301,18 +301,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เทสต์แพลนสั้นครบสโมก เอดจ์ Maestro และยูเอที B ขยายเคสจนไม่สั้นตามคำขอ",
+    "reason": "A ครบตามที่ขอและสั้นแบบแผนทดสอบที่ใช้จริง B ยาวและเติมรายละเอียดที่ไม่ได้ขอ",
     "plugin-krap_was": "A",
     "_item": "t5-06"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -337,18 +337,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ออนบอร์ดครบ branch commit PR CI และพฤหัส B เพิ่มกฎห้ามอนุมัติงานตัวเองกับเช็กลิสต์เกิน",
+    "reason": "A ครบ workflow ที่ให้มา B เดากระบวนการ เช็กลิสต์ และข้อห้ามที่ไม่ได้ระบุ",
     "plugin-krap_was": "A",
     "_item": "t6-06"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -377,7 +377,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เรโทรสั้นครบเวโลซิตี บล็อกเกอร์ และเจ้าของงาน A เติมภาพรวมซ้ำและตั้ง WIP ให้ทั้งทีมเอง",
+    "reason": "B สรุปตามโน้ต โทนเรโทรทีม ไม่แต่ง owner และไม่ยืดเป็นรายงาน",
     "plugin-krap_was": "B",
     "_item": "t7-03"
    }
@@ -408,19 +408,19 @@
     "_item": "t4-06"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "tie",
     "terms": "base-hint",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A อธิบายครบ automated test staging review และแฟล็กให้ฝ่ายขาย B ไม่เรียกชื่อ staging ตามที่ผู้จัดการจะได้ยิน",
+    "reason": "A เรียก CI/CD กับสี่ด่านครบแล้วอธิบายให้คนขายเข้าใจ B ลื่นกว่าแต่ไม่ผูกชื่อคำที่ขอ",
     "plugin-krap_was": "B",
     "_item": "t8-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "base-hint",
    "task": "base-hint",
    "overall": "base-hint"

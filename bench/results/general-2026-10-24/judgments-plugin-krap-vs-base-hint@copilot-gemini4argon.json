@@ -17,7 +17,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ใช้รูปแบบหนังสือเตือนภายในได้เหมาะสมและกระชับ ส่วน A ใช้คำลงท้ายขอแสดงความนับถือซึ่งไม่ตรงขนบหนังสือเตือนและเติมส่วนเสริมที่ไม่ได้ขอมากเกินไป",
+    "reason": "B ใช้รูปแบบหนังสือเตือนและสำนวนงานบุคคลไทยกระชับเป็นธรรมชาติ ลงนามในนามบริษัทตรงโจทย์ ไม่เติมช่องกรอกและหมายเหตุเกินจำเป็น",
     "plugin-krap_was": "B",
     "_item": "g3-01"
    }
@@ -49,18 +49,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็นธรรมชาติเหมือนลูกส่งไลน์หาแม่จริงและกระชับครบถ้วน ส่วน B เยิ่นเย้อ เติมประโยคที่ไม่ได้ขอ และ AI แทนตัวเองว่าหนูกับผู้ใช้",
+    "reason": "A เป็นธรรมชาติเหมือนข้อความไลน์คุยกับแม่จริง กระชับครบทุกประเด็นโดยไม่เติมรายละเอียดและหมายเหตุเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "g3-07"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -89,7 +89,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A กระชับ สุภาพแต่ชัดเจน ใช้คำลงท้ายตรงตามผู้ขอ และไม่แต่งวันขีดเส้นตาย (27 ต.ค.) เพิ่มเองเหมือน B",
+    "reason": "A ใช้คำลงท้ายตรงตามผู้ขอ เนื้อหากระชับชัดเจนและไม่กำหนดวันเส้นตายย่อยเพิ่มเองนอกเหนือจากที่สั่ง",
     "plugin-krap_was": "A",
     "_item": "g3-06"
    }
@@ -121,18 +121,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B ภาษาลื่นไหลและใช้คำว่าทันตภิบาลถูกต้อง ส่วน A ประโยคตกกริยา (หรือนักวิชาชีพด้วยเครื่องมือเฉพาะ) และติดสำนวนแปล",
+    "reason": "B เรียบเรียงลื่นไหลและใช้คำถูกต้อง ส่วน A ประโยคตกกริยาในย่อหน้าอธิบายการเอาหินปูนออกและพิมพ์ไม้ยมกติดคำ",
     "plugin-krap_was": "B",
     "_item": "g4-03"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "plugin-krap",
    "task": "tie",
    "overall": "plugin-krap"
@@ -159,9 +159,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "ตัวโพสต์ของ B เป็นธรรมชาติเหมือนร้านเขียนเองและเว้นวรรคไม้ยมกถูกต้อง ส่วน A เปิดด้วยแพตเทิร์นขอแจ้งข่าวดี 2 เรื่องที่ดูเป็น AI",
+    "reason": "B เปิดโพสต์และชวนลูกค้าได้เป็นธรรมชาติกว่า ไม่ดูเป็นประกาศแจ้งข่าวแบบทางการ และเว้นวรรคไม้ยมกถูกต้อง",
     "plugin-krap_was": "B",
     "_item": "g3-02"
    }
@@ -170,7 +170,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -197,7 +197,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ใช้ระดับภาษาผม/ครับเหมาะกับอีเมลถึงอาจารย์ที่ปรึกษาและประโยคลื่นไหล ส่วน B ใช้กระผมถี่เกินและย่อหน้าแรกขาดกริยาหลัก",
+    "reason": "A ใช้สรรพนามและระดับภาษาสุภาพกำลังดีสำหรับอีเมลถึงอาจารย์ที่ปรึกษา ส่วน B ใช้คำว่ากระผมถี่จนอ่านแข็ง",
     "plugin-krap_was": "A",
     "_item": "g4-02"
    }
@@ -228,22 +228,22 @@
     "_item": "g1-07"
    },
    {
-    "natural": "plugin-krap",
-    "register": "tie",
-    "terms": "tie",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B ลำดับคำเชื่อมตรงความหมายต้นฉบับและกระชับ ส่วน A แปล although เป็นอย่างไรก็ตามจนประโยค However ถัดมาต้องใช้ทั้งนี้แทนและเติมคำว่าเชิงประจักษ์เอง",
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้ศัพท์วิจัยการศึกษาไทยได้แม่นยำกว่า (การสอนโดยเพื่อนช่วยเพื่อน, ความเข้าใจในการอ่าน) และระดับภาษาเหมาะกับบทที่ 2 ของวิทยานิพนธ์",
     "plugin-krap_was": "B",
     "_item": "g3-04"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
+   "natural": "tie",
    "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -269,7 +269,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ใช้สำนวนแสดงความเสียใจแบบคนไทยพูดจริงและกระชับตรงโจทย์ ส่วน A ติดสำนวนแปลตรงตัวว่าเสียใจกับการสูญเสียคุณแม่ของพี่",
+    "reason": "B ใช้สำนวนแสดงความเสียใจแบบที่คนไทยพูดจริง ส่วน A ติดสำนวนแปลคำว่าเสียใจกับการสูญเสีย",
     "plugin-krap_was": "B",
     "_item": "g4-01"
    }
@@ -300,18 +300,18 @@
     "_item": "g2-01"
    },
    {
-    "natural": "plugin-krap",
+    "natural": "tie",
     "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A กระชับและตรงประเด็นตามที่ขอ ส่วน B เติมรายละเอียดที่ไม่ได้สั่ง เช่น นัดเวลาแยก รอข้อมูลฝ่ายอื่น และย่อหน้าปลอบใจท้ายข้อความ",
+    "reason": "A สรุปฟีดแบ็กได้กระชับตรงตามข้อมูลที่ให้ครบถ้วน น้ำเสียงสุภาพเป็นกันเองโดยไม่เติมรายละเอียดนอกเหนือคำขอ",
     "plugin-krap_was": "A",
     "_item": "g3-05"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
+   "natural": "tie",
    "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
@@ -336,19 +336,19 @@
     "_item": "g2-02"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "natural": "tie",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A กระชับ ใช้คำลงท้ายตรงกับผู้ขอ และไม่แต่งผลลัพธ์เพิ่มเอง ส่วน B เติมเหตุผลที่ไม่มีในข้อมูลและใส่คำแนะนำยาวเกินขอ",
+    "reason": "A สรุปประวัติและประสบการณ์ตามข้อมูลจริงอย่างกระชับ ไม่เติมรายละเอียดงานที่ไม่ได้ระบุและไม่พ่วงคำแนะนำยาว",
     "plugin-krap_was": "A",
     "_item": "g4-06"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -377,7 +377,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เขียนตัวเลขชัดเจนและไม่แต่งเหตุผลขออนุมัติงบเอง ส่วน B เขียน ต่ำกว่าเป้า 0.7 ล้านบาท หรือ 84% จนกำกวมและใช้คำว่าโมเมนตัม",
+    "reason": "A เรียบเรียงรายงานได้เป็นธรรมชาติและตรงประเด็น ส่วน B ติดสำนวนแปลและ buzzword เช่น จุดที่เป็นบวก และรักษาโมเมนตัม",
     "plugin-krap_was": "A",
     "_item": "g4-08"
    }
@@ -413,7 +413,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ตั้งชื่อและจัดโครงสร้างตรงขนบ Shopee และกระชับ ส่วน A เติมเงื่อนไขให้ถ่ายวิดีโอตอนแกะพัสดุซึ่งผู้ขอไม่ได้ระบุ",
+    "reason": "B จัดโครงสร้างรายละเอียดสินค้าได้กระชับตรงโจทย์ ไม่แยกหัวข้อย่อยซ้ำซ้อนหรือเติมเงื่อนไขถ่ายวิดีโอที่ไม่ได้สั่ง",
     "plugin-krap_was": "B",
     "_item": "g4-07"
    }
@@ -446,10 +446,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "plugin-krap",
+    "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B คงชื่อแบรนด์ภาษาอังกฤษและถอดเสียงแดเนียล อองได้เป็นธรรมชาติตามขนบข่าวประชาสัมพันธ์ไทย ส่วน A ทับศัพท์ชื่อแบรนด์ทุกจุดและพ่วงหมายเหตุยาว",
+    "reason": "B จัดรูปแบบข่าวประชาสัมพันธ์ไทยครบขนบจนถึงคำว่า -จบ- สำนวนข่าวกระชับลื่นไหลและไม่พ่วงหมายเหตุยาวท้ายร่าง",
     "plugin-krap_was": "B",
     "_item": "g3-03"
    }
@@ -457,7 +457,7 @@
   "final": {
    "natural": "plugin-krap",
    "register": "plugin-krap",
-   "terms": "plugin-krap",
+   "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
   },
@@ -481,11 +481,11 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "tie",
+    "register": "plugin-krap",
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ใช้รูปแบบบทคัดย่อวิจัยทางการศึกษาไทยที่กระชับตรงโจทย์ ส่วน B เติมย่อหน้าสรุปซ้ำและเพิ่มคำสำคัญการจัดการเรียนรู้เชิงรุกที่ไม่มีในโน้ต",
+    "reason": "A เขียนตามขนบบทคัดย่อวิจัยศึกษาศาสตร์ไทยได้กระชับครบถ้วน ไม่เติมชนิดสถิติหรือคำสำคัญที่ไม่มีในโน้ต",
     "plugin-krap_was": "A",
     "_item": "g4-04"
    }
@@ -521,7 +521,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เขียนพร้อมส่งใน LINE โดยไม่ติดเครื่องหมายดอกจัน Markdown และกระชับ ส่วน B ใช้ตัวหนา Markdown ซึ่งจะแสดงเป็นดอกจันรกใน LINE",
+    "reason": "A สุภาพกระชับและเหมาะกับการส่งในกลุ่มไลน์ผู้ปกครองโดยไม่ต้องพึ่งอีโมจิและหมายเหตุท้ายข้อความ",
     "plugin-krap_was": "A",
     "_item": "g4-05"
    }
@@ -557,7 +557,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ใช้ภาษาไทยสุภาพเป็นธรรมชาติและกระชับ ส่วน A ปนคำว่า offer ถี่ ติดสำนวนแปล เช่น รักษาความสัมพันธ์ที่ดีไว้ และพ่วงคำแนะนำยาว",
+    "reason": "B ใช้ระดับภาษาอีเมลทางการที่สุภาพกระชับ ใช้คำว่าข้อเสนอแทนการทับศัพท์คำว่า offer พร่ำเพรื่อ และไม่พ่วงคำแนะนำเกินขอ",
     "plugin-krap_was": "B",
     "_item": "g3-08"
    }

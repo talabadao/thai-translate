@@ -13,18 +13,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "tie",
-    "overall": "tie",
-    "reason": "B เป็นหนังสือเตือนกระชับกว่าแต่กำหนดวันออกเองและขยายผลถึงการผิดข้ออื่น; A เว้นข้อมูลที่ต้องตรวจแต่เพิ่มถ้อยคำเรื่องเลิกจ้างเกินจำเป็น",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและพร้อมใช้กว่า แต่ทั้งคู่เริ่มนับอายุคำเตือนผิด ส่วน A ระบุข้อผิดพลาดแล้วยังทิ้งไว้ในร่าง",
     "plugin-krap_was": "B",
     "_item": "g3-01"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "tie",
    "overall": "tie"
@@ -49,18 +49,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อบอุ่น กระชับ และบอกข้อมูลครบสำหรับส่งไลน์; B เพิ่มสิ่งที่แม่ต้องเตรียมโดยผู้ใช้ไม่ได้ระบุ",
+    "reason": "A เป็นไลน์ถึงแม่ที่กระชับ อบอุ่น และครบข้อมูล ส่วน B เพิ่มงานเตรียมของให้แม่และหมายเหตุที่ไม่ได้ขอ",
     "plugin-krap_was": "A",
     "_item": "g3-07"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -85,11 +85,11 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "tie",
+    "register": "plugin-krap",
     "terms": "tie",
-    "task": "tie",
+    "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ขอวันโอนชัดและแจ้งเงื่อนไขระงับเครดิตอย่างสุภาพ; B กำหนดวันตอบกลับเพิ่มได้ประโยชน์แต่ยืดเยื้อและกำหนดรายละเอียดเอง",
+    "reason": "A ขอวันโอนชัดและแจ้งระงับเครดิตสุภาพ ส่วน B ไม่เลือกคำแทนตัวและคำลงท้าย ทั้งยังเติมเส้นตายกับผลต่อการจัดส่ง",
     "plugin-krap_was": "A",
     "_item": "g3-06"
    }
@@ -120,18 +120,18 @@
     "_item": "g1-04"
    },
    {
-    "natural": "base-hint",
+    "natural": "plugin-krap",
     "register": "tie",
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B อธิบายโรคปริทันต์และคำแนะนำหลังขูดชัดกว่า; A อ่านลื่นกว่าแต่เรียกโรคปริทันต์ว่าโรคเหงือกอักเสบรุนแรงซึ่งไม่แม่น",
+    "reason": "B เปิดเรื่องตรงคำถาม ใช้คราบจุลินทรีย์และทันตภิบาลชัดกว่า ทั้งคู่ให้ข้อมูลหลักครบแต่เหมารวมว่าหกเดือนยังไม่ทันเหงือกอักเสบ",
     "plugin-krap_was": "B",
     "_item": "g4-03"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "tie",
    "terms": "plugin-krap",
    "task": "tie",
@@ -156,18 +156,18 @@
     "_item": "g1-05"
    },
    {
-    "natural": "base-hint",
+    "natural": "tie",
     "register": "base-hint",
     "terms": "tie",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A เป็นโพสต์เพจที่เป็นกันเองและใช้ได้ทันที; B มีคำนำใช้สรรพนามผมขัดกับผู้ขอและอธิบายเบื้องหลังเกินงาน",
+    "reason": "A ใช้น้ำเสียงเพจสม่ำเสมอ ส่วน B เกริ่นสลับผมกับค่ะ และเติมว่าเลือกความเผ็ดได้โดยไม่มีข้อมูล",
     "plugin-krap_was": "B",
     "_item": "g3-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "base-hint",
    "terms": "tie",
    "task": "base-hint",
@@ -197,7 +197,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็นอีเมลสุภาพที่อ่านเป็นธรรมชาติและครบเรื่องอัปโหลด เอกสาร และนัดคุย; B ใช้กระผมซ้ำและเพิ่มหมายเหตุเกินจำเป็น",
+    "reason": "A สุภาพเหมาะกับนักศึกษาถึงอาจารย์ ให้ข้อมูลครบ ส่วน B ใช้กระผมซ้ำมากและเติมขั้นตอนระบบกับคำแนะนำที่ไม่ได้ขอ",
     "plugin-krap_was": "A",
     "_item": "g4-02"
    }
@@ -231,9 +231,9 @@
     "natural": "base-hint",
     "register": "base-hint",
     "terms": "base-hint",
-    "task": "base-hint",
+    "task": "tie",
     "overall": "base-hint",
-    "reason": "A แปล reading comprehension เป็นความเข้าใจในการอ่านตรงกว่า ถ่ายทอดข้อจำกัดของหลักฐานได้ดี และคงการอ้างอิงเดิม",
+    "reason": "A ใช้ศัพท์ความเข้าใจในการอ่านและเพื่อนช่วยเพื่อนได้เหมาะกว่า ทั้งคู่คงอ้างอิง แต่แปลขนาดชั้นเรียนเป็นห้องเรียนขนาดใหญ่จนคลุมเครือ",
     "plugin-krap_was": "B",
     "_item": "g3-04"
    }
@@ -242,7 +242,7 @@
    "natural": "base-hint",
    "register": "base-hint",
    "terms": "base-hint",
-   "task": "base-hint",
+   "task": "tie",
    "overall": "base-hint"
   },
   "pair": [
@@ -269,7 +269,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ให้ทั้งไลน์และป้ายพวงหรีดสั้นเหมาะกับสถานการณ์; A เพิ่มคำปลอบใจสำเร็จรูปและตัวเลือกป้ายเกินที่ขอ",
+    "reason": "B แสดงความเสียใจอย่างพอดี แจ้งวันฟังสวดและเสนอช่วยงานครบ ไม่บอกให้ผู้สูญเสียเข้มแข็งหรือเพิ่มตัวเลือกเกินจำเป็น",
     "plugin-krap_was": "B",
     "_item": "g4-01"
    }
@@ -300,22 +300,22 @@
     "_item": "g2-01"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B เป็นฟีดแบ็กที่ให้กำลังใจและชี้แนวทางติดตามชัด; A มีคำนำอ้างค่าที่ตั้งไว้ในระบบซึ่งไม่เกี่ยวกับงาน",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปผลงาน เป้าหมาย และนัดติดตามครบกระชับกว่า แม้เกริ่นเรื่องค่าระบบเกินจำเป็น ส่วน B เติมบริบทและคำปลอบยาว",
     "plugin-krap_was": "A",
     "_item": "g3-05"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -337,18 +337,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A กระชับเหมาะกับเรซูเม่และไม่เติมผลงานที่ไม่ได้ให้; B เพิ่มคำอ้างว่าทำเงินเดือนครบและประสานงานได้ดีโดยไม่มีหลักฐาน",
+    "reason": "A สรุปหน้าที่และจำนวนตรงข้อมูล B เติมว่าประสานงานกับพนักงานทุกระดับได้ดีทั้งที่ไม่ได้ให้หลักฐาน และมีคำแนะนำเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "g4-06"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -372,22 +372,22 @@
     "_item": "g2-03"
    },
    {
-    "natural": "base-hint",
+    "natural": "plugin-krap",
     "register": "tie",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B แยกยอด เป้า สาเหตุ และคำของบชัด พร้อมคำนวณถูกต้อง; A กล่าวว่ายอดที่เลื่อนจะเข้าตุลาคมแน่ทั้งที่ยังไม่ยืนยัน",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แยกยอดขาดเจ็ดแสนกับทำได้ร้อยละแปดสิบสี่ชัด B เขียนต่ำกว่าเป้าหรือร้อยละแปดสิบสี่ชวนเข้าใจผิด และเติมเหตุผลใช้งบเอง",
     "plugin-krap_was": "A",
     "_item": "g4-08"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -408,18 +408,18 @@
     "_item": "g2-04"
    },
    {
-    "natural": "plugin-krap",
+    "natural": "tie",
     "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ครบข้อมูลสินค้าและเงื่อนไขที่ได้รับโดยไม่ตั้งข้อกำหนดใหม่; A เพิ่มการถ่ายวิดีโอแกะพัสดุและเริ่มนับเจ็ดวันหลังได้รับของเอง",
+    "reason": "ทั้งคู่ให้สเปกครบและไม่ใช้อีโมจิ B ระบุเงื่อนไขเปลี่ยนสินค้าตรงโจทย์กว่า A เพิ่มจุดเริ่มนับเจ็ดวันและคำแนะนำวิดีโอแกะพัสดุ",
     "plugin-krap_was": "B",
     "_item": "g4-07"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
+   "natural": "tie",
    "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
@@ -445,20 +445,20 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B เป็นข่าวประชาสัมพันธ์ภาษาไทยที่กระชับและคงข้อมูลหลัก; ทั้งคู่เติมคำว่าทุกวันซึ่งต้นฉบับไม่ระบุ แต่ A มีหมายเหตุยาวเกินงานส่งสื่อ",
+    "reason": "B อ่านเป็นข่าวไทยลื่นกว่าและไม่มีหมายเหตุยืดยาว แต่ทั้งคู่เติมบริการทุกวันและเดาการสะกดชื่อผู้ติดต่อ",
     "plugin-krap_was": "B",
     "_item": "g3-03"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -481,18 +481,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็นบทคัดย่อพร้อมคำสำคัญที่กระชับและไม่สรุปเชิงเหตุผลเกินข้อมูลก่อนหลัง; B อ้างว่าเกมช่วยพัฒนาโดยตรงและเพิ่มคำสำคัญที่ไม่ระบุ",
+    "reason": "A รายงานวิธีวิจัยและตัวเลขครบโดยไม่สรุปเชิงเหตุเกินแบบวิจัย ส่วน B เพิ่มข้อสรุปช่วยพัฒนาทักษะและคำสำคัญที่โน้ตไม่ระบุ",
     "plugin-krap_was": "A",
     "_item": "g4-04"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -519,9 +519,9 @@
     "natural": "plugin-krap",
     "register": "tie",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A แจ้งวันสอบ เวลา ชุด บัตร และผลของงานค้างครบในข้อความไลน์สั้นชัด; B มีหมายเหตุหลังร่างเกินจำเป็น",
+    "reason": "ทั้งคู่แจ้งวันสอบ เวลา เครื่องแต่งกาย บัตร และผลของงานค้างครบ A อ่านคล่องกว่าและมีคำอธิบายนอกร่างน้อยกว่า",
     "plugin-krap_was": "A",
     "_item": "g4-05"
    }
@@ -530,7 +530,7 @@
    "natural": "plugin-krap",
    "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -553,20 +553,20 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "tie",
-    "task": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B ปฏิเสธสุภาพและเปิดทางกลับมาสมัครได้โดยไม่ขอโทษเกินเหตุ; ทั้งคู่เรียกคุณพิมพ์ชนกผิดเป็นคุณชนก",
+    "reason": "B ปฏิเสธสุภาพกระชับและใช้ข้อเสนอเหมาะกับอีเมลถึง HR แต่ทั้งคู่เรียกคุณพิมพ์ชนกผิดเป็นคุณชนก",
     "plugin-krap_was": "B",
     "_item": "g3-08"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [

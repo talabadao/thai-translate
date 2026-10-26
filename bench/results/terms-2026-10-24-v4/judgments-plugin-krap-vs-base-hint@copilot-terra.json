@@ -17,7 +17,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็น Jira comment ที่พร้อมใช้ กระชับ และครบสาเหตุ วิธีแก้ ผลทดสอบ และคำขอ approve",
+    "reason": "A กระชับ เป็นคอมเมนต์ Jira พร้อมใช้และครบข้อมูล ส่วน B ยาวเกินจำเป็นและมีข้อความชวนคุยต่อท้าย",
     "plugin-krap_was": "A",
     "_item": "t7-01"
    }
@@ -48,22 +48,22 @@
     "_item": "t1-02"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดหัวข้อให้อ่านง่ายและคงศัพท์เทคนิคที่ dev ใช้; A ย่อจนอ่านเป็นเอกสารยากกว่า",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ใช้ศัพท์ที่ dev ไทยคุ้นเคย กระชับและแปลครบ ส่วน B เติมคำอธิบายและหมายเหตุเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t7-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -86,10 +86,10 @@
    {
     "natural": "base-hint",
     "register": "base-hint",
-    "terms": "tie",
+    "terms": "base-hint",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A คงความหมายและคำเทคนิคของต้นฉบับครบกว่า โดยเฉพาะ end-to-end suite และ linter",
+    "reason": "A ใช้คำว่า create feature branch ได้ธรรมชาติกว่า “แตก branch” และถ่ายทอดความหมาย commit เล็ก ๆ ตรงกว่า",
     "plugin-krap_was": "B",
     "_item": "t5-08"
    }
@@ -122,10 +122,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
-    "task": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A ใช้ภาษาผู้บริหารที่ตรงไปตรงมาและอธิบายศัพท์เทคนิคพอดี; B ทางการและยาวกว่า",
+    "reason": "A ใช้ภาษาผู้บริหารเข้าใจง่ายกว่า และอธิบายผลของการล็อกข้อมูลชัดโดยไม่ติดศัพท์เทคนิค",
     "plugin-krap_was": "A",
     "_item": "t5-02"
    }
@@ -134,7 +134,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -156,22 +156,22 @@
     "_item": "t1-08"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
     "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "A มี rollout plan และจุดตรวจ deep link ที่ actionable; B มี metadata/ลิงก์เครื่องมือที่ไม่เกี่ยวกับ PR",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ ตรง PR มากกว่า; A เติม rollout ขั้นและข้อเสนอแนะเกินคำขอ พร้อมบทสนทนาท้ายข้อความ",
     "plugin-krap_was": "B",
     "_item": "t5-01"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -194,10 +194,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "base-hint",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เป็น release note สำหรับผู้ใช้ที่กระชับและตัดรายละเอียด database ได้เหมาะสม",
+    "reason": "B ใช้คำว่าแอปเด้งที่ผู้ใช้เข้าใจง่ายและข้อความหลักครบกว่า แม้ยังมีหมายเหตุท้ายข้อความเกินคำขอ",
     "plugin-krap_was": "B",
     "_item": "t7-08"
    }
@@ -228,22 +228,22 @@
     "_item": "t2-07"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B ครบการเปลี่ยนแปลง ขั้นตอน migrate sandbox และช่องทางช่วยเหลือ; A ขอให้ลูกค้าตอบแผน migrate ภายในวันที่ไม่ระบุ",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและเหมาะกับอีเมลลูกค้า ส่วน B เติมขั้นตอนและข้อสันนิษฐานเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t8-01"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -269,7 +269,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B รายงานสถานะ เหตุ การ rollback และเวลาจะอัปเดตครบโดยไม่เพิ่มคำสั่ง hold deploy ที่ไม่มีข้อมูล",
+    "reason": "B เป็นข้อความ Slack ที่ตรงประเด็นและครบตามข้อมูล; A เติมคำสั่ง hold deploy และข้อความชวนคุยนอกคำขอ",
     "plugin-krap_was": "B",
     "_item": "t5-03"
    }
@@ -305,7 +305,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ครอบคลุมตามที่ขอแบบสั้นกว่าและเว้นค่าตาม spec ไว้; B ละเอียดเกินและสมมติ behavior หลายข้อ",
+    "reason": "A ครบตามขอบเขตที่ขอแต่ยังสั้นกว่า; B ลงรายละเอียดเกินจำเป็นและเพิ่มเงื่อนไขที่ไม่ได้ระบุ",
     "plugin-krap_was": "A",
     "_item": "t5-06"
    }
@@ -338,10 +338,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ครบ workflow ที่กำหนดและไม่สมมติขั้นตอน release เพิ่ม; B เพิ่มกฎที่ไม่มีในโจทย์หลายข้อ",
+    "reason": "A ครบตาม workflow ที่กำหนด ใช้ศัพท์ dev สม่ำเสมอ และไม่กำหนดกฎเพิ่มเอง",
     "plugin-krap_was": "A",
     "_item": "t6-06"
    }
@@ -374,10 +374,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B สรุปตามโน้ตโดยไม่มอบ owner ของ WIP ให้ทั้งทีมเอง; A เพิ่มการวิเคราะห์สาเหตุ velocity โดยไม่มีหลักฐาน",
+    "reason": "B สรุปตรงโน้ต ไม่กำหนด owner ให้ข้อจำกัด WIP เองเหมือน A และภาษาทีมพัฒนาธรรมชาติกว่า",
     "plugin-krap_was": "B",
     "_item": "t7-03"
    }
@@ -408,22 +408,22 @@
     "_item": "t4-06"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "A อธิบายบทบาทของ automated test, review, staging และ feature flag ชัดครบในสองย่อหน้า",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อธิบายลื่นและเข้าใจง่ายสำหรับผู้จัดการ โดยไม่อัดศัพท์เทคนิคเกินจำเป็น",
     "plugin-krap_was": "B",
     "_item": "t8-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",

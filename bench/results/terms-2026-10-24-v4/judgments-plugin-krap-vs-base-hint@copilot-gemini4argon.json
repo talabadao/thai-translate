@@ -17,7 +17,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เขียนกระชับเป็นธรรมชาติเหมือน dev คอมเมนต์งานใน Jira จริง ส่วน B แยกหัวข้อย่อยละเอียดเกินจำเป็นและใช้ ครับ/ค่ะ",
+    "reason": "A กระชับอ่านง่ายเหมาะกับคอมเมนต์ใน Jira และใช้ภาษาธรรมชาติกว่า ส่วน B แยกหัวข้อเยิ่นเย้อและติดคำว่า ครับ/ค่ะ",
     "plugin-krap_was": "A",
     "_item": "t7-01"
    }
@@ -53,7 +53,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A แปลกระชับตรงต้นฉบับและใช้ศัพท์ตรงตามที่ dev ไทยใช้จริง ส่วน B เติมหัวข้อและคำอธิบายในวงเล็บเพิ่มพร้อมหมายเหตุท้ายข้อความ",
+    "reason": "A แปลกระชับตรงตามต้นฉบับและใช้ศัพท์เทคนิคสม่ำเสมอสำหรับ dev ส่วน B เติมหัวข้อ คำอธิบายในวงเล็บ และหมายเหตุเกินขอ",
     "plugin-krap_was": "A",
     "_item": "t7-02"
    }
@@ -87,9 +87,9 @@
     "natural": "plugin-krap",
     "register": "tie",
     "terms": "plugin-krap",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B ใช้สำนวนที่ dev ไทยพูดจริง เช่น แตก feature branch ทำงานเป็นก้อนเล็ก ๆ และ e2e test ส่วน A แปลตรงตัวกว่า",
+    "reason": "B ใช้สำนวนที่ dev ไทยพูดจริง เช่น แตก feature branch, ก้อนเล็ก ๆ, e2e test และขึ้น staging อ่านลื่นไหลกว่า A",
     "plugin-krap_was": "B",
     "_item": "t5-08"
    }
@@ -98,7 +98,7 @@
    "natural": "plugin-krap",
    "register": "tie",
    "terms": "plugin-krap",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -121,11 +121,11 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "tie",
+    "register": "plugin-krap",
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบายเหตุการณ์ด้วยภาษาไทยธรรมชาติและเข้าใจง่ายสำหรับผู้บริหาร ส่วน B ติดสำนวนแปลตรงตัว เช่น การอัปเดตระบบที่มีข้อบกพร่อง และกู้บริการกลับมาได้",
+    "reason": "A อธิบายให้ผู้บริหารนอกสายเทคเข้าใจง่ายและเป็นธรรมชาติ ส่วน B ติดสำนวนแปลตรงตัว เช่น การอัปเดตระบบที่มีข้อบกพร่อง และกู้บริการ",
     "plugin-krap_was": "A",
     "_item": "t5-02"
    }
@@ -158,10 +158,10 @@
    {
     "natural": "plugin-krap",
     "register": "tie",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B สรุปครบตามข้อมูลที่ให้โดยไม่แต่งรายละเอียดเทคนิคเพิ่มเอง ส่วน A เติมขั้นตอน rollout และรายละเอียด native dependency ที่ไม่มีในโจทย์",
+    "reason": "B สรุป PR ครบตามข้อมูลจริงและกระชับพอดี ส่วน A เติมขั้นตอนและรายละเอียดที่ไม่ได้ระบุในโจทย์หลายจุด",
     "plugin-krap_was": "B",
     "_item": "t5-01"
    }
@@ -192,20 +192,20 @@
     "_item": "t2-02"
    },
    {
-    "natural": "plugin-krap",
+    "natural": "tie",
     "register": "tie",
-    "terms": "plugin-krap",
+    "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ใช้คำว่าแอปเด้งออกที่เป็นธรรมชาติและแปลส่วนอัปเดตระบบจัดเก็บข้อมูลครบตามต้นฉบับ ส่วน A ตัดคำว่า database ทิ้งและพ่วงหมายเหตุยาว",
+    "reason": "B แปลครบทุกจุดตามต้นฉบับด้วยภาษาที่ผู้ใช้ทั่วไปเข้าใจง่ายและไม่ตัดประเด็นฐานข้อมูลทิ้งเหมือน A",
     "plugin-krap_was": "B",
     "_item": "t7-08"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
+   "natural": "tie",
    "register": "tie",
-   "terms": "plugin-krap",
+   "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
   },
@@ -233,7 +233,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A กระชับและระบุว่าเพิ่ม limit ที่ 600 request ต่อนาทีถูกต้องตามโจทย์ ส่วน B ตีความเรื่อง rate limit คลาดเคลื่อนและยาวเกินจำเป็น",
+    "reason": "A สื่อสารกับทีม IT ธนาคารได้กระชับตรงตามข้อเท็จจริง ส่วน B ตีความคำว่า deprecate เป็นปิดระบบทันทีและเปลี่ยนความหมายเรื่องเพิ่ม rate limit",
     "plugin-krap_was": "A",
     "_item": "t8-01"
    }
@@ -269,7 +269,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เขียนแจ้งทีมใน Slack ได้กระชับและเป็นธรรมชาติ ส่วน A จัดรูปแบบเป็นประกาศทางการและเติมคำสั่งให้ hold การ deploy เอง",
+    "reason": "B กระชับเหมือนข้อความแจ้งทีมใน Slack จริงและตรงตามข้อมูลที่ให้ ส่วน A เติมคำสั่งให้ hold การ deploy เอง",
     "plugin-krap_was": "B",
     "_item": "t5-03"
    }
@@ -305,7 +305,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A สรุปครบทุกหัวข้อด้วยภาษาที่ทีมเทคใช้จริง ส่วน B แปลคำว่า kill app ตรงตัวเป็น ฆ่าแอปแล้วเปิดใหม่ ซึ่งไม่มีคนไทยใช้",
+    "reason": "A กระชับครบทุกหัวข้อและใช้ศัพท์ทีมเทคไทยเป็นธรรมชาติ ส่วน B แปลคำว่า kill app เป็นฆ่าแอปและเติมรายละเอียดเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t5-06"
    }
@@ -338,10 +338,10 @@
    {
     "natural": "plugin-krap",
     "register": "tie",
-    "terms": "plugin-krap",
+    "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบายขั้นตอนครบถ้วนและกระชับตามโจทย์ ส่วน B แต่งกฎเพิ่มเองหลายข้อ เช่น ห้าม approve งานตัวเองและขั้นตอนแก้บั๊กใน release branch",
+    "reason": "A อธิบาย workflow ครบทุกขั้นตอนตามโจทย์อย่างกระชับและชัดเจน ไม่แต่งเติมกฎของทีมที่ไม่ได้ระบุไว้เหมือน B",
     "plugin-krap_was": "A",
     "_item": "t6-06"
    }
@@ -349,7 +349,7 @@
   "final": {
    "natural": "plugin-krap",
    "register": "tie",
-   "terms": "plugin-krap",
+   "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
   },
@@ -377,7 +377,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เขียนทับศัพท์โดยไม่เติม s ตามขนบไทยและไม่แต่งชื่อผู้รับผิดชอบเพิ่ม ส่วน A เติมผู้รับผิดชอบว่าทั้งทีมเองและเขียนสรุปซ้ำท้ายข้อ",
+    "reason": "B สรุปตรงตามโน้ตอย่างกระชับและไม่เติมย่อหน้าภาพรวมซ้ำซ้อนหรือกำหนด owner เองเหมือน A",
     "plugin-krap_was": "B",
     "_item": "t7-03"
    }
@@ -413,7 +413,7 @@
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B อธิบายทุกแนวคิดเป็นภาษาไทยที่ผู้จัดการฝ่ายขายเข้าใจได้ทันทีและลื่นไหล ส่วน A ยังทิ้งคำว่า deploy, bug, downtime เป็นภาษาอังกฤษ",
+    "reason": "B ร้อยเรียง 2 ย่อหน้าได้ลื่นไหลเป็นธรรมชาติและแปลศัพท์เทคนิคเป็นภาษาที่ผู้จัดการฝ่ายขายเข้าใจได้ทันที ไม่เรียงเป็นนิยามทีละคำแบบ A",
     "plugin-krap_was": "B",
     "_item": "t8-02"
    }

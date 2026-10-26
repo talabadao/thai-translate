@@ -15,27 +15,25 @@ judge ทุกตัวอ่านคำตอบชุดเดียวก�
 | fable | 10-4-2 | – | 11-5-0 | p = 0.210 | 88% | 0% | 69% |
 | haiku | 9-3-4 | 17-4-9 | 33-12-1 | p = 0.002 | 72% | 0% | 69% |
 | copilot-astra | 14-2-0 | 22-4-4 | 36-6-4 | p = 0.000 | 91% | 2% | 83% |
-| copilot-gemini3.8flash | 7-9-0 | 12-18-0 | 19-27-0 | p = 0.302 | 100% | 85% | 43% |
-| copilot-gemini4argon | 16-0-0 | 30-0-0 | 46-0-0 | p = 0.000 | 100% | 100% | 98% |
+| copilot-gemini3.8flash | 3-7-6 | 8-7-15 | 19-27-0 | p = 0.302 | 54% | 0% | 47% |
+| copilot-gemini4argon | 15-0-1 | 30-0-0 | 46-0-0 | p = 0.000 | 98% | 0% | 97% |
 | copilot-gpt-5.3-codex | 10-6-0 | 16-9-5 | 27-17-2 | p = 0.174 | 89% | 0% | 60% |
-| copilot-grok4.6 | 15-1-0 | 25-5-0 | 40-6-0 | p = 0.000 | 100% | 100% | 85% |
-| copilot-grok4.7 | 12-4-0 | 21-6-3 | 33-10-3 | p = 0.001 | 93% | 98% | 74% |
+| copilot-grok4.6 | 15-0-1 | 23-2-5 | 40-6-0 | p = 0.000 | 87% | 0% | 90% |
+| copilot-grok4.7 | 10-1-5 | 18-2-10 | 33-10-3 | p = 0.001 | 67% | 0% | 80% |
 | copilot-luna | 11-1-4 | 19-3-8 | 34-11-1 | p = 0.001 | 74% | 0% | 79% |
-| copilot-sol | 11-4-1 | 26-4-0 | 37-8-1 | p = 0.000 | 98% | 100% | 80% |
-| copilot-terra | 10-4-2 | 19-9-2 | 29-15-2 | p = 0.049 | 91% | 85% | 66% |
+| copilot-sol | 11-2-3 | 24-2-4 | 37-8-1 | p = 0.000 | 85% | 0% | 85% |
+| copilot-terra | 7-3-6 | 16-1-13 | 29-15-2 | p = 0.049 | 59% | 0% | 70% |
 
 **ความยาว:** คำตอบของ plugin-krap สั้นกว่าใน 45 จาก 46 โจทย์ (ความยาวมัธยฐาน 65% ของอีกฝั่ง) judge ที่ชอบคำตอบกระชับจึงเลือก plugin เกือบทุกข้อ ผลของ plugin ส่วนหนึ่งจึงมาจากการตอบสั้นและไม่มีหมายเหตุท้ายร่าง ซึ่งเกณฑ์ตัดสินนับว่าดี ("ไม่เติมสิ่งที่ไม่ได้ขอจนเกะกะ") แต่แยกออกจากความเป็นธรรมชาติของภาษาไม่ได้
 
-**สองลำดับไม่เป็นอิสระ:** `copilot-gemini3.8flash`, `copilot-gemini4argon`, `copilot-grok4.6`, `copilot-grok4.7`, `copilot-sol`, `copilot-terra` ให้เหตุผลครั้งที่สองแบบลอกครั้งแรกเกิน 10% ของโจทย์ (ตัดสินหลายชุดในแชตเดียว หรือเปิดไฟล์ผลของชุดก่อน) ผลสองลำดับของ judge เหล่านี้จึงสูงเกินจริง ให้ดูผลลำดับแรกแทน
-
-judge ที่สองลำดับเป็นอิสระต่อกัน: `copilot-astra`, `copilot-gpt-5.3-codex`, `copilot-luna`
+judge ที่สองลำดับเป็นอิสระต่อกัน: `copilot-astra`, `copilot-gemini3.8flash`, `copilot-gemini4argon`, `copilot-gpt-5.3-codex`, `copilot-grok4.6`, `copilot-grok4.7`, `copilot-luna`, `copilot-sol`, `copilot-terra`
 
 ## เสียงข้างมาก
 
 | กลุ่ม judge | นอกสายเทค (ชนะ-แพ้-เสมอ) | ทีมเทค |
 |---|---|---|
 | judge ค่ายอื่นทั้งหมด 9 ตัว, ลำดับแรก | 13-3-0 (p = 0.021) | 26-2-2 (p = 0.000) |
-| judge ค่ายอื่นที่สองลำดับเป็นอิสระ 3 ตัว, สองลำดับ | 13-2-1 (p = 0.007) | 21-3-6 (p = 0.000) |
+| judge ค่ายอื่นที่สองลำดับเป็นอิสระ 9 ตัว, สองลำดับ | 13-1-2 (p = 0.002) | 23-1-6 (p = 0.000) |
 | Claude (opus, fable, haiku), สองลำดับ | 10-1-5 (p = 0.012) | 15-1-14 (p = 0.001) |
 
 เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ judge ค่ายอื่นทั้ง 9 ตัว (ลำดับแรก) ไม่ได้ให้ชนะ:
@@ -63,14 +61,14 @@ judge ที่สองลำดับเป็นอิสระต่อก�
 | fable | 10-4-2 | 10 / 4 / 2 | p = 0.180 | 88% |
 | haiku | 9-3-4 | 9 / 3 / 4 | p = 0.146 | 75% |
 | copilot-astra | 14-2-0 | 14 / 2 / 0 | p = 0.004 | 100% |
-| copilot-gemini3.8flash | 7-9-0 | 7 / 9 / 0 | p = 0.804 | 100% |
-| copilot-gemini4argon | 16-0-0 | 16 / 0 / 0 | p = 0.000 | 100% |
+| copilot-gemini3.8flash | 3-7-6 | 3 / 7 / 6 | p = 0.344 | 62% |
+| copilot-gemini4argon | 15-0-1 | 15 / 0 / 1 | p = 0.000 | 94% |
 | copilot-gpt-5.3-codex | 10-6-0 | 10 / 6 / 0 | p = 0.454 | 100% |
-| copilot-grok4.6 | 15-1-0 | 15 / 1 / 0 | p = 0.001 | 100% |
-| copilot-grok4.7 | 12-4-0 | 12 / 4 / 0 | p = 0.077 | 100% |
+| copilot-grok4.6 | 15-0-1 | 15 / 0 / 1 | p = 0.000 | 94% |
+| copilot-grok4.7 | 10-1-5 | 10 / 1 / 5 | p = 0.012 | 69% |
 | copilot-luna | 11-1-4 | 11 / 1 / 4 | p = 0.006 | 81% |
-| copilot-sol | 11-4-1 | 11 / 4 / 1 | p = 0.118 | 100% |
-| copilot-terra | 10-4-2 | 10 / 4 / 2 | p = 0.180 | 94% |
+| copilot-sol | 11-2-3 | 11 / 2 / 3 | p = 0.022 | 81% |
+| copilot-terra | 7-3-6 | 7 / 3 / 6 | p = 0.344 | 62% |
 
 คะแนนเฉลี่ยต่อโจทย์ตาม opus (−1 = แพ้ทุกรอบ, +1 = ชนะทุกรอบ): **+0.50** · 95% bootstrap CI +0.12 ถึง +0.81
 
@@ -86,71 +84,71 @@ judge ที่สองลำดับเป็นอิสระต่อก�
 | opus – fable | 62% | 0.31 | 16 |
 | opus – haiku | 62% | 0.33 | 16 |
 | opus – copilot-astra | 62% | 0.14 | 16 |
-| opus – copilot-gemini3.8flash | 38% | 0.05 | 16 |
-| opus – copilot-gemini4argon | 62% | 0.00 | 16 |
+| opus – copilot-gemini3.8flash | 25% | -0.02 | 16 |
+| opus – copilot-gemini4argon | 69% | 0.22 | 16 |
 | opus – copilot-gpt-5.3-codex | 50% | 0.11 | 16 |
-| opus – copilot-grok4.6 | 62% | 0.08 | 16 |
-| opus – copilot-grok4.7 | 56% | 0.12 | 16 |
+| opus – copilot-grok4.6 | 69% | 0.22 | 16 |
+| opus – copilot-grok4.7 | 38% | -0.19 | 16 |
 | opus – copilot-luna | 56% | 0.12 | 16 |
-| opus – copilot-sol | 56% | 0.16 | 16 |
-| opus – copilot-terra | 50% | 0.09 | 16 |
+| opus – copilot-sol | 50% | 0.02 | 16 |
+| opus – copilot-terra | 44% | 0.08 | 16 |
 | fable – haiku | 44% | 0.01 | 16 |
 | fable – copilot-astra | 62% | 0.11 | 16 |
-| fable – copilot-gemini3.8flash | 69% | 0.47 | 16 |
-| fable – copilot-gemini4argon | 62% | 0.00 | 16 |
+| fable – copilot-gemini3.8flash | 44% | 0.23 | 16 |
+| fable – copilot-gemini4argon | 62% | 0.08 | 16 |
 | fable – copilot-gpt-5.3-codex | 50% | 0.03 | 16 |
-| fable – copilot-grok4.6 | 69% | 0.22 | 16 |
-| fable – copilot-grok4.7 | 50% | -0.07 | 16 |
+| fable – copilot-grok4.6 | 62% | 0.08 | 16 |
+| fable – copilot-grok4.7 | 44% | -0.01 | 16 |
 | fable – copilot-luna | 44% | -0.07 | 16 |
-| fable – copilot-sol | 56% | 0.12 | 16 |
-| fable – copilot-terra | 62% | 0.29 | 16 |
+| fable – copilot-sol | 50% | 0.03 | 16 |
+| fable – copilot-terra | 56% | 0.31 | 16 |
 | haiku – copilot-astra | 62% | 0.23 | 16 |
-| haiku – copilot-gemini3.8flash | 31% | -0.06 | 16 |
-| haiku – copilot-gemini4argon | 56% | 0.00 | 16 |
+| haiku – copilot-gemini3.8flash | 38% | 0.13 | 16 |
+| haiku – copilot-gemini4argon | 62% | 0.18 | 16 |
 | haiku – copilot-gpt-5.3-codex | 50% | 0.14 | 16 |
-| haiku – copilot-grok4.6 | 56% | 0.05 | 16 |
-| haiku – copilot-grok4.7 | 44% | -0.06 | 16 |
+| haiku – copilot-grok4.6 | 62% | 0.18 | 16 |
+| haiku – copilot-grok4.7 | 50% | 0.10 | 16 |
 | haiku – copilot-luna | 56% | 0.19 | 16 |
-| haiku – copilot-sol | 69% | 0.43 | 16 |
-| haiku – copilot-terra | 62% | 0.34 | 16 |
-| copilot-astra – copilot-gemini3.8flash | 44% | -0.03 | 16 |
-| copilot-astra – copilot-gemini4argon | 88% | 0.00 | 16 |
+| haiku – copilot-sol | 62% | 0.31 | 16 |
+| haiku – copilot-terra | 56% | 0.30 | 16 |
+| copilot-astra – copilot-gemini3.8flash | 25% | 0.04 | 16 |
+| copilot-astra – copilot-gemini4argon | 88% | 0.30 | 16 |
 | copilot-astra – copilot-gpt-5.3-codex | 75% | 0.38 | 16 |
-| copilot-astra – copilot-grok4.6 | 94% | 0.64 | 16 |
-| copilot-astra – copilot-grok4.7 | 75% | 0.20 | 16 |
+| copilot-astra – copilot-grok4.6 | 88% | 0.30 | 16 |
+| copilot-astra – copilot-grok4.7 | 62% | 0.16 | 16 |
 | copilot-astra – copilot-luna | 69% | 0.20 | 16 |
-| copilot-astra – copilot-sol | 81% | 0.49 | 16 |
-| copilot-astra – copilot-terra | 75% | 0.41 | 16 |
-| copilot-gemini3.8flash – copilot-gemini4argon | 44% | 0.00 | 16 |
-| copilot-gemini3.8flash – copilot-gpt-5.3-codex | 56% | 0.15 | 16 |
-| copilot-gemini3.8flash – copilot-grok4.6 | 50% | 0.10 | 16 |
-| copilot-gemini3.8flash – copilot-grok4.7 | 44% | -0.06 | 16 |
-| copilot-gemini3.8flash – copilot-luna | 38% | 0.06 | 16 |
-| copilot-gemini3.8flash – copilot-sol | 50% | 0.10 | 16 |
-| copilot-gemini3.8flash – copilot-terra | 50% | 0.15 | 16 |
-| copilot-gemini4argon – copilot-gpt-5.3-codex | 62% | 0.00 | 16 |
-| copilot-gemini4argon – copilot-grok4.6 | 94% | 0.00 | 16 |
-| copilot-gemini4argon – copilot-grok4.7 | 75% | 0.00 | 16 |
-| copilot-gemini4argon – copilot-luna | 69% | 0.00 | 16 |
-| copilot-gemini4argon – copilot-sol | 69% | 0.00 | 16 |
-| copilot-gemini4argon – copilot-terra | 62% | 0.00 | 16 |
-| copilot-gpt-5.3-codex – copilot-grok4.6 | 69% | 0.20 | 16 |
-| copilot-gpt-5.3-codex – copilot-grok4.7 | 62% | 0.14 | 16 |
+| copilot-astra – copilot-sol | 81% | 0.51 | 16 |
+| copilot-astra – copilot-terra | 56% | 0.26 | 16 |
+| copilot-gemini3.8flash – copilot-gemini4argon | 19% | -0.01 | 16 |
+| copilot-gemini3.8flash – copilot-gpt-5.3-codex | 38% | 0.13 | 16 |
+| copilot-gemini3.8flash – copilot-grok4.6 | 19% | -0.01 | 16 |
+| copilot-gemini3.8flash – copilot-grok4.7 | 19% | -0.10 | 16 |
+| copilot-gemini3.8flash – copilot-luna | 38% | 0.17 | 16 |
+| copilot-gemini3.8flash – copilot-sol | 31% | 0.08 | 16 |
+| copilot-gemini3.8flash – copilot-terra | 31% | 0.01 | 16 |
+| copilot-gemini4argon – copilot-gpt-5.3-codex | 62% | 0.09 | 16 |
+| copilot-gemini4argon – copilot-grok4.6 | 100% | 1.00 | 16 |
+| copilot-gemini4argon – copilot-grok4.7 | 62% | 0.05 | 16 |
+| copilot-gemini4argon – copilot-luna | 75% | 0.26 | 16 |
+| copilot-gemini4argon – copilot-sol | 69% | 0.09 | 16 |
+| copilot-gemini4argon – copilot-terra | 44% | 0.01 | 16 |
+| copilot-gpt-5.3-codex – copilot-grok4.6 | 62% | 0.09 | 16 |
+| copilot-gpt-5.3-codex – copilot-grok4.7 | 44% | 0.04 | 16 |
 | copilot-gpt-5.3-codex – copilot-luna | 50% | 0.09 | 16 |
-| copilot-gpt-5.3-codex – copilot-sol | 81% | 0.61 | 16 |
-| copilot-gpt-5.3-codex – copilot-terra | 75% | 0.52 | 16 |
-| copilot-grok4.6 – copilot-grok4.7 | 81% | 0.33 | 16 |
-| copilot-grok4.6 – copilot-luna | 69% | 0.11 | 16 |
-| copilot-grok4.6 – copilot-sol | 75% | 0.26 | 16 |
-| copilot-grok4.6 – copilot-terra | 69% | 0.22 | 16 |
-| copilot-grok4.7 – copilot-luna | 56% | 0.07 | 16 |
-| copilot-grok4.7 – copilot-sol | 69% | 0.26 | 16 |
-| copilot-grok4.7 – copilot-terra | 62% | 0.20 | 16 |
-| copilot-luna – copilot-sol | 69% | 0.37 | 16 |
-| copilot-luna – copilot-terra | 69% | 0.40 | 16 |
-| copilot-sol – copilot-terra | 94% | 0.88 | 16 |
+| copilot-gpt-5.3-codex – copilot-sol | 69% | 0.40 | 16 |
+| copilot-gpt-5.3-codex – copilot-terra | 50% | 0.24 | 16 |
+| copilot-grok4.6 – copilot-grok4.7 | 62% | 0.05 | 16 |
+| copilot-grok4.6 – copilot-luna | 75% | 0.26 | 16 |
+| copilot-grok4.6 – copilot-sol | 69% | 0.09 | 16 |
+| copilot-grok4.6 – copilot-terra | 44% | 0.01 | 16 |
+| copilot-grok4.7 – copilot-luna | 50% | -0.02 | 16 |
+| copilot-grok4.7 – copilot-sol | 56% | 0.13 | 16 |
+| copilot-grok4.7 – copilot-terra | 50% | 0.16 | 16 |
+| copilot-luna – copilot-sol | 75% | 0.47 | 16 |
+| copilot-luna – copilot-terra | 50% | 0.16 | 16 |
+| copilot-sol – copilot-terra | 69% | 0.48 | 16 |
 
-เสียงข้างมากของ judge ทุกตัว (16 คำตัดสินที่มีครบทุก judge): ชนะ 12 แพ้ 2 เสมอ 2
+เสียงข้างมากของ judge ทุกตัว (16 คำตัดสินที่มีครบทุก judge): ชนะ 12 แพ้ 1 เสมอ 3
 
 ### แยกตามเกณฑ์ (judge opus ทุกรอบรวมกัน)
 
@@ -198,14 +196,14 @@ judge ที่สองลำดับเป็นอิสระต่อก�
 | opus | 23-2-5 | 23 / 2 / 5 | p = 0.000 | 83% |
 | haiku | 17-4-9 | 17 / 4 / 9 | p = 0.007 | 73% |
 | copilot-astra | 22-4-4 | 22 / 4 / 4 | p = 0.001 | 100% |
-| copilot-gemini3.8flash | 12-18-0 | 12 / 18 / 0 | p = 0.362 | 100% |
+| copilot-gemini3.8flash | 8-7-15 | 8 / 7 / 15 | p = 1.000 | 50% |
 | copilot-gemini4argon | 30-0-0 | 30 / 0 / 0 | p = 0.000 | 100% |
 | copilot-gpt-5.3-codex | 16-9-5 | 16 / 9 / 5 | p = 0.230 | 90% |
-| copilot-grok4.6 | 25-5-0 | 25 / 5 / 0 | p = 0.000 | 100% |
-| copilot-grok4.7 | 21-6-3 | 21 / 6 / 3 | p = 0.006 | 100% |
+| copilot-grok4.6 | 23-2-5 | 23 / 2 / 5 | p = 0.000 | 83% |
+| copilot-grok4.7 | 18-2-10 | 18 / 2 / 10 | p = 0.000 | 67% |
 | copilot-luna | 19-3-8 | 19 / 3 / 8 | p = 0.001 | 73% |
-| copilot-sol | 26-4-0 | 26 / 4 / 0 | p = 0.000 | 100% |
-| copilot-terra | 19-9-2 | 19 / 9 / 2 | p = 0.087 | 97% |
+| copilot-sol | 24-2-4 | 24 / 2 / 4 | p = 0.000 | 87% |
+| copilot-terra | 16-1-13 | 16 / 1 / 13 | p = 0.000 | 57% |
 
 คะแนนเฉลี่ยต่อโจทย์ตาม opus (−1 = แพ้ทุกรอบ, +1 = ชนะทุกรอบ): **+0.70** · 95% bootstrap CI +0.47 ถึง +0.90
 
@@ -220,59 +218,59 @@ judge ที่สองลำดับเป็นอิสระต่อก�
 |---|---|---|---|
 | opus – haiku | 57% | 0.14 | 30 |
 | opus – copilot-astra | 70% | 0.26 | 30 |
-| opus – copilot-gemini3.8flash | 27% | -0.12 | 30 |
+| opus – copilot-gemini3.8flash | 33% | 0.04 | 30 |
 | opus – copilot-gemini4argon | 77% | 0.00 | 30 |
 | opus – copilot-gpt-5.3-codex | 50% | 0.08 | 30 |
-| opus – copilot-grok4.6 | 77% | 0.33 | 30 |
-| opus – copilot-grok4.7 | 60% | 0.08 | 30 |
+| opus – copilot-grok4.6 | 70% | 0.21 | 30 |
+| opus – copilot-grok4.7 | 60% | 0.17 | 30 |
 | opus – copilot-luna | 63% | 0.21 | 30 |
-| opus – copilot-sol | 77% | 0.29 | 30 |
-| opus – copilot-terra | 57% | 0.10 | 30 |
+| opus – copilot-sol | 70% | 0.17 | 30 |
+| opus – copilot-terra | 63% | 0.29 | 30 |
 | haiku – copilot-astra | 60% | 0.24 | 30 |
-| haiku – copilot-gemini3.8flash | 17% | -0.20 | 30 |
+| haiku – copilot-gemini3.8flash | 27% | -0.10 | 30 |
 | haiku – copilot-gemini4argon | 57% | 0.00 | 30 |
 | haiku – copilot-gpt-5.3-codex | 50% | 0.18 | 30 |
-| haiku – copilot-grok4.6 | 60% | 0.21 | 30 |
-| haiku – copilot-grok4.7 | 57% | 0.21 | 30 |
+| haiku – copilot-grok4.6 | 57% | 0.14 | 30 |
+| haiku – copilot-grok4.7 | 43% | -0.03 | 30 |
 | haiku – copilot-luna | 50% | 0.09 | 30 |
-| haiku – copilot-sol | 53% | 0.05 | 30 |
-| haiku – copilot-terra | 50% | 0.14 | 30 |
-| copilot-astra – copilot-gemini3.8flash | 30% | -0.12 | 30 |
+| haiku – copilot-sol | 53% | 0.06 | 30 |
+| haiku – copilot-terra | 40% | -0.07 | 30 |
+| copilot-astra – copilot-gemini3.8flash | 27% | -0.04 | 30 |
 | copilot-astra – copilot-gemini4argon | 73% | 0.00 | 30 |
 | copilot-astra – copilot-gpt-5.3-codex | 53% | 0.15 | 30 |
-| copilot-astra – copilot-grok4.6 | 73% | 0.27 | 30 |
-| copilot-astra – copilot-grok4.7 | 67% | 0.25 | 30 |
+| copilot-astra – copilot-grok4.6 | 70% | 0.26 | 30 |
+| copilot-astra – copilot-grok4.7 | 60% | 0.21 | 30 |
 | copilot-astra – copilot-luna | 63% | 0.25 | 30 |
-| copilot-astra – copilot-sol | 77% | 0.33 | 30 |
-| copilot-astra – copilot-terra | 73% | 0.45 | 30 |
-| copilot-gemini3.8flash – copilot-gemini4argon | 40% | 0.00 | 30 |
-| copilot-gemini3.8flash – copilot-gpt-5.3-codex | 47% | 0.12 | 30 |
-| copilot-gemini3.8flash – copilot-grok4.6 | 37% | -0.12 | 30 |
-| copilot-gemini3.8flash – copilot-grok4.7 | 40% | 0.00 | 30 |
-| copilot-gemini3.8flash – copilot-luna | 40% | 0.13 | 30 |
-| copilot-gemini3.8flash – copilot-sol | 40% | -0.05 | 30 |
-| copilot-gemini3.8flash – copilot-terra | 50% | 0.12 | 30 |
+| copilot-astra – copilot-sol | 73% | 0.31 | 30 |
+| copilot-astra – copilot-terra | 63% | 0.33 | 30 |
+| copilot-gemini3.8flash – copilot-gemini4argon | 27% | 0.00 | 30 |
+| copilot-gemini3.8flash – copilot-gpt-5.3-codex | 30% | 0.01 | 30 |
+| copilot-gemini3.8flash – copilot-grok4.6 | 37% | 0.09 | 30 |
+| copilot-gemini3.8flash – copilot-grok4.7 | 43% | 0.14 | 30 |
+| copilot-gemini3.8flash – copilot-luna | 53% | 0.31 | 30 |
+| copilot-gemini3.8flash – copilot-sol | 37% | 0.10 | 30 |
+| copilot-gemini3.8flash – copilot-terra | 40% | 0.05 | 30 |
 | copilot-gemini4argon – copilot-gpt-5.3-codex | 53% | 0.00 | 30 |
-| copilot-gemini4argon – copilot-grok4.6 | 83% | 0.00 | 30 |
-| copilot-gemini4argon – copilot-grok4.7 | 70% | 0.00 | 30 |
+| copilot-gemini4argon – copilot-grok4.6 | 77% | 0.00 | 30 |
+| copilot-gemini4argon – copilot-grok4.7 | 60% | 0.00 | 30 |
 | copilot-gemini4argon – copilot-luna | 63% | 0.00 | 30 |
-| copilot-gemini4argon – copilot-sol | 87% | 0.00 | 30 |
-| copilot-gemini4argon – copilot-terra | 63% | 0.00 | 30 |
-| copilot-gpt-5.3-codex – copilot-grok4.6 | 60% | 0.21 | 30 |
-| copilot-gpt-5.3-codex – copilot-grok4.7 | 53% | 0.15 | 30 |
+| copilot-gemini4argon – copilot-sol | 80% | 0.00 | 30 |
+| copilot-gemini4argon – copilot-terra | 53% | 0.00 | 30 |
+| copilot-gpt-5.3-codex – copilot-grok4.6 | 47% | 0.02 | 30 |
+| copilot-gpt-5.3-codex – copilot-grok4.7 | 53% | 0.23 | 30 |
 | copilot-gpt-5.3-codex – copilot-luna | 47% | 0.09 | 30 |
-| copilot-gpt-5.3-codex – copilot-sol | 57% | 0.13 | 30 |
-| copilot-gpt-5.3-codex – copilot-terra | 53% | 0.17 | 30 |
-| copilot-grok4.6 – copilot-grok4.7 | 80% | 0.48 | 30 |
-| copilot-grok4.6 – copilot-luna | 67% | 0.27 | 30 |
-| copilot-grok4.6 – copilot-sol | 90% | 0.61 | 30 |
-| copilot-grok4.6 – copilot-terra | 70% | 0.29 | 30 |
-| copilot-grok4.7 – copilot-luna | 63% | 0.28 | 30 |
-| copilot-grok4.7 – copilot-sol | 80% | 0.45 | 30 |
-| copilot-grok4.7 – copilot-terra | 67% | 0.32 | 30 |
-| copilot-luna – copilot-sol | 67% | 0.24 | 30 |
-| copilot-luna – copilot-terra | 60% | 0.27 | 30 |
-| copilot-sol – copilot-terra | 73% | 0.35 | 30 |
+| copilot-gpt-5.3-codex – copilot-sol | 57% | 0.18 | 30 |
+| copilot-gpt-5.3-codex – copilot-terra | 43% | 0.11 | 30 |
+| copilot-grok4.6 – copilot-grok4.7 | 80% | 0.58 | 30 |
+| copilot-grok4.6 – copilot-luna | 67% | 0.28 | 30 |
+| copilot-grok4.6 – copilot-sol | 80% | 0.44 | 30 |
+| copilot-grok4.6 – copilot-terra | 57% | 0.16 | 30 |
+| copilot-grok4.7 – copilot-luna | 67% | 0.36 | 30 |
+| copilot-grok4.7 – copilot-sol | 77% | 0.50 | 30 |
+| copilot-grok4.7 – copilot-terra | 60% | 0.25 | 30 |
+| copilot-luna – copilot-sol | 77% | 0.48 | 30 |
+| copilot-luna – copilot-terra | 60% | 0.26 | 30 |
+| copilot-sol – copilot-terra | 63% | 0.29 | 30 |
 
 ### แยกตามเกณฑ์ (judge opus ทุกรอบรวมกัน)
 

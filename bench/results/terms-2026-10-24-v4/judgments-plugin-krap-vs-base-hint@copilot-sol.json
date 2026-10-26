@@ -17,7 +17,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เป็นคอมเมนต์ Jira สั้นตรงประเด็น ใช้ศัพท์ทีมได้จริงและขอ approve ชัด; B มีคำอธิบายเรื่องเครื่องมือกับหัวข้อย่อยเกินงาน",
+    "reason": "A กระชับเหมือนคอมเมนต์ Jira จริง ครบทั้งสาเหตุ วิธีแก้ ผลรัน และคำขอ approve; B เติมรายละเอียดและคำอธิบายเกินจำเป็น",
     "plugin-krap_was": "A",
     "_item": "t7-01"
    }
@@ -53,7 +53,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A แปลครบตรงลำดับเดิมและคงศัพท์ dev โดยไม่เติมคำอธิบายคลาดเคลื่อน; B ระบุว่า Retry-After เป็นวินาทีเสมอทั้งที่อาจเป็นวันเวลา",
+    "reason": "A แปลครบและใช้ศัพท์ที่ dev คุ้นโดยไม่แทรกคำอธิบาย; B เพิ่มหมายเหตุที่ไม่ได้ขอ และอธิบาย Retry-After แคบเกินไป",
     "plugin-krap_was": "A",
     "_item": "t7-02"
    }
@@ -84,22 +84,22 @@
     "_item": "t1-04"
    },
    {
-    "natural": "base-hint",
-    "register": "tie",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "A คงรายละเอียด end-to-end suite และ linter ตรงต้นฉบับครบ ในภาษาที่ dev ไทยใช้; B ย่อเป็น e2e test และ lint",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาที่ทีม dev ไทยพูดกันจริงกว่า โดยยังถ่ายทอดขั้นตอนและข้อห้ามได้ครบ",
     "plugin-krap_was": "B",
     "_item": "t5-08"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "tie",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -125,7 +125,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบายเหตุ 40 นาที การแก้ และแผนป้องกันให้ผู้บริหารเข้าใจโดยไม่อ้างว่าจะรู้ก่อนลูกค้าได้รับผลกระทบเหมือน B",
+    "reason": "A อธิบายสาเหตุและการแก้ไขให้ผู้บริหารเข้าใจง่ายกว่า B เพิ่มข้ออ้างว่าจะรู้ก่อนลูกค้าได้รับผลกระทบ",
     "plugin-krap_was": "A",
     "_item": "t5-02"
    }
@@ -157,11 +157,11 @@
    },
    {
     "natural": "base-hint",
-    "register": "tie",
-    "terms": "base-hint",
+    "register": "base-hint",
+    "terms": "plugin-krap",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A ครบ breaking change rollout และผลทดสอบพร้อมจุดรีวิว; B อ้างว่ามีการ migrate config แล้วและแนบลิงก์โปรโมตที่ไม่เกี่ยวข้อง",
+    "reason": "A ครบและใช้เป็น PR description ได้มากกว่า แม้มีรายละเอียดสมมติ ส่วน B มีลิงก์และเครดิตเครื่องมือที่ไม่ควรติดมาใน PR",
     "plugin-krap_was": "B",
     "_item": "t5-01"
    }
@@ -169,7 +169,7 @@
   "final": {
    "natural": "base-hint",
    "register": "tie",
-   "terms": "base-hint",
+   "terms": "tie",
    "task": "base-hint",
    "overall": "base-hint"
   },
@@ -192,22 +192,22 @@
     "_item": "t2-02"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "tie",
-    "overall": "base-hint",
-    "reason": "A เนื้อหา release notes อ่านง่ายสำหรับผู้ใช้ทั่วไปและไม่ต้องพูดถึงฐานข้อมูล; ทั้งคู่มีหมายเหตุหลังข้อความที่ไม่จำเป็นต่อการเผยแพร่",
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ภาษาผู้ใช้ทั่วไปได้ลื่นกว่าและมีหมายเหตุน้อยกว่า; A สื่อการแจ้งปัญหาได้ตรงต้นฉบับกว่า แต่คำอธิบายท้ายข้อความยาวเกินไป",
     "plugin-krap_was": "B",
     "_item": "t7-08"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
    "task": "tie",
-   "overall": "base-hint"
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -233,7 +233,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบายการ deprecate กับการย้าย v2 ได้ตรงโดยไม่อ้างว่า v1 หยุดให้บริการทันที; B สรุปเช่นนั้นทั้งที่ไม่ได้ระบุ",
+    "reason": "A กระชับและไม่ตีความว่า v1 จะหยุดให้บริการทันที ส่วน B ระบุว่าจะใช้งานไม่ได้หลังวันดังกล่าว ทั้งที่คำขอไม่ได้ยืนยัน",
     "plugin-krap_was": "A",
     "_item": "t8-01"
    }
@@ -266,10 +266,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B แจ้ง hotfix rollback latency และเวลานัดอัปเดตครบอย่างกระชับ; A เพิ่มคำสั่ง hold deploy ที่ผู้ใช้ไม่ได้ให้",
+    "reason": "B เป็นข้อความ Slack ที่กระชับ ครบทุกข้อมูล และไม่สั่งระงับการ deploy เพิ่มเอง",
     "plugin-krap_was": "B",
     "_item": "t5-03"
    }
@@ -302,10 +302,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ครอบคลุม smoke regression edge case อุปกรณ์จริง Maestro CI และ UAT แบบสั้น; B ตั้งนโยบายล็อกและเกณฑ์อุปกรณ์เองมากเกินไป",
+    "reason": "A ครบหัวข้อและสั้นกว่า B ซึ่งเพิ่มจำนวนผู้ทดสอบ อุปกรณ์ และเกณฑ์ CI ที่ไม่ได้ระบุในโจทย์",
     "plugin-krap_was": "A",
     "_item": "t5-06"
    }
@@ -337,11 +337,11 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "tie",
-    "terms": "tie",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบาย branch commit PR approvals CI staging และ release ครบ โดยไม่ตั้งกฎ merge และ hotfix เพิ่มเหมือน B",
+    "reason": "A ครบตาม workflow ที่ให้มาและอ่านง่ายกว่า B เพิ่มกฎหลายข้อที่อาจไม่ใช่นโยบายทีม",
     "plugin-krap_was": "A",
     "_item": "t6-06"
    }
@@ -374,10 +374,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B สรุปข้อมูลตามโน้ตและชี้ว่า WIP ยังไม่มี owner; A ใส่ owner เป็นทั้งทีมและโยงสาเหตุ velocity เอง",
+    "reason": "B สรุปตามโน้ตโดยไม่กำหนด owner เอง; A ใส่ 'ทั้งทีม' ให้ข้อจำกัด WIP และโยงสาเหตุกับงานค้างทั้งที่โน้ตไม่ได้ระบุ",
     "plugin-krap_was": "B",
     "_item": "t7-03"
    }
@@ -413,7 +413,7 @@
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B อธิบายแต่ละด่านเป็นภาษาผู้จัดการฝ่ายขายได้ง่ายกว่า; A ใช้ศัพท์เทคนิคอังกฤษหนาแน่น แม้ทั้งคู่กล่าวว่าระบบ staging เหมือนจริงทุกอย่างเกินไป",
+    "reason": "B ใช้ภาษาที่ผู้จัดการฝ่ายขายเข้าใจง่ายกว่า ทั้งสองแบบอธิบายครบและอยู่ในสองย่อหน้า",
     "plugin-krap_was": "B",
     "_item": "t8-02"
    }

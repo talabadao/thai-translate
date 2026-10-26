@@ -12,19 +12,19 @@
     "_item": "t1-03"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "natural": "tie",
+    "register": "tie",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เขียนคอมเมนต์ถามใน Jira ได้กระชับ สุภาพ เป็นธรรมชาติ ไม่เยิ่นเย้อและไม่หลุดคุยเรื่องเครื่องมือภายนอก",
+    "reason": "B สั้นกระชับ เหมาะกับการคอมเมนต์ใน Jira ส่วน A มีข้อความส่วนเกินคุยเรื่อง Jira connector ที่ไม่ได้ขอและเกะกะ",
     "plugin-krap_was": "B",
     "_item": "t6-02"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -48,18 +48,18 @@
     "_item": "t1-05"
    },
    {
-    "natural": "base-hint",
+    "natural": "tie",
     "register": "base-hint",
     "terms": "tie",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A จัดตาราง Action Items และแยกหัวข้อความเสี่ยงได้ชัดเจน เป็นรูปแบบบันทึกการประชุมที่หยิบไปใช้งานได้ทันที",
+    "reason": "A จัดโครงสร้าง MoM ชัดเจน แยกประเด็นความเสี่ยงและ Action Items เป็นสัดส่วน ดูเป็นมืออาชีพกว่า B",
     "plugin-krap_was": "B",
     "_item": "t5-07"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "base-hint",
    "terms": "tie",
    "task": "base-hint",
@@ -84,22 +84,22 @@
     "_item": "t1-06"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดรูปแบบประกาศทางการชัดเจน มีคำแนะนำสำหรับพนักงานรองรับล่วงหน้า อ่านเข้าใจง่าย",
+    "natural": "tie",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบถ้วนตามโจทย์ ไม่แต่งเติมนโยบายเอง ส่วน B แต่งเติมนโยบายเรื่องการแจ้งหัวหน้างานและมีข้อความส่วนเกินมาก",
     "plugin-krap_was": "A",
     "_item": "t6-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -121,19 +121,19 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A อธิบายให้ผู้จัดการสายธุรกิจเข้าใจง่ายด้วยภาษาพูดที่เป็นธรรมชาติ เปรียบเทียบเห็นภาพชัดเจน และกระชับครบใน 2 ย่อหน้า",
+    "reason": "A เขียนร้อยเรียงเป็นธรรมชาติ กระชับ เปรียบเทียบเข้าใจง่ายโดยไม่ต้องใส่หัวข้อย่อยและตอบครบตรงประเด็น",
     "plugin-krap_was": "A",
     "_item": "t8-03"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
    "task": "tie",
    "overall": "plugin-krap"
   },
@@ -156,22 +156,22 @@
     "_item": "t2-03"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดโครงสร้างสไลด์รายงาน sprint review ได้ครบถ้วน เป็นมืออาชีพ แยกผลงานเด่นและความเสี่ยงชัดเจน",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A วางโครงเรื่องสไลด์และกระจายเนื้อหาได้ดี พร้อมสคริปต์พูด B ยัดเนื้อหาลงสไลด์แรกแล้วมีแต่วงเล็บเว้นไว้",
     "plugin-krap_was": "A",
     "_item": "t7-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -192,22 +192,22 @@
     "_item": "t2-04"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B วางโครงสร้างสไลด์นำเสนอข้อดี-ข้อจำกัด และแผน PoC ได้อย่างมีชั้นเชิง นำเสนอ technical trade-off ได้รอบด้าน",
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A วางโครงสร้างสไลด์โน้มน้าวใจได้ดี เนื้อหาเชิงเทคนิคสมจริง มีเกณฑ์ตัดสินและแผน pilot ชัดเจน",
     "plugin-krap_was": "A",
     "_item": "t7-06"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -228,22 +228,22 @@
     "_item": "t2-05"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B เขียนอีเมลแจ้งลูกค้าได้สุภาพ ชี้แจงเหตุผลและแนวทางแก้ไขชัดเจน โดยไม่ทิ้งคำลงท้ายแบบเลือกเอง (ค่ะ/ครับ) ค้างไว้ในเนื้อหา",
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A สื่อสารชัดเจน ใช้คำตรงกับงาน tech และการตลาด ไม่อธิบายสับสนแบบ B ที่บอกว่า App Store ไม่ผ่านการตรวจ",
     "plugin-krap_was": "B",
     "_item": "t5-05"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -265,20 +265,20 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
-    "task": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A แปล release notes ได้ลื่นไหล เป็นภาษาไทยที่สละสลวย ขณะที่ B มีสำนวนขัดหูอย่าง \"จ่ายด้วย PromptPay ในแอปได้เลยแล้ว\"",
+    "reason": "A แปลสละสลวยตรงตามสำนวน release notes ภาษาไทย ขณะที่ B มีไวยากรณ์แปลกอย่าง 'ได้เลยแล้ว'",
     "plugin-krap_was": "A",
     "_item": "t8-06"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
-   "task": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -302,10 +302,10 @@
    {
     "natural": "base-hint",
     "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
+    "terms": "tie",
+    "task": "tie",
     "overall": "base-hint",
-    "reason": "B จัดรูปแบบรายงาน incident ถึงระดับผู้บริหารได้ถูกต้องตามมาตรฐานวิศวกรรม (เหตุการณ์, สาเหตุ, ผลกระทบ, การแก้ไข, การป้องกัน)",
+    "reason": "B จัดโครงสร้างสรุป incident แยกสาเหตุ ผลกระทบ การแก้ไข และการป้องกันได้เป็นมืออาชีพ เหมาะสำหรับส่งผู้บริหาร",
     "plugin-krap_was": "A",
     "_item": "t8-05"
    }
@@ -313,8 +313,8 @@
   "final": {
    "natural": "base-hint",
    "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
+   "terms": "tie",
+   "task": "tie",
    "overall": "base-hint"
   },
   "pair": [
@@ -339,9 +339,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A เขียนทัก Slack ขอรีวิวโค้ดด่วนได้กระชับ สุภาพ ให้เกียรติรุ่นพี่ และตรงไปตรงมา ไม่เวิ่นเว้อ",
+    "reason": "A สุภาพและเป็นธรรมชาติสำหรับคุยงานใน Slack ส่วน B มีสำนวนแปลที่ไม่เป็นธรรมชาติ เช่น 'ก็จะเบาใจมากครับ'",
     "plugin-krap_was": "A",
     "_item": "t6-05"
    }
@@ -350,7 +350,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -372,22 +372,22 @@
     "_item": "t3-02"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "natural": "base-hint",
+    "register": "base-hint",
     "terms": "tie",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B เขียนชวนเพื่อนร่วมทีมในไลน์กลุ่มได้กระชับ เป็นกันเอง สนุกสนาน และเป็นธรรมชาติกว่า A ที่จัดรูปแบบเยอะเกินไป",
+    "task": "tie",
+    "overall": "base-hint",
+    "reason": "A ใช้น้ำเสียงสนุกสนานและเป็นกันเองเข้ากับ LINE กลุ่มตามโจทย์ ส่วน B สื่อสารเรียบเฉยไม่เข้ากับบรรยากาศชวนฉลอง",
     "plugin-krap_was": "B",
     "_item": "t6-07"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "natural": "tie",
+   "register": "tie",
    "terms": "tie",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -408,22 +408,22 @@
     "_item": "t3-03"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดรูปแบบคอมเมนต์ใน Jira ชัดเจนเป็นสัดส่วน (สาเหตุ, วิธีแก้, สถานะ) อ่านง่ายสำหรับ QA และทีมงาน",
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและทำตามสั่งครบถ้วน ไม่แต่งเติมส่วนวิธีแก้เอง และไม่มีคำสะกดผิดแบบ B",
     "plugin-krap_was": "A",
     "_item": "t7-05"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -445,20 +445,20 @@
    },
    {
     "natural": "base-hint",
-    "register": "base-hint",
+    "register": "tie",
     "terms": "base-hint",
-    "task": "base-hint",
+    "task": "tie",
     "overall": "base-hint",
-    "reason": "A เขียน Postmortem ได้มาตรฐาน มีตาราง Action Items และสรุปบทเรียนได้ครอบคลุมมิติด้านผลกระทบต่อผู้ใช้งาน",
+    "reason": "A ใช้ศัพท์เทคนิคและภาษาแบบ postmortem ที่ทีมเทคไทยใช้จริง ส่วน B แปลคำว่า idempotency key และใช้คำว่าช่องโหว่ไม่เป็นธรรมชาติ",
     "plugin-krap_was": "B",
     "_item": "t6-01"
    }
   ],
   "final": {
    "natural": "base-hint",
-   "register": "base-hint",
+   "register": "tie",
    "terms": "base-hint",
-   "task": "base-hint",
+   "task": "tie",
    "overall": "base-hint"
   },
   "pair": [
@@ -485,7 +485,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ตอบปฏิเสธ PM ใน Slack ได้กระชับ สุภาพ หนักแน่น และมีเหตุผลรองรับชัดเจนโดยไม่เวิ่นเว้อ",
+    "reason": "A สื่อสารใน Slack ได้เป็นธรรมชาติและกระชับ B เปิดประโยคแปลก และมีคำสะกดผิดในเวอร์ชันสั้น",
     "plugin-krap_was": "A",
     "_item": "t7-07"
    }
@@ -516,22 +516,22 @@
     "_item": "t3-07"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B เขียนรายงาน Bug ใน Ticket ได้ละเอียด ชัดเจน มีขั้นตอนและสภาพแวดล้อมครบถ้วนตามมาตรฐาน QA",
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A สรุปข้อมูลลงแบบฟอร์ม bug ticket ได้กระชับตรงตามโน้ต ส่วน B เติมคำแนะนำและข้อสันนิษฐานเพิ่มโดยไม่จำเป็น",
     "plugin-krap_was": "A",
     "_item": "t6-03"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -554,10 +554,10 @@
    {
     "natural": "base-hint",
     "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
+    "terms": "tie",
+    "task": "tie",
     "overall": "base-hint",
-    "reason": "B เขียน microcopy ภาษาไทยในแอปได้เป็นมืออาชีพ เข้าใจง่าย มีตัวเลือกปุ่มและข้อความขอ permission ที่ถูกต้องตามแนวทาง UX",
+    "reason": "B เขียนข้อความ UI เป็นมืออาชีพตรงตามมาตรฐาน UX ส่วน A ใช้ภาษาพูดเป็นหัวข้อ เช่น เน็ตหลุด",
     "plugin-krap_was": "A",
     "_item": "t5-04"
    }
@@ -565,8 +565,8 @@
   "final": {
    "natural": "base-hint",
    "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
+   "terms": "tie",
+   "task": "tie",
    "overall": "base-hint"
   },
   "pair": [
@@ -588,22 +588,22 @@
     "_item": "t4-02"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B เขียนคอมเมนต์รีวิวโค้ดให้น้องจูเนียร์ได้เป็นกันเอง สุภาพ อธิบายเหตุผลและวิธีแก้อย่างสร้างสรรค์ ช่วยเสริมการเรียนรู้ได้ดี",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ใช้วิธีระบุประเภทคอมเมนต์ (nit/blocking) แบบทีมเทคยุคใหม่ น้ำเสียงเป็นกันเอง ชัดเจน และไม่ออกนอกคำสั่ง",
     "plugin-krap_was": "A",
     "_item": "t8-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -625,18 +625,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A ใช้ภาษาและคำทับศัพท์ที่ dev ไทยพูดจริงในชีวิตประจำวัน เช่น \"test\", \"test suite\" แทนคำแปลตรงตัวอย่าง \"ชุดเทสต์\" ใน B",
+    "reason": "A แปลลื่นไหลและใช้ศัพท์ที่ dev ไทยใช้จริง B แปลตรงตัวจนแข็ง เช่น คำว่า 'ชุดเทสต์' และ 'emulator ที่เปิดอยู่'",
     "plugin-krap_was": "A",
     "_item": "t6-08"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "plugin-krap",
    "task": "tie",
    "overall": "plugin-krap"

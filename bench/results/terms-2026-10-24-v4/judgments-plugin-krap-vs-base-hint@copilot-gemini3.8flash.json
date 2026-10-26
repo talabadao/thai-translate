@@ -14,10 +14,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
-    "task": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "A เขียนคอมเมนต์ใน Jira ได้กระชับ ตรงประเด็นแบบที่ dev ไทยสื่อสารกันจริง ไม่เวิ่นเว้อ",
+    "reason": "A กระชับ เป็นธรรมชาติแบบที่ dev เขียนใน Jira จริง ไม่แบ่งหัวข้อย่อยเวิ่นเว้อและไม่มีครับ/ค่ะ",
     "plugin-krap_was": "A",
     "_item": "t7-01"
    }
@@ -26,7 +26,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -48,22 +48,22 @@
     "_item": "t1-02"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดหมวดหมู่เอกสาร API ชัดเจน อธิบายครบถ้วน และคงศัพท์เทคนิคภาษาอังกฤษตามที่ dev นิยมใช้",
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A แปลตรงไปตรงมา ใช้ศัพท์เทคนิคทับศัพท์แบบที่ dev คุ้นเคย ไม่เติมคำอธิบายส่วนเกินและหมายเหตุเกะกะ",
     "plugin-krap_was": "A",
     "_item": "t7-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -89,7 +89,7 @@
     "terms": "plugin-krap",
     "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B ใช้ภาษาและศัพท์เทคนิคที่ทีมเดฟไทยใช้จริงอย่างเป็นธรรมชาติ เช่น \"แตก feature branch\", \"ขึ้น staging\", \"แก้ในเครื่อง\"",
+    "reason": "B ใช้ภาษาที่ทีม dev ไทยพูดจริงอย่างเป็นธรรมชาติ เช่น แตก branch, ขึ้น staging และ e2e test",
     "plugin-krap_was": "B",
     "_item": "t5-08"
    }
@@ -120,22 +120,22 @@
     "_item": "t1-07"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B สรุป incident สำหรับผู้บริหารได้ดีมาก แปลศัพท์เทคนิคเป็นภาษาเข้าใจง่าย จัดหมวดหมู่ชัดเจนสำหรับรายงานระดับบริหาร",
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A ย่อยศัพท์เทคนิคให้ผู้บริหารเข้าใจง่าย ไม่แปลตรงตัวเป็นศัพท์เฉพาะทาง เช่น ตารางข้อมูลถูกล็อก",
     "plugin-krap_was": "A",
     "_item": "t5-02"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -161,7 +161,7 @@
     "terms": "base-hint",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A เขียน PR description ได้ละเอียด เป็นมืออาชีพ มีตัวอย่าง diff และขั้นตอน rollout ชัดเจน ไม่มีลายน้ำเครื่องมือ",
+    "reason": "A โครงสร้าง PR ชัดเจน ภาษาเป็นธรรมชาติสำหรับทีม dev ครบถ้วน ไม่มีข้อความขยะต่อท้ายเหมือน B",
     "plugin-krap_was": "B",
     "_item": "t5-01"
    }
@@ -192,22 +192,22 @@
     "_item": "t2-02"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B ใช้ภาษาที่ผู้ใช้แอปไทยเข้าใจจริง เช่น \"แอปเด้งออก\" สละสลวยและเป็นธรรมชาติกว่า \"แอปปิดตัวเอง\" ของ A",
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A แปลเข้ากับภาษาผู้ใช้ทั่วไปได้ดี สละสลวย ไม่แปลตรงตัวเป็นระบบจัดเก็บข้อมูลแบบ B",
     "plugin-krap_was": "B",
     "_item": "t7-08"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -230,10 +230,10 @@
    {
     "natural": "base-hint",
     "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
     "overall": "base-hint",
-    "reason": "B ร่างอีเมลแจ้งลูกค้าองค์กร (IT ธนาคาร) ได้เป็นมืออาชีพ มีขั้นตอนแนะนำและช่องทางซัพพอร์ตครบถ้วน",
+    "reason": "B สื่อสารกับลูกค้าธนาคารได้เป็นมืออาชีพและลื่นไหลกว่า ส่วน A มีรูปประโยคแปลตรงตัวอย่าง 'จะเป็น deprecated'",
     "plugin-krap_was": "A",
     "_item": "t8-01"
    }
@@ -241,8 +241,8 @@
   "final": {
    "natural": "base-hint",
    "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
+   "terms": "tie",
+   "task": "tie",
    "overall": "base-hint"
   },
   "pair": [
@@ -264,22 +264,22 @@
     "_item": "t3-06"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "A จัดโครงสร้างประกาศ Incident ใน Slack ชัดเจน แจ้งสถานะและกำหนดการอัปเดตถัดไปได้เป็นมืออาชีพ",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับ เป็นธรรมชาติของการแจ้งเตือนใน Slack ทีม dev ไม่เติมข้อมูลหรือใส่ code block เกะกะ",
     "plugin-krap_was": "B",
     "_item": "t5-03"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -300,22 +300,22 @@
     "_item": "t3-08"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B วาง Test Plan ได้ละเอียด ครอบคลุมทั้งกรณี Edge Cases, ตารางเปรียบเทียบเครื่องจริง/จำลอง และแนวทาง CI/UAT ชัดเจนมาก",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ร่างสั้นกระชับตรงตามโจทย์ ครอบคลุมครบทุกข้อ และใช้ภาษาเหมาะสม ไม่ใช้คำสแลงอย่างฆ่าแอป",
     "plugin-krap_was": "A",
     "_item": "t5-06"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -336,22 +336,22 @@
     "_item": "t4-03"
    },
    {
-    "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B จัดทำเอกสาร Onboarding ได้สมบูรณ์แบบ มีแผนภาพสรุป ตาราง conventional commits และ Checklist ก่อนเปิด PR ชัดเจนมาก",
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A ครบถ้วนตามโจทย์ โครงสร้างชัดเจน เหมาะเป็น onboarding doc ส่วน B เติม checklist และข้อสันนิษฐานเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t6-06"
    }
   ],
   "final": {
-   "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -374,10 +374,10 @@
    {
     "natural": "base-hint",
     "register": "base-hint",
-    "terms": "base-hint",
+    "terms": "tie",
     "task": "base-hint",
     "overall": "base-hint",
-    "reason": "A สรุป Retro ได้เป็นระเบียบ ใช้ตาราง Action Items ชัดเจน และมีบทวิเคราะห์ภาพรวมสรุปสั้นๆ ที่เป็นประโยชน์ต่อทีม",
+    "reason": "A จัดรูปแบบสรุปอ่านง่าย ภาษาธรรมชาติแบบมืออาชีพ สรุปภาพรวมได้ดี ไม่ใช้คำห้วนแบบ B",
     "plugin-krap_was": "B",
     "_item": "t7-03"
    }
@@ -385,7 +385,7 @@
   "final": {
    "natural": "base-hint",
    "register": "base-hint",
-   "terms": "base-hint",
+   "terms": "tie",
    "task": "base-hint",
    "overall": "base-hint"
   },
@@ -408,22 +408,22 @@
     "_item": "t4-06"
    },
    {
-    "natural": "plugin-krap",
-    "register": "plugin-krap",
-    "terms": "plugin-krap",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "B อธิบายเปรียบเทียบเป็นภาพสายพานตรวจคุณภาพได้เห็นภาพชัดเจน เชื่อมโยงประโยชน์สู่มุมมองงานขายได้อย่างเข้าใจง่ายและเป็นธรรมชาติ",
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อธิบายเห็นภาพและยกตัวอย่างงานขายได้ดี ระบุคำศัพท์เทคนิคครบถ้วนและเชื่อมโยงกับประโยชน์ทางธุรกิจได้ชัดเจน",
     "plugin-krap_was": "B",
     "_item": "t8-02"
    }
   ],
   "final": {
-   "natural": "plugin-krap",
-   "register": "plugin-krap",
-   "terms": "plugin-krap",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",

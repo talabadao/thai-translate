@@ -17,7 +17,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B ถามสองข้อตามที่ติดงานพอดี A เดาค่า status และขอ Swagger เกินคำขอ",
+    "reason": "B เหมือนคอมเมนต์จริง ถามครบตามที่ขอ A ถามเกินและมีข้อความระบบเกะกะ",
     "plugin-krap_was": "B",
     "_item": "t6-02"
    }
@@ -51,9 +51,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
+    "task": "tie",
     "overall": "plugin-krap",
-    "reason": "B เป็น MoM สั้นครบนกแบงค์และนัดจันทร์ A ตั้งเดดไลน์ให้แบงค์เองและสะกดน๊อค",
+    "reason": "B โทน MoM ทีมไทย คุณนก พี่แบงค์ ครบประเด็น โดยไม่ยัดตารางหรือเชิงอรรถเกิน",
     "plugin-krap_was": "B",
     "_item": "t5-07"
    }
@@ -62,7 +62,7 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
+   "task": "tie",
    "overall": "plugin-krap"
   },
   "pair": [
@@ -84,22 +84,22 @@
     "_item": "t1-06"
    },
    {
-    "natural": "base-hint",
-    "register": "tie",
-    "terms": "tie",
-    "task": "base-hint",
-    "overall": "base-hint",
-    "reason": "B เตือนวันไม่ตรงปฏิทินโดยไม่แก้วันที่ผิด A ใส่วันอาทิตย์ที่ 2 พ.ย. ซึ่งเลื่อนเอง",
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A โทนประกาศทางการครบเรื่องที่ขอ B แต่งเหตุผลปิดระบบและวิธีลาเอง",
     "plugin-krap_was": "A",
     "_item": "t6-04"
    }
   ],
   "final": {
-   "natural": "base-hint",
+   "natural": "tie",
    "register": "tie",
    "terms": "tie",
-   "task": "base-hint",
-   "overall": "base-hint"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -122,10 +122,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
-    "task": "tie",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A อธิบาย flaky ให้ธุรกิจสั้นสองย่อหน้าตามขอ B ใช้เปรียบเทียบซ้อนจนยาวเกิน",
+    "reason": "A เป็นสองย่อหน้าภาษาระดับผู้จัดการ B มีหัวข้อมาร์กดาวน์และคำในทีมอย่างเทสแดง",
     "plugin-krap_was": "A",
     "_item": "t8-03"
    }
@@ -158,10 +158,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ได้สไลด์ห้าหน้าจากข้อมูลที่มี B เว้นวงเล็บให้เติมจนยังใช้บรรยายไม่ได้",
+    "reason": "A ได้เนื้อหา 5 หน้าให้หัวหน้าฝ่ายใช้ได้ B เว้นวงเล็บและคำแนะนำเกิน",
     "plugin-krap_was": "A",
     "_item": "t7-04"
    }
@@ -195,9 +195,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "plugin-krap",
-    "overall": "plugin-krap",
-    "reason": "A เป็นโครงเสนอให้ตัดสินใจ ครบ YAML flaky CI และข้อจำกัด B ไล่ปัญหา Appium ที่ไม่ได้ให้มา",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B โครงตามเหตุผลที่ให้ ไม่ล็อกแผน ระยะเวลา และรายการ flow ที่ไม่ได้ขอ",
     "plugin-krap_was": "A",
     "_item": "t7-06"
    }
@@ -206,8 +206,8 @@
    "natural": "plugin-krap",
    "register": "plugin-krap",
    "terms": "tie",
-   "task": "plugin-krap",
-   "overall": "plugin-krap"
+   "task": "tie",
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -233,7 +233,7 @@
     "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B เมลถึงการตลาดสุภาพ ใช้ครับตลอด อธิบายความเป็นส่วนตัว A สลับค่ะครับและคงคำว่า reject",
+    "reason": "B ส่งลูกค้าได้เลย อธิบาย privacy เป็นภาษาคน ลงท้ายคงที่ ไม่มีค่ะ/ครับและเชิงอรรถเกะกะ",
     "plugin-krap_was": "B",
     "_item": "t5-05"
    }
@@ -265,21 +265,21 @@
    },
    {
     "natural": "base-hint",
-    "register": "base-hint",
-    "terms": "base-hint",
-    "task": "tie",
-    "overall": "base-hint",
-    "reason": "B น้ำเสียงโน้ตสโตร์กันเอง คง PromptPay ตามที่คนไทยใช้ A แข็งกว่าและทับศัพท์พร้อมเพย์",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A โทนร้านค้า ใช้พร้อมเพย์และชื่อเมนูระบบ B กันเองกว่าแต่มีหมายเหตุเลือกได้ที่ไม่ได้ขอ",
     "plugin-krap_was": "A",
     "_item": "t8-06"
    }
   ],
   "final": {
    "natural": "base-hint",
-   "register": "base-hint",
-   "terms": "base-hint",
+   "register": "tie",
+   "terms": "tie",
    "task": "tie",
-   "overall": "base-hint"
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -305,7 +305,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A เมลถึงไดเรกเตอร์สั้นครบเวลาคนกระทบและแก้แล้ว B แบ่งหัวข้อรายงานยาวเกิน",
+    "reason": "A กระชับเข้า director ครบข้อเท็จจริง B ยัดหัวข้อและชวนส่งข้อมูลเพิ่ม ทั้งคู่ใส่วันที่เอง",
     "plugin-krap_was": "A",
     "_item": "t8-05"
    }
@@ -341,7 +341,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A สแล็กถึงพี่ต้นสั้นครบ PR และโค้ดฟรีซ B มีอิโมจิและขอให้ดูช่วงเที่ยงเกินคำขอ",
+    "reason": "A สั้นเหมือนสแล็กถึงรุ่นพี่ B ยืดและกำหนดช่วงเที่ยงเอง",
     "plugin-krap_was": "A",
     "_item": "t6-05"
    }
@@ -375,9 +375,9 @@
     "natural": "plugin-krap",
     "register": "plugin-krap",
     "terms": "tie",
-    "task": "tie",
+    "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B กันเองสนุกพอดีสำหรับไลน์ทีม A ยืดอิโมจิและประโยคจ้าาาจนเด็กเกิน",
+    "reason": "B เหมือนพิมพ์ไลน์กลุ่มจริง ชวนและให้โหวตครบ A จัดฉากและมีคำแนะนำเกิน",
     "plugin-krap_was": "B",
     "_item": "t6-07"
    }
@@ -413,7 +413,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A คอมเมนต์ Jira บอกแค่ที่เกิด แก้ และ staging B เดาวิธี bind CameraX เอง",
+    "reason": "A เขียนตามที่ขอเป๊ะ ไม่แต่งวิธีแก้หรือกรณีปฏิเสธ permission",
     "plugin-krap_was": "A",
     "_item": "t7-05"
    }
@@ -449,7 +449,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "B โพสต์มอร์เทมสั้นครบคน เหตุ และบทเรียน A เดาว่าผู้ใช้อาจถอนแอปและยืดตาราง",
+    "reason": "B กระชับตามข้อมูลที่มี A เดาผลกระทบและเติมตารางกับบทเรียนที่ไม่ได้ขอ",
     "plugin-krap_was": "B",
     "_item": "t6-01"
    }
@@ -485,7 +485,7 @@
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ตอบพีเอ็มสั้น งานเต็ม มี P1 และขอเลื่อนสปรินต์หน้า B มีตัวเลือกต่อรองยาวเกินสแล็ก",
+    "reason": "A สั้นแบบ Slack จริง ครบเหตุผลและข้อเสนอ ไม่เปิดต่อรองเกินคำขอ",
     "plugin-krap_was": "A",
     "_item": "t7-07"
    }
@@ -518,10 +518,10 @@
    {
     "natural": "plugin-krap",
     "register": "plugin-krap",
-    "terms": "tie",
+    "terms": "plugin-krap",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A ตั๋วบั๊กกระชับ ครบสเต็ป expected และเครื่อง B มีหมายเหตุเดาสcope เกินโน้ต",
+    "reason": "A เขียนบั๊กตามโน้ตครบ ไม่เติมขั้นตอนหรือหมายเหตุที่ไม่มีในต้นทาง",
     "plugin-krap_was": "A",
     "_item": "t6-03"
    }
@@ -553,11 +553,11 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "tie",
+    "register": "base-hint",
     "terms": "tie",
     "task": "base-hint",
-    "overall": "plugin-krap",
-    "reason": "A ข้อความเน็ตหลุดไม่จูงให้จ่ายซ้ำ B มีปุ่มลองใหม่ตามขอแต่ invent คืนเงินสามถึงห้าวัน",
+    "overall": "tie",
+    "reason": "A ภาษาแอปธรรมชาติกว่าแต่ไม่ให้ปุ่มลองใหม่ B ครบสี่ข้อแต่ยาวและปั้นนโยบายคืนเงิน",
     "plugin-krap_was": "A",
     "_item": "t5-04"
    }
@@ -567,7 +567,7 @@
    "register": "tie",
    "terms": "tie",
    "task": "base-hint",
-   "overall": "plugin-krap"
+   "overall": "tie"
   },
   "pair": [
    "plugin-krap",
@@ -589,18 +589,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "base-hint",
     "terms": "tie",
     "task": "plugin-krap",
     "overall": "plugin-krap",
-    "reason": "A คอมเมนต์รีวิวกันเองชัด แยก nit กับ blocking B มีอิโมจิและสรุปท้ายเกินสามจุด",
+    "reason": "A แยก 3 จุดน้ำเสียงพี่ทีมชัด B กันเองกว่าแต่มีสรุป อิโมจิ และข้อเสนอโทนเกินขอ",
     "plugin-krap_was": "A",
     "_item": "t8-04"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "tie",
    "task": "plugin-krap",
    "overall": "plugin-krap"
@@ -625,18 +625,18 @@
    },
    {
     "natural": "plugin-krap",
-    "register": "plugin-krap",
+    "register": "tie",
     "terms": "plugin-krap",
-    "task": "tie",
+    "task": "base-hint",
     "overall": "plugin-krap",
-    "reason": "A คง test Maestro emulator แบบเดฟไทยอ่าน README B แปลเป็นเทสต์ชุดเทสต์จนแปลตรงตัว",
+    "reason": "A ศัพท์แบบทีม dev ไทย B แปลเป็นเทสต์และค่า config จนเหมือนภาษาแปล",
     "plugin-krap_was": "A",
     "_item": "t6-08"
    }
   ],
   "final": {
    "natural": "plugin-krap",
-   "register": "plugin-krap",
+   "register": "tie",
    "terms": "plugin-krap",
    "task": "tie",
    "overall": "plugin-krap"
