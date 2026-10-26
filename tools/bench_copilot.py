@@ -39,15 +39,46 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 PAIR = ("plugin-krap", "base-hint")
-# (group, result folder, task file): group g = outside tech, t = tech team work
-SETS = [
-    ("g", "bench/results/general-2026-10-24", "bench/tasks-general.json"),
-    ("t", "bench/results/2026-10-24-v4", "bench/tasks.json"),
-    ("t", "bench/results/terms-2026-10-24-v4", "bench/tasks-terms.json"),
-]
-GROUP_NAMES = {"g": "งานนอกสายเทค", "t": "งานทีมเทค"}
+# One round = one set of answers judged together. (group, result folder, task file):
+# group g = outside tech, t = tech team work, h = held-out tasks written before the round's fixes
+ROUNDS = {
+    "v4": {"dir": "bench/results/copilot-judge", "sets": [
+        ("g", "bench/results/general-2026-10-24", "bench/tasks-general.json"),
+        ("t", "bench/results/2026-10-24-v4", "bench/tasks.json"),
+        ("t", "bench/results/terms-2026-10-24-v4", "bench/tasks-terms.json"),
+    ]},
+    # plugin answers regenerated after the fixes from the v4 loss analysis; the base-hint answers
+    # are the v4 ones, so only the plugin side changed
+    "v5": {"dir": "bench/results/copilot-judge/v5", "previous": "v4", "sets": [
+        ("g", "bench/results/general-2026-10-26-v5", "bench/tasks-general.json"),
+        ("t", "bench/results/2026-10-26-v5", "bench/tasks.json"),
+        ("t", "bench/results/terms-2026-10-26-v5", "bench/tasks-terms.json"),
+        ("h", "bench/results/heldout-2026-10-26", "bench/tasks-heldout.json"),
+    ]},
+}
+DEFAULT_ROUND = "v4"
+SETS = ROUNDS[DEFAULT_ROUND]["sets"]
+ROUND = DEFAULT_ROUND
+GROUP_NAMES = {"g": "งานนอกสายเทค", "t": "งานทีมเทค", "h": "held-out"}
 KEY_PATH = ROOT / "bench" / "results" / "copilot-judge" / "key.json"
 REPORT_PATH = ROOT / "bench" / "results" / "copilot-judge" / "README.md"
+
+
+def use_round(name: str) -> None:
+    """Point SETS, KEY_PATH and REPORT_PATH at one round (relative to ROOT, so tests can move it)."""
+    global SETS, KEY_PATH, REPORT_PATH, ROUND
+    r = ROUNDS[name]
+    SETS, ROUND = r["sets"], name
+    KEY_PATH = ROOT / r["dir"] / "key.json"
+    REPORT_PATH = ROOT / r["dir"] / "README.md"
+
+
+def groups_of(sets=None) -> list:
+    out = []
+    for g, _f, _t in (sets or SETS):
+        if g not in out:
+            out.append(g)
+    return out
 FIELDS = ("natural", "register", "terms", "task", "overall")
 CLAUDE_JUDGES = ("opus", "fable", "haiku", "sonnet")
 
@@ -98,7 +129,7 @@ def cmd_export(args) -> int:
     (out / ".github" / "prompts").mkdir(parents=True, exist_ok=True)
     key = {"pair": list(PAIR), "items": {}, "packets": {}}
     items = collect_items()
-    for group in ("g", "t"):
+    for group in groups_of():
         mine = [x for x in items if x[0] == group]
         n_packet = 0
         for order in (1, 2):
@@ -130,16 +161,22 @@ def cmd_export(args) -> int:
     prompt = PROMPT_TEMPLATE.format(persona=persona, criteria=criteria, order1=order1, order2=order2)
     (out / ".github" / "prompts" / "thai-judge.prompt.md").write_text(prompt, encoding="utf-8")
     packets = sorted(key["packets"], key=lambda p: (p[0], int(p[1:])))
+    by_group = "\n".join("- %s: %s" % (GROUP_NAMES[g], " ".join(p for p in packets if p[0] == g))
+                         for g in groups_of())
     (out / "README.md").write_text(GUIDE_TEMPLATE.format(
         packets=" ".join(packets), n=len(packets), order1=order1, order2=order2,
         order1_csv=order1.replace(" ", ","), order2_csv=order2.replace(" ", ","),
-        g=" ".join(p for p in packets if p[0] == "g"), t=" ".join(p for p in packets if p[0] == "t")),
+        by_group=by_group, round=ROUND, round_flag="" if ROUND == DEFAULT_ROUND else " --round " + ROUND),
         encoding="utf-8")
     KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
     KEY_PATH.write_text(json.dumps(key, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote %d packets (%d items) to %s" % (len(packets), len(key["items"]), out))
     print("key (keep out of the judge folder): %s" % KEY_PATH)
     return 0
+
+
+def _round_flag() -> str:
+    return "" if ROUND == DEFAULT_ROUND else " --round " + ROUND
 
 
 def _packet_sort_key(name: str):
@@ -194,8 +231,8 @@ def cmd_plan(args) -> int:
         "## รวมผล",
         "",
         "```bash",
-        "python3 tools/bench_copilot.py import --from %s" % src,
-        "python3 tools/bench_copilot.py report",
+        "python3 tools/bench_copilot.py%s import --from %s" % (_round_flag(), src),
+        "python3 tools/bench_copilot.py%s report" % _round_flag(),
         "```",
         "",
         "สถานะตอนสร้างไฟล์: %d/%d commands มีไฟล์ verdict แล้ว" % (done, total),
@@ -242,14 +279,19 @@ judge ต้องไม่เห็นโจทย์เดียวกัน�
 5. ถ้า model ทำไม่ครบทุกชุดในครั้งเดียว ให้สั่งชุดที่เหลือในแชตเดียวกันได้ ตราบใดที่เป็นลำดับเดียวกัน
 6. ใช้ชื่อ model เดิมทุกชุดของ model เดียวกัน เช่น `gpt-6` หรือ `gemini-4-argon`
 
-ทั้งหมด {n} ชุด
-- งานนอกสายเทค: {g}
-- งานทีมเทค: {t}
+ทั้งหมด {n} ชุด (รอบ {round})
+{by_group}
+
+หรือรันจาก terminal ด้วย Copilot CLI (แต่ละชุดได้ session ใหม่ สองลำดับจึงเป็นอิสระต่อกัน):
+
+```bash
+python3 tools/bench_copilot.py{round_flag} cli --from <path ของโฟลเดอร์นี้> --models <model id>=<ชื่อโฟลเดอร์>
+```
 
 ถ้าจะเตรียมรายการคำสั่งให้หลาย model พร้อมกัน ให้รันจาก repo:
 
 ```bash
-python3 tools/bench_copilot.py plan --from <path ของโฟลเดอร์นี้> --models <model-1>,<model-2>
+python3 tools/bench_copilot.py{round_flag} plan --from <path ของโฟลเดอร์นี้> --models <model-1>,<model-2>
 ```
 
 ถ้า model ตอบเป็น code block แทนการเขียนไฟล์ ให้ก๊อปบรรทัด JSON ไปบันทึกเป็น `verdicts/<ชื่อ model>/<ชุด>.jsonl` เอง
@@ -257,8 +299,8 @@ python3 tools/bench_copilot.py plan --from <path ของโฟลเดอร�
 เสร็จแล้วกลับไปที่โฟลเดอร์ repo แล้วรัน:
 
 ```bash
-python3 tools/bench_copilot.py import --from <path ของโฟลเดอร์นี้>
-python3 tools/bench_copilot.py report
+python3 tools/bench_copilot.py{round_flag} import --from <path ของโฟลเดอร์นี้>
+python3 tools/bench_copilot.py{round_flag} report
 ```
 """
 
@@ -433,9 +475,9 @@ def cmd_import(args) -> int:
     return status
 
 
-def available_judges():
+def available_judges(sets=None):
     judges = []
-    for _g, folder, _t in SETS:
+    for _g, folder, _t in (sets or SETS):
         for p in (ROOT / folder).glob("judgments-%s-vs-%s*.json" % PAIR):
             m = re.search(r"@(.+)\.json$", p.name)
             name = m.group(1) if m else "opus"
@@ -457,16 +499,17 @@ def mirrored(first: str, second: str) -> bool:
     return difflib.SequenceMatcher(None, swapped, second).ratio() >= 0.85
 
 
-def judge_checks(judges):
+def judge_checks(judges, sets=None):
     """Per judge, over all tasks: both-order and first-order results per group, how often the two
     orders agree, how often the second reason mirrors the first, and how often the shorter answer wins."""
     from bench_stats import load
     a, b = PAIR
+    sets = sets or SETS
     rows = {}
     for j in judges:
-        r = {"both": {"g": [0, 0, 0], "t": [0, 0, 0]}, "first": {"g": [0, 0, 0], "t": [0, 0, 0]},
+        r = {"both": {g: [0, 0, 0] for g in groups_of(sets)}, "first": {g: [0, 0, 0] for g in groups_of(sets)},
              "tasks": 0, "agree": 0, "mirror": 0, "short": 0, "decisive": 0}
-        for group, folder, _t in SETS:
+        for group, folder, _t in sets:
             data = load(ROOT / folder, PAIR, j)
             if not data:
                 continue
@@ -506,19 +549,42 @@ def length_summary():
     return shorter, len(ratios), ratios[len(ratios) // 2] if ratios else 0.0
 
 
-def majority_votes(copilot, independent):
+def task_outcomes(judges, mode="both", sets=None):
+    """(group, task) -> "win" | "loss" | "none": more than half of the judges (ties count as votes)
+    pick the plugin, pick the other arm, or neither."""
+    from bench_stats import load
+    a, b = PAIR
+    out = {}
+    for group, folder, _t in (sets or SETS):
+        data = {j: load(ROOT / folder, PAIR, j) for j in judges}
+        data = {j: d for j, d in data.items() if d}
+        for task in sorted({t for d in data.values() for t in d}):
+            votes = []
+            for d in data.values():
+                v = d.get(task)
+                if v and len(v.get("verdicts") or []) == 2:
+                    votes.append(v["verdicts"][0].get("overall") if mode == "first" else v["final"].get("overall"))
+            need = len(votes) // 2 + 1
+            out[(group, task)] = ("win" if votes.count(a) >= need else "loss" if votes.count(b) >= need else "none",
+                                  votes.count(a), votes.count(b))
+    return out
+
+
+def majority_votes(copilot, independent, claude=("opus", "fable", "haiku")):
     """Per-task majority of several judges -> win/loss/tie per group, plus the tasks Copilot judges lose."""
     from bench_stats import load
     a, b = PAIR
     groups = [("judge ค่ายอื่นทั้งหมด %d ตัว, ลำดับแรก" % len(copilot), copilot, "first")]
     if independent:
         groups.append(("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว, สองลำดับ" % len(independent), independent, "both"))
-    groups.append(("Claude (opus, fable, haiku), สองลำดับ", [j for j in ("opus", "fable", "haiku")], "both"))
+    claude = list(claude)
+    if claude:
+        groups.append(("Claude (%s), สองลำดับ" % ", ".join(claude), claude, "both"))
     rows, losses = [], []
     # tasks not won: by the independent judges over both orders when there are enough of them
     loss_judges, loss_mode = (independent, "both") if len(independent) >= 3 else (copilot, "first")
     for label, judges, mode in groups:
-        res = {"g": [0, 0, 0], "t": [0, 0, 0]}
+        res = {g: [0, 0, 0] for g in groups_of()}
         for group, folder, _t in SETS:
             data = {j: load(ROOT / folder, PAIR, j) for j in judges}
             data = {j: d for j, d in data.items() if d}
@@ -542,6 +608,26 @@ def _wlt(x):
     return "%d-%d-%d" % tuple(x)
 
 
+def compare_previous(independent):
+    """Per-task majority of this round's independent judges against the previous round's, for the
+    judges present in both rounds; held-out tasks have no previous answer."""
+    prev_name = ROUNDS[ROUND].get("previous")
+    if not prev_name:
+        return None
+    prev_sets = ROUNDS[prev_name]["sets"]
+    prev_judges = set(available_judges(prev_sets))
+    judges = [j for j in independent if j in prev_judges]
+    if len(judges) < 3:
+        return None
+    now = task_outcomes(judges, "both")
+    before = task_outcomes(judges, "both", prev_sets)
+    rows = []
+    for key, (res, pa, pb) in sorted(now.items()):
+        if key in before:
+            rows.append((key, before[key], (res, pa, pb)))
+    return {"previous": prev_name, "judges": judges, "rows": rows}
+
+
 def cmd_report(args) -> int:
     from bench_stats import sign_p
     judges = available_judges()
@@ -549,35 +635,40 @@ def cmd_report(args) -> int:
     if not copilot:
         print("no Copilot judgments yet: run export, judge in VS Code, then import", file=sys.stderr)
         return 2
+    groups = groups_of()
     rows = judge_checks(judges)
     shorter, n_pairs, median_ratio = length_summary()
-    parts = ["# judge จากค่ายอื่น (GitHub Copilot)", "",
+    parts = ["# judge จากค่ายอื่น (GitHub Copilot) รอบ %s" % ROUND, "",
              "judge ทุกตัวอ่านคำตอบชุดเดียวกัน (%s เทียบ %s) ด้วยเกณฑ์เดียวกับ `bench.py judge` ตัวที่ขึ้นต้นด้วย "
-             "`copilot-` ตัดสินผ่าน Copilot Chat ใน VS Code (`tools/bench_copilot.py`) ชุดละไม่เกิน %d ข้อ "
-             "ทุกโจทย์ถูกตัดสินสองครั้งโดยสลับตำแหน่ง A/B" % (PAIR[0], PAIR[1], args.batch), "",
-             "## สรุปทุก judge", "",
-             "- **สองลำดับ:** นับชนะเมื่อการตัดสินทั้งสองครั้งตรงกัน ไม่ตรงนับเสมอ",
-             "- **ลำดับแรก:** ใช้แค่การตัดสินในชุดลำดับแรกของแต่ละโจทย์ (g1–g2, t1–t4 · Claude: การเรียกครั้งแรก) "
-             "ตำแหน่ง A/B สุ่มไว้แล้ว อคติเรื่องตำแหน่งจึงทำให้ผลแกว่ง แต่ไม่เอียงไปฝั่งใด",
-             "- **เหตุผลลอก:** สัดส่วนโจทย์ที่เหตุผลครั้งที่สองคือเหตุผลครั้งแรกแค่สลับ A กับ B "
-             "แปลว่า judge เห็นคำตัดสินเดิมของตัวเอง สองลำดับจึงไม่เป็นอิสระต่อกัน",
-             "- **เลือกตัวที่สั้นกว่า:** สัดส่วนคำตัดสินที่เลือกคำตอบที่สั้นกว่า", "",
-             "| judge | นอกสายเทค สองลำดับ | ทีมเทค สองลำดับ | ลำดับแรก ทั้งหมด (ชนะ-แพ้-เสมอ) | sign test ลำดับแรก | สองลำดับตรงกัน | เหตุผลลอก | เลือกตัวที่สั้นกว่า |",
-             "|---|---|---|---|---|---|---|---|"]
+             "`copilot-` ตัดสินผ่าน GitHub Copilot (`tools/bench_copilot.py`) ชุดละไม่เกิน %d ข้อ "
+             "ทุกโจทย์ถูกตัดสินสองครั้งโดยสลับตำแหน่ง A/B" % (PAIR[0], PAIR[1], args.batch), ""]
+    if "h" in groups:
+        parts += ["held-out คือโจทย์ใน `bench/tasks-heldout.json` ที่เขียนไว้ก่อนแก้ skill รอบนี้และไม่ได้ใช้ปรับอะไร "
+                  "ใช้ดูว่าการแก้ใช้ได้กับโจทย์ที่ไม่เคยเห็น ไม่ใช่แค่โจทย์ที่แพ้", ""]
+    parts += ["## สรุปทุก judge", "",
+              "- **สองลำดับ:** นับชนะเมื่อการตัดสินทั้งสองครั้งตรงกัน ไม่ตรงนับเสมอ",
+              "- **ลำดับแรก:** ใช้แค่การตัดสินในชุดลำดับแรกของแต่ละโจทย์ (Claude: การเรียกครั้งแรก) "
+              "ตำแหน่ง A/B สุ่มไว้แล้ว อคติเรื่องตำแหน่งจึงทำให้ผลแกว่ง แต่ไม่เอียงไปฝั่งใด",
+              "- **เหตุผลลอก:** สัดส่วนโจทย์ที่เหตุผลครั้งที่สองคือเหตุผลครั้งแรกแค่สลับ A กับ B "
+              "แปลว่า judge เห็นคำตัดสินเดิมของตัวเอง สองลำดับจึงไม่เป็นอิสระต่อกัน",
+              "- **เลือกตัวที่สั้นกว่า:** สัดส่วนคำตัดสินที่เลือกคำตอบที่สั้นกว่า", "",
+              "| judge | %s | ลำดับแรก ทั้งหมด (ชนะ-แพ้-เสมอ) | sign test ลำดับแรก | สองลำดับตรงกัน | เหตุผลลอก | เลือกตัวที่สั้นกว่า |"
+              % " | ".join("%s สองลำดับ" % GROUP_NAMES[g] for g in groups),
+              "|---|%s---|---|---|---|---|" % ("---|" * len(groups))]
     for j in judges:
         r = rows.get(j)
         if not r:
             continue
-        first = [r["first"]["g"][k] + r["first"]["t"][k] for k in range(3)]
-        g_both = _wlt(r["both"]["g"]) if sum(r["both"]["g"]) else "–"
-        t_both = _wlt(r["both"]["t"]) if sum(r["both"]["t"]) else "–"
-        parts.append("| %s | %s | %s | %s | p = %.3f | %.0f%% | %.0f%% | %.0f%% |" % (
-            j, g_both, t_both, _wlt(first), sign_p(first[0], first[1]),
+        first = [sum(r["first"][g][k] for g in groups) for k in range(3)]
+        per_group = " | ".join(_wlt(r["both"][g]) if sum(r["both"][g]) else "–" for g in groups)
+        parts.append("| %s | %s | %s | p = %.3f | %.0f%% | %.0f%% | %.0f%% |" % (
+            j, per_group, _wlt(first), sign_p(first[0], first[1]),
             100.0 * r["agree"] / r["tasks"], 100.0 * r["mirror"] / r["tasks"],
             100.0 * r["short"] / r["decisive"] if r["decisive"] else 0))
     independent = [j for j in copilot if j in rows and rows[j]["mirror"] <= 0.1 * rows[j]["tasks"]]
     copied = [j for j in copilot if j in rows and j not in independent]
-    majority = majority_votes(copilot, independent)
+    claude = [j for j in ("opus", "fable", "haiku") if j in judges]
+    majority = majority_votes(copilot, independent, claude)
     parts += ["",
               "**ความยาว:** คำตอบของ %s สั้นกว่าใน %d จาก %d โจทย์ (ความยาวมัธยฐาน %.0f%% ของอีกฝั่ง) "
               "judge ที่ชอบคำตอบกระชับจึงเลือก plugin เกือบทุกข้อ ผลของ plugin ส่วนหนึ่งจึงมาจากการตอบสั้นและไม่มีหมายเหตุท้ายร่าง "
@@ -590,18 +681,39 @@ def cmd_report(args) -> int:
     if independent:
         parts += ["judge ที่สองลำดับเป็นอิสระต่อกัน: %s" % ", ".join("`%s`" % j for j in independent), ""]
     parts += ["## เสียงข้างมาก", "",
-              "| กลุ่ม judge | นอกสายเทค (ชนะ-แพ้-เสมอ) | ทีมเทค |", "|---|---|---|"]
+              "| กลุ่ม judge | %s |" % " | ".join("%s (ชนะ-แพ้-เสมอ)" % GROUP_NAMES[g] for g in groups),
+              "|---|%s" % ("---|" * len(groups))]
     for label, res in majority["rows"]:
-        parts.append("| %s | %s (p = %.3f) | %s (p = %.3f) |" % (
-            label, _wlt(res["g"]), sign_p(res["g"][0], res["g"][1]), _wlt(res["t"]), sign_p(res["t"][0], res["t"][1])))
+        parts.append("| %s | %s |" % (label, " | ".join(
+            "%s (p = %.3f)" % (_wlt(res[g]), sign_p(res[g][0], res[g][1])) for g in groups)))
     if majority["losses"]:
         who = ("judge ค่ายอื่นที่สองลำดับเป็นอิสระ %d ตัว (สองลำดับ)" % len(independent)) if len(independent) >= 3 \
             else ("judge ค่ายอื่นทั้ง %d ตัว (ลำดับแรก)" % len(copilot))
         parts += ["", "เสียงข้างมากคือเกินครึ่งของ judge ในกลุ่ม (เสมอนับเป็นหนึ่งเสียง) โจทย์ที่ %s ไม่ได้ให้ชนะ:" % who, ""]
         parts += ["- `%s` %s (plugin %d · อีกฝั่ง %d)" % (t, res, a, b) for t, res, a, b in majority["losses"]]
+    cmp_prev = compare_previous(independent)
+    if cmp_prev:
+        names = {"win": "ชนะ", "loss": "แพ้", "none": "ไม่มีเสียงข้างมาก"}
+        changed = [(k, b, n) for k, b, n in cmp_prev["rows"] if b[0] != n[0]]
+        tally = {}
+        for _k, b, n in cmp_prev["rows"]:
+            tally[(b[0], n[0])] = tally.get((b[0], n[0]), 0) + 1
+        parts += ["", "## เทียบกับรอบ %s" % cmp_prev["previous"], "",
+                  "judge ค่ายอื่นที่สองลำดับเป็นอิสระและตัดสินทั้งสองรอบ %d ตัว (%s) เสียงข้างมากสองลำดับต่อโจทย์ "
+                  "ฝั่ง %s ใช้คำตอบเดิมทั้งสองรอบ จึงต่างกันแค่คำตอบของ plugin "
+                  "แต่ plugin สร้างคำตอบใหม่ทุกรอบ ผลรายโจทย์จึงแกว่งได้เองแม้ไม่ได้แก้อะไร"
+                  % (len(cmp_prev["judges"]), ", ".join("`%s`" % j for j in cmp_prev["judges"]), PAIR[1]), "",
+                  "| ก่อน → หลัง | โจทย์ |", "|---|---|"]
+        for (b, n), c in sorted(tally.items(), key=lambda x: (x[0][0] != "win", x[0])):
+            parts.append("| %s → %s | %d |" % (names[b], names[n], c))
+        if changed:
+            parts += ["", "โจทย์ที่ผลเปลี่ยน:", ""]
+            parts += ["- `%s` %s (%d-%d) → %s (%d-%d)" % (k[1], names[b[0]], b[1], b[2], names[n[0]], n[1], n[2])
+                      for k, b, n in changed]
     parts.append("")
     tmp = REPORT_PATH.parent / "_stats.md"
-    for group in ("g", "t"):
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    for group in groups:
         folders = [f for g, f, _ in SETS if g == group]
         cmd = [sys.executable, str(ROOT / "tools" / "bench_stats.py"), "--pair", ",".join(PAIR),
                "--judges", ",".join(judges), "--out", str(tmp)]
@@ -623,6 +735,8 @@ def cmd_report(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--round", default=DEFAULT_ROUND, choices=sorted(ROUNDS),
+                    help="which answers to judge (default %s; v5 = after the v4 fixes, plus held-out)" % DEFAULT_ROUND)
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("export", help="write blind packets and the /thai-judge prompt outside the repo")
     e.add_argument("--out", required=True)
@@ -652,6 +766,7 @@ def main(argv=None) -> int:
     r.add_argument("--batch", type=int, default=8)
     r.set_defaults(func=cmd_report)
     args = ap.parse_args(argv)
+    use_round(args.round)
     return args.func(args)
 
 

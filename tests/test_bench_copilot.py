@@ -18,19 +18,19 @@ class CopilotJudgeTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         self.repo = base / "repo"
-        for _g, folder, task_file in bc.SETS:
+        for _g, folder, task_file in [x for r in bc.ROUNDS.values() for x in r["sets"]]:
             (self.repo / folder).mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / folder / "outputs.json", self.repo / folder / "outputs.json")
             (self.repo / task_file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / task_file, self.repo / task_file)
-        self.old = (bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH)
+        self.old = (bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH, bc.SETS, bc.ROUND)
         bc.ROOT = self.repo
         bc.KEY_PATH = self.repo / "bench/results/copilot-judge/key.json"
         bc.REPORT_PATH = self.repo / "bench/results/copilot-judge/README.md"
         self.judge = base / "judge"
 
     def tearDown(self):
-        bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH = self.old
+        bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH, bc.SETS, bc.ROUND = self.old
         self.tmp.cleanup()
 
     def run_cmd(self, argv):
@@ -52,6 +52,17 @@ class CopilotJudgeTests(unittest.TestCase):
             self.assertEqual(len(orders), 2)
             self.assertNotEqual(orders[0][0], orders[1][0])
             self.assertNotEqual(orders[0][1], orders[1][1])
+
+    def test_round_v5_has_its_own_key_and_held_out_packets(self):
+        self.assertEqual(self.run_cmd(["--round", "v5", "export", "--out", str(self.judge)]), 0)
+        key_path = self.repo / "bench/results/copilot-judge/v5/key.json"
+        key = json.loads(key_path.read_text(encoding="utf-8"))
+        self.assertFalse((self.repo / "bench/results/copilot-judge/key.json").exists())
+        held = {i["task"] for i in key["items"].values() if i["folder"].startswith("bench/results/heldout-")}
+        self.assertEqual(len(held), 12)
+        self.assertTrue(any(p.startswith("h") for p in key["packets"]))
+        guide = (self.judge / "README.md").read_text(encoding="utf-8")
+        self.assertIn("--round v5 import", guide)
 
     def test_export_refuses_a_folder_inside_the_repo(self):
         self.assertEqual(self.run_cmd(["export", "--out", str(self.repo / "judge")]), 2)
