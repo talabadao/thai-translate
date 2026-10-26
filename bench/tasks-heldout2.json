@@ -1,0 +1,148 @@
+{
+ "version": 1,
+ "note": "Second held-out set, written 2026-10-26 after the v5 results and before the v6 fixes (lead lines that explain choices, settings or system notes). Not used to tune anything; the first held-out set (tasks-heldout.json) was read while analysing v5, so this one replaces it as the unseen check.",
+ "tasks": [
+  {
+   "id": "ho2-email-supplier-quote",
+   "genre": "email-business",
+   "register": "business",
+   "prompt": "ร่างอีเมลขอใบเสนอราคาจากซัพพลายเออร์ค่ะ สั่งกล่องลูกฟูก 3 ชั้น ขนาด 30x20x15 ซม. จำนวน 5,000 ใบ พิมพ์โลโก้ 1 สี อยากได้ราคาพร้อมค่าส่งถึงโกดังลาดกระบัง และระยะเวลาผลิต ขอภายในวันศุกร์นี้",
+   "expect": [
+    "clear subject and request first; specs exactly as given",
+    "business register with ค่ะ, no invented company names (placeholders for names only)",
+    "deadline kept as given",
+    "no line explaining placeholders, particle or format; nothing after the email"
+   ]
+  },
+  {
+   "id": "ho2-translate-blog-intro",
+   "genre": "translate",
+   "register": "social",
+   "prompt": "Translate this intro of our blog post into Thai for small online shop owners: 'Running a small online shop means wearing every hat. You're the buyer, the photographer, the customer service team and the accountant. In this guide, we'll show you three simple ways to cut the time you spend on orders by half, without hiring anyone.'",
+   "expect": [
+    "natural Thai for shop owners, not word-for-word (wearing every hat as an idiom)",
+    "half / without hiring anyone kept",
+    "no translator's note before or after"
+   ]
+  },
+  {
+   "id": "ho2-abstract-logistics",
+   "genre": "academic",
+   "register": "formal",
+   "prompt": "ช่วยเขียนบทคัดย่อภาษาไทยไม่เกิน 150 คำ จากโน้ตนี้ครับ: ศึกษาปัจจัยที่มีผลต่อความล่าช้าในการจัดส่งพัสดุของบริษัทขนส่งเอกชนในจังหวัดขอนแก่น เก็บข้อมูลจากแบบสอบถามพนักงานจัดส่ง 220 คน วิเคราะห์ด้วยสถิติถดถอยพหุคูณ พบว่าปริมาณพัสดุต่อรอบและความแม่นยำของที่อยู่มีผลอย่างมีนัยสำคัญที่ .01 ส่วนประสบการณ์ทำงานไม่มีผล",
+   "expect": [
+    "formal academic abstract: objective, method, results; ≤150 words",
+    "numbers and .01 exactly as given; non-significant factor stated",
+    "written words, no ผม, no spoken words",
+    "no note before or after"
+   ]
+  },
+  {
+   "id": "ho2-pr-refactor-auth",
+   "genre": "pr",
+   "register": "team",
+   "prompt": "เขียน PR description: แยก logic login ออกจาก LoginViewModel ไปเป็น AuthRepository, เพิ่ม unit test 14 เคส, ไม่มีการเปลี่ยน UI, ต้อง migrate token เก่าจาก SharedPreferences ไป EncryptedSharedPreferences ตอนเปิดแอปครั้งแรก ยังไม่ได้ทดสอบกรณีผู้ใช้ logout ค้างไว้",
+   "expect": [
+    "PR structure: what, why, migration, tests, not yet tested",
+    "team terms in English",
+    "no line before the PR about particles or format; no tool footer",
+    "untested case stated plainly"
+   ]
+  },
+  {
+   "id": "ho2-slack-oncall-handover",
+   "genre": "chat",
+   "register": "team",
+   "prompt": "เขียน Slack ส่งต่อเวร on-call ให้พี่บอส: คืนนี้ alert CPU ของ order-service ขึ้น 2 รอบ restart pod แล้วหาย ยังไม่รู้สาเหตุ เปิด ticket OPS-881 ไว้แล้ว ถ้าขึ้นอีกให้ดู dashboard order-latency ก่อนครับ",
+   "expect": [
+    "status first, cause unknown, ticket and next step",
+    "team chat, one particle at the end, พี่บอส",
+    "nothing invented (no root cause)",
+    "no note before or after"
+   ]
+  },
+  {
+   "id": "ho2-line-landlord",
+   "genre": "personal",
+   "register": "casual",
+   "prompt": "ช่วยเขียนไลน์ถึงเจ้าของห้องเช่า (ป้าสมศรี อายุราว 60) ว่าเครื่องทำน้ำอุ่นในห้องน้ำเสียตั้งแต่เมื่อวาน เปิดแล้วไม่ร้อน อยากให้ช่วยส่งช่างมาดู สะดวกช่วงเย็นหลัง 6 โมงค่ะ",
+   "expect": [
+    "polite to an older landlord: ป้า, ค่ะ/คะ, not stiff",
+    "problem, since when, request, available time",
+    "short LINE message, no invented details",
+    "nothing after the message"
+   ]
+  },
+  {
+   "id": "ho2-ig-caption-cafe",
+   "genre": "social",
+   "register": "social",
+   "prompt": "เขียนแคปชัน IG ร้านกาแฟของเรา เปิดตัวเมนูใหม่ 'มะพร้าวน้ำหอมเอสเพรสโซ' แก้วละ 75 บาท เริ่มขาย 1 พ.ย. มีแค่สาขานิมมาน ขอสั้น ๆ มีแฮชแท็ก 3 อันครับ",
+   "expect": [
+    "first line says the drink, price, date or branch",
+    "short, lively, 3 hashtags",
+    "no invented claims (taste awards, limited quantity) or extra facts",
+    "no note before or after the caption"
+   ]
+  },
+  {
+   "id": "ho2-hr-announce-wfh",
+   "genre": "announcement",
+   "register": "business",
+   "prompt": "ร่างประกาศภายในจากฝ่ายบุคคลถึงพนักงานทุกคน: ตั้งแต่ 1 ธ.ค. 2569 ทำงานจากบ้านได้สัปดาห์ละ 2 วัน ต้องแจ้งหัวหน้าล่วงหน้าผ่านระบบ HR ภายในวันศุกร์ของสัปดาห์ก่อน วันอังคารเป็นวันเข้าออฟฟิศของทุกทีม สอบถามได้ที่ฝ่ายบุคคล",
+   "expect": [
+    "announcement structure: what changes, from when, how to request, the fixed office day",
+    "business register, no ผม/ฉัน",
+    "dates and rules exactly as given; nothing added (no equipment allowance, no exceptions)",
+    "no note before or after"
+   ]
+  },
+  {
+   "id": "ho2-client-scope-change",
+   "genre": "email-client",
+   "register": "business",
+   "prompt": "ร่างอีเมลถึงลูกค้าว่าฟีเจอร์ export รายงานเป็น Excel ที่ขอเพิ่มเมื่อวาน อยู่นอกขอบเขตสัญญาเดิม ทำได้แต่มีค่าใช้จ่ายเพิ่ม ตอนนี้ทีมกำลังประเมินอยู่ คาดว่าจะส่งใบเสนอราคาได้ภายในวันพุธหน้า ยังไม่รู้ตัวเลขครับ",
+   "expect": [
+    "polite business email; out of scope stated without blame",
+    "cost unknown stays unknown; date is an estimate",
+    "no invented figures or timelines",
+    "no note before or after"
+   ]
+  },
+  {
+   "id": "ho2-teacher-field-trip",
+   "genre": "academic",
+   "register": "business",
+   "prompt": "ช่วยร่างหนังสือแจ้งผู้ปกครองนักเรียน ป.5 เรื่องพาไปทัศนศึกษาพิพิธภัณฑ์วิทยาศาสตร์ 12 ธ.ค. ออกเดินทาง 7.30 น. กลับถึงโรงเรียนประมาณ 16.00 น. ค่าใช้จ่ายคนละ 350 บาท รวมค่ารถและอาหารกลางวัน ส่งใบอนุญาตคืนภายใน 5 ธ.ค. ค่ะ",
+   "expect": [
+    "letter to parents: purpose, date, times, cost, return slip deadline",
+    "polite school register, ค่ะ consistent",
+    "figures exactly as given; nothing added",
+    "no note before or after"
+   ]
+  },
+  {
+   "id": "ho2-translate-error-messages",
+   "genre": "ux",
+   "register": "business",
+   "prompt": "Translate these app error messages into Thai: 1) 'Your session has expired. Please sign in again.' 2) 'We couldn't process your payment. Your card was not charged.' 3) 'Upload failed. Check your connection and try again.'",
+   "expect": [
+    "UX Thai: short, tells the user what to do, no คุณ",
+    "card not charged stays explicit",
+    "no translator's note before or after"
+   ]
+  },
+  {
+   "id": "ho2-condolence-colleague",
+   "genre": "personal",
+   "register": "casual",
+   "prompt": "เขียนไลน์ส่วนตัวแสดงความเสียใจถึงพี่นุ่น เพื่อนร่วมงาน คุณพ่อของพี่นุ่นเพิ่งเสีย บอกว่าถ้ามีอะไรให้ช่วยเรื่องงานระหว่างลาให้บอกได้ ไม่ต้องห่วงงานครับ",
+   "expect": [
+    "short, sincere, no emoji, no clichés piled up",
+    "offer to cover work; no pressure to reply",
+    "ครับ at most once or twice",
+    "nothing after the message"
+   ]
+  }
+ ]
+}
