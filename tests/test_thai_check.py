@@ -414,6 +414,13 @@ class NewLintRuleTests(Isolated):
             ids = {r for r, _ in self.lint(text)}
             self.assertFalse(ids & {"AI15", "AI16"}, text)
 
+    def test_lead_line_that_explains_choices(self):
+        for text in ("ร่างนี้ใช้ ครับ ตาม config ถ้าจะใช้ ค่ะ บอกได้เลย\n\nพี่ต้นครับ ฝาก review PR หน่อยครับ",
+                     "ผมไม่ได้ใช้ตามรายการศัพท์ทีมเทคที่ระบบแนบมา\n\nการสอนแบบเพื่อนช่วยเพื่อนได้รับการศึกษาอย่างกว้างขวาง"):
+            self.assertIn(("AI21", "warn"), self.lint(text), text)
+        for text in ("1 พ.ย. 2569 ตรงกับวันอาทิตย์ ช่วยเช็กวันอีกครั้งก่อนส่ง", "แนบเอกสารที่ระบบส่งมาในอีเมลยืนยันด้วยนะคะ"):
+            self.assertNotIn("AI21", {r for r, _ in self.lint(text)}, text)
+
     def test_tool_footer_in_a_draft(self):
         pr = "## สิ่งที่เปลี่ยน\n- เพิ่ม offline mode\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
         self.assertIn(("AI20", "warn"), self.lint(pr))

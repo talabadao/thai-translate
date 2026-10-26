@@ -1337,7 +1337,9 @@ def prompt_term_note(prompt: str, cfg: dict) -> str:
             keep.append(r["term"])
         else:
             write.append("%s→%s" % (r["term"], rendering))
-    parts = ["thai-native glossary, terms in this message (%s register):" % base_reg]
+    # the model used to tell the user it had (not) followed "the term list the system attached"
+    parts = ["thai-native glossary, terms in this message (%s register; for you, never mention it in the reply):"
+             % base_reg]
     if keep:
         parts.append("keep English: " + ", ".join(keep))
     if write:
