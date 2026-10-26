@@ -120,11 +120,17 @@ def cmd_export(args) -> int:
                     ids.append(item)
                 key["packets"][packet] = ids
                 (out / "packets" / ("%s.md" % packet)).write_text("\n".join(lines), encoding="utf-8")
-    prompt = PROMPT_TEMPLATE.format(persona=persona, criteria=criteria)
+    orders = {1: [], 2: []}
+    for packet, ids in key["packets"].items():
+        orders[key["items"][ids[0]]["order"]].append(packet)
+    order1 = " ".join(sorted(orders[1], key=_packet_sort_key))
+    order2 = " ".join(sorted(orders[2], key=_packet_sort_key))
+    prompt = PROMPT_TEMPLATE.format(persona=persona, criteria=criteria, order1=order1, order2=order2)
     (out / ".github" / "prompts" / "thai-judge.prompt.md").write_text(prompt, encoding="utf-8")
     packets = sorted(key["packets"], key=lambda p: (p[0], int(p[1:])))
     (out / "README.md").write_text(GUIDE_TEMPLATE.format(
-        packets=" ".join(packets), n=len(packets),
+        packets=" ".join(packets), n=len(packets), order1=order1, order2=order2,
+        order1_csv=order1.replace(" ", ","), order2_csv=order2.replace(" ", ","),
         g=" ".join(p for p in packets if p[0] == "g"), t=" ".join(p for p in packets if p[0] == "t")),
         encoding="utf-8")
     KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -200,50 +206,49 @@ def cmd_plan(args) -> int:
 
 PROMPT_TEMPLATE = """---
 name: thai-judge
-description: ตัดสินคำตอบภาษาไทยหนึ่งชุดแบบ blind (thai-native bench)
-argument-hint: packet=g1 model=<ชื่อ model ที่เลือกไว้>
+description: ตัดสินคำตอบภาษาไทยแบบ blind (thai-native bench) หนึ่งชุดหรือหลายชุดของลำดับเดียวกัน
+argument-hint: packet=g3 หรือ packet=g3,g4,t5 model=<ชื่อ model ที่เลือกไว้>
 agent: agent
 ---
 {persona}
 
-งานนี้มีไฟล์เดียว: อ่าน `packets/${{input:packet}}.md` ในโฟลเดอร์นี้ แล้วตัดสินทุกข้อในไฟล์
+งานนี้: อ่านไฟล์ `packets/<ชุด>.md` ในโฟลเดอร์นี้ของทุกชุดใน `${{input:packet}}` (คั่นด้วยจุลภาค) แล้วตัดสินทุกข้อ
 
 {criteria}
 
 กติกา:
 - ตัดสินทีละข้อแยกกัน ไม่เทียบข้ามข้อ คำตอบ A กับ B ไม่ได้มาจากคนเดิมทุกข้อ
-- อ่านเฉพาะไฟล์ชุดนี้ ห้ามเปิดไฟล์ชุดอื่นหรือโฟลเดอร์ verdicts ห้ามรันคำสั่งใน terminal ห้ามค้นเว็บ
-- ถ้าในแชตนี้เคยตัดสินชุดอื่นไปแล้ว ให้หยุด แล้วบอกผู้ใช้ให้เปิดแชตใหม่ เพราะแต่ละโจทย์อยู่ในสองชุดโดยสลับ A/B และต้องตัดสินแยกกัน
-- เขียนผลลงไฟล์ `verdicts/${{input:model}}/${{input:packet}}.jsonl` หนึ่งบรรทัดต่อหนึ่งข้อ ครบทุกข้อตามลำดับในไฟล์ แต่ละบรรทัดเป็น JSON แบบนี้เท่านั้น:
+- ชุดลำดับแรกคือ {order1} ชุดลำดับสองคือ {order2} สองลำดับมีโจทย์ชุดเดียวกันแต่สลับ A/B จึงต้องตัดสินแยกกัน ถ้าคำสั่งนี้มีชุดของทั้งสองลำดับ หรือแชตนี้เคยตัดสินชุดของอีกลำดับแล้ว ให้หยุด แล้วบอกผู้ใช้ให้เปิดแชตใหม่ ชุดในลำดับเดียวกันทำต่อกันในแชตเดียวได้
+- อ่านเฉพาะไฟล์ชุดที่สั่ง ห้ามเปิดไฟล์อื่น โฟลเดอร์ verdicts หรือไฟล์นอกโฟลเดอร์นี้ ห้ามคัดลอกผลเก่า ห้ามรันคำสั่งใน terminal ห้ามค้นเว็บ
+- เขียนผลของแต่ละชุดลงไฟล์ `verdicts/${{input:model}}/<ชุด>.jsonl` หนึ่งบรรทัดต่อหนึ่งข้อ ครบทุกข้อตามลำดับในไฟล์ แต่ละบรรทัดเป็น JSON แบบนี้เท่านั้น:
   {{"item":"<รหัสข้อ เช่น g1-01>","natural":"A|B|tie","register":"A|B|tie","terms":"A|B|tie","task":"A|B|tie","overall":"A|B|tie","reason":"<เหตุผลภาษาไทยไม่เกิน 30 คำ>"}}
-- ถ้าเขียนไฟล์ไม่ได้ ให้ตอบเป็นบรรทัด JSON เหล่านั้นใน code block เดียวแทน
-- เสร็จแล้วตอบในแชตสั้น ๆ ว่าเขียนกี่บรรทัด
+- ถ้าเขียนไฟล์ไม่ได้ ให้ตอบเป็นบรรทัด JSON เหล่านั้นใน code block แยกตามชุดแทน
+- เสร็จแล้วตอบในแชตสั้น ๆ ว่าเขียนชุดไหนบ้าง ชุดละกี่บรรทัด
 """
 
 GUIDE_TEMPLATE = """# ตัดสิน thai-native bench ด้วย Copilot
 
 โฟลเดอร์นี้มีคำตอบสองแบบต่อโจทย์ (มี plugin กับไม่มี plugin) สลับตำแหน่งไว้แล้ว ไม่มีไฟล์ไหนบอกว่าแบบไหนมาจากไหน
 
-1. เปิดโฟลเดอร์นี้ใน VS Code (File → Open Folder) ไม่ใช่โฟลเดอร์ repo
+ทุกโจทย์อยู่ในสองชุด โดยสลับ A/B: ชุดลำดับแรก {order1} · ชุดลำดับสอง {order2}
+judge ต้องไม่เห็นโจทย์เดียวกันทั้งสองลำดับในแชตเดียว ไม่อย่างนั้นจะลอกคำตัดสินเดิม
+
+1. เปิดโฟลเดอร์นี้ใน VS Code (File → Open Folder) เท่านั้น ไม่ใช่โฟลเดอร์แม่หรือโฟลเดอร์ repo
 2. เปิด Copilot Chat เลือกโหมด Agent แล้วเลือก model ที่จะใช้เป็น judge
-3. ทำทีละชุด **เปิดแชตใหม่ทุกชุด** (ปุ่ม + หรือ New Chat) ห้ามสั่งให้ทำหลายชุดในแชตเดียว เพราะโจทย์เดียวกันอยู่ในสองชุดโดยสลับ A/B ถ้าเห็นทั้งสองชุดในแชตเดียว judge จะลอกคำตัดสินเดิม แล้วพิมพ์:
-   `/thai-judge packet=g1 model=<ชื่อ model>`
-4. ตรวจว่ามีไฟล์ `verdicts/<ชื่อ model>/g1.jsonl` แล้วไปชุดถัดไป
-5. ใช้ชื่อ model เดิมทุกชุดของ model เดียวกัน เช่น `gpt-6` หรือ `gemini-4-argon`
+3. แชตที่ 1 (ลำดับแรก): `/thai-judge packet={order1_csv} model=<ชื่อ model>`
+4. **New Chat** แล้วแชตที่ 2 (ลำดับสอง): `/thai-judge packet={order2_csv} model=<ชื่อ model>`
+5. ถ้า model ทำไม่ครบทุกชุดในครั้งเดียว ให้สั่งชุดที่เหลือในแชตเดียวกันได้ ตราบใดที่เป็นลำดับเดียวกัน
+6. ใช้ชื่อ model เดิมทุกชุดของ model เดียวกัน เช่น `gpt-6` หรือ `gemini-4-argon`
+
+ทั้งหมด {n} ชุด
+- งานนอกสายเทค: {g}
+- งานทีมเทค: {t}
 
 ถ้าจะเตรียมรายการคำสั่งให้หลาย model พร้อมกัน ให้รันจาก repo:
 
 ```bash
 python3 tools/bench_copilot.py plan --from <path ของโฟลเดอร์นี้> --models <model-1>,<model-2>
 ```
-
-คำสั่งนี้สร้าง `RUN-ALL.md` ครบทุก model × packet และทำเครื่องหมาย packet ที่มี verdict แล้ว
-
-ทั้งหมด {n} ชุด
-- งานนอกสายเทค: {g}
-- งานทีมเทค: {t}
-
-เริ่มจากงานนอกสายเทคก่อนได้ ถ้าโควตาเหลือค่อยทำงานทีมเทค
 
 ถ้า model ตอบเป็น code block แทนการเขียนไฟล์ ให้ก๊อปบรรทัด JSON ไปบันทึกเป็น `verdicts/<ชื่อ model>/<ชุด>.jsonl` เอง
 

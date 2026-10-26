@@ -63,7 +63,7 @@ judge ใน bench เป็น Claude ทั้งหมด และ plugin �
 ```bash
 python3 tools/bench_copilot.py export --out ../thai-native-judge   # โฟลเดอร์นอก repo
 # เปิด ../thai-native-judge ใน VS Code → Copilot Chat โหมด Agent → เลือก model
-# แชตใหม่ทุกชุด: /thai-judge packet=g1 model=gpt-6
+# แชตที่ 1: /thai-judge packet=g1,g2,t1,t2,t3,t4 model=gpt-6 · New Chat · แชตที่ 2: packet=g3,g4,t5,t6,t7,t8
 python3 tools/bench_copilot.py import --from ../thai-native-judge
 python3 tools/bench_copilot.py report                              # → results/copilot-judge/README.md
 ```
@@ -71,7 +71,8 @@ python3 tools/bench_copilot.py report                              # → results
 - **blind:** ชุดคำถามอยู่นอก repo agent จึงเปิด `outputs.json` หรือ key ไม่ได้ ในไฟล์ไม่มีชื่อ arm
 - **สองลำดับ:** แต่ละโจทย์ถูกตัดสินสองครั้ง สลับ A/B และสองครั้งนั้นอยู่คนละชุด judge จึงไม่เห็นคู่เดิมซ้ำในแชตเดียว นับชนะเมื่อสองลำดับตรงกัน เหมือน `bench.py judge`
 - **ขนาด:** 12 ชุด ชุดละไม่เกิน 8 ข้อ (นอกสายเทค g1–g4, ทีมเทค t1–t8) หนึ่งชุดใช้หนึ่ง request ของ Copilot `plan --models a,b` สร้าง checklist คำสั่งของทุก model
-- **แชตใหม่ทุกชุด:** ถ้าทำหลายชุดในแชตเดียว judge จะเห็นโจทย์เดียวกันทั้งสองลำดับแล้วลอกคำตัดสินเดิม `import` เตือนเมื่อเหตุผลลำดับสองลอกลำดับแรกเกิน 10% และ `report` แยกผลครั้งแรกให้
+- **สองลำดับคนละแชต:** ชุดในลำดับเดียวกันไม่มีโจทย์ซ้ำ จึงทำต่อกันในแชตเดียวได้ แต่ลำดับแรก (g1 g2 t1–t4) กับลำดับสอง (g3 g4 t5–t8) ต้องคนละแชต ไม่อย่างนั้น judge จะเห็นโจทย์เดียวกันทั้งสองแบบแล้วลอกคำตัดสินเดิม `import` เตือนเมื่อเหตุผลลำดับสองลอกลำดับแรกเกิน 10% และ `report` แยกผลครั้งแรกให้
+- **เปิดเฉพาะโฟลเดอร์ชุดคำถามใน VS Code:** agent ที่เข้าถึงโฟลเดอร์แม่หรือ repo จะเห็นผลเก่าหรือคำตอบดิบ
 - **ผล:** เขียนเป็น `judgments-…@copilot-<model>.json` ข้างผลของ Claude judge แล้ว `report` เรียก `bench_stats.py` วางทุก judge เทียบกันพร้อม Cohen's kappa
 
 ## ให้คนไทยช่วยตัดสิน
