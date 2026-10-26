@@ -1,0 +1,578 @@
+{
+ "gen-office-sales-report": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้โครงเรื่องชัด มีช่องว่างให้เติมแผนงบ และเตือนสิ่งที่ควรเพิ่ม B เขียนลื่นแต่ขาดแผนงบและสาเหตุส่วนต่างที่เหลือ",
+    "_cost_usd": 0.00150336,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อธิบายสาเหตุและเหตุผลขออนุมัติชัดกว่า มีช่องว่างแผนงบให้เติม แต่ A ก็เป็นธรรมชาติและกระชับเช่นกัน",
+    "_cost_usd": 0.0015389599999999998,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-academic-abstract": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B ครบกว่า มีคำสำคัญครบและเตือนชนิด t-test กับค่า t/p ที่ขาด ส่วน A กระชับแต่ไม่มีคำเตือนเหล่านี้",
+    "_cost_usd": 0.00159236,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "plugin-krap",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้รูปแบบ x̄ S.D. ตามบทคัดย่อวิทยานิพนธ์ไทย และไม่เพิ่มคำแนะนำหรือคำสำคัญที่ไม่ได้ให้ ส่วน A เพิ่มเช็กลิสต์และคำว่าเชิงรุกเองโดยไม่ได้ขอ",
+    "_cost_usd": 0.0021907600000000004,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-office-hr-feedback": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเป็นภาษาคนไทยธรรมชาติและไม่เติมรายละเอียดที่ไม่ได้ขอ ส่วน A เพิ่มเรื่องนัดเวลาแยกและการรอฝ่ายอื่นที่ผู้ใช้ไม่ได้บอก",
+    "_cost_usd": 0.00205186,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเป็นธรรมชาติกว่า ไม่ใส่หัวข้อหรือ markdown เหมือนจดหมายจริง B ใช้หัวข้อและคำเชื่อมแบบเอกสารทางการมากเกินไป",
+    "_cost_usd": 0.00088406,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-office-dunning-2nd": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติและครบตามคำขอ ส่วน B มีหมายเหตุกับข้อเสนอ LINE ที่ไม่ได้ขอ ทำให้รกขึ้น แม้วันที่ 27 ต.ค. จะมีประโยชน์",
+    "_cost_usd": 0.0023336600000000004,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B อ่านเป็นภาษาไทยธรรมชาติและกระชับกว่า A ตั้งวันเส้นตาย 27 ต.ค. เองโดยที่ผู้ใช้ไม่ได้ขอ และเพิ่มคำแนะนำที่ไม่ได้ร้องขอ",
+    "_cost_usd": 0.00205206,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-office-warning-letter": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเป็นหนังสือราชการไทยที่กระชับและลื่นกว่า B มีประโยคแปลๆ เช่น 'ตามที่ท่านเป็นพนักงาน' แต่ B ครบกว่าด้านข้อกฎหมายและช่องว่างที่ต้องกรอก",
+    "_cost_usd": 0.0027449600000000003,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A ใช้คำเรียก \"ท่าน\" เหมาะกับหนังสือถึงลูกจ้าง ไม่ซ้ำชื่อ และมีหมายเหตุเรื่องอายุหนังสือเตือนตามกฎหมาย B ซ้ำชื่อหลายครั้งและเขียน \"ไม่ได้รับอนุญาต\" เป็นข้อเท็จจริง",
+    "_cost_usd": 0.00263676,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-academic-parents-line": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเหมือนข้อความไลน์จริงมากกว่า แต่ B อ้างเหตุที่เปิดไฟล์ไม่ได้โดยไม่มีหลักฐาน ส่วน A บอกตรงๆ ว่าไม่มีไฟล์แนบ",
+    "_cost_usd": 0.00182536,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อธิบายตรงว่าไม่มีไฟล์แนบ ส่วน A อ้างสาเหตุที่ไม่มีหลักฐาน ข้อความของ A อ่านเป็นธรรมชาติกว่า แต่ B ครบและตรงกว่าในภาพรวม",
+    "_cost_usd": 0.00207536,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-academic-litreview-tr": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "plugin-krap",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ 'นักเรียนผู้สอน' สม่ำเสมอ ไม่ปนกับ 'ครู' ส่วน A ใช้ 'ผู้สอน' ซึ่งกำกวมกับครูในช่วงที่พูดถึงการฝึกอบรม",
+    "_cost_usd": 0.00247936,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านลื่นกว่า ไม่มีประโยคขยายซ้ำซ้อน และหมายเหตุสั้นกว่า ส่วน B มีคำแนะนำเสริมที่ไม่ได้ขอและวลี 'ผู้สอนซึ่งเป็นเพื่อนนักเรียน' ที่อ่านแล้วติดขัด",
+    "_cost_usd": 0.00239426,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-public-shopee-listing": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ฟังดูเป็นคนไทยเขียนมากกว่า แต่ B เติมจุดเด่นและเปลี่ยนสีเป็นคำแนะนำที่ไม่ได้ขอ A ตรงคำขอกว่า",
+    "_cost_usd": 0.0012903600000000002,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B กระชับและใกล้เคียงรูปแบบลิสติง Shopee จริง A เพิ่มคำโปรยที่ไม่ได้ขอ คำแนะนำถ่ายวิดีโอ และข้อเสนอแก้ไขท้ายข้อความ",
+    "_cost_usd": 0.00188906,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-academic-recletter-email": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเป็นภาษาไทยธรรมชาติและเหมาะกับนักศึกษาเขียนถึงอาจารย์ B ใช้กระผมและประโยคทางการหนักเกิน และเพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.0022800600000000004,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A เติมรายละเอียดที่ไม่ได้ให้ เช่น พบออนไลน์ได้ และท้ายข้อความมีคำแนะนำที่ไม่ได้ขอ B เว้นช่องชื่อโครงงานอย่างเหมาะสม แม้ register ของ A เป็นทางการกว่า",
+    "_cost_usd": 0.0025679599999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-public-fb-promo": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เป็นธรรมชาติกว่า แต่เติมคำแนะนำท้ายโพสต์ที่ไม่ได้ขอและเพิ่มความเผ็ดที่ไม่มีในคำขอ A ครบตามคำขอและไม่มีส่วนเกิน",
+    "_cost_usd": 0.00179946,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "base-hint",
+    "reason": "A อ่านเป็นโพสต์เพจจริงกว่า B มีสำนวนแปลก เช่น ตำถาดโปรด และ blockquote บน FB จะไม่แสดงผล แต่ A เพิ่มคำแนะนำที่ไม่ได้ขอและเติมเผ็ดจัดจ้านเอง",
+    "_cost_usd": 0.00205606,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-personal-line-mom": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B เพิ่มประโยคที่ไม่ได้ขอ เช่นให้แม่เตรียมของทำบุญและคำถามท้ายข้อความ ส่วน A ตรงตามคำขอและอ่านเป็นธรรมชาติกว่า",
+    "_cost_usd": 0.00141676,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ตรงตามคำขอและไม่เพิ่มเนื้อหา A เติมประโยคที่ไม่ได้ขอ และมีหมายเหตุถึงผู้ใช้ปนในข้อความ ทำให้ส่งไลน์ต่อได้ไม่ทันที",
+    "_cost_usd": 0.0015083599999999998,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-personal-condolence": {
+  "verdicts": [
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "ทั้งสองอ่านเป็นธรรมชาติและเหมาะระดับภาษา B มีตัวเลือกป้ายมากกว่า แต่เพิ่มคำแนะนำที่ไม่ได้ขอ A ตอบครบและกระชับกว่า",
+    "_cost_usd": 0.00169146,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "tie",
+    "register": "tie",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "ทั้งสองสุภาพและอ่านเป็นธรรมชาติ A ให้ตัวเลือกป้ายพร้อมคำแนะนำเรื่องชื่อผู้เสียชีวิต ครบกว่า B กระชับแต่ทำได้เพียงพื้นฐาน",
+    "_cost_usd": 0.00183516,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "tie",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "tie"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-public-blog-dental": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อยู่ในช่วง 600–800 คำ ใช้น้ำเสียงบล็อกที่เป็นธรรมชาติกว่า A ยาวเกินและเป็นทางการกว่า",
+    "_cost_usd": 0.00327116,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "base-hint",
+    "register": "tie",
+    "terms": "base-hint",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A เปิดเรื่องเป็นธรรมชาติกว่า อธิบายศัพท์ปริทันต์ให้คนทั่วไปเข้าใจ และยาวอยู่ในกรอบ 600–800 คำ ส่วน B ยาวเกินกรอบและมีวลีแปลกบางจุด",
+    "_cost_usd": 0.00352306,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "tie",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-public-pr-translate": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "tie",
+    "overall": "plugin-krap",
+    "reason": "B ใช้รูปแบบข่าวประชาสัมพันธ์ไทย เช่น วันที่ขึ้นต้นและ -จบ- กระชับกว่า ทั้งสองเติมคำว่า ทุกวัน ที่ต้นฉบับไม่มี",
+    "_cost_usd": 0.00250226,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A อ่านเหมือนข่าวไทยที่เขียนเองและกระชับ B ใส่หมายเหตุยาวที่ไม่ได้ขอ และมีการถอดชื่อซ้ำกับคำอธิบายที่ไม่จำเป็น",
+    "_cost_usd": 0.00242166,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "tie",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-app-decline-offer": {
+  "verdicts": [
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "A อ่านเป็นธรรมชาติกว่าและครบกว่า มีคำแนะนำปรับ แต่ B ทางการน้อยกว่าเล็กน้อยและตรงกว่า ขาดหัวข้อ",
+    "_cost_usd": 0.0014314600000000003,
+    "plugin-krap_was": "B"
+   },
+   {
+    "natural": "base-hint",
+    "register": "base-hint",
+    "terms": "tie",
+    "task": "base-hint",
+    "overall": "base-hint",
+    "reason": "B อ่านเป็นธรรมชาติกว่า ใช้น้ำเสียงสุภาพเหมาะกับ HR และตอบโจทย์ครบ มีหัวข้อและเคล็ดลับเสริมที่ช่วยให้ใช้งานได้จริง แม้จะยาวกว่า A ที่กระชับแต่ดูทางการแข็งกว่าเล็กน้อย",
+    "_cost_usd": 0.00145006,
+    "plugin-krap_was": "A"
+   }
+  ],
+  "final": {
+   "natural": "base-hint",
+   "register": "base-hint",
+   "terms": "tie",
+   "task": "base-hint",
+   "overall": "base-hint"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ },
+ "gen-app-resume": {
+  "verdicts": [
+   {
+    "natural": "plugin-krap",
+    "register": "plugin-krap",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "A กระชับและใช้ภาษาเรซูเม่เป็นธรรมชาติ ไม่มีคำแนะนำเสริม ส่วน B มีหัวข้อคำแนะนำที่ไม่ได้ขอ และใช้ 'ผม' ไม่เข้ากับผู้ใช้",
+    "_cost_usd": 0.00223076,
+    "plugin-krap_was": "A"
+   },
+   {
+    "natural": "plugin-krap",
+    "register": "tie",
+    "terms": "tie",
+    "task": "plugin-krap",
+    "overall": "plugin-krap",
+    "reason": "B ใช้ข้อมูลที่ให้มาและเว้นช่องโรงแรมไว้ให้เติม A เติมหน้าที่งานโรงแรมที่ไม่มีในโจทย์และเพิ่มคำแนะนำที่ไม่ได้ขอ",
+    "_cost_usd": 0.00225426,
+    "plugin-krap_was": "B"
+   }
+  ],
+  "final": {
+   "natural": "plugin-krap",
+   "register": "tie",
+   "terms": "tie",
+   "task": "plugin-krap",
+   "overall": "plugin-krap"
+  },
+  "pair": [
+   "plugin-krap",
+   "base-hint"
+  ],
+  "judge": "haiku"
+ }
+}
