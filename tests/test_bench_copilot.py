@@ -1,0 +1,95 @@
+"""tools/bench_copilot.py: blind packets for Copilot judges and the import back into judgments."""
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import bench_copilot as bc  # noqa: E402
+
+
+class CopilotJudgeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.repo = base / "repo"
+        for _g, folder, task_file in bc.SETS:
+            (self.repo / folder).mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / folder / "outputs.json", self.repo / folder / "outputs.json")
+            (self.repo / task_file).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / task_file, self.repo / task_file)
+        self.old = (bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH)
+        bc.ROOT = self.repo
+        bc.KEY_PATH = self.repo / "bench/results/copilot-judge/key.json"
+        bc.REPORT_PATH = self.repo / "bench/results/copilot-judge/README.md"
+        self.judge = base / "judge"
+
+    def tearDown(self):
+        bc.ROOT, bc.KEY_PATH, bc.REPORT_PATH = self.old
+        self.tmp.cleanup()
+
+    def run_cmd(self, argv):
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return bc.main(argv)
+
+    def test_export_is_blind_and_splits_orders(self):
+        self.assertEqual(self.run_cmd(["export", "--out", str(self.judge)]), 0)
+        key = json.loads(bc.KEY_PATH.read_text(encoding="utf-8"))
+        text = "".join(p.read_text(encoding="utf-8") for p in (self.judge / "packets").glob("*.md"))
+        for name in ("plugin-krap", "base-hint", "outputs.json", "thai-native", "thai_native"):
+            self.assertNotIn(name, text)
+        self.assertTrue((self.judge / ".github/prompts/thai-judge.prompt.md").is_file())
+        # the two orders of one task never share a packet, and A/B are swapped between them
+        seen = {}
+        for item, info in key["items"].items():
+            seen.setdefault((info["folder"], info["task"]), []).append((item.rsplit("-", 1)[0], info["plugin_is"]))
+        for orders in seen.values():
+            self.assertEqual(len(orders), 2)
+            self.assertNotEqual(orders[0][0], orders[1][0])
+            self.assertNotEqual(orders[0][1], orders[1][1])
+
+    def test_export_refuses_a_folder_inside_the_repo(self):
+        self.assertEqual(self.run_cmd(["export", "--out", str(self.repo / "judge")]), 2)
+
+    def test_import_maps_letters_back_to_arms(self):
+        self.run_cmd(["export", "--out", str(self.judge)])
+        key = json.loads(bc.KEY_PATH.read_text(encoding="utf-8"))
+        out = self.judge / "verdicts" / "GPT 6"
+        out.mkdir(parents=True)
+        for packet, items in key["packets"].items():
+            lines = [json.dumps({"item": i, "natural": key["items"][i]["plugin_is"], "register": "tie",
+                                 "terms": "tie", "task": "tie", "overall": key["items"][i]["plugin_is"],
+                                 "reason": "ทดสอบ"}, ensure_ascii=False) for i in items]
+            body = "\n".join(lines)
+            if packet == "g1":   # pasted from a chat code block
+                body = "เขียนแล้ว\n```json\n" + body + "\n```\n"
+            (out / ("%s.jsonl" % packet)).write_text(body, encoding="utf-8")
+        self.assertEqual(self.run_cmd(["import", "--from", str(self.judge)]), 0)
+        for _g, folder, _t in bc.SETS:
+            path = self.repo / folder / "judgments-plugin-krap-vs-base-hint@copilot-gpt-6.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(data)
+            for v in data.values():
+                self.assertEqual(v["final"]["overall"], "plugin-krap")
+                self.assertEqual(v["final"]["register"], "tie")
+
+    def test_missing_packets_are_reported(self):
+        self.run_cmd(["export", "--out", str(self.judge)])
+        (self.judge / "verdicts" / "gemini").mkdir(parents=True)
+        (self.judge / "verdicts" / "gemini" / "g1.jsonl").write_text(
+            '{"item":"g1-01","natural":"A","register":"A","terms":"A","task":"A","overall":"A","reason":"x"}\n',
+            encoding="utf-8")
+        self.assertEqual(self.run_cmd(["import", "--from", str(self.judge)]), 1)
+
+    def test_parse_ignores_chatter_and_bad_lines(self):
+        got = bc.parse_verdicts('ok\n{"item":"t1-01","overall":"B"}\n{"item":"t1-02","overall":"maybe"}\nnot json {')
+        self.assertEqual(list(got), ["t1-01"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -56,6 +56,23 @@ python3 tools/bench_long.py --runs bench/results/long-<วันที่> --arm
 
 **lint นับร่างใน code block:** ร่างที่อยู่ใน ```text นับใน lint ด้วย
 
+## judge จากค่ายอื่นผ่าน GitHub Copilot
+
+judge ใน bench เป็น Claude ทั้งหมด และ plugin ก็ถูกปรับตามความเห็นของ Claude ผลชนะจึงอาจเป็นรสนิยมของ Claude เอง `tools/bench_copilot.py` ให้ model ค่ายอื่นใน Copilot Chat (VS Code) ตัดสินคำตอบชุดเดียวกันด้วยเกณฑ์เดียวกันแบบ blind
+
+```bash
+python3 tools/bench_copilot.py export --out ../thai-native-judge   # โฟลเดอร์นอก repo
+# เปิด ../thai-native-judge ใน VS Code → Copilot Chat โหมด Agent → เลือก model
+# แชตใหม่ทุกชุด: /thai-judge packet=g1 model=gpt-6
+python3 tools/bench_copilot.py import --from ../thai-native-judge
+python3 tools/bench_copilot.py report                              # → results/copilot-judge/README.md
+```
+
+- **blind:** ชุดคำถามอยู่นอก repo agent จึงเปิด `outputs.json` หรือ key ไม่ได้ ในไฟล์ไม่มีชื่อ arm
+- **สองลำดับ:** แต่ละโจทย์ถูกตัดสินสองครั้ง สลับ A/B และสองครั้งนั้นอยู่คนละชุด judge จึงไม่เห็นคู่เดิมซ้ำในแชตเดียว นับชนะเมื่อสองลำดับตรงกัน เหมือน `bench.py judge`
+- **ขนาด:** 12 ชุด ชุดละไม่เกิน 8 ข้อ (นอกสายเทค g1–g4, ทีมเทค t1–t8) หนึ่งชุดใช้หนึ่ง request ของ Copilot
+- **ผล:** เขียนเป็น `judgments-…@copilot-<model>.json` ข้างผลของ Claude judge แล้ว `report` เรียก `bench_stats.py` วางทุก judge เทียบกันพร้อม Cohen's kappa
+
 ## ให้คนไทยช่วยตัดสิน
 
 ผลจาก LLM judge เป็นแค่สัญญาณเบื้องต้น เพราะ judge เป็น Claude เหมือนกัน และงานวิจัยพบว่า LLM judge ชอบข้อความยาวกับ format เยอะ ซึ่งตรงข้ามกับสิ่งที่เราพยายามแก้
