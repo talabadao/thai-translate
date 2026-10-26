@@ -55,11 +55,19 @@ ROUNDS = {
         ("t", "bench/results/terms-2026-10-26-v5", "bench/tasks-terms.json"),
         ("h", "bench/results/heldout-2026-10-26", "bench/tasks-heldout.json"),
     ]},
+    # after the lead-line fixes; n = the second held-out set, written after v5 and before these fixes
+    "v6": {"dir": "bench/results/copilot-judge/v6", "previous": "v5", "sets": [
+        ("g", "bench/results/general-2026-10-26-v6", "bench/tasks-general.json"),
+        ("t", "bench/results/2026-10-26-v6", "bench/tasks.json"),
+        ("t", "bench/results/terms-2026-10-26-v6", "bench/tasks-terms.json"),
+        ("h", "bench/results/heldout-2026-10-26-v6", "bench/tasks-heldout.json"),
+        ("n", "bench/results/heldout2-2026-10-26", "bench/tasks-heldout2.json"),
+    ]},
 }
 DEFAULT_ROUND = "v4"
 SETS = ROUNDS[DEFAULT_ROUND]["sets"]
 ROUND = DEFAULT_ROUND
-GROUP_NAMES = {"g": "งานนอกสายเทค", "t": "งานทีมเทค", "h": "held-out"}
+GROUP_NAMES = {"g": "งานนอกสายเทค", "t": "งานทีมเทค", "h": "held-out", "n": "held-out ชุด 2"}
 KEY_PATH = ROOT / "bench" / "results" / "copilot-judge" / "key.json"
 REPORT_PATH = ROOT / "bench" / "results" / "copilot-judge" / "README.md"
 
@@ -642,9 +650,12 @@ def cmd_report(args) -> int:
              "judge ทุกตัวอ่านคำตอบชุดเดียวกัน (%s เทียบ %s) ด้วยเกณฑ์เดียวกับ `bench.py judge` ตัวที่ขึ้นต้นด้วย "
              "`copilot-` ตัดสินผ่าน GitHub Copilot (`tools/bench_copilot.py`) ชุดละไม่เกิน %d ข้อ "
              "ทุกโจทย์ถูกตัดสินสองครั้งโดยสลับตำแหน่ง A/B" % (PAIR[0], PAIR[1], args.batch), ""]
-    if "h" in groups:
+    if "h" in groups and "n" not in groups:
         parts += ["held-out คือโจทย์ใน `bench/tasks-heldout.json` ที่เขียนไว้ก่อนแก้ skill รอบนี้และไม่ได้ใช้ปรับอะไร "
                   "ใช้ดูว่าการแก้ใช้ได้กับโจทย์ที่ไม่เคยเห็น ไม่ใช่แค่โจทย์ที่แพ้", ""]
+    if "n" in groups:
+        parts += ["held-out ชุด 2 (`bench/tasks-heldout2.json`) เขียนหลังเห็นผล v5 และก่อนแก้รอบนี้ ไม่ได้ใช้ปรับอะไร "
+                  "ส่วน held-out ชุดแรกถูกเปิดอ่านคำตอบตอนวิเคราะห์ v5 แล้ว จึงไม่นับเป็นโจทย์ที่ไม่เคยเห็นอีก", ""]
     parts += ["## สรุปทุก judge", "",
               "- **สองลำดับ:** นับชนะเมื่อการตัดสินทั้งสองครั้งตรงกัน ไม่ตรงนับเสมอ",
               "- **ลำดับแรก:** ใช้แค่การตัดสินในชุดลำดับแรกของแต่ละโจทย์ (Claude: การเรียกครั้งแรก) "
