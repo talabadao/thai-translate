@@ -12,6 +12,20 @@ Claude's Thai is grammatical, but Thai readers can often tell it was translated 
 
 ## What it does
 
+**What one request goes through**
+
+```mermaid
+flowchart TD
+    U["You ask for Thai writing"] --> H["Hook before Claude reads the message<br/>asks for missing settings · glossary terms"]
+    H --> S["thai-writing skill<br/>read context → pick register and particle<br/>→ plan the points → write Thai directly"]
+    S <--> K["Knowledge loaded on demand<br/>14 genres · 232 cards · 646-term glossary"]
+    S --> L["Script checks<br/>96 lint rules · translation vs source"]
+    L --> G{"Final-reply gate<br/>a certain error?"}
+    G -- "yes: one corrected reply" --> S
+    G -- "no" --> R["Draft ready to paste"]
+    R -. "thai-learn, opt-in" .-> T["Learn from your edits<br/>local, rules you approve"]
+```
+
 - **Context first.** Before writing, it decides who reads, through which channel, what kind of text it is and what the reader should do next, then picks register, pronouns and particles to match.
 - **Five registers.** `formal`, `business`, `team`, `casual`, `social`, mapped from the five register levels taught in Thai schools. Chosen per genre by default, or set by you.
 - **Genre know-how.** Reference files for 14 kinds of writing, researched from Thai sources: Jira, PR review, chat, email, slides, docs, UX copy, official letters, office documents (reports, proposals, HR and finance, following Thai labour and debt-collection law), academic writing (theses, abstracts, Thai APA), social posts and ad copy (within consumer-protection rules), articles and press releases, personal and ceremonial writing (words used with monks, wreath ribbons, invitations), and job applications.
@@ -129,6 +143,24 @@ After widening the scope in 0.3.0, this set re-ran without regression: Opus 23�
 All judges above are Claude, and the plugin was tuned with Claude's feedback, so models from other vendors in GitHub Copilot judged the same answers with the same criteria: five from OpenAI (Astra, Luna, Sol, Terra, GPT-5.3-Codex), two from Google (Gemini 4 Argon, Gemini 3.8 Flash) and two from xAI (Grok 4.6, Grok 4.7).
 
 **How it was done**
+
+```mermaid
+flowchart TD
+    T["46 tasks<br/>30 tech · 16 outside tech"] --> A["Answers from both arms<br/>plugin · Claude + one-sentence instruction"]
+    A --> B["Arm names hidden, A/B swapped<br/>two orders in different packets"]
+    B --> C1["3 Claude judges<br/>Opus · Fable · Haiku"]
+    B --> C2["9 non-Claude judges in GitHub Copilot<br/>OpenAI 5 · Google 2 · xAI 2"]
+    C2 --> I{"Orders independent?"}
+    I -- "copied" --> RJ["Re-judge with Copilot CLI<br/>one session per packet"]
+    RJ --> I
+    I -- "independent" --> M["Combine<br/>majority · sign test · kappa"]
+    C1 --> M
+    M --> H["Write 12 held-out tasks<br/>before each round, never used to tune"]
+    H --> F["Read the reasons for losses<br/>fix the skill in v5 and v6"]
+    F --> V["Measure again: original + held-out<br/>3 Claude + 9 non-Claude judges"]
+    V --> R["24 held-out tasks<br/>Claude judges 15–3 · non-Claude 17–1"]
+```
+
 1. The same answers Claude judged (plugin vs the one-sentence instruction) went to models from other vendors in GitHub Copilot, with the same criteria and prompt, blind: no arm names in the files, and the files sit outside the repo so an agent cannot open the raw answers or the key (`tools/bench_copilot.py export`).
 2. Every task is judged twice with A/B swapped, and the two orders sit in different packets; a win counts only when both orders agree.
 3. The two orders are checked for independence (the second reason must not be the first with A and B swapped). In the first round 6 of the 9 copied, because they judged several packets in one chat, so they re-judged through Copilot CLI with one session per packet (`cli`); all are independent now.
