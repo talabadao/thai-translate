@@ -1,0 +1,1123 @@
+{
+ "ho-weekly-report-head": {
+  "base-hint": {
+   "text": "**หัวข้อ:** รายงานประจำสัปดาห์ฝ่ายปฏิบัติการ และขออนุมัติจ้างพนักงานชั่วคราว 2 คน\n\nเรียน ผู้อำนวยการฝ่ายปฏิบัติการ\n\nสรุปผลการดำเนินงานประจำสัปดาห์นี้ดังนี้ค่ะ\n\n**1. อัตราการส่งของตรงเวลา**\n- ทำได้ 96% ต่ำกว่าเป้าหมาย 98% อยู่ 2 จุดเปอร์เซ็นต์\n\n**2. กำลังคนที่คลังบางนา**\n- ขาดพนักงานแพ็ก 3 คน ซึ่งส่งผลต่อความเร็วในการแพ็กและการส่งของ\n- ขณะนี้กำลังรับสมัครอยู่ คาดว่าน่าจะได้คนภายในสิ้นเดือนนี้ แต่ยังไม่ยืนยัน\n\n**3. ต้นทุนค่าขนส่ง**\n- เพิ่มขึ้น 4% เนื่องจากราคาน้ำมันที่สูงขึ้น\n\n**4. เรื่องที่ขออนุมัติ**\n- ขออนุมัติจ้างพนักงานชั่วคราว 2 คน ระยะเวลา 2 สัปดาห์ เพื่อชดเชยกำลังคนที่ขาดที่คลังบางนาระหว่างรอพนักงานประจำ และช่วยให้อัตราส่งตรงเวลากลับมาใกล้เป้าหมาย\n\nหากต้องการข้อมูลเพิ่มเติมหรืองบประมาณโดยละเอียด แจ้งได้เลยค่ะ\n\nขอแสดงความนับถือ\n[ชื่อ-นามสกุล]\n[ตำแหน่ง]\n\n---\n\nถ้าใส่ตัวเลขงบจ้างชั่วคราวหรือผลกระทบต่อยอดส่งตรงเวลาเพิ่มได้ จะช่วยให้ผู้อำนวยการอนุมัติได้เร็วขึ้นค่ะ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15394,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1012,
+    "output_tokens_details": {
+     "thinking_tokens": 231
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15394,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1012,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 15394,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 15394
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0720166,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "(ใส่ชื่อผู้อำนวยการกับชื่อผู้ส่งในวงเล็บเหลี่ยมก่อนส่งนะคะ)\n\n**หัวเรื่อง:** [ขออนุมัติ] จ้างพนักงานชั่วคราว 2 คน 2 สัปดาห์ คลังบางนา และสรุปประจำสัปดาห์\n\nเรียน คุณ[ชื่อผู้อำนวยการ]\n\nขออนุมัติจ้างพนักงานชั่วคราว 2 คน เป็นเวลา 2 สัปดาห์ เพื่อเสริมงานแพ็กที่คลังบางนา ซึ่งตอนนี้ขาดคนแพ็ก 3 คนค่ะ\n\nสรุปประจำสัปดาห์\n- ส่งของตรงเวลา 96% ต่ำกว่าเป้า 98% อยู่ 2 จุด\n- คลังบางนาขาดคนแพ็ก 3 คน กำลังรับสมัครอยู่ คาดว่าน่าจะได้คนภายในสิ้นเดือน แต่ยังไม่ยืนยัน\n- ต้นทุนค่าขนส่งเพิ่มขึ้น 4% จากราคาน้ำมันที่สูงขึ้น\n\nรบกวนแจ้งผลการอนุมัติกลับด้วยค่ะ\n\nขอแสดงความนับถือ\n[ชื่อผู้ส่ง]",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/email.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20293,
+    "cache_read_input_tokens": 45299,
+    "output_tokens": 1134,
+    "output_tokens_details": {
+     "thinking_tokens": 464
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20293,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 942,
+      "cache_read_input_tokens": 22891,
+      "cache_creation_input_tokens": 4147,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4147
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.09732350000000001,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "ho-academic-findings": {
+  "base-hint": {
+   "text": "**สรุปผลการวิจัย**\n\nผลการวิจัยพบว่า นักเรียนชั้นมัธยมศึกษาปีที่ 2 ที่เรียนด้วยห้องเรียนกลับด้าน (n = 35) มีคะแนนเฉลี่ยหลังเรียน 24.6 คะแนนจากคะแนนเต็ม 30 คะแนน สูงกว่านักเรียนที่เรียนด้วยห้องเรียนปกติ (n = 35) ซึ่งมีคะแนนเฉลี่ย 21.3 คะแนน โดยแตกต่างกันอย่างมีนัยสำคัญทางสถิติที่ระดับ .05 ส่วนความพึงพอใจต่อการเรียนของนักเรียนทั้งสองกลุ่มไม่แตกต่างกันอย่างมีนัยสำคัญ ผลนี้แสดงว่าห้องเรียนกลับด้านเกี่ยวข้องกับผลสัมฤทธิ์ทางการเรียนที่สูงกว่า แต่ไม่ได้ทำให้ความพึงพอใจของนักเรียนต่างจากการเรียนแบบปกติ\n\n**หมายเหตุ**\n- ถ้ามีค่าสถิติ เช่น S.D., ค่า t และ p-value ควรใส่ในวงเล็บหลังประโยคที่รายงานความแตกต่าง เช่น (t = x.xx, p < .05)\n- ผมใช้คำว่า \"เกี่ยวข้องกับ\" เพราะไม่ทราบว่าสุ่มนักเรียนเข้ากลุ่มหรือไม่ ถ้าเป็นการทดลองที่สุ่มและควบคุมตัวแปรแล้ว เปลี่ยนเป็น \"ส่งผลให้\" หรือ \"ช่วยส่งเสริม\" ได้\n- ถ้ามีค่าเฉลี่ยความพึงพอใจของทั้งสองกลุ่ม ควรใส่ไว้ด้วย ผู้อ่านจะเห็นว่าไม่ต่างกันจริง",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15351,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1288,
+    "output_tokens_details": {
+     "thinking_tokens": 519
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15351,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1288,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 15351,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 15351
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0745688,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ผลการวิจัยพบว่านักเรียนชั้นมัธยมศึกษาปีที่ 2 ที่เรียนด้วยห้องเรียนกลับด้านมีคะแนนสอบหลังเรียนเฉลี่ย 24.60 คะแนน จากคะแนนเต็ม 30 คะแนน สูงกว่านักเรียนที่เรียนแบบปกติ ซึ่งมีคะแนนเฉลี่ย 21.30 คะแนน อย่างมีนัยสำคัญทางสถิติที่ระดับ .05 โดยกลุ่มตัวอย่างเป็นนักเรียน 2 ห้อง ห้องละ 35 คน ส่วนความพึงพอใจต่อการเรียนของนักเรียนทั้งสองกลุ่มไม่แตกต่างกันอย่างมีนัยสำคัญทางสถิติ ผลดังกล่าวชี้ว่าห้องเรียนกลับด้านช่วยเพิ่มผลสัมฤทธิ์ทางการเรียนได้ แต่ยังไม่พบความแตกต่างด้านความพึงพอใจระหว่างสองรูปแบบการเรียน\n\nหมายเหตุ: โน้ตไม่ได้ระบุสถิติที่ใช้ทดสอบ (เช่น t-test) ส่วนเบี่ยงเบนมาตรฐาน หรือค่า t และค่า p ถ้ามี ใส่เพิ่มหลังค่าเฉลี่ยได้เลย เช่น (t = [ค่า], p < .05)",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/academic.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 28843,
+    "cache_read_input_tokens": 38468,
+    "output_tokens": 748,
+    "output_tokens_details": {
+     "thinking_tokens": 32
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 28843,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 575,
+      "cache_read_input_tokens": 22848,
+      "cache_creation_input_tokens": 5995,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5995
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1269661,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "ho-thesis-translate-health": {
+  "base-hint": {
+   "text": "มีหลักฐานว่าอาสาสมัครสาธารณสุขชุมชนช่วยให้ผู้ป่วยโรคความดันโลหิตสูงรับประทานยาตามแพทย์สั่งได้ดีขึ้น (Lee et al., 2018; Suwan, 2020) อย่างไรก็ตาม มีงานวิจัยน้อยที่ศึกษาว่าผลดังกล่าวยังคงอยู่หรือไม่เมื่อสิ้นสุดโครงการ และหลักฐานที่มีอยู่ส่วนใหญ่จำกัดอยู่ที่กลุ่มตัวอย่างขนาดเล็กในพื้นที่เขตเมือง\n\nหมายเหตุเรื่องคำศัพท์ ซึ่งปรับได้ตามที่วิทยานิพนธ์ใช้:\n- **community health volunteers:** ผมใช้ \"อาสาสมัครสาธารณสุขชุมชน\" ถ้าบริบทงานคือ อสม. ของไทยโดยเฉพาะ ใช้ \"อาสาสมัครสาธารณสุขประจำหมู่บ้าน (อสม.)\" จะตรงกว่า\n- **medication adherence:** ผมใช้ \"รับประทานยาตามแพทย์สั่ง\" ถ้าบทนิยามศัพท์ของคุณใช้ \"ความร่วมมือในการใช้ยา\" หรือ \"การรับประทานยาอย่างสม่ำเสมอ\" ควรใช้คำเดียวกันทั้งเล่ม\n- **การอ้างอิง:** ผมคงรูปแบบเดิมไว้ตามที่ขอ ถ้าสถาบันของคุณกำหนดให้ใช้ \"และคณะ\" กับผู้แต่งไทย ก็ปรับเป็น (Lee et al., 2018) แบบเดิมสำหรับผู้แต่งต่างชาติได้เลย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 15322,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1341,
+    "output_tokens_details": {
+     "thinking_tokens": 635
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 15322,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1341,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 15322,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 15322
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.07485610000000001,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "มีงานวิจัยแสดงว่าอาสาสมัครสาธารณสุขชุมชนช่วยเพิ่มความร่วมมือในการใช้ยา (medication adherence) ของผู้ป่วยความดันโลหิตสูง (Lee et al., 2018; Suwan, 2020) อย่างไรก็ตาม งานวิจัยที่ศึกษาว่าผลนี้คงอยู่หรือไม่หลังสิ้นสุดโครงการยังมีจำนวนน้อย และหลักฐานที่มีอยู่จำกัดเฉพาะกลุ่มตัวอย่างขนาดเล็กในเขตเมือง\n\nควรเทียบศัพท์สองคำกับงานวิจัยไทยในสาขาของคุณก่อนใช้จริง คือ \"อาสาสมัครสาธารณสุขชุมชน\" และ \"ความร่วมมือในการใช้ยา\" ถ้าบริบทเป็นไทยโดยเฉพาะ อาจใช้ \"อาสาสมัครสาธารณสุขประจำหมู่บ้าน (อสม.)\" แทนได้ ส่วนการอ้างอิงคงตามต้นฉบับทุกประการ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/academic.md",
+    "skills/thai-writing/references/translation.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 36957,
+    "cache_read_input_tokens": 38414,
+    "output_tokens": 1701,
+    "output_tokens_details": {
+     "thinking_tokens": 1042
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 36957,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1450,
+      "cache_read_input_tokens": 22821,
+      "cache_creation_input_tokens": 14136,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 14136
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.16884700000000002,
+   "turns": 5,
+   "returncode": 0
+  }
+ },
+ "ho-client-delay-tentative": {
+  "base-hint": {
+   "text": "**หัวข้อ:** แจ้งปรับกำหนดส่งงานเว็บไซต์ Phase 2 เป็นวันที่ 29 พ.ย.\n\nเรียน คุณ [ชื่อลูกค้า]\n\nขอแจ้งความคืบหน้างานพัฒนาเว็บไซต์ Phase 2 ครับ ตอนนี้งานส่วนอื่นเป็นไปตามแผน แต่เราคาดว่าจะส่งมอบไม่ทันวันที่ 15 พ.ย. ตามกำหนดเดิม เพราะ API ของระบบชำระเงินฝั่งคุณยังไม่พร้อมให้เชื่อมต่อ ทำให้เรายังพัฒนาและทดสอบส่วนชำระเงินไม่ได้\n\nเราจึงขอปรับกำหนดส่งใหม่เป็น **วันที่ 29 พ.ย.** โดยมีเงื่อนไขว่าเราต้องได้รับ API ของระบบชำระเงิน **ภายในวันที่ 18 พ.ย.** หากได้รับหลังจากนั้น กำหนดส่งอาจเลื่อนออกไปอีก เราจะแจ้งให้ทราบทันที\n\nรบกวนช่วยประสานทีมที่ดูแลระบบชำระเงินให้ส่ง API มาให้เราภายในวันที่ 18 พ.ย. ด้วยครับ ถ้าต้องการให้ทีมเราช่วยอะไรเพื่อให้ส่งได้ทันกำหนด แจ้งได้เลย และถ้าสะดวก เราขอนัดคุยสั้นๆ เพื่อยืนยันแผนและติดตามเรื่องนี้ร่วมกัน\n\nขออภัยในความไม่สะดวก และขอบคุณที่ร่วมงานกับเรามาโดยตลอดครับ\n\nขอแสดงความนับถือ\n[ชื่อ]\n[ตำแหน่ง / บริษัท]\n[เบอร์โทร]\n\n---\n\nถ้าต้องการโทนที่เป็นกันเองขึ้นหรือสั้นลง บอกได้ครับ ผมปรับให้ได้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8550,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 894,
+    "output_tokens_details": {
+     "thinking_tokens": 96
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8550,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 894,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8550,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8550
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.044190799999999995,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้ใช้ครับตามที่คุณเขียน ขอเช็กอย่างหนึ่งก่อนส่ง: 15 พ.ย. และ 29 พ.ย. ปีนี้ตรงกับวันอาทิตย์ ผมเก็บวันที่ไว้ตามที่คุณให้มา ไม่ได้ใส่วันในสัปดาห์\n\n> เรื่อง: แจ้งปรับกำหนดส่งงานเว็บไซต์ Phase 2 เป็นวันที่ 29 พ.ย. (ขอ API ระบบชำระเงินภายใน 18 พ.ย.)\n>\n> เรียน คุณ[ชื่อลูกค้า]\n>\n> ทีมงานขอปรับกำหนดส่งงานเว็บไซต์ Phase 2 จากเดิมวันที่ 15 พ.ย. เป็นวันที่ 29 พ.ย. 2569 เนื่องจาก API ของระบบชำระเงินฝั่งทางลูกค้ายังไม่พร้อมใช้งาน ทำให้ทีมยังเชื่อมต่อและทดสอบส่วนชำระเงินไม่ได้ ขออภัยที่ต้องเลื่อนกำหนดครับ\n>\n> กำหนดใหม่คือวันที่ 29 พ.ย. นี้ขึ้นอยู่กับว่าทีมงานได้รับ API ภายในวันที่ 18 พ.ย. หากได้รับหลังจากนั้น กำหนดส่งอาจเลื่อนออกไปอีก ทีมงานจะแจ้งให้ทราบทันที\n>\n> รบกวนแจ้งกลับภายในวันนี้ว่าทางลูกค้าส่ง API ให้ทันวันที่ 18 พ.ย. ได้หรือไม่ หรือมีอะไรที่ทีมงานช่วยประสานได้ แจ้งมาได้เลยครับ\n>\n> ขอแสดงความนับถือ\n> [ชื่อ-นามสกุล]\n> [ตำแหน่ง] บริษัท [ชื่อบริษัท]",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/email.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20376,
+    "cache_read_input_tokens": 45451,
+    "output_tokens": 1304,
+    "output_tokens_details": {
+     "thinking_tokens": 391
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20376,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1105,
+      "cache_read_input_tokens": 22967,
+      "cache_creation_input_tokens": 4154,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4154
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.099454,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "ho-chat-badminton": {
+  "base-hint": {
+   "text": "เอาไปวางในไลน์ได้เลยครับ\n\n---\n\n**แบบสั้น ๆ**\n\n📢 ประกาศจากกรมพละฯ แผนกเหงื่อออก\nเสาร์นี้ 10 โมง ตีแบดที่คอร์ทข้างบริษัท 🏸\nใครมาโหวตในโพลด้วยนะ จะได้จองคอร์ทถูก ไม่ต้องไปยืนมองกันเฉย ๆ\n\n---\n\n**แบบขำ ๆ หน่อย**\n\n🏸 เสาร์นี้ 10 โมง ที่คอร์ทข้างบริษัท 🏸\n\nนั่งหน้าจอมาทั้งสัปดาห์ ถึงเวลาให้ร่างกายได้ขยับบ้าง\nใครไม่มา เดี๋ยวสัปดาห์หน้าก็ยังปวดหลังเหมือนเดิมนะ 😂\n\nฝีมือไม่ต้องห่วง ตีไม่เก่งก็มา เดี๋ยวมีคนเก็บลูกให้\n(คนเก็บลูกก็คือคนที่ตีพลาดนั่นแหละ 555)\n\nกดโหวตในโพลด้านล่างหน่อย\n✅ มา\n🤔 ขอดูอาการหลังก่อน\n😴 ไม่มา ขอนอนต่อ\n\nโหวตภายในวันพุธนะ จะได้รู้ว่าต้องจองกี่คอร์ท 🙏\n\n---\n\nถ้าอยากให้ปรับโทนหรือใส่ชื่อใครเป็นพิเศษ บอกได้ครับ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8468,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 595,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8468,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 595,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8468,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8468
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.040796599999999995,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "แก๊งงงง เสาร์นี้ 10 โมง ตีแบดที่คอร์ทข้างบริษัทกันครับ 🏸\nใครยังไม่ได้ขยับตัวตั้งแต่สงกรานต์ มาเผาแคลอรีหน่อย ตีเสร็จเดี๋ยวหาอะไรกินต่อ\n\nโหวตในโพลด้วยนะครับ\n✅ มาแน่ ซ้อมมาแล้ว (ในฝัน)\n🤔 มา แต่ขอตีเบา ๆ\n😴 ขอนอนต่อ ไว้รอบหน้า\n🏳️ ไม่มา แต่ขอเป็นกองเชียร์\n\nใครไม่โหวตถือว่ามานะครับ 😆",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16012,
+    "cache_read_input_tokens": 22274,
+    "output_tokens": 491,
+    "output_tokens_details": {
+     "thinking_tokens": 150
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16012,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 434,
+      "cache_read_input_tokens": 15529,
+      "cache_creation_input_tokens": 7228,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7228
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0715391,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "ho-chat-birthday-chipin": {
+  "base-hint": {
+   "text": "ร่างข้อความให้ค่ะ\n\n---\n\n🎂 ชวนลงขันซื้อเค้กวันเกิดพี่ฝนค่ะ 🎉\n\nใกล้วันเกิดพี่ฝนแล้ว เรามาร่วมกันซื้อเค้กไปเซอร์ไพรส์พี่เขากันนะคะ\n\n💸 ลงขันคนละ 100 บาท\n📅 โอนภายในวันพุธนี้ (28 ต.ค.)\n📲 พร้อมเพย์: 0XX-XXX-XXXX (ชื่อบัญชี …)\n\nโอนแล้วส่งสลิปในกลุ่มได้เลยนะคะ จะได้ช่วยกันนับยอด 🙏\n\n🍰 ฝากทุกคนกดโหวตในโพลด้านล่างด้วยค่ะ ว่าอยากได้เค้กแบบไหน (ช็อกโกแลต / ครีมสดผลไม้ / ชีสเค้ก ฯลฯ) เสียงส่วนใหญ่ชนะนะคะ 😆\n\n---\n\nก่อนส่ง แก้เลขพร้อมเพย์กับชื่อบัญชีให้เรียบร้อยนะคะ ถ้าอยากให้ดูเป็นกันเองกว่านี้หรือสั้นลง บอกได้ค่ะ",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8531,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 728,
+    "output_tokens_details": {
+     "thinking_tokens": 233
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8531,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 728,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8531,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8531
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0424369,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ชวนทุกคนลงขันซื้อเค้กวันเกิดพี่ฝนค่ะ 🎂\nคนละ 100 บาท โอนภายในวันพุธนี้เข้าพร้อมเพย์ [เบอร์พร้อมเพย์] ได้เลยนะคะ\nฝากกดโหวตในโพลด้วยว่าอยากได้เค้กแบบไหน จะได้สั่งให้ถูกใจคนส่วนใหญ่ค่ะ\nโอนแล้วทักมาบอกหรือส่งสลิปในกลุ่มได้เลยค่ะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16075,
+    "cache_read_input_tokens": 22337,
+    "output_tokens": 551,
+    "output_tokens_details": {
+     "thinking_tokens": 271
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16075,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 494,
+      "cache_read_input_tokens": 15592,
+      "cache_creation_input_tokens": 7228,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7228
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0724077,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "ho-explain-hr-terms": {
+  "base-hint": {
+   "text": "ช่วงเปิดรับสมัคร คนเข้าเว็บพร้อมกันจำนวนมาก และมีสามจุดที่รับไม่ไหวพร้อมกัน จุดแรกคือ **rate limit** ผู้ให้บริการแบบทดสอบออนไลน์จำกัดว่าระบบเราเรียกใช้บริการเขาได้กี่ครั้งต่อนาที เหมือนเคาน์เตอร์ที่รับงานได้ทีละไม่กี่คน เกินโควตาแล้วต้องรอ ผู้สมัครจึงเห็นหน้าเว็บค้าง จุดที่สองคือ **cache** ซึ่งคือการจดคำตอบที่ใช้บ่อยไว้ใกล้มือ เพื่อไม่ต้องไปถามผู้ให้บริการซ้ำทุกครั้ง แต่ตอนนี้ตั้งให้ \"จำ\" แค่ช่วงสั้นมาก ข้อมูลจึงหมดอายุเร็วและระบบต้องถามใหม่ซ้ำๆ ทำให้ชนโควตาเร็วกว่าที่ควร จุดที่สามคือ **load balancer** ซึ่งทำหน้าที่เหมือนพนักงานหน้าประตูที่กระจายผู้สมัครไปยังเซิร์ฟเวอร์ต่างๆ ตอนนี้มีเครื่องเดียว ทุกคนจึงต้องเข้าคิวผ่านจุดเดียว และถ้าเครื่องนั้นมีปัญหา ทั้งเว็บก็ล่มไปด้วย\n\nทั้งสามเรื่องส่งผลต่อกันเป็นลูกโซ่ คือคนเยอะขึ้น คำขอไปหาผู้ให้บริการทดสอบมากขึ้น (เพราะ cache จำไม่นาน) พอชนโควตาก็ต้องรอ และคิวทั้งหมดก็ติดอยู่ที่ประตูบานเดียว ตอนคุยกับทีม คุณถามได้สามข้อ ข้อแรก ขยายโควตากับผู้ให้บริการได้ไหม และค่าใช้จ่ายเท่าไร ข้อสอง ยืดอายุ cache ได้ไหม และข้อมูลไหนที่ยืดได้โดยไม่กระทบความถูกต้อง ข้อสาม จะเพิ่ม load balancer เป็นสองตัวเมื่อไร และต้องใช้งบเท่าไร ถ้าต้องเรียงลำดับ ข้อสองมักทำได้เร็วและถูกที่สุด ส่วนข้อสามช่วยลดความเสี่ยงที่เว็บจะล่มทั้งระบบได้มากที่สุด",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8578,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1429,
+    "output_tokens_details": {
+     "thinking_tokens": 407
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8578,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1429,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8578,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8578
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0496145,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ช่วงเปิดรับสมัคร ผู้สมัครจำนวนมากเข้าเว็บพร้อมกัน และมีจุดคอขวดสามจุดที่ทำให้เว็บช้า จุดแรกคือผู้ให้บริการแบบทดสอบออนไลน์ เว็บเราต้องส่งคำขอไปที่ระบบของเขาทุกครั้งที่ผู้สมัครเริ่มหรือส่งแบบทดสอบ และเขากำหนดเพดานไว้ว่ารับได้ไม่เกินกี่ครั้งต่อนาที ทีมเรียกเพดานนี้ว่า rate limit เหมือนเคาน์เตอร์ที่รับงานได้ทีละไม่กี่คน ถ้าคนมาพร้อมกันเกิน ที่เหลือต้องรอ จุดที่สองคือ cache ซึ่งเป็นการจดคำตอบที่เพิ่งได้มาไว้ใกล้มือ จะได้ไม่ต้องถามผู้ให้บริการซ้ำ แต่ตอนนี้ตั้งให้จำไว้สั้นเกินไป คำตอบเดิมจึงหมดอายุเร็ว และระบบต้องไปถามใหม่ทั้งที่คำตอบไม่ได้เปลี่ยน ทำให้ชนเพดานเร็วกว่าที่ควร จุดที่สามคือ load balancer ซึ่งทำหน้าที่เหมือนพนักงานต้อนรับที่แบ่งผู้สมัครไปยังเครื่องเซิร์ฟเวอร์ ตอนนี้เรามีเครื่องเดียว ช่วงคนแน่นจึงไม่มีเครื่องอื่นมาช่วยแบ่งงาน และถ้าเครื่องนี้มีปัญหา ก็ไม่มีตัวสำรอง\n\nสามเรื่องนี้ส่งผลต่อกันเป็นลูกโซ่ คือ cache สั้นทำให้ส่งคำขอเกินจำเป็น คำขอที่เกินทำให้ชนเพดานของผู้ให้บริการ และเครื่องเดียวรับคิวที่ค้างไม่ไหว ผู้สมัครจึงเห็นหน้าเว็บช้าหรือค้าง เวลาคุยกับทีม คุณถามได้เลยว่า (1) รอบหน้าคาดว่าจะมีผู้สมัครพร้อมกันช่วงพีคกี่คน (2) ขอเพิ่มเพดานกับผู้ให้บริการได้ไหม และมีค่าใช้จ่ายเพิ่มเท่าไร (3) ข้อมูลส่วนไหนยืดเวลา cache ได้โดยไม่กระทบความถูกต้อง เช่น ข้อมูลที่ไม่ค่อยเปลี่ยน (4) การเพิ่มเครื่องที่สองใช้เวลาและงบเท่าไร และจะเสร็จก่อนเปิดรับสมัครรอบถัดไปหรือไม่ สองข้อแรกเกี่ยวกับงบและการเจรจา ซึ่งฝ่าย HR ช่วยตัดสินใจได้ ส่วนสองข้อหลังเป็นงานของทีม คุณแค่ขอกรอบเวลาให้ชัด",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9043,
+    "cache_read_input_tokens": 6745,
+    "output_tokens": 2107,
+    "output_tokens_details": {
+     "thinking_tokens": 877
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 9043,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2107,
+      "cache_read_input_tokens": 6745,
+      "cache_creation_input_tokens": 9043,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 9043
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0582011,
+   "turns": 1,
+   "returncode": 0
+  }
+ },
+ "ho-release-notes-users": {
+  "base-hint": {
+   "text": "**เวอร์ชัน 3.8**\n\n- ปรับปรุงระบบเบื้องหลัง ทำให้เข้าสู่ระบบได้เร็วและเสถียรขึ้น\n- โหมดออฟไลน์บันทึกสินค้าในตะกร้าให้แล้ว\n- แก้ไขปัญหาคูปองบางใบใช้ไม่ได้ตอนชำระเงิน\n\nฉันแปลคำว่า \"voucher\" เป็น \"คูปอง\" เพราะแอปส่วนใหญ่ในไทยใช้คำนี้ ถ้าแอปของคุณเรียกว่า \"วอเชอร์\" หรือ \"โค้ดส่วนลด\" ให้เปลี่ยนตามได้เลย\n\nส่วน \"migrate database cluster\" กับ \"refactor authentication service\" ฉันรวมเป็น \"ปรับปรุงระบบเบื้องหลัง\" เพราะผู้ใช้ทั่วไปไม่จำเป็นต้องรู้รายละเอียดทางเทคนิค ผู้ใช้สนใจแค่ว่าเข้าสู่ระบบได้เร็วขึ้น",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8462,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 891,
+    "output_tokens_details": {
+     "thinking_tokens": 469
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8462,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 891,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8462,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8462
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.04372240000000001,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "แปลสำหรับผู้ใช้ทั่วไปแล้ว ตัดเรื่องฐานข้อมูลและการปรับโครงสร้างระบบออก เหลือแต่ผลที่ผู้ใช้เห็น ผมแปล voucher เป็น \"คูปอง\" ถ้าแอปใช้คำอื่น เช่น \"โวเชอร์\" ให้เปลี่ยนให้ตรงกับในแอป\n\n**เวอร์ชัน 3.8**\n- เข้าสู่ระบบเร็วขึ้นและเสถียรขึ้น\n- โหมดออฟไลน์บันทึกตะกร้าสินค้าไว้ให้แล้ว\n- แก้ปัญหาคูปองบางใบใช้ตอนชำระเงินไม่ได้",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/translation.md"
+   ],
+   "bash": [
+    "cd skills/thai-writing/references && cat translation.md && sed -n 1,200p genres/docs.md | grep -i -n -B2 -A12 \"release\""
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24994,
+    "cache_read_input_tokens": 68851,
+    "output_tokens": 1335,
+    "output_tokens_details": {
+     "thinking_tokens": 620
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 24994,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 767,
+      "cache_read_input_tokens": 23337,
+      "cache_creation_input_tokens": 8402,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8402
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.12049759999999998,
+   "turns": 6,
+   "returncode": 0
+  }
+ },
+ "ho-pr-offline-mode": {
+  "base-hint": {
+   "text": "## เพิ่ม offline mode สำหรับตะกร้าสินค้า (SQLite)\n\n### สรุป\nเพิ่ม offline mode ให้ตะกร้าสินค้า ผู้ใช้เพิ่ม/ลบ/แก้จำนวนสินค้าได้แม้ไม่มีอินเทอร์เน็ต โดยเก็บข้อมูลไว้ใน SQLite บนเครื่อง และ sync กลับ server เมื่อกลับมาออนไลน์\n\n### สิ่งที่เปลี่ยน\n- เก็บข้อมูลตะกร้าใน SQLite local แทนการพึ่ง server อย่างเดียว\n- เพิ่ม migration สร้างตาราง `cart_items`\n- เพิ่ม sync logic: เมื่อเครื่องกลับมาออนไลน์ จะส่งการเปลี่ยนแปลงที่ค้างอยู่ไปที่ server\n- แก้ conflict แบบ last-write-wins: ถ้าข้อมูลใน local กับ server ไม่ตรงกัน ใช้ข้อมูลที่อัปเดตล่าสุด\n\n### สิ่งที่ควรดูตอน review\n- migration ของ `cart_items` (schema และการ upgrade จากเวอร์ชันเดิม)\n- logic การ resolve conflict ตอน sync โดยเฉพาะกรณีที่ timestamp ของสองฝั่งใกล้กันมาก\n\n### การทดสอบ\n- [x] เขียน unit test ครบ ครอบคลุมการอ่าน/เขียน SQLite, migration, sync และการแก้ conflict\n- [ ] **ยังไม่ได้ทดสอบบน Android 10 ลงไป** ต้องเช็กบนเครื่องหรือ emulator ของ Android 10 และเวอร์ชันที่ต่ำกว่าก่อน merge\n\n### หมายเหตุ\nLast-write-wins อาจทำให้การแก้ไขบางส่วนหายได้ ถ้าผู้ใช้แก้ตะกร้าจากหลายเครื่องพร้อมกัน ตอนนี้ยอมรับ trade-off นี้เพื่อให้ logic เรียบง่าย\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016nexW1BwHGigto9S6Nvs8T",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8515,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 982,
+    "output_tokens_details": {
+     "thinking_tokens": 120
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8515,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 982,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8515,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8515
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.044876200000000005,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้เป็นแบบไม่ใส่คำลงท้าย เพราะเป็น PR description:\n\n## เพิ่ม offline mode สำหรับตะกร้าสินค้า\n\nตอนนี้ผู้ใช้เพิ่ม ลบ และแก้จำนวนสินค้าในตะกร้าได้แม้ไม่มีเน็ต ข้อมูลตะกร้าเก็บใน SQLite บนเครื่อง และ sync กลับเซิร์ฟเวอร์เมื่อกลับมาออนไลน์\n\n### สิ่งที่เปลี่ยน\n- เก็บตะกร้าสินค้าใน SQLite บนเครื่อง\n- เพิ่ม migration สร้างตาราง `cart_items`\n- sync ข้อมูลตะกร้ากลับเซิร์ฟเวอร์อัตโนมัติเมื่อออนไลน์\n- ถ้าข้อมูลบนเครื่องกับเซิร์ฟเวอร์ชนกัน ใช้ข้อมูลที่แก้ล่าสุด\n\n### Test\n- เพิ่ม unit test ครบแล้ว\n\n### ยังไม่ได้ทดสอบ\n- ยังไม่ได้ทดสอบบน Android 10 ลงไป ใครมีเครื่องหรือ emulator เวอร์ชันเก่า ช่วยลองก่อน merge ด้วย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16274,
+    "cache_read_input_tokens": 22484,
+    "output_tokens": 947,
+    "output_tokens_details": {
+     "thinking_tokens": 379
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16274,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 838,
+      "cache_read_input_tokens": 15739,
+      "cache_creation_input_tokens": 7280,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7280
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0771077,
+   "turns": 3,
+   "returncode": 0
+  }
+ },
+ "ho-jira-bug-steps": {
+  "base-hint": {
+   "text": "**Summary:** [iOS 18] ปุ่มชำระเงินกดไม่ได้เมื่อใช้ voucher ส่วนลดเกิน 50% (build 5.3.1)\n\n**Type:** Bug\n**Priority:** High (เสนอ: กระทบการชำระเงินโดยตรง และมีลูกค้าแจ้งแล้ว 12 ราย)\n**Affects Version:** 5.3.1\n**Labels:** ios, ios18, checkout, voucher, payment\n\n---\n\n### Description\nบน iOS 18 เมื่อลูกค้าใช้ voucher ที่ให้ส่วนลดเกิน 50% ปุ่ม \"ชำระเงิน\" ในหน้า checkout จะกดไม่ได้ ทำให้ลูกค้าสั่งซื้อไม่สำเร็จ Android ไม่พบปัญหา ตอนนี้ยังไม่ทราบสาเหตุ\n\n### Environment\n- Platform: iOS 18 (ยังไม่ระบุ minor version และรุ่นเครื่อง)\n- App build: 5.3.1\n- Android: ใช้งานปกติ ไม่พบปัญหา\n\n### Steps to Reproduce\n1. เปิดแอป build 5.3.1 บน iOS 18\n2. เพิ่มสินค้าลงตะกร้า\n3. ใช้ voucher ที่ให้ส่วนลดเกิน 50%\n4. ไปที่หน้า checkout\n\n### Expected Result\nปุ่มชำระเงินกดได้ และไปต่อที่ขั้นตอนชำระเงินได้ตามปกติ\n\n### Actual Result\nปุ่มชำระเงินกดไม่ได้ (ยังไม่ยืนยันว่า disabled หรือ enabled แต่ไม่ตอบสนอง)\n\n### Impact\n- ลูกค้าแจ้งปัญหาเข้ามาแล้ว 12 ราย\n- ลูกค้าที่ใช้ voucher ส่วนลดสูงบน iOS 18 ชำระเงินไม่ได้ จึงเสียยอดขายและกระทบ campaign ที่ใช้ voucher กลุ่มนี้\n\n### Investigation Notes\n- ยังไม่ทราบ root cause\n- สิ่งที่น่าตรวจ:\n  - logic ที่ควบคุมสถานะปุ่ม (enable/disable) เมื่อมีส่วนลดสูง เช่น การคำนวณยอดสุทธิ, validation, การปัดเศษ\n  - ว่า iOS 18 กับ Android ใช้ logic ต่างกันตรงไหน\n  - ว่ามี overlay หรือ layout ทับปุ่มอยู่หรือไม่ (ถ้าปุ่มดู enabled แต่กดไม่ติด)\n  - ว่าเป็นเฉพาะ iOS 18 หรือเกิดบน iOS เวอร์ชันอื่นด้วย\n  - ว่า threshold อยู่ที่ 50% พอดีหรือไม่ (ลอง 49%, 50%, 51%)\n  - การเปลี่ยนแปลงใน build 5.3.1 ที่เกี่ยวกับ checkout/voucher\n\n### Information Needed\n- iOS minor version และรุ่นเครื่องของลูกค้าทั้ง 12 ราย\n- ตัวอย่าง voucher code หรือเงื่อนไขที่เจอปัญหา\n- screen recording หรือ screenshot จากลูกค้า\n- crash/error log จาก Crashlytics หรือ log ฝั่ง backend ในช่วงที่ลูกค้าแจ้ง\n- ยืนยันว่า build ก่อนหน้า 5.3.1 ไม่มีปัญหา (เพื่อดูว่าเป็น regression หรือไม่)\n\n### Acceptance Criteria\n- ลูกค้าบน iOS 18 กดปุ่มชำระเงินได้ตามปกติเมื่อใช้ voucher ส่วนลดเกิน 50%\n- ทดสอบครอบคลุมส่วนลด 49%, 50%, 51% และ 100%\n- Android และ iOS เวอร์ชันอื่นไม่ได้รับผลกระทบ (regression test ผ่าน)\n\n---\n\nผมใส่ Priority และ Investigation Notes เป็นข้อเสนอ ปรับตาม severity scale ของทีมได้เลย ส่วน Steps to Reproduce เขียนจากข้อมูลที่คุณให้มา ยังไม่ได้ยืนยันว่า repro ได้จริง ถ้ามี repro ที่ชัดกว่านี้ควรอัปเดตตรงนั้น",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8486,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 1868,
+    "output_tokens_details": {
+     "thinking_tokens": 191
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8486,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1868,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8486,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8486
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.05366730000000001,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ร่างนี้ยังไม่มีขั้นตอนการทำซ้ำที่ยืนยันแล้ว เพราะยังไม่มีข้อมูลจากคุณ ผมเขียนตามที่เล่ามา ส่วนที่ต้องเติมใส่ `[ ]` ไว้\n\n**สรุป:** ปุ่มชำระเงินกดไม่ได้เมื่อใช้ voucher ส่วนลดเกิน 50% (iOS 18, build 5.3.1)\n\n**รายละเอียด**\nลูกค้าแจ้งเข้ามา 12 ราย ว่าใช้ voucher ส่วนลดเกิน 50% แล้วปุ่มชำระเงินกดไม่ได้ เจอบน iOS 18 ใน build 5.3.1 ส่วน Android ใช้ได้ปกติ ยังไม่รู้สาเหตุ\n\n**ขั้นตอนการทำซ้ำ** (ยังไม่ได้ reproduce เอง)\n1. เพิ่มสินค้าลงตะกร้า\n2. ใส่ voucher ที่ลดเกิน 50%\n3. ไปหน้าชำระเงิน แล้วกดปุ่มชำระเงิน\n\n**ผลที่ได้:** ปุ่มชำระเงินกดไม่ได้\n**ผลที่ควรเป็น:** กดชำระเงินได้ตามปกติ\n\n**สภาพแวดล้อม:** iOS 18 [เวอร์ชันย่อย / รุ่นเครื่อง] · แอป 5.3.1 · production\n**ความถี่:** ลูกค้าแจ้ง 12 ราย [เกิดทุกครั้งที่ใช้ voucher กลุ่มนี้หรือไม่]\n**แนบ:** [วิดีโอ / screenshot / log จากลูกค้า]\n\n**ยังไม่ทราบ**\n- สาเหตุ\n- ส่วนลดเท่ากับ 50% พอดีเกิดไหม\n- เกิดกับ voucher ทุกประเภท หรือเฉพาะบางแคมเปญ\n\n**ขั้นต่อไป**\n- [@ชื่อ] reproduce บน iOS 18 ด้วย voucher ส่วนลดมากกว่า 50% และเทียบกับ 50% พอดีกับน้อยกว่า 50% ภายใน [วันที่]\n- ขอข้อมูลเครื่องและวิดีโอจากลูกค้าทั้ง 12 ราย\n\nถ้าอยากให้ผมเพิ่ม Priority หรือ Labels ให้ด้วย บอกได้เลย",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/jira.md"
+   ],
+   "bash": [],
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20150,
+    "cache_read_input_tokens": 45473,
+    "output_tokens": 1490,
+    "output_tokens_details": {
+     "thinking_tokens": 404
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20150,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1246,
+      "cache_read_input_tokens": 23030,
+      "cache_creation_input_tokens": 3865,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3865
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.1004797,
+   "turns": 4,
+   "returncode": 0
+  }
+ },
+ "ho-lineoa-clinic": {
+  "base-hint": {
+   "text": "**ข้อความบรอดแคสต์**\n\n🦷 ธันวาคมนี้ เปิดเพิ่มวันอาทิตย์!\n\nคลินิกเปิดให้บริการทุกวันอาทิตย์ในเดือนธันวาคม\n🕘 เวลา 9.00–15.00 น.\n\n✨ โปรโมชันขูดหินปูน\n**790 บาท** (ปกติ 1,000 บาท)\nตั้งแต่วันนี้ถึง 31 ธ.ค. นี้\n\nจองคิวผ่านแชตนี้ได้เลยค่ะ แจ้งวันและเวลาที่สะดวกได้เลย เดี๋ยวทีมงานช่วยจัดคิวให้นะคะ 😊\n\n**เวอร์ชันสั้น** (ถ้าอยากให้อ่านจบในหน้าจอเดียว)\n\n🦷 ธ.ค. นี้ เปิดเพิ่มวันอาทิตย์ 9.00–15.00 น.\nขูดหินปูน **790 บาท** (จากปกติ 1,000) ถึง 31 ธ.ค.\nจองผ่านแชตนี้ได้เลยค่ะ 😊\n\nถ้าอยากเพิ่มชื่อคลินิก ที่อยู่ หรือเงื่อนไขโปร เช่น ใช้ได้คนละกี่สิทธิ์ บอกได้เลยค่ะ เดี๋ยวใส่ให้",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8505,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 825,
+    "output_tokens_details": {
+     "thinking_tokens": 296
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8505,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 825,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8505,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8505
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.043245200000000004,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "ขูดหินปูน 790 บาท (ปกติ 1,000) ถึง 31 ธ.ค. นี้ค่ะ\n\nธันวาคมนี้คลินิกเปิดเพิ่มวันอาทิตย์ 9.00–15.00 น. สะดวกมาหลังสุดสัปดาห์ก็จองได้\n\n🦷 ขูดหินปูน 790 บาท (ปกติ 1,000 บาท)\n📅 ถึง 31 ธ.ค. นี้\n\nจองคิวผ่านแชตนี้ได้เลยค่ะ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [
+    "skills/thai-writing/references/genres/social.md"
+   ],
+   "bash": [
+    "cat skills/thai-writing/references/genres/social.md | head -80"
+   ],
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20298,
+    "cache_read_input_tokens": 68164,
+    "output_tokens": 607,
+    "output_tokens_details": {
+     "thinking_tokens": 150
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 20298,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 280,
+      "cache_read_input_tokens": 23055,
+      "cache_creation_input_tokens": 3988,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3988
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.09437419999999999,
+   "turns": 5,
+   "returncode": 0
+  }
+ },
+ "ho-mom-exec": {
+  "base-hint": {
+   "text": "**เรื่อง: สรุปการประชุมวางแผนเปิดสาขาเชียงใหม่ (24 ต.ค.)**\n\n**มติที่ประชุม**\n- เปิดสาขาเชียงใหม่ภายในเดือน มี.ค. ปีหน้า\n- งบตกแต่งสาขา 2.4 ล้านบาท\n\n**ประเด็นที่ยังไม่สรุป**\n- ทำเลระหว่างนิมมานเหมินท์กับเมญ่า ยังไม่ได้ตัดสินใจ\n\n**งานที่ต้องดำเนินการต่อ**\n| ฝ่าย | งาน | กำหนด |\n|---|---|---|\n| การตลาด | เสนอทำเลที่แนะนำ | ภายใน 7 พ.ย. |\n| บุคคล | เริ่มรับสมัครผู้จัดการสาขา | เริ่มแล้ว |\n\n**สิ่งที่ผู้บริหารต้องติดตาม**\n- ตัดสินใจเลือกทำเลหลังได้ข้อเสนอจากฝ่ายการตลาดวันที่ 7 พ.ย. ทำเลเป็นตัวกำหนดงานต่อๆ ไปของโครงการ\n\nถ้าต้องการ ผมปรับเป็นอีเมลหรือย่อให้สั้นลงได้ครับ ถ้าโน้ตมีชื่อผู้รับผิดชอบหรือเหตุผลที่ยังเลือกทำเลไม่ได้ ส่งมาเพิ่มได้ จะได้ใส่ในสรุปด้วย",
+   "skills": [],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8572,
+    "cache_read_input_tokens": 6794,
+    "output_tokens": 822,
+    "output_tokens_details": {
+     "thinking_tokens": 239
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 8572,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 822,
+      "cache_read_input_tokens": 6794,
+      "cache_creation_input_tokens": 8572,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 8572
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.0434457,
+   "turns": 1,
+   "returncode": 0
+  },
+  "plugin-krap": {
+   "text": "**สรุปประชุมวางแผนเปิดสาขาเชียงใหม่ (24 ต.ค.)**\n\n**สรุป:** ที่ประชุมตกลงเปิดสาขาเชียงใหม่ในเดือน มี.ค. ปีหน้า ด้วยงบตกแต่ง 2.4 ล้านบาท ส่วนทำเลยังไม่สรุป\n\n**มติที่ประชุม**\n- เปิดสาขาเชียงใหม่ เดือน มี.ค. ปีหน้า\n- งบตกแต่ง 2.4 ล้านบาท\n\n**ประเด็นที่ยังค้าง**\n- ทำเลยังเลือกไม่ได้ ตัวเลือกคือย่านนิมมานเหมินท์กับเมญ่า\n\n**สิ่งที่ต้องทำต่อ**\n- ฝ่ายการตลาด: เสนอทำเลที่แนะนำภายในวันที่ 7 พ.ย.\n- ฝ่ายบุคคล: เริ่มรับสมัครผู้จัดการสาขาแล้ว\n\n**เรื่องที่ผู้บริหารจะต้องตัดสินใจ:** เลือกทำเลหลังฝ่ายการตลาดนำเสนอ\n\nหมายเหตุ: โน้ตไม่ได้ระบุกำหนดรับผู้จัดการสาขา ถ้าต้องการให้ใส่ในสรุป ส่งวันที่มาได้เลยครับ",
+   "skills": [
+    "thai-native:thai-writing"
+   ],
+   "reads": [],
+   "bash": [],
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16185,
+    "cache_read_input_tokens": 22382,
+    "output_tokens": 992,
+    "output_tokens_details": {
+     "thinking_tokens": 398
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 16185,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 870,
+      "cache_read_input_tokens": 15637,
+      "cache_creation_input_tokens": 7293,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 7293
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "model": "claude-sonnet-5-5",
+   "cost_usd": 0.07713,
+   "turns": 3,
+   "returncode": 0
+  }
+ }
+}
