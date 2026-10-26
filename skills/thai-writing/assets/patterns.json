@@ -2092,6 +2092,26 @@
    }
   },
   {
+   "id": "AI20",
+   "category": "ai-ism",
+   "severity": "warn",
+   "max_reports": 1,
+   "pattern": "🤖[ \\t]*Generated with|Generated with \\[?Claude Code",
+   "message": "ลายเซ็นของเครื่องมือในร่างที่ผู้ใช้จะเอาไปวางเอง",
+   "fix": "ตัดออก บรรทัดแบบนี้ใส่เฉพาะ PR หรือ commit ที่ Claude สร้างเองตามค่าตั้งของผู้ใช้",
+   "examples": {
+    "bad": [
+     "- [x] e2e test ผ่าน\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+     "Generated with Claude Code"
+    ],
+    "good": [
+     "ทดสอบด้วย Claude Code แล้วผ่าน",
+     "Co-Authored-By: Claude <noreply@anthropic.com>",
+     "สร้างด้วย generator ของทีม"
+    ]
+   }
+  },
+  {
    "id": "TR21",
    "category": "translationese",
    "severity": "warn",

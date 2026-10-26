@@ -414,6 +414,12 @@ class NewLintRuleTests(Isolated):
             ids = {r for r, _ in self.lint(text)}
             self.assertFalse(ids & {"AI15", "AI16"}, text)
 
+    def test_tool_footer_in_a_draft(self):
+        pr = "## สิ่งที่เปลี่ยน\n- เพิ่ม offline mode\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+        self.assertIn(("AI20", "warn"), self.lint(pr))
+        for text in ("ทดสอบด้วย Claude Code แล้วผ่าน", "Co-Authored-By: Claude <noreply@anthropic.com>"):
+            self.assertNotIn("AI20", {r for r, _ in self.lint(text)}, text)
+
     def test_inflected_english(self):
         self.assertIn(("TR19", "info"), self.lint("แก้ bugs 3 ตัวแล้ว"))
         self.assertIn(("TR19", "info"), self.lint("merged แล้ว รอ QA"))
