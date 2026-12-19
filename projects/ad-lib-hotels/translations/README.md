@@ -12,6 +12,12 @@ English → Thai trial translations produced with the `thai-translate` workflow
 | `khon-kaen-geopark.th.md` | Ad Lib Khon Kaen | Khon Kaen Geopark day trip |
 | `udon-thani-international-horticultural-expo.th.md` | Ad Lib Khon Kaen | Udon Thani Horticultural Expo 2026 |
 
+## Before translating: read the style learnings
+
+[`STYLE-LEARNINGS.md`](STYLE-LEARNINGS.md) distils a native Thai proofreader's
+edits to the AI drafts (glossary, anti-translationese rules, heading and FAQ
+patterns). Apply it as the default on future translations.
+
 ## Term policy applied
 
 - **Kept in English:** Ad Lib brand and its own venues (Ad Lib Bangkok, Ad Lib
